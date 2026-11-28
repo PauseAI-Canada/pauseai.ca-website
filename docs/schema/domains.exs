@@ -7,8 +7,8 @@
   },
   %{
     id: "blog",
-    title: "Blog articles and CMS history",
-    tables: ~w(blog_articles blog_article_revisions)
+    title: "Blog articles, national pages and CMS history",
+    tables: ~w(blog_articles blog_article_revisions editorial_pages editorial_page_edits)
   },
   %{
     id: "slack_conversations",
@@ -85,6 +85,7 @@
     tables: [
       "volunteer_groups",
       "volunteer_group_managers",
+      "manager_notifications",
       "volunteer_batches",
       "volunteer_profiles",
       "volunteer_signups",
