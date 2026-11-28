@@ -33,12 +33,16 @@ mail_environment =
 
 config :pauseai_ca, :mail_environment, mail_environment
 
-# Published chapter subpages remain available only in isolated development,
-# tests, or the staging rollout.
+# Keep production opt-in until the chapter rollout is approved.
 chapter_pages_enabled =
-  config_env() in [:dev, :test] or
-    (mail_environment == :staging and
-       System.get_env("PAUSEAI_GROUP_WEBSITES_ENABLED") in [nil, "true", "1"])
+  case System.get_env("PAUSEAI_GROUP_WEBSITES_ENABLED") do
+    nil ->
+      config_env() in [:dev, :test] or mail_environment == :staging
+
+    value ->
+      value in ["true", "1"] and
+        (config_env() in [:dev, :test] or mail_environment in [:staging, :production])
+  end
 
 config :pauseai_ca, :chapter_pages_enabled, chapter_pages_enabled
 
@@ -241,6 +245,42 @@ if config_env() == :prod do
     ],
     secret_key_base: secret_key_base
 
+  auth_relay = System.get_env("PAUSEAI_AUTH_SMTP_HOST")
+
+  if auth_relay do
+    address = System.fetch_env!("PAUSEAI_AUTH_POSTAL_ADDRESS") |> String.trim()
+    phone = System.fetch_env!("PAUSEAI_AUTH_PHONE") |> String.trim()
+    representative = System.fetch_env!("PAUSEAI_AUTH_COMPLAINTS_NAME") |> String.trim()
+
+    if Enum.any?([address, phone, representative], &(&1 == "")) do
+      raise "Account mail requires complete sender contact details"
+    end
+
+    config :pauseai_ca,
+           :account_mail_identity,
+           "PauseAI Canada · #{address} · #{phone} · #{representative} · canada@pauseai.ca"
+
+    config :pauseai_ca, :account_mail_transport,
+      adapter: Swoosh.Adapters.SMTP,
+      relay: auth_relay,
+      port: 587,
+      tls: :always,
+      tls_options: [
+        verify: :verify_peer,
+        cacerts: :public_key.cacerts_get(),
+        server_name_indication: String.to_charlist(auth_relay),
+        customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
+      ],
+      auth: :always,
+      username: System.fetch_env!("PAUSEAI_AUTH_SMTP_USERNAME"),
+      password:
+        System.fetch_env!("PAUSEAI_AUTH_SMTP_PASSWORD_FILE")
+        |> File.read!()
+        |> String.trim_trailing(),
+      no_mx_lookups: true,
+      retries: 0
+  end
+
   if brevo_api_key = System.get_env("BREVO_API_KEY") do
     config :pauseai_ca, PauseAiCa.Mailer,
       adapter: Swoosh.Adapters.Brevo,
@@ -264,8 +304,15 @@ if config_env() == :prod do
            |> String.split(",", trim: true)
            |> Enum.map(&String.to_integer(String.trim(&1)))
   else
-    if System.get_env("PHX_SERVER") do
-      raise "environment variable BREVO_API_KEY is missing"
+    cond do
+      auth_relay ->
+        config :pauseai_ca, PauseAiCa.Mailer, adapter: PauseAiCa.Mail.UnconfiguredAdapter
+
+      System.get_env("PHX_SERVER") ->
+        raise "Configure account SMTP or BREVO_API_KEY before starting the server"
+
+      true ->
+        :ok
     end
   end
 

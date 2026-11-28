@@ -15,7 +15,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
 
   @default_sender {"PauseAI Canada", "info@pauseai.ca"}
 
-  defp deliver(recipient, subject, {html, text}, opts \\ []) do
+  defp deliver(recipient, subject, {html, text}, opts) do
     email =
       new()
       |> to(recipient)
@@ -26,8 +26,13 @@ defmodule PauseAiCa.Accounts.UserNotifier do
 
     result =
       case Keyword.fetch(opts, :sign_in_user_id) do
-        {:ok, id} -> Mailer.deliver_sign_in(email, id)
-        :error -> Mailer.deliver(email, opts)
+        {:ok, id} ->
+          Mailer.deliver_sign_in(email, id)
+
+        :error ->
+          if opts[:account_access],
+            do: Mailer.deliver_account_access(email, []),
+            else: Mailer.deliver(email, opts)
       end
 
     with {:ok, _metadata} <- result do
@@ -36,11 +41,11 @@ defmodule PauseAiCa.Accounts.UserNotifier do
   end
 
   def deliver_volunteer_invitation(user, url, opts \\ []),
-    do: user |> volunteer_invitation(url) |> Mailer.deliver(opts)
+    do: user |> volunteer_invitation(url) |> Mailer.deliver_account_access(opts)
 
   def volunteer_invitation(user, url) do
     {html, text} =
-      Layout.render(
+      Layout.account(
         "Welcome to PauseAI Canada",
         "Bienvenue à PauseAI Canada",
         [
@@ -74,7 +79,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       "Confirm your new address · Confirmez votre nouvelle adresse",
-      Layout.render(
+      Layout.account(
         "Confirm your new address",
         "Confirmez votre nouvelle adresse",
         [
@@ -84,7 +89,8 @@ defmodule PauseAiCa.Accounts.UserNotifier do
            "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message: rien ne changera."}
         ],
         {"Confirm address", "Confirmer l'adresse", url}
-      )
+      ),
+      account_access: true
     )
   end
 
@@ -127,7 +133,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       localized_subject({"Your sign-in link", "Votre lien de connexion"}, locale),
-      Layout.render(
+      Layout.account(
         "Your sign-in link",
         "Votre lien de connexion",
         [
@@ -148,7 +154,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       localized_subject({"Confirm your account", "Confirmez votre compte"}, locale),
-      Layout.render(
+      Layout.account(
         "Confirm your account",
         "Confirmez votre compte",
         [
@@ -162,7 +168,8 @@ defmodule PauseAiCa.Accounts.UserNotifier do
         {"Confirm account", "Confirmer le compte", url},
         locale: locale,
         language_actions: true
-      )
+      ),
+      account_access: true
     )
   end
 

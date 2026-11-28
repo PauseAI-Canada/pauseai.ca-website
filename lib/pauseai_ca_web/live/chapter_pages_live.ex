@@ -56,6 +56,17 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
             :edit when not is_nil(page) ->
               {:ok, assign_editor(socket, page)}
 
+            :review when not is_nil(page) ->
+              {:ok,
+               assign(socket,
+                 page: page,
+                 doc: Incubators.chapter_page_review(page),
+                 page_title: page.draft["title"],
+                 composer: %{},
+                 review_error: nil,
+                 filter: :open
+               )}
+
             :preview when not is_nil(page) ->
               {:ok, assign(socket, page: page, page_title: page.draft["title"])}
 
@@ -152,6 +163,61 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
 
         {:error, reason} ->
           {:noreply, mutation_error(socket, reason)}
+      end
+    end
+
+    def handle_event("review-composer", params, socket) do
+      {:noreply,
+       assign(socket, composer: Map.take(params, ~w(kind quote start end body replacement)))}
+    end
+
+    def handle_event("review-filter", %{"filter" => filter}, socket)
+        when filter in ~w(open resolved all) do
+      {:noreply, assign(socket, filter: String.to_existing_atom(filter))}
+    end
+
+    def handle_event("review-" <> operation, params, %{assigns: %{live_action: :review}} = socket) do
+      %{current_scope: scope, page: page} = socket.assigns
+
+      case Incubators.review_chapter_page(
+             scope,
+             page.group_id,
+             page.slug,
+             page.revision,
+             operation,
+             params
+           ) do
+        {:ok, updated} ->
+          {:noreply,
+           assign(socket,
+             page: updated,
+             doc: Incubators.chapter_page_review(updated),
+             composer: %{},
+             review_error: nil
+           )}
+
+        {:error, reason} when reason in [:forbidden, :not_found] ->
+          {:noreply, redirect(socket, to: ~p"/manage/groups")}
+
+        {:error, _} ->
+          case Incubators.chapter_pages(scope, page.group_id) do
+            {:ok, _, pages} ->
+              fresh = Enum.find(pages, &(&1.id == page.id))
+
+              if fresh do
+                {:noreply,
+                 assign(socket,
+                   page: fresh,
+                   doc: Incubators.chapter_page_review(fresh),
+                   review_error: gettext("Review the current passage and try again.")
+                 )}
+              else
+                {:noreply, redirect(socket, to: ~p"/manage/groups")}
+              end
+
+            _ ->
+              {:noreply, redirect(socket, to: ~p"/manage/groups")}
+          end
       end
     end
 
@@ -260,6 +326,35 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
                 labels={%{new_document: ChapterPageCopy.text(:add_page)}}
                 locale={editor_locale(@locale)}
               />
+            <% :review -> %>
+              <.link href={edit_path(@profile, @page, @locale)} class="underline">{ChapterPageCopy.text(
+                :back_editor
+              )}</.link>
+              <PhoenixCMSWeb.Review.review
+                id="chapter-document-review"
+                phx-hook="PhoenixCMSWeb"
+                doc={@doc}
+                title={@page_title}
+                locale={editor_locale(@locale)}
+                capabilities={~w(comment edit decide)}
+                filter={@filter}
+                composer={@composer}
+                composer_error={@review_error}
+                filter_actions={
+                  Map.new([:open, :resolved, :all], fn f ->
+                    {f, %{event: "review-filter", value: %{filter: f}}}
+                  end)
+                }
+                actions={
+                  %{
+                    compose: %{event: "review-comment", change: "review-composer"},
+                    reply: %{event: "review-reply"},
+                    resolve: %{event: "review-resolve"},
+                    accept: %{event: "review-accept"},
+                    reject: %{event: "review-reject"}
+                  }
+                }
+              />
             <% :preview -> %>
               <p>{ChapterPageCopy.text(:preview_label)}</p>
               <.website_page
@@ -311,6 +406,14 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
                   rel="noopener"
                 >
                   {ChapterPageCopy.text(:preview_link)} <span aria-hidden="true">↗</span>
+                </.link>
+                <.link
+                  href={
+                    ~p"/manage/groups/#{@profile.group_id}/pages/#{@page.slug}/review?#{[locale: @locale]}"
+                  }
+                  class="underline"
+                >
+                  {gettext("Review draft")}
                 </.link>
                 <button
                   id="publish-chapter-page"

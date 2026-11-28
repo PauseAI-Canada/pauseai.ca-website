@@ -7,7 +7,18 @@ defmodule PauseAiCa.Volunteers do
   alias PauseAiCa.{Accounts, Repo}
   alias PauseAiCa.Accounts.{Scope, User, UserToken}
   alias PauseAiCa.ContactMigration.Contact
-  alias PauseAiCa.Volunteers.{Batch, Event, Group, Input, Invitation, Manager, Profile, Signup}
+
+  alias PauseAiCa.Volunteers.{
+    Batch,
+    Event,
+    Group,
+    Input,
+    Invitation,
+    Manager,
+    ManagerNotifications,
+    Profile,
+    Signup
+  }
 
   def allowed?(scope), do: superadmin?(scope) or groups(scope) != []
 
@@ -110,14 +121,17 @@ defmodule PauseAiCa.Volunteers do
 
   def assign_manager(scope, group_id, email) do
     with true <- superadmin?(scope),
-         {:ok, _} <- Ecto.UUID.cast(group_id),
-         %Group{} <- Repo.get(Group, group_id),
-         %User{confirmed_at: confirmed, id: user_id} when not is_nil(confirmed) <-
-           Accounts.get_user_by_email(String.downcase(String.trim(email))) do
-      %Manager{}
-      |> change(group_id: group_id, user_id: user_id)
-      |> unique_constraint([:group_id, :user_id])
-      |> Repo.insert(on_conflict: :nothing)
+         {:ok, _} <- Ecto.UUID.cast(group_id) do
+      Repo.transaction(fn ->
+        with %Group{} = group <- lock_manager_group(group_id),
+             true <- superadmin?(scope),
+             %User{confirmed_at: confirmed, id: user_id} when not is_nil(confirmed) <-
+               Accounts.get_user_by_email(String.downcase(String.trim(email))) do
+          ManagerNotifications.grant!(group, user_id, scope.user.id)
+        else
+          _ -> Repo.rollback(:unauthorized)
+        end
+      end)
     else
       _ -> {:error, :unauthorized}
     end
@@ -125,12 +139,27 @@ defmodule PauseAiCa.Volunteers do
 
   def revoke_manager(scope, manager_id) do
     if superadmin?(scope) and valid_id?(manager_id) do
-      Repo.delete_all(from m in Manager, where: m.id == ^manager_id)
-      :ok
+      case Repo.transaction(fn ->
+             if assignment = Repo.get(Manager, manager_id) do
+               group = lock_manager_group(assignment.group_id)
+               if not superadmin?(scope), do: Repo.rollback(:unauthorized)
+
+               if group do
+                 query = from m in Manager, where: m.id == ^manager_id
+                 ManagerNotifications.remove!(query, group, scope.user.id)
+               end
+             end
+           end) do
+        {:ok, _} -> :ok
+        {:error, reason} -> {:error, reason}
+      end
     else
       {:error, :unauthorized}
     end
   end
+
+  defp lock_manager_group(group_id),
+    do: Repo.one(from g in Group, where: g.id == ^group_id, lock: "FOR UPDATE")
 
   def list_batches(scope) do
     if allowed?(scope) do

@@ -7,6 +7,7 @@ defmodule PauseAiCa.Incubators.ChapterPage do
     field :revision, :integer, default: 1
     field :draft, :map
     field :published, :map
+    field :review, :map
 
     timestamps(type: :utc_datetime)
   end

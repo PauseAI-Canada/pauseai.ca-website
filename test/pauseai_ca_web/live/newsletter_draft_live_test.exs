@@ -123,12 +123,12 @@ defmodule PauseAiCaWeb.NewsletterDraftLiveTest do
     on_exit(fn -> :telemetry.detach(handler) end)
 
     assert html_response(get(conn, path), 200) =~ "newsletter-draft-form"
-    refute_receive {:audience_loaded, _}
+    refute_receive {:audience_loaded, ^observer}
 
     for _ <- 1..2 do
       {:ok, editor, _} = live(conn, path)
-      assert_receive {:audience_loaded, pid}, 1_000
-      assert pid == editor.pid
+      pid = editor.pid
+      assert_receive {:audience_loaded, ^pid}, 1_000
       assert has_element?(editor, "#newsletter-recipient-picker")
       assert has_element?(editor, "#newsletter-recipient-picker", "30 contacts")
       assert_receive {:provider_query, ^pid}

@@ -5,7 +5,7 @@ defmodule PauseAiCa.Incubators do
   import Ecto.Changeset
   alias PauseAiCa.{Repo, Volunteers}
   alias PauseAiCa.Accounts.{Scope, User}
-  alias PauseAiCa.Volunteers.{Group, Manager}
+  alias PauseAiCa.Volunteers.{Group, Manager, ManagerNotifications}
   alias PauseAiCa.Volunteers.Profile, as: VolunteerProfile
 
   alias PauseAiCa.Incubators.{
@@ -95,6 +95,14 @@ defmodule PauseAiCa.Incubators do
   def publish_chapter_page(scope, group_id, slug, revision) when is_binary(slug),
     do: edit_chapter_page(scope, group_id, slug, revision, :publish)
 
+  def chapter_page_review(page) do
+    PauseAiCa.PageReview.sync(page.review, "#{page.group_id}/#{page.slug}", page.draft["body"])
+  end
+
+  def review_chapter_page(scope, group_id, slug, revision, operation, params) do
+    edit_chapter_page(scope, group_id, slug, revision, {:review, operation, params})
+  end
+
   defp edit_chapter_page(scope, group_id, slug, revision, operation) do
     with :ok <- manager(scope, group_id) do
       Repo.transaction(fn ->
@@ -162,10 +170,35 @@ defmodule PauseAiCa.Incubators do
 
     changeset =
       page
-      |> change(slug: slug, draft: draft)
+      |> change(
+        slug: slug,
+        draft: draft,
+        review: PauseAiCa.PageReview.sync(page.review, "#{page.group_id}/#{slug}", body)
+      )
       |> unique_constraint([:group_id, :slug], error_key: :slug)
 
     write_chapter_page!(scope, changeset, "saved")
+  end
+
+  defp persist_chapter_page!(scope, page, {:review, operation, params}) do
+    case PauseAiCa.PageReview.apply_action(
+           chapter_page_review(page),
+           scope.user.id,
+           operation,
+           params
+         ) do
+      {:ok, doc} ->
+        if String.length(doc["source"]) > @chapter_content_limit, do: Repo.rollback(:invalid)
+
+        write_chapter_page!(
+          scope,
+          change(page, review: doc, draft: Map.put(page.draft, "body", doc["source"])),
+          "reviewed"
+        )
+
+      {:error, reason} ->
+        Repo.rollback(reason)
+    end
   end
 
   defp persist_chapter_page!(scope, page, :publish) do
@@ -842,7 +875,7 @@ defmodule PauseAiCa.Incubators do
 
       case PhoenixCommunity.Admission.transition(m.status, action, context) do
         {:ok, status} ->
-          if action in [:suspend, :remove], do: revoke_role!(m)
+          if action in [:suspend, :remove], do: revoke_role!(m, scope.user.id)
 
           updated =
             Repo.update!(
@@ -885,7 +918,7 @@ defmodule PauseAiCa.Incubators do
 
         case PhoenixCommunity.Admission.transition(m.status, :withdraw, %{actor: :applicant}) do
           {:ok, status} ->
-            revoke_role!(m)
+            revoke_role!(m, scope.user.id)
 
             updated =
               Repo.update!(
@@ -932,11 +965,10 @@ defmodule PauseAiCa.Incubators do
       if !user || !user.confirmed_at, do: Repo.rollback(:forbidden)
 
       if role == "manager" do
-        Repo.insert!(change(%Manager{}, group_id: group_id, user_id: m.user_id),
-          on_conflict: :nothing
-        )
+        group = Repo.get!(Group, group_id)
+        ManagerNotifications.grant!(group, m.user_id, scope.user.id)
       else
-        revoke_role!(m)
+        revoke_role!(m, scope.user.id)
       end
 
       updated = Repo.update!(change(m, role: role, revision: m.revision + 1))
@@ -974,7 +1006,7 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
-  defp revoke_role!(m) do
+  defp revoke_role!(m, actor_id) do
     if Repo.exists?(
          from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
        ) do
@@ -991,9 +1023,9 @@ defmodule PauseAiCa.Incubators do
 
       if remaining == 0, do: Repo.rollback(:last_manager)
 
-      Repo.delete_all(
-        from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
-      )
+      group = Repo.get!(Group, m.group_id)
+      query = from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
+      ManagerNotifications.remove!(query, group, actor_id)
     end
   end
 

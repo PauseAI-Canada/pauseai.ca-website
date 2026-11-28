@@ -202,6 +202,9 @@ defmodule PauseAiCaWeb.Router do
       live "/groups/:id/join", IncubatorsLive, :join
       live "/manage/group-websites", ChapterLive, :index
       live "/manage", ManageLive, :index
+      live "/manage/editorial", EditorialLive, :index
+      live "/manage/editorial/:page/:locale", EditorialLive, :edit
+      live "/manage/editorial/:page/:locale/review/:field", EditorialLive, :review
       live "/manage/blog", BlogEditorLive, :index
       live "/manage/blog/:id", BlogEditorLive, :show
       live "/manage/mp-templates", MPTemplatesLive, :index
@@ -213,6 +216,7 @@ defmodule PauseAiCaWeb.Router do
         live "/manage/groups/:id/pages", ChapterPagesLive, :index
         live "/manage/groups/:id/new-page", ChapterPagesLive, :new
         live "/manage/groups/:id/pages/:page", ChapterPagesLive, :edit
+        live "/manage/groups/:id/pages/:page/review", ChapterPagesLive, :review
         live "/manage/groups/:id/pages/:page/preview", ChapterPagesLive, :preview
       end
 
@@ -263,6 +267,7 @@ defmodule PauseAiCaWeb.Router do
       live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
     end
 
+    get "/manage/editorial/:page/:locale/preview", PageController, :editorial_preview
     post "/users/update-password", UserSessionController, :update_password
     post "/bookmarks/:resource", BookmarkController, :create
   end

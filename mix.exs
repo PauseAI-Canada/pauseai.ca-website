@@ -4,7 +4,7 @@ defmodule PauseAiCa.MixProject do
   def project do
     [
       app: :pauseai_ca,
-      version: "0.8.49",
+      version: "0.8.50",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -129,6 +129,7 @@ defmodule PauseAiCa.MixProject do
        app: false,
        compile: false,
        depth: 1},
+      {:gen_smtp, "~> 1.3"},
       {:swoosh, "~> 1.16"},
       {:req, "~> 0.5"},
       {:telemetry_metrics, "~> 1.0"},

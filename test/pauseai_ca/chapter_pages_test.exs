@@ -79,6 +79,83 @@ defmodule PauseAiCa.ChapterPagesTest do
            ]
   end
 
+  test "a second editor reviews a Unicode passage privately and revocation blocks decisions" do
+    admin = user_fixture() |> change(superadmin: true) |> Repo.update!() |> Scope.for_user()
+    user = user_fixture()
+    manager = Scope.for_user(user)
+    group = chapter(admin, "Ottawa", "ottawa")
+    {:ok, grant} = Volunteers.assign_manager(admin, group.id, user.email)
+
+    attrs = %{
+      "slug" => "plan",
+      "title" => "Plan",
+      "body" => "🍁 Meet Friday",
+      "navigation_order" => 1
+    }
+
+    {:ok, draft} = Incubators.save_chapter_page(manager, group.id, nil, 0, attrs)
+
+    {:ok, published} =
+      Incubators.publish_chapter_page(manager, group.id, draft.slug, draft.revision)
+
+    suggest = %{
+      "revision" => "0",
+      "kind" => "suggestion",
+      "quote" => "Friday",
+      "replacement" => "Saturday",
+      "body" => "Schedule changed"
+    }
+
+    assert {:ok, annotated} =
+             Incubators.review_chapter_page(
+               admin,
+               group.id,
+               draft.slug,
+               published.revision,
+               "comment",
+               suggest
+             )
+
+    [note] = annotated.review["annotations"]
+    decision = %{"revision" => "1", "annotation_id" => note["id"]}
+
+    assert {:error, :stale} =
+             Incubators.review_chapter_page(
+               manager,
+               group.id,
+               draft.slug,
+               published.revision,
+               "accept",
+               decision
+             )
+
+    assert {:ok, accepted} =
+             Incubators.review_chapter_page(
+               manager,
+               group.id,
+               draft.slug,
+               annotated.revision,
+               "accept",
+               decision
+             )
+
+    assert accepted.draft["body"] == "🍁 Meet Saturday"
+    assert [{"plan", public}] = Incubators.published_chapter_pages(group.id)
+    assert public["body"] == "🍁 Meet Friday"
+    refute Map.has_key?(public, "annotations")
+    :ok = Volunteers.revoke_manager(admin, grant.id)
+
+    assert {:error, :forbidden} =
+             Incubators.review_chapter_page(
+               manager,
+               group.id,
+               draft.slug,
+               accepted.revision,
+               "reply",
+               decision
+             )
+  end
+
   defp chapter(admin, name, slug) do
     {:ok, group} = Volunteers.create_group(admin, %{name: name})
 

@@ -60,6 +60,7 @@ defmodule PauseAiCaWeb.Navigation do
         :admin,
         60
       ),
+      item("pauseai.editorial", gettext_noop("National pages"), :manage, :editorial, :admin, 33),
       item("pauseai.blog", gettext_noop("Blog"), :manage, :blog, :admin, 34),
       item(
         "pauseai.mp-templates",
@@ -236,6 +237,9 @@ defmodule PauseAiCaWeb.Navigation do
         :dashboard ->
           "/admin/dashboard"
 
+        :editorial ->
+          "/manage/editorial"
+
         :blog ->
           "/manage/blog"
 
@@ -343,7 +347,7 @@ defmodule PauseAiCaWeb.Navigation do
       {"people", gettext("People"), ~w(contacts accounts contact_lists)},
       {"groups", gettext("Group work"), ~w(groups group-websites tasks welcome local-interest)},
       {"communications", gettext("Communications"), ~w(mail newsletters)},
-      {"content", gettext("Website content"), ~w(questions blog mp-templates donations)}
+      {"content", gettext("Website content"), ~w(questions editorial blog mp-templates donations)}
     ]
 
     for {key, label, ids} <- sections,
