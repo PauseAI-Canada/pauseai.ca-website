@@ -247,38 +247,73 @@ if config_env() == :prod do
 
   auth_relay = System.get_env("PAUSEAI_AUTH_SMTP_HOST")
 
-  if auth_relay do
-    address = System.fetch_env!("PAUSEAI_AUTH_POSTAL_ADDRESS") |> String.trim()
-    phone = System.fetch_env!("PAUSEAI_AUTH_PHONE") |> String.trim()
-    representative = System.fetch_env!("PAUSEAI_AUTH_COMPLAINTS_NAME") |> String.trim()
+  auth_mode = System.get_env("PAUSEAI_AUTH_SMTP_MODE")
+  auth_port = System.get_env("PAUSEAI_AUTH_SMTP_PORT")
 
-    if Enum.any?([address, phone, representative], &(&1 == "")) do
-      raise "Account mail requires complete sender contact details"
-    end
+  case {auth_mode, auth_relay, auth_port} do
+    {"local_postfix", "127.0.0.1", port} ->
+      # Both deployments share a network namespace. Each Postfix listener
+      # enforces its own sender and recipient policy on a distinct port.
+      expected_port =
+        case {mail_environment, host} do
+          {:staging, "staging.pauseai.ca"} -> "25251"
+          {:production, host} when host in ["pauseai.ca", "pauseia.ca"] -> "25252"
+          _ -> raise "Local account SMTP requires a recognized deployment and public hostname"
+        end
 
-    config :pauseai_ca,
-           :account_mail_identity,
-           "PauseAI Canada · #{address} · #{phone} · #{representative} · canada@pauseai.ca"
+      if port != expected_port do
+        raise "Local account SMTP requires this deployment's dedicated loopback port"
+      end
 
-    config :pauseai_ca, :account_mail_transport,
-      adapter: Swoosh.Adapters.SMTP,
-      relay: auth_relay,
-      port: 587,
-      tls: :always,
-      tls_options: [
-        verify: :verify_peer,
-        cacerts: :public_key.cacerts_get(),
-        server_name_indication: String.to_charlist(auth_relay),
-        customize_hostname_check: [match_fun: :public_key.pkix_verify_hostname_match_fun(:https)]
-      ],
-      auth: :always,
-      username: System.fetch_env!("PAUSEAI_AUTH_SMTP_USERNAME"),
-      password:
-        System.fetch_env!("PAUSEAI_AUTH_SMTP_PASSWORD_FILE")
-        |> File.read!()
-        |> String.trim_trailing(),
-      no_mx_lookups: true,
-      retries: 0
+      config :pauseai_ca, :account_mail_transport,
+        adapter: Swoosh.Adapters.SMTP,
+        relay: "127.0.0.1",
+        port: String.to_integer(port),
+        auth: :never,
+        tls: :never,
+        no_mx_lookups: true,
+        retries: 0
+
+    {nil, nil, nil} ->
+      :ok
+
+    {nil, relay, nil} when is_binary(relay) and relay != "" ->
+      address = System.fetch_env!("PAUSEAI_AUTH_POSTAL_ADDRESS") |> String.trim()
+      phone = System.fetch_env!("PAUSEAI_AUTH_PHONE") |> String.trim()
+      representative = System.fetch_env!("PAUSEAI_AUTH_COMPLAINTS_NAME") |> String.trim()
+
+      if Enum.any?([address, phone, representative], &(&1 == "")) do
+        raise "Account mail requires complete sender contact details"
+      end
+
+      config :pauseai_ca,
+             :account_mail_identity,
+             "PauseAI Canada · #{address} · #{phone} · #{representative} · canada@pauseai.ca"
+
+      config :pauseai_ca, :account_mail_transport,
+        adapter: Swoosh.Adapters.SMTP,
+        relay: auth_relay,
+        port: 587,
+        tls: :always,
+        tls_options: [
+          verify: :verify_peer,
+          cacerts: :public_key.cacerts_get(),
+          server_name_indication: String.to_charlist(auth_relay),
+          customize_hostname_check: [
+            match_fun: :public_key.pkix_verify_hostname_match_fun(:https)
+          ]
+        ],
+        auth: :always,
+        username: System.fetch_env!("PAUSEAI_AUTH_SMTP_USERNAME"),
+        password:
+          System.fetch_env!("PAUSEAI_AUTH_SMTP_PASSWORD_FILE")
+          |> File.read!()
+          |> String.trim_trailing(),
+        no_mx_lookups: true,
+        retries: 0
+
+    _ ->
+      raise "Invalid account SMTP mode, host or port"
   end
 
   if brevo_api_key = System.get_env("BREVO_API_KEY") do
