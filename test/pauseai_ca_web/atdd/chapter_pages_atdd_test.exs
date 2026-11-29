@@ -121,7 +121,8 @@ if System.get_env("ATDD") == "true" do
         |> capture(2, "Open the preview address as a reader", "The reader is asked to sign in.")
 
       editor
-      |> click_button("Publish saved draft")
+      |> fill_in("Content", with: body <> " Doors open at noon.")
+      |> click_button("Publish")
       |> assert_has("#chapter-page-status", text: "Published", exact: true)
 
       reader =
@@ -131,6 +132,7 @@ if System.get_env("ATDD") == "true" do
         |> assert_path(public_page)
         |> assert_has("#published-chapter-page h1", text: title, exact: true)
         |> assert_has("#published-chapter-page strong", text: "local volunteers", exact: true)
+        |> assert_has("#published-chapter-page", text: "Doors open at noon.")
         |> capture(
           3,
           "Follow the chapter navigation link",
@@ -160,7 +162,7 @@ if System.get_env("ATDD") == "true" do
       |> refute_has("#published-chapter-page", text: "new volunteer")
 
       :ok = Volunteers.revoke_manager(admin, grant.id)
-      editor |> click_button("Publish saved draft") |> assert_path("/manage/groups")
+      editor |> click_button("Publish") |> assert_path("/manage/groups")
 
       reader
       |> visit("#{public_page}?locale=en")

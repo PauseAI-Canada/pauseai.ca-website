@@ -57,7 +57,7 @@ if System.get_env("ATDD") == "true" do
       scope = Accounts.Scope.for_user(operator)
       {:ok, group} = Volunteers.create_group(scope, %{name: "Synthetic organizer group"})
 
-      {:ok, _} =
+      {:ok, profile} =
         Incubators.configure(scope, group.id, %{
           "name_en" => "Synthetic organizer group",
           "name_fr" => "Groupe de démonstration",
@@ -66,6 +66,15 @@ if System.get_env("ATDD") == "true" do
           "published" => true,
           "whatsapp_enabled" => false
         })
+
+      {:ok, homepage} =
+        Incubators.save_chapter(scope, group.id, profile.revision, %{
+          "slug" => "organizer-demo",
+          "en" => "Welcome to the group.",
+          "fr" => ""
+        })
+
+      {:ok, _} = Incubators.publish_chapter(scope, group.id, homepage.revision)
 
       browser = c.conn |> login(operator)
       discard_fixture_emails()
@@ -110,7 +119,13 @@ if System.get_env("ATDD") == "true" do
       browser =
         browser
         |> assert_membership(locale, manager_record, "manager")
-        |> PhoenixTest.Playwright.click("nav a[href*='tab=activity']")
+        |> PhoenixTest.Playwright.press("#group-tab-members", "End")
+        |> assert_has("#group-tab-activity[aria-selected=true]")
+        |> evaluate("document.activeElement.id", &assert(&1 == "group-tab-activity"))
+        |> assert_has("#incubator-activity li",
+          text: tr(locale, "Manager access granted"),
+          exact: false
+        )
         |> assert_has("#incubator-activity", text: tr(locale, "Member added by organizer"))
         |> capture(
           id,
@@ -118,15 +133,29 @@ if System.get_env("ATDD") == "true" do
           "/manage/groups · existing account enrollment form",
           "#{tr(locale, "Add member")} · #{tr(locale, "Manager")}"
         )
+        |> visit("/manage/groups/#{group.id}/new-page?locale=#{locale}")
+        |> connected()
+        |> fill_in(tr(locale, "Title"), with: "Welcome meeting")
+        |> fill_in(tr(locale, "Page address"), with: "welcome-meeting")
+        |> fill_in(tr(locale, "Content"), with: "Private draft body")
+        |> click_button(tr(locale, "Save draft"))
+        |> assert_path("/manage/groups/#{group.id}/pages/welcome-meeting")
         |> visit("/manage/groups?group=#{group.id}&locale=#{locale}")
         |> connected()
         |> assert_membership(locale, member_record, "member")
         |> assert_membership(locale, manager_record, "manager")
         |> PhoenixTest.Playwright.click("nav a[href*='tab=activity']")
         |> assert_has("#incubator-activity", text: tr(locale, "Member added by organizer"))
+        |> assert_has("#incubator-activity li", text: tr(locale, "Chapter page draft saved"))
+        |> assert_has("#incubator-activity", text: "welcome-meeting")
+        |> refute_has("#incubator-activity",
+          text: "#{tr(locale, "Unknown")} → #{tr(locale, "Unknown")}"
+        )
+        |> refute_has("#incubator-activity", text: "Private draft body")
+        |> assert_has("#incubator-activity li time[datetime][data-locale='#{locale}']")
         |> capture(
           id,
-          "Roster and organizer attribution survive reload",
+          "Page edit and roster attribution survive reload",
           "/manage/groups · saved roster",
           "Reload the current group page"
         )

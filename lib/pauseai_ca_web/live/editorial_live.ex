@@ -59,6 +59,52 @@ defmodule PauseAiCaWeb.EditorialLive do
     end
   end
 
+  def handle_params(
+        %{"page" => key, "locale" => locale} = params,
+        _,
+        %{assigns: %{live_action: :history}} = socket
+      )
+      when locale in ["en", "fr"] do
+    with slug when not is_nil(slug) <- EditorialCopy.page(key),
+         {:ok, page} <- Editorial.load(socket.assigns.current_scope, slug, locale) do
+      before =
+        case parse_revision(params["before"]) do
+          {n, ""} when n > 0 -> min(n, page.revision + 1)
+          _ -> page.revision + 1
+        end
+
+      {versions, more?} = Editorial.history(socket.assigns.current_scope, page, before)
+      versions = Enum.map(versions, &Map.put(&1, :summary, action_label(&1.action)))
+
+      diff =
+        with {a, ""} <- parse_revision(params["from"]),
+             {b, ""} <- parse_revision(params["to"]),
+             true <- a in 1..page.revision//1 and b in 1..page.revision//1,
+             {:ok, first, last} <-
+               Editorial.revision_pair(socket.assigns.current_scope, page, a, b) do
+          %{
+            from: a,
+            to: b,
+            from_source: history_text(page, first),
+            to_source: history_text(page, last)
+          }
+        else
+          _ -> nil
+        end
+
+      {:noreply,
+       assign(socket,
+         document: page,
+         versions: versions,
+         more_history: more?,
+         before: before,
+         diff: diff
+       )}
+    else
+      _ -> {:noreply, redirect(socket, to: ~p"/manage/editorial")}
+    end
+  end
+
   def handle_params(_, _, %{assigns: %{live_action: :index}} = socket) do
     {:noreply, assign(socket, pages: EditorialCopy.pages())}
   end
@@ -154,6 +200,23 @@ defmodule PauseAiCaWeb.EditorialLive do
 
   def handle_event(_, _, socket), do: {:noreply, socket}
 
+  defp parse_revision(value) when is_binary(value) and byte_size(value) <= 10,
+    do: Integer.parse(value)
+
+  defp parse_revision(_), do: :error
+
+  defp history_text(page, content) do
+    type = EditorialCopy.content_type(page.slug, page.locale)
+
+    Enum.map_join(type.properties, "\n\n", fn property ->
+      "#{property.label}\n#{Map.get(content, property.name, "")}"
+    end)
+  end
+
+  defp action_label("published"), do: gettext("Published")
+  defp action_label("saved"), do: gettext("Draft saved")
+  defp action_label("review:" <> _), do: gettext("Passage review")
+
   defp assign_review(socket, page, field) do
     doc = Editorial.review_document(page, field)
     assign(socket, document: page, doc: doc, review_people: Editorial.review_people(doc))
@@ -206,6 +269,50 @@ defmodule PauseAiCaWeb.EditorialLive do
     for filter <- [:open, :resolved, :all], into: %{} do
       {filter, %{event: "review-filter", params: %{filter: Atom.to_string(filter)}}}
     end
+  end
+
+  @impl true
+  def render(%{live_action: :history} = assigns) do
+    ~H"""
+    <Layouts.management
+      active_tab="editorial"
+      current_scope={@current_scope}
+      flash={@flash}
+      locale={@locale}
+    >
+      <section
+        data-breadcrumb-label={gettext("Version history")}
+        class="mx-auto max-w-5xl space-y-5 px-5 py-8"
+      >
+        <.link
+          class="underline"
+          navigate={~p"/manage/editorial/#{@document.slug}/#{@document.locale}"}
+        >{gettext("Back to the editor")}</.link>
+        <h1 class="text-3xl font-bold">
+          {EditorialCopy.page_title(@document.slug, @document.locale)}
+        </h1>
+        <.history
+          id="national-history"
+          versions={@versions}
+          locale={@locale}
+          diff={@diff}
+          compare={
+            %{
+              href: ~p"/manage/editorial/#{@document.slug}/#{@document.locale}/history",
+              params: %{before: @before}
+            }
+          }
+        />
+        <.link
+          :if={@more_history}
+          class="underline"
+          patch={
+            ~p"/manage/editorial/#{@document.slug}/#{@document.locale}/history?#{[before: List.last(@versions).version]}"
+          }
+        >{gettext("Earlier revisions")}</.link>
+      </section>
+    </Layouts.management>
+    """
   end
 
   @impl true
@@ -270,6 +377,10 @@ defmodule PauseAiCaWeb.EditorialLive do
           <h1 class="text-3xl font-bold">
             {EditorialCopy.page_title(@document.slug, @document.locale)}
           </h1>
+          <.link
+            class="underline"
+            navigate={~p"/manage/editorial/#{@document.slug}/#{@document.locale}/history"}
+          >{gettext("Version history")}</.link>
           <details :if={@document.revision > 0 and not @dirty}>
             <summary class="cursor-pointer font-semibold">{gettext("Review a passage")}</summary>
             <ul class="mt-2 list-disc space-y-1 pl-5">

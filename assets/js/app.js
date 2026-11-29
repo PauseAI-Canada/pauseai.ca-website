@@ -345,3 +345,21 @@ document.addEventListener("chapter:insert-image", event => {
   field.dispatchEvent(new Event("input", {bubbles: true}))
   field.focus()
 })
+
+document.addEventListener("keydown", event => {
+  const tab = event.target.closest?.("#group-management-tabs [role=tab]")
+  if (!tab) return
+  const tabs = Array.from(tab.parentElement.querySelectorAll("[role=tab]"))
+  const index = tabs.indexOf(tab)
+  const targets = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  }
+  if (!(event.key in targets)) return
+  event.preventDefault()
+  const next = tabs[targets[event.key]]
+  next.focus()
+  next.click()
+})

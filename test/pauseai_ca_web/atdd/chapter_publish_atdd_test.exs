@@ -70,7 +70,7 @@ if System.get_env("ATDD") == "true" do
 
       editor =
         editor
-        |> click_button("Publish saved draft")
+        |> click_button("Publish")
         |> assert_has("#flash-info", text: "Published")
 
       editor =
@@ -80,7 +80,7 @@ if System.get_env("ATDD") == "true" do
         |> assert_has("#flash-info", text: "Draft saved")
 
       :ok = Volunteers.revoke_manager(admin, grant.id)
-      editor |> click_button("Publish saved draft") |> assert_path("/manage/groups")
+      editor |> click_button("Publish") |> assert_path("/manage/groups")
 
       assert_initial_title("/groups/toronto?locale=en", "Toronto")
 
@@ -117,6 +117,87 @@ if System.get_env("ATDD") == "true" do
         &assert(&1)
       )
       |> PhoenixTest.Playwright.screenshot("chapter-photo-phone.png")
+    end
+
+    @tag browser_context_opts: [viewport: %{width: 1200, height: 900}]
+    test "Ottawa manager publishes the current homepage without saving a draft first", c do
+      Ecto.Adapters.SQL.Sandbox.mode(Repo, {:shared, self()})
+
+      admin =
+        user_fixture()
+        |> Ecto.Changeset.change(superadmin: true)
+        |> Repo.update!()
+        |> Accounts.Scope.for_user()
+
+      manager = user_fixture()
+      {:ok, group} = Volunteers.create_group(admin, %{name: "Ottawa"})
+      {:ok, _} = Volunteers.assign_manager(admin, group.id, manager.email)
+
+      {:ok, profile} =
+        Incubators.configure(admin, group.id, %{
+          "name_en" => "Ottawa",
+          "name_fr" => "Ottawa",
+          "area_served" => "local",
+          "fsas" => "K1P",
+          "published" => true
+        })
+
+      {:ok, draft} =
+        Incubators.save_chapter(admin, group.id, profile.revision, %{
+          "slug" => "ottawa",
+          "en" => "Welcome to PauseAI Ottawa.",
+          "fr" => "Bienvenue à Ottawa."
+        })
+
+      {:ok, published} = Incubators.publish_chapter(admin, group.id, draft.revision)
+
+      Enum.reduce((published.revision + 1)..9, published, fn version, previous ->
+        {:ok, next} =
+          Incubators.save_chapter(admin, group.id, previous.revision, %{
+            "slug" => "ottawa",
+            "en" => "Meetup plan, draft #{version}.",
+            "fr" => "Rencontre"
+          })
+
+        next
+      end)
+
+      welcome = "Join our next Ottawa meetup."
+      french = "Venez à notre prochaine rencontre à Ottawa."
+
+      c.conn
+      |> visit("/groups/ottawa?locale=en")
+      |> assert_has("h1", text: "Ottawa")
+      |> assert_has("p", text: "Welcome to PauseAI Ottawa.")
+      |> PhoenixTest.Playwright.screenshot("ottawa-home-before-publish.png", full_page: false)
+      |> login(manager)
+      |> visit("/manage/groups/#{group.id}/homepage?locale=en")
+      |> assert_has("[data-phx-main].phx-connected")
+      |> fill_in("English welcome", with: welcome)
+      |> fill_in("French welcome", with: french)
+      |> PhoenixTest.Playwright.screenshot("ottawa-home-edited-form.png", full_page: true)
+      |> click_button("Publish")
+      |> assert_has("#flash-info", text: "Published")
+      |> visit("/manage/groups/#{group.id}/homepage?locale=en")
+      |> assert_has("textarea[name='chapter[en]']", value: welcome)
+      |> assert_has("textarea[name='chapter[fr]']", value: french)
+      |> visit("/groups/ottawa?locale=en")
+      |> assert_has("h1", text: "Ottawa")
+      |> assert_has("p", text: welcome)
+      |> PhoenixTest.Playwright.screenshot("ottawa-home-after-publish.png", full_page: false)
+      |> visit("/groups/ottawa?locale=fr")
+      |> assert_has("p", text: french)
+      |> visit("/manage/groups/#{group.id}/homepage?locale=en")
+      |> click_link("Version history")
+      |> select("From version", option: "Version 5")
+      |> select("To version", option: "Version 10")
+      |> click_button("Compare")
+      |> assert_has("#chapter-history-diff", text: "Meetup plan, draft 5.")
+      |> assert_has("#chapter-history-diff", text: welcome)
+      |> PhoenixTest.Playwright.screenshot("ottawa-home-compare-5-10.png", full_page: true)
+
+      assert %{content: %{"en" => ^welcome, "fr" => ^french}} =
+               Incubators.published_chapter!("ottawa")
     end
 
     @tag browser_context_opts: [viewport: %{width: 390, height: 844}]

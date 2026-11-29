@@ -114,13 +114,22 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
       {:noreply, assign(socket, values: values, status: nil)}
     end
 
-    def handle_event("save-page", %{"content" => submitted, "revision" => raw_revision}, socket) do
+    def handle_event(
+          "save-page",
+          %{"content" => submitted, "revision" => raw_revision} = params,
+          socket
+        ) do
       %{page: page, current_scope: scope, profile: profile, type: type} = socket.assigns
+
+      {mutation, notice} =
+        if params["intent"] == "publish",
+          do: {&Incubators.publish_chapter_page/5, gettext("Published")},
+          else: {&Incubators.save_chapter_page/5, gettext("Draft saved")}
 
       result =
         with {revision, ""} <- Integer.parse(raw_revision),
              {:ok, attrs} <- cast_page(type, submitted) do
-          Incubators.save_chapter_page(
+          mutation.(
             scope,
             profile.group_id,
             page && page.slug,
@@ -136,33 +145,18 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
         {:ok, saved} when is_nil(page) ->
           {:noreply,
            socket
-           |> put_flash(:info, gettext("Draft saved"))
+           |> put_flash(:info, notice)
            |> push_navigate(to: edit_path(profile, saved, socket.assigns.locale))}
 
         {:ok, saved} ->
           {:noreply,
            socket
            |> assign_editor(saved)
-           |> assign(:status, gettext("Draft saved"))
+           |> assign(:status, notice)
            |> push_event("pcms:saved", %{id: "chapter-page-form"})}
 
         {:error, reason} ->
           {:noreply, mutation_error(assign(socket, :values, submitted), reason)}
-      end
-    end
-
-    def handle_event(
-          "publish-page",
-          _,
-          %{assigns: %{live_action: :edit, page: page, current_scope: scope, profile: profile}} =
-            socket
-        ) do
-      case Incubators.publish_chapter_page(scope, profile.group_id, page.slug, page.revision) do
-        {:ok, published} ->
-          {:noreply, assign(socket, page: published, errors: %{}, status: gettext("Published"))}
-
-        {:error, reason} ->
-          {:noreply, mutation_error(socket, reason)}
       end
     end
 
@@ -374,6 +368,13 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
               </.website_page>
             <% _ -> %>
               <h1 class="text-3xl font-bold">{@page_title}</h1>
+              <.link
+                :if={@page}
+                class="underline"
+                navigate={
+                  ~p"/manage/groups/#{@profile.group_id}/pages/#{@page.slug}/history?#{[locale: @locale]}"
+                }
+              >{gettext("Version history")}</.link>
               <p>{ChapterPageCopy.text(:draft_help)}</p>
               <details>
                 <summary class="cursor-pointer underline">{gettext("Markdown guide")}</summary>
@@ -394,6 +395,14 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
                   recovery_key={"chapter-page:#{@current_scope.user.id}:#{@profile.group_id}:#{if @page, do: @page.slug, else: "new"}"}
                   phx-hook="PhoenixCMSWeb"
                 />
+                <button
+                  id="publish-chapter-page"
+                  class="btn btn-primary"
+                  type="submit"
+                  form="chapter-page-form"
+                  name="intent"
+                  value="publish"
+                >{gettext("Publish")}</button>
                 <ChapterLive.image_library />
               </div>
               <div :if={@page} class="flex flex-wrap items-center gap-4">
@@ -415,14 +424,6 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
                 >
                   {gettext("Review draft")}
                 </.link>
-                <button
-                  id="publish-chapter-page"
-                  class="btn btn-primary"
-                  type="button"
-                  phx-click="publish-page"
-                >
-                  {gettext("Publish saved draft")}
-                </button>
               </div>
               <p id="chapter-page-status" role="status">{@status}</p>
           <% end %>

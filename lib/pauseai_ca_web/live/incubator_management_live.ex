@@ -389,6 +389,16 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
   defp event_label("withdraw"), do: gettext("Request withdrawn")
   defp event_label("external_removal_confirmed"), do: gettext("External removal confirmed")
   defp event_label("delegate"), do: gettext("Group role updated")
+  defp event_label("manager_granted"), do: gettext("Manager access granted")
+  defp event_label("manager_removed"), do: gettext("Manager access removed")
+  defp event_label("responsibility_added"), do: gettext("Responsibility assigned")
+  defp event_label("responsibility_edited"), do: gettext("Responsibility updated")
+  defp event_label("responsibility_ended"), do: gettext("Responsibility ended")
+  defp event_label("homepage_saved"), do: gettext("Chapter homepage draft saved")
+  defp event_label("homepage_published"), do: gettext("Chapter homepage published")
+  defp event_label("page_saved"), do: gettext("Chapter page draft saved")
+  defp event_label("page_published"), do: gettext("Chapter page published")
+  defp event_label("page_reviewed"), do: gettext("Chapter page reviewed")
   defp event_label(_), do: gettext("Group updated")
 
   @impl true
@@ -440,6 +450,8 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         <div :if={@group_id} class="space-y-8">
           <nav
             aria-label={gettext("Groups")}
+            id="group-management-tabs"
+            role="tablist"
             class="flex flex-wrap gap-1 border-b border-base-300"
           >
             <.link
@@ -452,20 +464,33 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
                 ]
               }
               patch={management_path(@group_id, @locale) <> "&tab=" <> key}
+              role="tab"
+              id={"group-tab-#{key}"}
+              aria-controls={"group-panel-#{key}"}
+              aria-selected={to_string(key == @tab)}
+              tabindex={if key == @tab, do: "0", else: "-1"}
               aria-current={if key == @tab, do: "page"}
               class={[
-                "px-3 py-2",
-                if(key == @tab, do: "border-b-2 border-current font-bold", else: "underline")
+                "rounded-t-lg border px-4 py-2 font-semibold",
+                if(key == @tab,
+                  do: "bg-base-content text-base-100",
+                  else: "bg-base-200 text-base-content"
+                )
               ]}
             >{label}</.link>
-
-            <.link
-              :if={@profile && @profile.published}
-              href={"/manage/groups/#{@group_id}/homepage?locale=#{@locale}"}
-              class="px-3 py-2 underline"
-            >{gettext("Edit chapter homepage")}</.link>
           </nav>
-          <div hidden={@tab != "settings"}>
+          <.link
+            :if={@profile && @profile.published}
+            href={"/manage/groups/#{@group_id}/homepage?locale=#{@locale}"}
+            class="px-3 py-2 underline"
+          >{gettext("Edit chapter homepage")}</.link>
+          <div
+            role="tabpanel"
+            tabindex="0"
+            id="group-panel-settings"
+            aria-labelledby="group-tab-settings"
+            hidden={@tab != "settings"}
+          >
             <.form
               for={@form}
               phx-submit="configure"
@@ -607,7 +632,13 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               <button type="submit" class="btn btn-primary">{gettext("Save configuration")}</button>
             </.form>
           </div>
-          <div hidden={@tab != "members"}>
+          <div
+            role="tabpanel"
+            tabindex="0"
+            id="group-panel-members"
+            aria-labelledby="group-tab-members"
+            hidden={@tab != "members"}
+          >
             <.form
               :if={@superadmin and @group_id}
               for={@add_member_form}
@@ -808,7 +839,13 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               </article>
             </section>
           </div>
-          <div hidden={@tab != "responsibilities"}>
+          <div
+            role="tabpanel"
+            tabindex="0"
+            id="group-panel-responsibilities"
+            aria-labelledby="group-tab-responsibilities"
+            hidden={@tab != "responsibilities"}
+          >
             <.live_component
               module={PauseAiCaWeb.GroupResponsibilitiesComponent}
               id={"responsibilities-#{@group_id}"}
@@ -817,47 +854,68 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               roster={@roster}
             />
           </div>
-          <section :if={@tab == "activity"} class="space-y-3" id="incubator-activity">
-            <h2 class="text-xl font-semibold">{gettext("Activity")}</h2><p :if={@events == []}>
-              {gettext("No activity yet.")}
-            </p><ul class="divide-y divide-base-300">
-              <li :for={event <- @events} id={"group-event-#{event.id}"} class="py-3">
-                <p class="font-semibold">{event_label(event.action)}</p>
-                <p :if={membership_event?(event)}>
-                  {gettext("Member: %{name}", name: event.member_name || gettext("Unknown member"))}
-                </p>
-                <p>
-                  {gettext("Recorded by %{name}",
-                    name: event.actor_name || gettext("Unknown account")
-                  )}
-                </p>
-                <time
-                  class="text-sm"
-                  datetime={DateTime.to_iso8601(event.inserted_at)}
-                >{Calendar.strftime(event.inserted_at, "%Y-%m-%d %H:%M UTC")}</time>
-              </li>
-            </ul>
-            <nav class="flex gap-4" aria-label={gettext("Activity")}>
-              <.link
-                :if={@activity_page > 1}
-                patch={management_path(@group_id, @locale) <> "&tab=activity&page=#{@activity_page - 1}"}
-                class="link"
-              >{gettext("Previous")}</.link>
-              <.link
-                :if={@more_activity}
-                patch={management_path(@group_id, @locale) <> "&tab=activity&page=#{@activity_page + 1}"}
-                class="link"
-              >{gettext("Next")}</.link>
-            </nav>
-          </section>
+          <div
+            id="group-panel-activity"
+            role="tabpanel"
+            aria-labelledby="group-tab-activity"
+            tabindex="0"
+            hidden={@tab != "activity"}
+          >
+            <section :if={@tab == "activity"} class="space-y-3" id="incubator-activity">
+              <h2 class="text-xl font-semibold">{gettext("Activity")}</h2><p :if={@events == []}>
+                {gettext("No activity yet.")}
+              </p><ul class="divide-y divide-base-300">
+                <li :for={event <- @events} id={"group-event-#{event.id}"} class="py-3">
+                  <p class="font-semibold">{event_label(event.action)}</p>
+                  <p :if={membership_event?(event)}>
+                    {gettext("Member: %{name}", name: event.member_name || gettext("Unknown member"))}
+                  </p>
+                  <p>
+                    {gettext("Recorded by %{name}",
+                      name: event.actor_name || gettext("Unknown account")
+                    )}
+                  </p>
+                  <p :if={event.title}>{event.title}</p>
+                  <p :if={event.new_role && event.old_role}>
+                    {role_name(event.old_role)} → {role_name(event.new_role)}
+                  </p>
+                  <p :if={event.new_role && !event.old_role}>{role_name(event.new_role)}</p>
+                  <p :if={event.revision}>{gettext("Revision %{number}", number: event.revision)}</p>
+                  <p :if={!event.inserted_at}>{gettext("Date not recorded")}</p>
+                  <PauseAiCaWeb.VolunteerForms.timestamp
+                    id={"group-event-time-#{event.id}"}
+                    value={event.inserted_at}
+                    locale={@locale}
+                  />
+                </li>
+              </ul>
+              <nav class="flex gap-4" aria-label={gettext("Activity")}>
+                <.link
+                  :if={@activity_page > 1}
+                  patch={management_path(@group_id, @locale) <> "&tab=activity&page=#{@activity_page - 1}"}
+                  class="link"
+                >{gettext("Previous")}</.link>
+                <.link
+                  :if={@more_activity}
+                  patch={management_path(@group_id, @locale) <> "&tab=activity&page=#{@activity_page + 1}"}
+                  class="link"
+                >{gettext("Next")}</.link>
+              </nav>
+            </section>
+          </div>
         </div>
       </section>
     </Layouts.management>
     """
   end
 
+  defp role_name("manager"), do: gettext("Manager")
+  defp role_name("member"), do: gettext("Member")
+  defp role_name("coordinator"), do: gettext("Coordinator")
+  defp role_name(_), do: gettext("Unknown")
+
   defp membership_event?(event) do
-    event.membership_id != nil or
+    event.member_name != nil or event.membership_id != nil or
       event.action in ~w(member_added request reference_issued identifier_matched approve admit reject suspend remove withdraw external_removal_confirmed delegate)
   end
 end

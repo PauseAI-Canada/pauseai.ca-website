@@ -20,6 +20,64 @@ defmodule PauseAiCa.Editorial do
     end
   end
 
+  def history(scope, %Page{id: id, revision: revision}, before) when is_integer(id) do
+    if permitted?(scope) do
+      query =
+        from e in Edit,
+          left_join: u in User,
+          on: u.id == e.actor_id,
+          where: e.page_id == ^id and e.revision < ^before,
+          order_by: [desc: e.revision],
+          limit: 21,
+          select: %{
+            version: e.revision,
+            action: e.action,
+            at: e.inserted_at,
+            author: fragment("COALESCE(NULLIF(?, ''), ?)", u.name, u.email)
+          }
+
+      published =
+        Repo.one(
+          from e in Edit,
+            where: e.page_id == ^id and e.action == "published",
+            select: max(e.revision)
+        )
+
+      rows = Repo.all(query)
+
+      {rows
+       |> Enum.take(20)
+       |> Enum.map(
+         &Map.merge(&1, %{current: &1.version == revision, published: &1.version == published})
+       ), length(rows) > 20}
+    else
+      {[], false}
+    end
+  end
+
+  def history(_, _, _), do: {[], false}
+
+  def revision_pair(scope, %Page{id: id}, from, to)
+      when is_integer(id) and is_integer(from) and is_integer(to) do
+    if permitted?(scope) do
+      versions =
+        Repo.all(
+          from e in Edit,
+            where: e.page_id == ^id and e.revision in ^[from, to],
+            select: {e.revision, e.content}
+        )
+        |> Map.new()
+
+      with {:ok, first} <- Map.fetch(versions, from),
+           {:ok, last} <- Map.fetch(versions, to),
+           do: {:ok, first, last}
+    else
+      :error
+    end
+  end
+
+  def revision_pair(_, _, _, _), do: :error
+
   def save(scope, slug, locale, revision, type, submitted) do
     write(scope, slug, locale, revision, fn page ->
       case PhoenixCMS.ContentType.cast(type, submitted, page.draft) do

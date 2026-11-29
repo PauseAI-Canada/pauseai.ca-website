@@ -668,6 +668,11 @@ defmodule PauseAiCa.Assistant do
     end
   end
 
+  def written_guide(scope, id) when is_binary(id) do
+    reviewed_catalogue(scope, configuration(), AcceptanceHarness.Health.payload(), false)
+    |> Enum.find(&(&1["id"] == id and &1["status"] in ["available", "new"]))
+  end
+
   defp reviewed_catalogue(scope, config, identity, guided) do
     admin = eligible?(scope)
     organizer = chat_allowed?(scope)
@@ -698,12 +703,15 @@ defmodule PauseAiCa.Assistant do
 
     catalogue = Catalog.for_actor(config[:features] || [], runtime, authorized?)
 
-    json(
-      RequestContext.catalogue(
-        catalogue,
-        if(guided, do: ["crm-guided", "crm-vancouver-guided"], else: :all)
-      )
-    )
+    features = RequestContext.catalogue(catalogue)
+
+    if guided do
+      for feature <- features,
+          feature.status in [:available, :new],
+          do: [feature.id, feature.title]
+    else
+      json(features)
+    end
   end
 
   def draft_instructions_fit?(source) do
@@ -769,7 +777,7 @@ defmodule PauseAiCa.Assistant do
 
   defp guided_request(_, _, _, _), do: {:error, :unavailable}
 
-  defp guided_references(request, %{"vancouver_example_json" => _}) do
+  defp guided_references(request, %{"vancouver_city" => "Vancouver"}) do
     put_in(
       request,
       ["context", "canadian_references"],

@@ -136,6 +136,48 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     assert has_element?(view, "#group-event-#{event.id}", "Recorded by #{c.admin.user.email}")
   end
 
+  test "group activity combines role changes and website revisions within the manager's group",
+       c do
+    {:ok, other} = Volunteers.create_group(c.admin, %{name: "Other group"})
+    {:ok, role} = Volunteers.assign_manager(c.admin, c.group.id, c.member.email)
+    :ok = Volunteers.revoke_manager(c.admin, role.id)
+
+    for {group, slug} <- [{c.group, "workshops"}, {other, "foreign-page"}] do
+      page = Repo.insert!(%Incubators.ChapterPage{group_id: group.id, slug: slug, draft: %{}})
+
+      Repo.insert!(%Incubators.ChapterPageEdit{
+        page_id: page.id,
+        actor_id: c.manager.id,
+        revision: 2,
+        action: "saved",
+        content: %{"en" => "Private draft text"}
+      })
+    end
+
+    Repo.insert!(%Incubators.ChapterEdit{
+      group_id: c.group.id,
+      actor_id: c.manager.id,
+      revision: 5,
+      action: "published",
+      content: %{}
+    })
+
+    {:ok, view, _} =
+      live(
+        log_in_user(build_conn(), c.manager),
+        "/manage/groups?group=#{c.group.id}&locale=en&tab=activity"
+      )
+
+    assert has_element?(view, "#group-tab-activity[aria-selected=true]")
+    assert has_element?(view, "#group-panel-activity li", "Manager access removed")
+    assert has_element?(view, "#group-panel-activity li", "Member: Review member")
+    assert has_element?(view, "#group-panel-activity li", "Chapter homepage published")
+    assert has_element?(view, "#group-panel-activity li", "Revision 5")
+    assert has_element?(view, "#group-panel-activity li", "workshops")
+    refute render(view) =~ "foreign-page"
+    refute render(view) =~ "Private draft text"
+  end
+
   test "directory shortcuts and the Toronto chapter shortcut preserve the query", %{conn: conn} do
     for {short, canonical} <- [
           {"/groups", "/en/groups"},
@@ -160,7 +202,7 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     assert has_element?(view, "#chapter-editor-en [data-pme-preview]")
     refute has_element?(view, "#chapter-preview")
     assert_raise Ecto.NoResultsError, fn -> live(build_conn(), "/groups/toronto") end
-    view |> element("#chapter-publish") |> render_click()
+    view |> form("#chapter-form") |> put_submitter("#chapter-publish") |> render_submit()
     {:ok, _, public} = live(build_conn(), "/groups/toronto")
     assert public =~ "First welcome"
 
@@ -209,17 +251,42 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     |> form("#chapter-form",
       chapter: %{slug: "ottawa", en: "Ottawa welcome", fr: "Accueil Ottawa"}
     )
+    |> put_submitter("#chapter-publish")
     |> render_submit()
 
-    second_editor |> element("#chapter-publish") |> render_click()
     {:ok, _, french} = live(build_conn(), "/groups/ottawa?locale=fr")
     assert french =~ "Accueil Ottawa"
     refute french =~ "First welcome"
     Volunteers.revoke_manager(c.admin, c.grant.id)
-    view |> element("#chapter-publish") |> render_click()
+    view |> form("#chapter-form") |> put_submitter("#chapter-publish") |> render_submit()
     {:ok, _, after_revoke} = live(build_conn(), "/groups/toronto")
     assert after_revoke =~ "First welcome"
     refute after_revoke =~ "Private revision"
+  end
+
+  test "a stale homepage publication preserves the submitted text and the other editor’s draft",
+       c do
+    path = "/manage/groups/#{c.group.id}/homepage"
+    first = %{"slug" => "ottawa", "en" => "Published welcome", "fr" => ""}
+    {:ok, page} = Incubators.publish_chapter(c.admin, c.group.id, c.profile.revision, first)
+
+    {:ok, stale, _} = live(log_in_user(build_conn(), c.manager), path)
+
+    {:ok, saved} =
+      Incubators.save_chapter(c.admin, c.group.id, page.revision, %{
+        first
+        | "en" => "Other editor's draft"
+      })
+
+    stale
+    |> form("#chapter-form", chapter: %{en: "My unsaved text", fr: "Bienvenue"})
+    |> put_submitter("#chapter-publish")
+    |> render_submit()
+
+    assert has_element?(stale, "#flash-error", "The group changed")
+    assert has_element?(stale, "textarea[name='chapter[en]']", "My unsaved text")
+    assert %{content: %{"en" => "Published welcome"}} = Incubators.published_chapter!("ottawa")
+    assert {:ok, ^saved} = Incubators.configuration(c.admin, c.group.id)
   end
 
   test "a group manager adds, edits and ends a responsibility on the group screen", c do

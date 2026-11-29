@@ -149,27 +149,27 @@ msgstr ""
 msgid "must be a positive amount with at most two decimal places"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:436
+#: lib/pauseai_ca/incubators.ex:450
 #, elixir-autogen, elixir-format
 msgid "choose an active group or incubator"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:446
+#: lib/pauseai_ca/incubators.ex:460
 #, elixir-autogen, elixir-format
 msgid "use a valid local date, time and time zone"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1155
+#: lib/pauseai_ca/incubators.ex:1148
 #, elixir-autogen, elixir-format
 msgid "use a valid time zone"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1100
+#: lib/pauseai_ca/incubators.ex:1093
 #, elixir-autogen, elixir-format
 msgid "Enter at least one service-area FSA before publishing."
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1093
+#: lib/pauseai_ca/incubators.ex:1086
 #, elixir-autogen, elixir-format
 msgid "Only a local group can be published in the directory."
 msgstr ""

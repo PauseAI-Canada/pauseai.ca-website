@@ -140,27 +140,27 @@ msgstr "saisissez un code postal canadien complet"
 msgid "must be a positive amount with at most two decimal places"
 msgstr "doit être un montant positif avec au plus deux décimales"
 
-#: lib/pauseai_ca/incubators.ex:436
+#: lib/pauseai_ca/incubators.ex:450
 #, elixir-autogen, elixir-format
 msgid "choose an active group or incubator"
 msgstr "choisissez un groupe actif ou un incubateur"
 
-#: lib/pauseai_ca/incubators.ex:446
+#: lib/pauseai_ca/incubators.ex:460
 #, elixir-autogen, elixir-format
 msgid "use a valid local date, time and time zone"
 msgstr "saisissez une date, une heure locale et un fuseau horaire valides"
 
-#: lib/pauseai_ca/incubators.ex:1155
+#: lib/pauseai_ca/incubators.ex:1148
 #, elixir-autogen, elixir-format
 msgid "use a valid time zone"
 msgstr "saisissez un fuseau horaire valide"
 
-#: lib/pauseai_ca/incubators.ex:1100
+#: lib/pauseai_ca/incubators.ex:1093
 #, elixir-autogen, elixir-format
 msgid "Enter at least one service-area FSA before publishing."
 msgstr "Entrez au moins une RTA du territoire desservi avant de publier."
 
-#: lib/pauseai_ca/incubators.ex:1093
+#: lib/pauseai_ca/incubators.ex:1086
 #, elixir-autogen, elixir-format
 msgid "Only a local group can be published in the directory."
 msgstr "Seul un groupe local peut figurer dans le répertoire."

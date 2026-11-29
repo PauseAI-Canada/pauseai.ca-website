@@ -24,7 +24,7 @@ defmodule PauseAiCaWeb.ChapterPageCopy do
   def text(:slug), do: gettext("Page address")
   def text(:preview_link), do: gettext("Preview private draft")
   def text(:preview_label), do: gettext("Private draft preview")
-  def text(:publish_empty), do: gettext("Save some content before publishing.")
+  def text(:publish_empty), do: gettext("Enter page content before publishing.")
   def text(:save_failed), do: gettext("The page could not be saved. Your text is still here.")
 
   def text(:bad_body),

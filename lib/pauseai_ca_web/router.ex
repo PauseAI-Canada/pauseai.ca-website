@@ -205,17 +205,20 @@ defmodule PauseAiCaWeb.Router do
       live "/manage/editorial", EditorialLive, :index
       live "/manage/editorial/:page/:locale", EditorialLive, :edit
       live "/manage/editorial/:page/:locale/review/:field", EditorialLive, :review
+      live "/manage/editorial/:page/:locale/history", EditorialLive, :history
       live "/manage/blog", BlogEditorLive, :index
       live "/manage/blog/:id", BlogEditorLive, :show
       live "/manage/mp-templates", MPTemplatesLive, :index
       live "/manage/mp-templates/:id", MPTemplatesLive, :edit
       live "/manage/donations", DonationPageLive, :index
       live "/manage/groups/:id/homepage", ChapterLive, :edit
+      live "/manage/groups/:id/homepage/history", ChapterHistoryLive, :homepage
 
       if Code.ensure_loaded?(PhoenixCMSWeb) do
         live "/manage/groups/:id/pages", ChapterPagesLive, :index
         live "/manage/groups/:id/new-page", ChapterPagesLive, :new
         live "/manage/groups/:id/pages/:page", ChapterPagesLive, :edit
+        live "/manage/groups/:id/pages/:page/history", ChapterHistoryLive, :page
         live "/manage/groups/:id/pages/:page/review", ChapterPagesLive, :review
         live "/manage/groups/:id/pages/:page/preview", ChapterPagesLive, :preview
       end

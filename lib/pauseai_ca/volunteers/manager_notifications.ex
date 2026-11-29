@@ -15,6 +15,7 @@ defmodule PauseAiCa.Volunteers.ManagerNotifications do
     field :assignment_id, :binary_id
     field :user_id, :binary_id
     field :actor_id, :binary_id
+    field :group_id, :binary_id
     field :group_name, :string
     field :action, :string
     field :status, :string, default: "queued"
@@ -61,6 +62,7 @@ defmodule PauseAiCa.Volunteers.ManagerNotifications do
       user_id: assignment.user_id,
       actor_id: actor_id,
       group_name: group.name,
+      group_id: group.id,
       action: action
     })
   end

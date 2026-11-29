@@ -65,25 +65,23 @@ defmodule PauseAiCaWeb.ChapterLive do
   end
 
   @impl true
-  def handle_event("save", %{"chapter" => fields}, socket) do
+  def handle_event("save", %{"chapter" => fields} = params, socket) do
     %{profile: p, current_scope: scope} = socket.assigns
     socket = assign(socket, form: to_form(fields, as: :chapter))
 
-    result(
-      socket,
-      Incubators.save_chapter(scope, p.group_id, p.revision, fields),
-      gettext("Draft saved")
-    )
-  end
-
-  def handle_event("publish", _, socket) do
-    %{profile: p, current_scope: scope} = socket.assigns
-
-    result(
-      socket,
-      Incubators.publish_chapter(scope, p.group_id, p.revision),
-      gettext("Published")
-    )
+    if params["intent"] == "publish" do
+      result(
+        socket,
+        Incubators.publish_chapter(scope, p.group_id, p.revision, fields),
+        gettext("Published")
+      )
+    else
+      result(
+        socket,
+        Incubators.save_chapter(scope, p.group_id, p.revision, fields),
+        gettext("Draft saved")
+      )
+    end
   end
 
   defp result(socket, {:ok, p}, notice),
@@ -99,7 +97,7 @@ defmodule PauseAiCaWeb.ChapterLive do
           gettext("The group changed. Reload before editing again.")
 
         :incomplete ->
-          gettext("Save a welcome before publishing.")
+          gettext("Enter a welcome before publishing.")
 
         _ ->
           gettext("Check the chapter address and welcome text. Your changes have not been saved.")
@@ -162,6 +160,10 @@ defmodule PauseAiCaWeb.ChapterLive do
           </div>
         <% else %>
           <h1 class="text-3xl font-bold">{gettext("Edit chapter homepage")}</h1>
+          <.link
+            class="underline"
+            navigate={~p"/manage/groups/#{@profile.group_id}/homepage/history?#{[locale: @locale]}"}
+          >{gettext("Version history")}</.link>
           <ChapterPagesLive.manage_link profile={@profile} locale={@locale} />
           <.form for={@form} id="chapter-form" phx-submit="save" class="space-y-4">
             <.input
@@ -184,13 +186,19 @@ defmodule PauseAiCaWeb.ChapterLive do
               </summary>
               <.edition lang="fr" form={@form} profile={@profile} />
             </details>
-            <button class="btn">{gettext("Save draft")}</button>
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" class="btn">{gettext("Save draft")}</button>
+              <button
+                type="submit"
+                id="chapter-publish"
+                name="intent"
+                value="publish"
+                class="btn btn-primary"
+              >
+                {gettext("Publish")}
+              </button>
+            </div>
           </.form>
-          <div :if={@profile.chapter_draft != %{}} class="border-t pt-4">
-            <button type="button" id="chapter-publish" class="btn btn-primary" phx-click="publish">{gettext(
-              "Publish saved draft"
-            )}</button>
-          </div>
         <% end %>
       </section>
     </Layouts.app>

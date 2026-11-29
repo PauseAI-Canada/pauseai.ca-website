@@ -203,6 +203,7 @@ defmodule PauseAiCaWeb.AssistantLive do
             pending_text: text,
             pending_request_id: request_id,
             pending_guided: guided,
+            guide_error: nil,
             error: nil,
             usage: usage,
             availability_error: nil
@@ -491,7 +492,7 @@ defmodule PauseAiCaWeb.AssistantLive do
             end
 
           assign(socket,
-            messages: messages,
+            messages: written_history(socket.assigns.current_scope, messages),
             pending_request_id:
               if(same_request and is_binary(notice.followup_ref),
                 do: notice.followup_ref,
@@ -562,6 +563,56 @@ defmodule PauseAiCaWeb.AssistantLive do
   defp guide_available?(scope, locale), do: match?({:ok, _, _}, Guide.manifest(scope, locale))
 
   defp reviewed_guide(%{assigns: %{pending_guided: true}} = socket, text) do
+    case written_response(socket.assigns.current_scope, text) do
+      {:ok, guidance} ->
+        {assign(socket, guide_state: nil, guide_error: nil), guidance}
+
+      :unknown ->
+        written_help_retry(socket)
+
+      :not_written ->
+        reviewed_plan(socket, text)
+    end
+  end
+
+  defp reviewed_guide(socket, text), do: {socket, text}
+
+  defp written_response(scope, text) do
+    case Jason.decode(text) do
+      {:ok, %{"written_feature" => id} = answer} when map_size(answer) == 1 ->
+        case is_binary(id) && Assistant.written_guide(scope, id) do
+          %{"summary" => summary, "entry_path" => path, "title" => title} ->
+            {:ok, summary <> "\n\n[" <> title <> "](" <> path <> ")"}
+
+          _ ->
+            :unknown
+        end
+
+      _ ->
+        :not_written
+    end
+  end
+
+  defp written_history(scope, messages) do
+    Enum.map(messages, fn
+      %{role: "assistant", text: text} = message ->
+        case written_response(scope, text) do
+          {:ok, guidance} ->
+            %{message | text: guidance}
+
+          :unknown ->
+            %{message | text: gettext("Written guidance is unavailable for this topic.")}
+
+          :not_written ->
+            message
+        end
+
+      message ->
+        message
+    end)
+  end
+
+  defp reviewed_plan(socket, text) do
     case Guide.start(
            socket.assigns.current_scope,
            text,
@@ -573,13 +624,18 @@ defmodule PauseAiCaWeb.AssistantLive do
          gettext("Your guide is ready. Use Next to continue.")}
 
       _ ->
-        {assign(socket,
-           guide_error: gettext("The guide could not be verified. Your message is retained.")
-         ), gettext("The guide could not be verified. Your message is retained.")}
+        written_help_retry(socket)
     end
   end
 
-  defp reviewed_guide(socket, text), do: {socket, text}
+  defp written_help_retry(socket) do
+    message =
+      gettext(
+        "There is no verified walkthrough for this request. Select Send for written help with your question."
+      )
+
+    {assign(socket, guide_mode: false, guide_state: nil, guide_error: message), message}
+  end
 
   defp guide_failed(socket) do
     socket
@@ -635,7 +691,7 @@ defmodule PauseAiCaWeb.AssistantLive do
   defp load_conversation(scope) do
     with {:ok, reference} <- Assistant.conversation(scope),
          {:ok, messages} <- Assistant.history(scope, reference) do
-      {reference, messages}
+      {reference, written_history(scope, messages)}
     else
       _ -> {nil, []}
     end
@@ -780,7 +836,7 @@ defmodule PauseAiCaWeb.AssistantLive do
       draft_key={draft_key(assigns)}
       messages={@messages}
       pending={@pending}
-      error={@error || @availability_error || @guide_error}
+      error={@error || @availability_error || (@guide_state && @guide_error)}
       error_href={
         cond do
           @admin_controls && @error && @pending_request_id ->

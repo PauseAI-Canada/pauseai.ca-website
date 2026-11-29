@@ -95,6 +95,9 @@ defmodule PauseAiCa.Incubators do
   def publish_chapter_page(scope, group_id, slug, revision) when is_binary(slug),
     do: edit_chapter_page(scope, group_id, slug, revision, :publish)
 
+  def publish_chapter_page(scope, group_id, slug, revision, attrs) when is_map(attrs),
+    do: edit_chapter_page(scope, group_id, slug, revision, {:publish, attrs})
+
   def chapter_page_review(page) do
     PauseAiCa.PageReview.sync(page.review, "#{page.group_id}/#{page.slug}", page.draft["body"])
   end
@@ -132,7 +135,7 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
-  defp persist_chapter_page!(scope, page, {:save, attrs}) do
+  defp persist_chapter_page!(scope, page, {action, attrs}) when action in [:save, :publish] do
     slug = page.slug || attrs["slug"]
     title = attrs["title"]
     body = attrs["body"]
@@ -177,7 +180,9 @@ defmodule PauseAiCa.Incubators do
       )
       |> unique_constraint([:group_id, :slug], error_key: :slug)
 
-    write_chapter_page!(scope, changeset, "saved")
+    if action == :publish,
+      do: publish_chapter_page!(scope, changeset),
+      else: write_chapter_page!(scope, changeset, "saved")
   end
 
   defp persist_chapter_page!(scope, page, {:review, operation, params}) do
@@ -201,11 +206,16 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
-  defp persist_chapter_page!(scope, page, :publish) do
-    if String.trim(page.draft["body"]) == "",
+  defp persist_chapter_page!(scope, page, :publish),
+    do: publish_chapter_page!(scope, change(page))
+
+  defp publish_chapter_page!(scope, changeset) do
+    draft = get_field(changeset, :draft)
+
+    if String.trim(draft["body"]) == "",
       do: Repo.rollback({:invalid, %{"body" => :empty_publication}})
 
-    write_chapter_page!(scope, change(page, published: page.draft), "published")
+    write_chapter_page!(scope, put_change(changeset, :published, draft), "published")
   end
 
   defp chapter_page_error(errors, _key, true, _reason), do: errors
@@ -247,12 +257,15 @@ defmodule PauseAiCa.Incubators do
   end
 
   def save_chapter(scope, group_id, revision, attrs) when is_map(attrs),
-    do: edit_chapter(scope, group_id, revision, {:draft, attrs})
+    do: edit_chapter(scope, group_id, revision, :draft, attrs)
 
   def publish_chapter(scope, group_id, revision),
-    do: edit_chapter(scope, group_id, revision, :publish)
+    do: edit_chapter(scope, group_id, revision, :publish, nil)
 
-  defp edit_chapter(scope, group_id, revision, action) do
+  def publish_chapter(scope, group_id, revision, attrs) when is_map(attrs),
+    do: edit_chapter(scope, group_id, revision, :publish, attrs)
+
+  defp edit_chapter(scope, group_id, revision, action, attrs) do
     with :ok <- manager(scope, group_id) do
       Repo.transaction(fn ->
         lock_group!(scope, group_id)
@@ -263,36 +276,19 @@ defmodule PauseAiCa.Incubators do
         unless profile, do: Repo.rollback(:not_found)
         if profile.revision != revision, do: Repo.rollback(:stale)
 
+        changeset = if attrs, do: chapter_draft_changeset(profile, attrs), else: change(profile)
+
         {changeset, label} =
-          case action do
-            {:draft, attrs} ->
-              content = Map.take(attrs, ~w(en fr))
+          if action == :publish do
+            content = get_field(changeset, :chapter_draft)
 
-              unless Enum.all?(~w(en fr), fn key ->
-                       is_binary(content[key]) and
-                         String.length(content[key]) <= @chapter_content_limit
-                     end),
-                     do: Repo.rollback(:invalid)
+            unless get_field(changeset, :chapter_slug) &&
+                     Enum.any?(~w(en fr), &(String.trim(content[&1] || "") != "")),
+                   do: Repo.rollback(:incomplete)
 
-              slug = profile.chapter_slug || attrs["slug"]
-
-              cs =
-                profile
-                |> cast(%{"chapter_slug" => slug}, [:chapter_slug])
-                |> put_change(:chapter_draft, content)
-
-              {cs
-               |> validate_required(:chapter_slug)
-               |> validate_format(:chapter_slug, ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
-               |> validate_length(:chapter_slug, max: 80)
-               |> unique_constraint(:chapter_slug), "saved"}
-
-            :publish ->
-              unless profile.chapter_slug &&
-                       Enum.any?(~w(en fr), &(String.trim(profile.chapter_draft[&1] || "") != "")),
-                     do: Repo.rollback(:incomplete)
-
-              {change(profile, chapter_content: profile.chapter_draft), "published"}
+            {put_change(changeset, :chapter_content, content), "published"}
+          else
+            {changeset, "saved"}
           end
 
         case PhoenixCMS.Revisions.update(
@@ -305,6 +301,7 @@ defmodule PauseAiCa.Incubators do
                    actor_id: scope.user.id,
                    revision: saved.revision,
                    action: label,
+                   inserted_at: DateTime.utc_now(:second),
                    content: saved.chapter_draft
                  }
                end
@@ -314,6 +311,23 @@ defmodule PauseAiCa.Incubators do
         end
       end)
     end
+  end
+
+  defp chapter_draft_changeset(profile, attrs) do
+    content = Map.take(attrs, ~w(en fr))
+
+    unless Enum.all?(~w(en fr), fn key ->
+             is_binary(content[key]) and String.length(content[key]) <= @chapter_content_limit
+           end),
+           do: Repo.rollback(:invalid)
+
+    profile
+    |> cast(%{"chapter_slug" => profile.chapter_slug || attrs["slug"]}, [:chapter_slug])
+    |> put_change(:chapter_draft, content)
+    |> validate_required(:chapter_slug)
+    |> validate_format(:chapter_slug, ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    |> validate_length(:chapter_slug, max: 80)
+    |> unique_constraint(:chapter_slug)
   end
 
   def chapter_content_limit, do: @chapter_content_limit
@@ -793,28 +807,7 @@ defmodule PauseAiCa.Incubators do
 
   def activity_page(scope, group_id, page) when is_integer(page) and page > 0 do
     with :ok <- manager(scope, group_id) do
-      rows =
-        Repo.all(
-          from e in Event,
-            left_join: member in Membership,
-            on: member.id == e.membership_id and member.group_id == e.group_id,
-            left_join: actor in User,
-            on: actor.id == e.actor_id,
-            where: e.group_id == ^group_id,
-            order_by: [desc: e.inserted_at, desc: e.id],
-            select: %{
-              id: e.id,
-              action: e.action,
-              inserted_at: e.inserted_at,
-              membership_id: e.membership_id,
-              member_name: member.display_name,
-              actor_name: coalesce(fragment("NULLIF(?, '')", actor.name), actor.email)
-            },
-            limit: 11,
-            offset: ^((page - 1) * 10)
-        )
-
-      {:ok, Enum.take(rows, 10), length(rows) > 10}
+      PauseAiCa.Incubators.Activity.page(group_id, page)
     end
   end
 

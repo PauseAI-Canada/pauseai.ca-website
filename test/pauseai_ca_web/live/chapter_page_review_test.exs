@@ -70,12 +70,23 @@ defmodule PauseAiCaWeb.ChapterPageReviewTest do
 
     assert Incubators.published_chapter_pages(group.id) == []
     assert {:ok, view, _} = live(manager_conn, base <> "?locale=en")
-    view |> element("#publish-chapter-page") |> render_click()
+    assert has_element?(view, "a[href*='/pages/plan/history']", "Version history")
 
-    assert [{"plan", %{"body" => "Gather Saturday"}}] =
+    view
+    |> form("#chapter-page-form", %{"content" => %{"body" => "Gather Saturday at noon"}})
+    |> put_submitter("#publish-chapter-page")
+    |> render_submit()
+
+    assert [{"plan", %{"body" => "Gather Saturday at noon"}}] =
              Incubators.published_chapter_pages(group.id)
 
+    assert {:ok, history, _} = live(manager_conn, base <> "/history?from=1&to=4")
+    assert has_element?(history, "#chapter-history-diff", "Gather Friday")
+    assert has_element?(history, "#chapter-history-diff", "Gather Saturday at noon")
+    assert has_element?(history, "#chapter-history-version-4", "Published")
+
     :ok = Volunteers.revoke_manager(admin, grant.id)
+    assert {:error, {:redirect, _}} = live(manager_conn, base <> "/history?from=1&to=4")
 
     assert {:error, {:redirect, _}} =
              render_click(reviewer, "review-resolve", %{
