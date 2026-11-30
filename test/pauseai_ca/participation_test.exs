@@ -407,6 +407,90 @@ defmodule PauseAiCa.ParticipationTest do
     assert {:error, :unauthorized} = Participation.claim(scope, hd(last).id)
   end
 
+  test "group and follow-up filters page the matching queue within the organizer's current grants" do
+    admin =
+      PauseAiCa.AccountsFixtures.user_fixture()
+      |> Ecto.Changeset.change(superadmin: true)
+      |> Repo.update!()
+      |> Accounts.Scope.for_user()
+
+    manager = PauseAiCa.AccountsFixtures.user_fixture()
+    scope = Accounts.Scope.for_user(manager)
+    {:ok, toronto} = PauseAiCa.Volunteers.create_group(admin, %{name: "Toronto"})
+    {:ok, ottawa} = PauseAiCa.Volunteers.create_group(admin, %{name: "Ottawa"})
+    {:ok, grant} = PauseAiCa.Volunteers.assign_manager(admin, toronto.id, manager.email)
+    now = DateTime.utc_now()
+
+    entries =
+      for n <- 1..29 do
+        group = if n == 29, do: ottawa, else: toronto
+
+        owner =
+          case n do
+            1 -> manager.id
+            2 -> admin.user.id
+            29 -> manager.id
+            _ -> nil
+          end
+
+        Repo.insert!(%Request{
+          email: "filtered-#{n}@example.org",
+          state: "confirmed",
+          local_kind: "help",
+          context: %{"incubator_group_id" => group.id},
+          followup_owner_id: owner,
+          confirmed_at: DateTime.add(now, n),
+          expires_at: DateTime.add(now, 86400),
+          withdrawal_hash: :crypto.hash(:sha256, "filtered-#{n}")
+        })
+      end
+
+    [mine, theirs, oldest_unclaimed | _] = entries
+    filters = %{"group" => toronto.id, "followup" => "mine"}
+
+    assert {:ok, %{total: 1, pages: 1, page: 1, entries: [owned]}} =
+             Participation.local_requests(scope, 2, filters)
+
+    assert owned.id == mine.id
+
+    assert {:ok, %{entries: claimed, total: 2}} =
+             Participation.local_requests(scope, 1, %{"followup" => "claimed"})
+
+    assert Enum.map(claimed, & &1.id) == [theirs.id, mine.id]
+
+    assert {:ok, %{entries: [last], total: 26, pages: 2}} =
+             Participation.local_requests(scope, 2, %{"followup" => "unclaimed"})
+
+    assert last.id == oldest_unclaimed.id
+
+    assert {:ok, %{entries: [], total: 0}} =
+             Participation.local_requests(scope, 1, %{"group" => ottawa.id})
+
+    assert {:ok, %{entries: [_], total: 1}} =
+             Participation.local_requests(admin, 1, %{
+               "group" => ottawa.id,
+               "followup" => "claimed"
+             })
+
+    assert %{waiting: 26, total: 28} = Participation.queue_counts(scope, toronto.id)
+    assert %{waiting: 0, total: 0} = Participation.queue_counts(scope, ottawa.id)
+
+    {:ok, second_grant} = PauseAiCa.Volunteers.assign_manager(admin, ottawa.id, manager.email)
+    assert %{waiting: 0, total: 1} = Participation.queue_counts(scope, ottawa.id)
+    assert {:error, :unauthorized} = Participation.claim(scope, last.id, ottawa.id)
+    assert {:error, :unauthorized} = Participation.claim(scope, last.id, nil)
+    assert is_nil(Repo.reload!(last).followup_owner_id)
+    assert {:ok, assigned} = Participation.claim(scope, last.id, toronto.id)
+    assert assigned.followup_owner_id == manager.id
+    assert %{waiting: 25, total: 28} = Participation.queue_counts(scope, toronto.id)
+
+    :ok = PauseAiCa.Volunteers.revoke_manager(admin, grant.id)
+    assert %{waiting: 0, total: 0} = Participation.queue_counts(scope, toronto.id)
+    assert {:error, :unauthorized} = Participation.claim(scope, last.id, toronto.id)
+    :ok = PauseAiCa.Volunteers.revoke_manager(admin, second_grant.id)
+    assert {:error, :unauthorized} = Participation.local_requests(scope, 1, filters)
+  end
+
   test "staging volunteer confirmation blocked before dispatch records the failed operation" do
     previous = Application.fetch_env!(:pauseai_ca, :mail_environment)
     Application.put_env(:pauseai_ca, :mail_environment, :staging)

@@ -447,8 +447,9 @@ defmodule PauseAiCa.Participation do
     end)
   end
 
-  def local_requests(scope, requested_page \\ 1) do
-    with {:ok, query} <- followup_queue(scope) do
+  def local_requests(scope, requested_page \\ 1, filters \\ %{}) do
+    with {:ok, authorized} <- followup_queue(scope) do
+      query = filter_requests(authorized, filters, scope.user.id)
       total = Repo.aggregate(query, :count)
       pages = max(1, Integer.ceil_div(total, 25))
 
@@ -473,6 +474,34 @@ defmodule PauseAiCa.Participation do
     end
   end
 
+  defp filter_requests(query, filters, user_id) do
+    scoped = for_group(query, filters["group"])
+
+    case filters["followup"] do
+      "unclaimed" -> where(scoped, [r], is_nil(r.followup_owner_id))
+      "mine" -> where(scoped, [r], r.followup_owner_id == ^user_id)
+      "claimed" -> where(scoped, [r], not is_nil(r.followup_owner_id))
+      _ -> scoped
+    end
+  end
+
+  defp for_group(query, group) when is_binary(group) and group != "",
+    do: where(query, [r], fragment("?->>'incubator_group_id'", r.context) == ^group)
+
+  defp for_group(query, _), do: query
+
+  def queue_counts(scope, group_id) do
+    with {:ok, group} <- Ecto.UUID.cast(group_id),
+         {:ok, query} <- followup_queue(scope) do
+      query
+      |> for_group(group)
+      |> select([r], %{waiting: filter(count(), is_nil(r.followup_owner_id)), total: count()})
+      |> Repo.one!()
+    else
+      _ -> %{waiting: 0, total: 0}
+    end
+  end
+
   defp followup_queue(scope) do
     confirmed =
       from r in Request,
@@ -493,11 +522,20 @@ defmodule PauseAiCa.Participation do
     end
   end
 
-  def claim(scope, id) do
+  def claim(scope, id), do: claim_request(scope, id, nil)
+
+  def claim(scope, id, group_id) do
+    case Ecto.UUID.cast(group_id) do
+      {:ok, group} -> claim_request(scope, id, group)
+      _ -> {:error, :unauthorized}
+    end
+  end
+
+  defp claim_request(scope, id, group) do
     with {:ok, queue} <- followup_queue(scope),
          {:ok, id} <- Ecto.UUID.cast(id),
          {1, [request]} <-
-           Repo.update_all(from(r in queue, where: r.id == ^id, select: r),
+           Repo.update_all(from(r in for_group(queue, group), where: r.id == ^id, select: r),
              set: [followup_owner_id: scope.user.id]
            ) do
       {:ok, request}

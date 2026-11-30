@@ -30,7 +30,7 @@ defmodule PauseAiCaWeb.LocalInterestLiveTest do
     assert Repo.reload!(request).followup_owner_id == admin.id
     assert has_element?(view, row, "Follow-up by Synthetic organizer")
     assert has_element?(view, row, "Your follow-up")
-    refute has_element?(view, "#{row} button[phx-click=claim]")
+    refute has_element?(view, "#{row} button[phx-click=claim-local-interest]")
 
     {:ok, reloaded, _} = live(log_in_user(conn, admin), "/admin/local-interest?locale=en")
     assert has_element?(reloaded, row, "Follow-up by Synthetic organizer")

@@ -1,6 +1,6 @@
 defmodule PauseAiCaWeb.IncubatorManagementLive do
   use PauseAiCaWeb, :live_view
-  alias PauseAiCa.{Incubators, Volunteers}
+  alias PauseAiCa.{Incubators, Participation, Volunteers}
   alias PauseAiCaWeb.IncubatorsLive, as: UI
 
   @impl true
@@ -17,6 +17,9 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         requested_group: false,
         tab: "members",
         activity_page: 1,
+        followup_filter: "",
+        queue_counts: %{waiting: 0, total: 0},
+        participation_queue: nil,
         more_activity: false,
         next_event_open: false,
         profile: nil,
@@ -51,6 +54,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
          groups: groups,
          group_id: group_id,
          tab: active_tab(params),
+         followup_filter: followup_filter(params["followup"]),
          activity_page: activity_page(params["page"]),
          requested_group: params["group"] != nil,
          next_event_open: params["section"] == "next-event"
@@ -60,8 +64,14 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
   end
 
   defp active_tab(%{"section" => "next-event"}), do: "settings"
-  defp active_tab(%{"tab" => tab}) when tab in ~w(settings responsibilities activity), do: tab
+
+  defp active_tab(%{"tab" => tab})
+       when tab in ~w(settings responsibilities activity local-participation), do: tab
+
   defp active_tab(_), do: "members"
+
+  defp followup_filter(value) when value in ~w(mine unclaimed claimed), do: value
+  defp followup_filter(_), do: ""
 
   defp activity_page(value) when is_binary(value) and byte_size(value) <= 6 do
     case Integer.parse(value) do
@@ -84,8 +94,37 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
       else: {:noreply, redirect(socket, to: "/dashboard")}
   end
 
+  defp action("group", %{"group" => group}, %{assigns: %{tab: "local-participation"}} = socket),
+    do:
+      {:noreply, push_patch(socket, to: participation_path(group, socket.assigns.locale, %{}, 1))}
+
   defp action("group", %{"group" => group}, socket),
     do: {:noreply, push_patch(socket, to: management_path(group, socket.assigns.locale))}
+
+  defp action(
+         "filter-local-interest",
+         params,
+         %{assigns: %{tab: "local-participation"} = a} = socket
+       ) do
+    path = participation_path(a.group_id, a.locale, params, 1)
+    {:noreply, push_patch(socket, to: path)}
+  end
+
+  defp action(
+         "claim-local-interest",
+         %{"id" => id},
+         %{assigns: %{tab: "local-participation", group_id: group_id}} = socket
+       )
+       when is_binary(group_id) do
+    case Participation.claim(socket.assigns.current_scope, id, group_id) do
+      {:ok, _} ->
+        {:noreply, reload(socket, false)}
+
+      {:error, _} ->
+        {:noreply,
+         socket |> reload(false) |> put_flash(:error, gettext("This request is unavailable."))}
+    end
+  end
 
   defp action("toggle-next-event", _, socket) do
     with {:ok, _} <-
@@ -263,7 +302,8 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
              superadmin: Volunteers.superadmin?(scope),
              superadmin_nonmember:
                Incubators.superadmin_nonmember?(scope, socket.assigns.group_id)
-           )}
+           )
+           |> load_participation()}
         else
           _ -> {:noreply, denied(assign(socket, groups: groups))}
         end
@@ -342,9 +382,34 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         superadmin: Volunteers.superadmin?(scope),
         superadmin_nonmember: Incubators.superadmin_nonmember?(scope, id)
       )
+      |> load_participation()
     else
       _ -> denied(socket)
     end
+  end
+
+  defp load_participation(socket) do
+    %{current_scope: scope, group_id: id} = a = socket.assigns
+    socket = assign(socket, :queue_counts, Participation.queue_counts(scope, id))
+
+    if a.tab == "local-participation" do
+      filters = %{"group" => id, "followup" => a.followup_filter}
+
+      case Participation.local_requests(scope, a.activity_page, filters) do
+        {:ok, page} -> assign(socket, :participation_queue, page)
+        _ -> denied(socket)
+      end
+    else
+      assign(socket, :participation_queue, nil)
+    end
+  end
+
+  defp participation_path(group_id, locale, filters, page) do
+    params = %{"group" => group_id, "locale" => locale, "tab" => "local-participation"}
+    filter = followup_filter(filters["followup"])
+    params = if filter == "", do: params, else: Map.put(params, "followup", filter)
+    params = if page == 1, do: params, else: Map.put(params, "page", page)
+    ~p"/manage/groups?#{params}"
   end
 
   defp denied(socket),
@@ -353,6 +418,8 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         profile: nil,
         roster: [],
         events: [],
+        queue_counts: %{waiting: 0, total: 0},
+        participation_queue: nil,
         group_id: nil,
         superadmin_nonmember: false,
         error: gettext("This group is unavailable or your access has changed.")
@@ -458,6 +525,9 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               :for={
                 {key, label} <- [
                   {"members", gettext("Requests and members")},
+                  {"local-participation",
+                   gettext("Local participation") <>
+                     " (#{@queue_counts.waiting}/#{@queue_counts.total})"},
                   {"responsibilities", gettext("Responsibilities")},
                   {"settings", gettext("Group configuration")},
                   {"activity", gettext("Activity")}
@@ -467,6 +537,10 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               role="tab"
               id={"group-tab-#{key}"}
               aria-controls={"group-panel-#{key}"}
+              title={
+                if key == "local-participation",
+                  do: gettext("Unclaimed requests / total confirmed requests")
+              }
               aria-selected={to_string(key == @tab)}
               tabindex={if key == @tab, do: "0", else: "-1"}
               aria-current={if key == @tab, do: "page"}
@@ -479,6 +553,25 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               ]}
             >{label}</.link>
           </nav>
+          <section
+            :if={@tab == "local-participation" && @participation_queue}
+            role="tabpanel"
+            tabindex="0"
+            id="group-panel-local-participation"
+            aria-labelledby="group-tab-local-participation"
+          >
+            <p class="mb-3 text-sm">{gettext("Unclaimed requests / total confirmed requests")}</p>
+            <PauseAiCaWeb.LocalInterestLive.queue
+              locale={@locale}
+              current_scope={@current_scope}
+              requests={@participation_queue.entries}
+              pagination={@participation_queue}
+              groups={@groups}
+              filters={%{"group" => @group_id, "followup" => @followup_filter}}
+              group_locked={true}
+              path={fn filters, page -> participation_path(@group_id, @locale, filters, page) end}
+            />
+          </section>
           <.link
             :if={@profile && @profile.published}
             href={"/manage/groups/#{@group_id}/homepage?locale=#{@locale}"}

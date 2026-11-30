@@ -1110,8 +1110,8 @@ msgstr "Accorder l’accès superadmin"
 #: lib/pauseai_ca_web/live/admin_donation_pledges_live.ex:100
 #: lib/pauseai_ca_web/live/admin_interac_donations_live.ex:329
 #: lib/pauseai_ca_web/live/assistant_live.ex:929
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:902
-#: lib/pauseai_ca_web/live/local_interest_live.ex:141
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:995
+#: lib/pauseai_ca_web/live/local_interest_live.ex:232
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:889
 #: lib/pauseai_ca_web/live/mp_guide_component.ex:265
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1119
@@ -1136,8 +1136,8 @@ msgstr "Page %{page} sur %{page_count}"
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1236
 #: lib/pauseai_ca_web/live/admin_donation_pledges_live.ex:95
 #: lib/pauseai_ca_web/live/admin_interac_donations_live.ex:324
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:897
-#: lib/pauseai_ca_web/live/local_interest_live.ex:136
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:990
+#: lib/pauseai_ca_web/live/local_interest_live.ex:227
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:881
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1108
 #: lib/pauseai_ca_web/live/newsletter_results_live.ex:394
@@ -1555,7 +1555,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1152
 #: lib/pauseai_ca_web/live/donate_live.ex:558
 #: lib/pauseai_ca_web/live/email_preferences_live.ex:173
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:660
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:753
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:829
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:842
 #: lib/pauseai_ca_web/live/participation_form.ex:588
@@ -1914,7 +1914,7 @@ msgstr "Historique du lot"
 msgid "Batch result"
 msgstr "Résultat du lot"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:431
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:498
 #: lib/pauseai_ca_web/live/volunteer_signups_live.ex:900
 #, elixir-autogen, elixir-format
 msgid "Choose a group"
@@ -2115,7 +2115,7 @@ msgstr "Groupes et gestionnaires"
 
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:75
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:303
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:714
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:807
 #, elixir-autogen, elixir-format
 msgid "Hours available per week"
 msgstr "Heures disponibles par semaine"
@@ -3863,9 +3863,9 @@ msgstr "Compte et historique Brevo"
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1430
 #: lib/pauseai_ca_web/live/assistant_audit_live.ex:449
 #: lib/pauseai_ca_web/live/assistant_audit_live.ex:479
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:463
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:865
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:892
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:533
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:958
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:985
 #: lib/pauseai_ca_web/live/tasks_live.ex:75
 #: lib/pauseai_ca_web/live/tasks_live.ex:414
 #, elixir-autogen, elixir-format
@@ -4619,7 +4619,7 @@ msgstr ""
 " cinq destinataires au brouillon."
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1221
-#: lib/pauseai_ca_web/live/local_interest_live.ex:126
+#: lib/pauseai_ca_web/live/local_interest_live.ex:215
 #, elixir-autogen, elixir-format
 msgid "Contact pages"
 msgstr "Pages de contacts"
@@ -4851,8 +4851,8 @@ msgstr ""
 "puis déclaré à tort avoir obéi. Le dialogue du jeu est inventé."
 
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:57
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:833
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:914
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:926
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:1007
 #, elixir-autogen, elixir-format
 msgid "Coordinator"
 msgstr "Coordination"
@@ -6535,7 +6535,7 @@ msgstr "Recevoir des nouvelles"
 msgid "How would you like to help?"
 msgstr "Comment souhaitez-vous aider?"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:68
+#: lib/pauseai_ca_web/live/local_interest_live.ex:154
 #: lib/pauseai_ca_web/live/participation_form.ex:518
 #, elixir-autogen, elixir-format
 msgid "I can help"
@@ -6553,8 +6553,9 @@ msgid "Join the waitlist"
 msgstr "Rejoindre la liste d’attente"
 
 #: lib/pauseai_ca_web/editorial_copy.ex:203
-#: lib/pauseai_ca_web/live/local_interest_live.ex:16
-#: lib/pauseai_ca_web/live/local_interest_live.ex:57
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:529
+#: lib/pauseai_ca_web/live/local_interest_live.ex:11
+#: lib/pauseai_ca_web/live/local_interest_live.ex:74
 #: lib/pauseai_ca_web/navigation.ex:14
 #, elixir-autogen, elixir-format
 msgid "Local participation"
@@ -6566,7 +6567,7 @@ msgstr "Participation locale"
 msgid "Local waitlist"
 msgstr "Liste d’attente locale"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:61
+#: lib/pauseai_ca_web/live/local_interest_live.ex:145
 #, elixir-autogen, elixir-format
 msgid "No confirmed local requests yet."
 msgstr "Aucune demande locale confirmée pour le moment."
@@ -6707,11 +6708,6 @@ msgstr "Individuellement ou avec d’autres"
 msgid "Get updates or take action"
 msgstr "Recevoir des nouvelles ou agir"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:127
-#, elixir-autogen, elixir-format
-msgid "Page %{page} of %{pages} · %{total} requests"
-msgstr "Page %{page} sur %{pages} · %{total} demandes"
-
 #: lib/pauseai_ca_web/live/participation_form.ex:692
 #, elixir-autogen, elixir-format
 msgid "Please check the highlighted fields."
@@ -6722,7 +6718,8 @@ msgstr "Veuillez vérifier les champs signalés."
 msgid "Welcome %{email}"
 msgstr "Bienvenue %{email}"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:75
+#: lib/pauseai_ca_web/live/local_interest_live.ex:133
+#: lib/pauseai_ca_web/live/local_interest_live.ex:161
 #, elixir-autogen, elixir-format
 msgid "Your follow-up"
 msgstr "Votre suivi"
@@ -6819,7 +6816,7 @@ msgid "The last Markdown link is incomplete. Finish its URL and closing parenthe
 msgstr "Le dernier lien Markdown est incomplet. Terminez son URL et fermez la parenthèse avant de préparer un lot."
 
 #: lib/pauseai_ca_web/live/assistant_audit_live.ex:967
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:915
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:1008
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1084
 #: lib/pauseai_ca_web/live/tasks_live.ex:298
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:294
@@ -7839,7 +7836,8 @@ msgstr "Modifier la tâche"
 msgid "Event ID"
 msgstr "ID de l’événement"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:429
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:496
+#: lib/pauseai_ca_web/live/local_interest_live.ex:120
 #: lib/pauseai_ca_web/live/tasks_live.ex:399
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:354
 #, elixir-autogen, elixir-format
@@ -8002,12 +8000,12 @@ msgstr "Compte enregistré %{id}"
 msgid "A manager must confirm removal from the external group before a new request."
 msgstr "Un responsable doit confirmer le retrait du groupe externe avant une nouvelle demande."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:630
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:723
 #, elixir-autogen
 msgid "A superadmin publishes this group in the public directory."
 msgstr "Un superadministrateur publie ce groupe dans le répertoire public."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:385
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:452
 #: lib/pauseai_ca_web/live/incubators_live.ex:269
 #, elixir-autogen
 msgid "Admission confirmed"
@@ -8018,7 +8016,7 @@ msgstr "Admission confirmée"
 msgid "An invitation is not available yet. Contact the group manager."
 msgstr "L’invitation n’est pas encore disponible. Contactez le responsable du groupe."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:768
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:861
 #, elixir-autogen
 msgid "Approve request"
 msgstr "Approuver la demande"
@@ -8033,17 +8031,17 @@ msgstr "Désignez un autre responsable confirmé avant de retirer le dernier res
 msgid "Check the required fields, postal areas and secure links, then try again."
 msgstr "Vérifiez les champs obligatoires, les secteurs postaux et les liens sécurisés, puis réessayez."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:380
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:447
 #, elixir-autogen
 msgid "Configuration updated"
 msgstr "Configuration modifiée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:782
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:875
 #, elixir-autogen
 msgid "Confirm admission"
 msgstr "Confirmer l’admission"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:813
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:906
 #, elixir-autogen
 msgid "Confirm external removal"
 msgstr "Confirmer le retrait externe"
@@ -8053,7 +8051,7 @@ msgstr "Confirmer le retrait externe"
 msgid "Create private matching reference"
 msgstr "Créer une référence privée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:775
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:868
 #, elixir-autogen
 msgid "Decline request"
 msgstr "Refuser la demande"
@@ -8070,17 +8068,17 @@ msgstr "Refusée"
 msgid "Edit your request"
 msgstr "Modifier votre demande"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:521
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:614
 #, elixir-autogen
 msgid "English description"
 msgstr "Description en anglais"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:507
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:600
 #, elixir-autogen
 msgid "English name"
 msgstr "Nom en anglais"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:390
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:457
 #, elixir-autogen
 msgid "External removal confirmed"
 msgstr "Retrait externe confirmé"
@@ -8100,23 +8098,23 @@ msgstr "RTA : les trois premiers caractères de votre code postal, par exemple H
 msgid "Find a local group, see its activities and request to join."
 msgstr "Trouvez un groupe local, découvrez ses activités et demandez à le rejoindre."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:526
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:619
 #, elixir-autogen
 msgid "French description"
 msgstr "Description en français"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:512
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:605
 #, elixir-autogen
 msgid "French name"
 msgstr "Nom en français"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:462
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:503
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:532
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:596
 #, elixir-autogen
 msgid "Group configuration"
 msgstr "Configuration du groupe"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:133
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:172
 #, elixir-autogen
 msgid "Group configuration saved."
 msgstr "La configuration du groupe a été enregistrée."
@@ -8126,22 +8124,22 @@ msgstr "La configuration du groupe a été enregistrée."
 msgid "Group events"
 msgstr "Événements du groupe"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:233
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:272
 #, elixir-autogen
 msgid "Group membership updated."
 msgstr "La participation au groupe a été mise à jour."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:829
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:922
 #, elixir-autogen
 msgid "Group role"
 msgstr "Rôle dans le groupe"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:391
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:458
 #, elixir-autogen
 msgid "Group role updated"
 msgstr "Rôle dans le groupe modifié"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:402
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:469
 #, elixir-autogen
 msgid "Group updated"
 msgstr "Groupe modifié"
@@ -8159,23 +8157,23 @@ msgstr "Accueil"
 msgid "I agree to follow these conduct rules."
 msgstr "Je m’engage à respecter ces règles de conduite."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:616
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:709
 #, elixir-autogen
 msgid "I confirmed that managers approve new members in WhatsApp."
 msgstr "J’ai confirmé que les responsables approuvent les nouveaux membres dans WhatsApp."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:759
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:852
 #, elixir-autogen
 msgid "I verified this member's admission in the external group."
 msgstr "J’ai vérifié l’admission de cette personne dans le groupe externe."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:383
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:697
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:450
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:790
 #, elixir-autogen
 msgid "Identifier matched"
 msgstr "Identifiant vérifié"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:381
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:448
 #, elixir-autogen
 msgid "Join request saved"
 msgstr "Demande de participation enregistrée"
@@ -8194,47 +8192,47 @@ msgstr "Demande de participation enregistrée"
 msgid "Local groups"
 msgstr "Groupes locaux"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:669
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:834
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:912
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:762
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:927
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:1005
 #, elixir-autogen
 msgid "Manager"
 msgstr "Responsable"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:740
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:833
 #, elixir-autogen
 msgid "Match identifier"
 msgstr "Vérifier l’identifiant"
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:180
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:669
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:832
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:913
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:762
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:925
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:1006
 #, elixir-autogen
 msgid "Member"
 msgstr "Membre"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:388
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:455
 #, elixir-autogen
 msgid "Membership removed"
 msgstr "Participation retirée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:387
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:454
 #, elixir-autogen
 msgid "Membership suspended"
 msgstr "Participation suspendue"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:866
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:959
 #, elixir-autogen
 msgid "No activity yet."
 msgstr "Aucune activité pour le moment."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:681
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:774
 #, elixir-autogen
 msgid "No requests yet."
 msgstr "Aucune demande pour le moment."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:600
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:693
 #, elixir-autogen
 msgid "Offer a manager-approved WhatsApp group"
 msgstr "Proposer un groupe WhatsApp avec admission approuvée par les responsables"
@@ -8254,53 +8252,53 @@ msgstr "En attente d’examen"
 msgid "Please wait one minute before requesting another reference."
 msgstr "Veuillez attendre une minute avant de demander une nouvelle référence."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:546
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:639
 #: lib/pauseai_ca_web/live/incubators_live.ex:411
 #, elixir-autogen
 msgid "Postal areas"
 msgstr "Secteurs postaux"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:611
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:704
 #, elixir-autogen
 msgid "Private WhatsApp invitation link"
 msgstr "Lien d’invitation WhatsApp privé"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:751
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:844
 #, elixir-autogen
 msgid "Private moderation reason"
 msgstr "Motif de modération privé"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:382
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:449
 #, elixir-autogen
 msgid "Private reference created"
 msgstr "Référence privée créée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:423
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:490
 #, elixir-autogen
 msgid "Public directory"
 msgstr "Répertoire public"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:559
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:652
 #, elixir-autogen
 msgid "Public events link"
 msgstr "Lien public vers les événements"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:627
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:720
 #, elixir-autogen
 msgid "Publish in the public directory"
 msgstr "Publier dans le répertoire public"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:734
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:827
 #, elixir-autogen
 msgid "Reference received privately from this applicant"
 msgstr "Référence reçue en privé de cette personne"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:796
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:889
 #, elixir-autogen
 msgid "Remove membership"
 msgstr "Retirer la participation"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:804
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:897
 #, elixir-autogen
 msgid "Remove this person from the external group, then confirm completion here."
 msgstr "Retirez cette personne du groupe externe, puis confirmez le retrait ici."
@@ -8310,12 +8308,12 @@ msgstr "Retirez cette personne du groupe externe, puis confirmez le retrait ici.
 msgid "Removed"
 msgstr "Retirée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:384
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:451
 #, elixir-autogen
 msgid "Request approved"
 msgstr "Demande approuvée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:386
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:453
 #, elixir-autogen
 msgid "Request declined"
 msgstr "Demande refusée"
@@ -8325,13 +8323,13 @@ msgstr "Demande refusée"
 msgid "Request to join"
 msgstr "Demander à rejoindre"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:389
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:456
 #, elixir-autogen
 msgid "Request withdrawn"
 msgstr "Demande retirée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:460
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:678
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:527
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:771
 #, elixir-autogen
 msgid "Requests and members"
 msgstr "Demandes et membres"
@@ -8341,12 +8339,12 @@ msgstr "Demandes et membres"
 msgid "Respect others, protect personal information and follow the group manager's conduct guidance."
 msgstr "Respectez les autres, protégez les renseignements personnels et suivez les consignes de conduite du responsable du groupe."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:632
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:725
 #, elixir-autogen
 msgid "Save configuration"
 msgstr "Enregistrer la configuration"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:837
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:930
 #, elixir-autogen
 msgid "Save group role"
 msgstr "Enregistrer le rôle"
@@ -8361,7 +8359,7 @@ msgstr "Enregistrer la demande"
 msgid "Send this reference privately to the group manager using your WhatsApp account. It expires after 15 minutes and can be used once."
 msgstr "Envoyez cette référence en privé au responsable du groupe depuis votre compte WhatsApp. Elle expire après 15 minutes et ne sert qu’une fois."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:549
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:642
 #, elixir-autogen
 msgid "Separate multiple areas with commas. These areas describe the group; they do not grant membership."
 msgstr "Séparez les secteurs par des virgules. Ces secteurs décrivent le groupe ; ils n’accordent pas l’adhésion."
@@ -8371,7 +8369,7 @@ msgstr "Séparez les secteurs par des virgules. Ces secteurs décrivent le group
 msgid "Show my invitation"
 msgstr "Afficher mon invitation"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:789
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:882
 #, elixir-autogen
 msgid "Suspend membership"
 msgstr "Suspendre la participation"
@@ -8391,7 +8389,7 @@ msgstr "Le responsable du groupe doit approuver votre admission dans WhatsApp. L
 msgid "This action is unavailable. Check the member status, required confirmation and your current access."
 msgstr "Cette action n’est pas disponible. Vérifiez le statut du membre, la confirmation requise et vos droits actuels."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:358
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:425
 #: lib/pauseai_ca_web/live/incubators_live.ex:61
 #, elixir-autogen
 msgid "This group is unavailable or your access has changed."
@@ -8431,12 +8429,12 @@ msgstr "Indisponible"
 msgid "Use the phone number or identifier the manager can recognize in WhatsApp. Only group managers can review it."
 msgstr "Utilisez le numéro de téléphone ou l’identifiant que le responsable peut reconnaître dans WhatsApp. Seuls les responsables du groupe peuvent le consulter."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:619
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:712
 #, elixir-autogen
 msgid "Website approval and WhatsApp admission are separate. Confirm admission manually after checking the external group."
 msgstr "L’approbation sur le site et l’admission dans WhatsApp sont distinctes. Confirmez l’admission manuellement après vérification dans le groupe externe."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:696
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:789
 #, elixir-autogen
 msgid "WhatsApp identifier"
 msgstr "Identifiant WhatsApp"
@@ -8446,7 +8444,7 @@ msgstr "Identifiant WhatsApp"
 msgid "Withdraw your request and group access?"
 msgstr "Retirer votre demande et votre accès au groupe ?"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:444
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:511
 #, elixir-autogen
 msgid "You do not manage any groups."
 msgstr "Vous ne gérez aucun groupe."
@@ -8726,6 +8724,7 @@ msgstr "Indiquez des heures locales de début et de fin valides ainsi qu’un fu
 msgid "Excluded: welcome withdrawal or contact suppression."
 msgstr "Exclusion : retrait des appels d’accueil ou contact bloqué."
 
+#: lib/pauseai_ca_web/live/local_interest_live.ex:128
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:501
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:541
 #, elixir-autogen, elixir-format
@@ -9996,17 +9995,17 @@ msgctxt "task metrics"
 msgid "Completed"
 msgstr "Terminées"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:441
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:508
 #, elixir-autogen, elixir-format
 msgid "Create a group"
 msgstr "Créer un groupe"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:436
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:503
 #, elixir-autogen, elixir-format
 msgid "No groups have been created yet."
 msgstr "Aucun groupe n’a encore été créé."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:446
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:513
 #: lib/pauseai_ca_web/live/tasks_live.ex:393
 #, elixir-autogen, elixir-format
 msgid "You have full access as a superadmin. You are not a member of this group."
@@ -12115,48 +12114,48 @@ msgstr "Minimum atteint"
 msgid "%{amount} / %{minimum} pledged"
 msgstr "%{amount} / %{minimum} en promesses de don"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:650
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "Add existing account"
 msgstr "Ajouter un compte existant"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:671
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:764
 #, elixir-autogen, elixir-format
 msgid "Add member"
 msgstr "Ajouter un membre"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:370
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "Choose an existing confirmed account."
 msgstr "Choisissez un compte existant dont l’adresse courriel est confirmée."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:376
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:443
 #, elixir-autogen, elixir-format
 msgid "Complete the existing WhatsApp identity matching process before approval."
 msgstr "Terminez la vérification de l’identité WhatsApp avant l’approbation."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:694
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Conduct acknowledgement has not been recorded for this account."
 msgstr "L’acceptation des règles de conduite n’a pas été enregistrée pour ce compte."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:379
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:446
 #, elixir-autogen, elixir-format
 msgid "Member added by organizer"
 msgstr "Membre ajouté par un responsable"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:665
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:668
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:758
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:761
 #, elixir-autogen, elixir-format
 msgid "Role"
 msgstr "Rôle"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:373
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:440
 #, elixir-autogen, elixir-format
 msgid "This membership cannot be reactivated through account enrollment."
 msgstr "Cette adhésion ne peut pas être réactivée par cet ajout de compte."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:557
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:650
 #, elixir-autogen, elixir-format
 msgid "Active group"
 msgstr "Groupe actif"
@@ -12176,7 +12175,7 @@ msgstr "Choisissez un membre ou un responsable actuel de ce groupe dont le compt
 msgid "Choose a member or manager"
 msgstr "Choisissez un membre ou un responsable"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:591
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:684
 #, elixir-autogen, elixir-format
 msgid "Complete every event field, or clear them all. Past events are hidden automatically."
 msgstr "Remplissez tous les champs de l’événement ou effacez-les tous. Les événements passés sont masqués automatiquement."
@@ -12196,48 +12195,48 @@ msgstr "Configuration requise"
 msgid "Current verification required"
 msgstr "Une nouvelle vérification est nécessaire"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:571
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:664
 #, elixir-autogen, elixir-format
 msgid "English event title"
 msgstr "Titre de l’événement en anglais"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:582
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:675
 #, elixir-autogen, elixir-format
 msgid "Event date and local time"
 msgstr "Date et heure locale de l’événement"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:589
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:682
 #, elixir-autogen, elixir-format
 msgid "Event link"
 msgstr "Lien de l’événement"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:586
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:679
 #, elixir-autogen, elixir-format
 msgid "Event time zone"
 msgstr "Fuseau horaire de l’événement"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:72
+#: lib/pauseai_ca_web/live/local_interest_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "Follow-up by %{organizer}"
 msgstr "Suivi par %{organizer}"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:576
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:669
 #, elixir-autogen, elixir-format
 msgid "French event title"
 msgstr "Titre de l’événement en français"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:556
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:649
 #, elixir-autogen, elixir-format
 msgid "Group stage"
 msgstr "État du groupe"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:557
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:650
 #: lib/pauseai_ca_web/live/incubators_live.ex:408
 #, elixir-autogen, elixir-format
 msgid "Incubator"
 msgstr "Incubateur"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:83
+#: lib/pauseai_ca_web/live/local_interest_live.ex:169
 #, elixir-autogen, elixir-format
 msgid "I’ll follow up"
 msgstr "Je prends en charge le suivi"
@@ -12257,7 +12256,7 @@ msgstr "Dernière vérification réussie"
 msgid "Local readiness record"
 msgstr "Résultat de vérification local"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:566
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:659
 #, elixir-autogen, elixir-format
 msgid "Next group event"
 msgstr "Prochain événement du groupe"
@@ -12277,7 +12276,7 @@ msgstr "Compte précédemment assigné"
 msgid "Readiness refresh"
 msgstr "Actualisation des vérifications"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:69
+#: lib/pauseai_ca_web/live/local_interest_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "Requested to join a local group"
 msgstr "Demande pour rejoindre un groupe local"
@@ -12302,7 +12301,7 @@ msgstr "Assistant temporairement indisponible"
 msgid "Checks run automatically. New requests can resume when all checks pass."
 msgstr "Les vérifications sont automatiques. Les nouvelles demandes pourront reprendre une fois toutes les vérifications réussies."
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:59
+#: lib/pauseai_ca_web/live/local_interest_live.ex:76
 #, elixir-autogen, elixir-format
 msgid "Requests to join a local group and offers of help. Choose a request to follow up."
 msgstr "Demandes pour rejoindre un groupe local et offres d’aide. Choisissez une demande pour en assurer le suivi."
@@ -12312,7 +12311,7 @@ msgstr "Demandes pour rejoindre un groupe local et offres d’aide. Choisissez u
 msgid "The independent security receiver verifies the integrity of the assistant’s activity log."
 msgstr "Le service de sécurité indépendant vérifie l’intégrité du journal d’activité de l’assistant."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:605
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:698
 #, elixir-autogen, elixir-format
 msgid "Private WhatsApp verification contact"
 msgstr "Coordonnées privées pour la vérification WhatsApp"
@@ -13747,7 +13746,7 @@ msgid "Private"
 msgstr "Privé"
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:129
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:461
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:531
 #, elixir-autogen, elixir-format
 msgid "Responsibilities"
 msgstr "Responsabilités"
@@ -13768,7 +13767,7 @@ msgid "Share my activities, experience and hours with my group managers"
 msgstr "Partager mes activités, mon expérience et mes disponibilités avec les responsables de mes groupes"
 
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:308
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:705
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:798
 #, elixir-autogen, elixir-format
 msgid "Skills you can offer"
 msgstr "Compétences que vous pouvez offrir"
@@ -13803,12 +13802,12 @@ msgstr "Montage vidéo"
 msgid "Assigned to me"
 msgstr "Mes tâches"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:98
+#: lib/pauseai_ca_web/live/local_interest_live.ex:187
 #, elixir-autogen, elixir-format
 msgid "Check onboarding calls"
 msgstr "Consulter les appels d’accueil"
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:91
+#: lib/pauseai_ca_web/live/local_interest_live.ex:177
 #, elixir-autogen, elixir-format
 msgid "Email the volunteer"
 msgstr "Écrire au bénévole"
@@ -13853,7 +13852,7 @@ msgstr "Choisir un autre lieu"
 msgid "When you join a local waitlist or offer help, we store your email, optional name and postal area, the location where you want to get involved, and any help details you provide. National administrators and organizers of the group you select can read your request and follow up with you. You can withdraw your request using the link in your confirmation email. Withdrawal stops local follow-up; account and newsletter choices remain separate."
 msgstr "Lorsque vous manifestez votre intérêt pour un groupe local, nous conservons votre adresse courriel, les coordonnées facultatives que vous donnez, le lieu choisi et votre offre d’aide. Les administrateurs nationaux et les responsables du groupe choisi peuvent consulter votre demande et vous contacter. Le lien dans le courriel de confirmation vous permet de retirer votre demande. Le retrait met fin au suivi local. Votre compte et votre abonnement à l’infolettre sont gérés séparément."
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:118
+#: lib/pauseai_ca_web/live/local_interest_live.ex:207
 #, elixir-autogen, elixir-format
 msgid "Membership link to share after follow-up"
 msgstr "Lien d’adhésion à partager après le premier contact"
@@ -14102,7 +14101,7 @@ msgstr "Page du groupe"
 #: lib/pauseai_ca_web/live/chapter_live.ex:132
 #: lib/pauseai_ca_web/live/chapter_live.ex:162
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:312
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:486
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:579
 #, elixir-autogen
 msgid "Edit chapter homepage"
 msgstr "Modifier la page du groupe"
@@ -14448,8 +14447,8 @@ msgid "Your file is still uploading."
 msgstr "Le téléversement de votre fichier est en cours."
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:14
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:420
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:452
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:487
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:519
 #: lib/pauseai_ca_web/navigation.ex:74
 #, elixir-autogen, elixir-format
 msgid "Groups"
@@ -14486,12 +14485,12 @@ msgid_plural "%{count} pending membership requests"
 msgstr[0] "%{count} demande d’adhésion en attente"
 msgstr[1] "%{count} demandes d’adhésion en attente"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:533
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:626
 #, elixir-autogen, elixir-format
 msgid "Area served"
 msgstr "Territoire desservi"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:535
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:628
 #, elixir-autogen, elixir-format
 msgid "Canada-wide or non-geographic"
 msgstr "Pancanadien ou sans territoire défini"
@@ -14501,7 +14500,7 @@ msgstr "Pancanadien ou sans territoire défini"
 msgid "Communications"
 msgstr "Communications"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:549
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:642
 #, elixir-autogen, elixir-format
 msgid "Enter a postal code or its first three characters (FSA), for example H2X."
 msgstr "Entrez un code postal ou ses trois premiers caractères (RTA), par exemple H2X."
@@ -14518,7 +14517,7 @@ msgstr "Sites des groupes"
 msgid "Group work"
 msgstr "Travail des groupes"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:536
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:629
 #, elixir-autogen, elixir-format
 msgid "Local area"
 msgstr "Zone locale"
@@ -14533,7 +14532,7 @@ msgstr "Vue d’ensemble de la gestion"
 msgid "None of the groups you manage is published in the local directory."
 msgstr "Aucun des groupes que vous gérez ne figure dans le répertoire local."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:541
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:634
 #, elixir-autogen, elixir-format
 msgid "Office address (optional, for managers)"
 msgstr "Adresse du bureau (facultative, visible par les gestionnaires)"
@@ -14638,7 +14637,7 @@ msgstr "Utilisez un code postal canadien complet pour trouver votre circonscript
 msgid "Looking up your MP…"
 msgstr "Recherche de votre député en cours…"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:871
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:964
 #, elixir-autogen, elixir-format
 msgid "Member: %{name}"
 msgstr "Membre : %{name}"
@@ -14658,7 +14657,7 @@ msgstr "Autres moyens de me joindre"
 msgid "Postal code (optional)"
 msgstr "Code postal (facultatif)"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:874
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:967
 #, elixir-autogen, elixir-format
 msgid "Recorded by %{name}"
 msgstr "Enregistré par %{name}"
@@ -14673,12 +14672,12 @@ msgstr "Partager mes activités, mon expérience et mes heures disponibles"
 msgid "Skills in your own words"
 msgstr "Compétences et précisions"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:875
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:968
 #, elixir-autogen, elixir-format
 msgid "Unknown account"
 msgstr "Compte inconnu"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:871
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:964
 #, elixir-autogen, elixir-format
 msgid "Unknown member"
 msgstr "Membre inconnu"
@@ -15235,33 +15234,33 @@ msgstr "Titre de la section sur les nouvelles"
 msgid "Website heading"
 msgstr "Titre de la section sur le site web"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:397
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "Chapter homepage draft saved"
 msgstr "Brouillon de la page d’accueil du groupe enregistré"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:398
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:465
 #, elixir-autogen, elixir-format
 msgid "Chapter homepage published"
 msgstr "Page d’accueil du groupe publiée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:399
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:466
 #, elixir-autogen, elixir-format
 msgid "Chapter page draft saved"
 msgstr "Brouillon de la page du groupe enregistré"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:400
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:467
 #, elixir-autogen, elixir-format
 msgid "Chapter page published"
 msgstr "Page du groupe publiée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:401
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:468
 #, elixir-autogen, elixir-format
 msgid "Chapter page reviewed"
 msgstr "Page du groupe révisée"
 
 #: lib/pauseai_ca_web/live/chapter_history_live.ex:44
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:884
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:977
 #, elixir-autogen, elixir-format
 msgid "Date not recorded"
 msgstr "Date non consignée"
@@ -15277,12 +15276,12 @@ msgstr "Révisions antérieures"
 msgid "Enter a welcome before publishing."
 msgstr "Saisissez un texte de bienvenue avant de publier."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:392
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:459
 #, elixir-autogen, elixir-format
 msgid "Manager access granted"
 msgstr "Accès de responsable accordé"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:393
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:460
 #, elixir-autogen, elixir-format
 msgid "Manager access removed"
 msgstr "Accès de responsable retiré"
@@ -15293,22 +15292,22 @@ msgstr "Accès de responsable retiré"
 msgid "Passage review"
 msgstr "Révision de passage"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:394
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:461
 #, elixir-autogen, elixir-format
 msgid "Responsibility assigned"
 msgstr "Responsabilité attribuée"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:396
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:463
 #, elixir-autogen, elixir-format
 msgid "Responsibility ended"
 msgstr "Fin de la responsabilité"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:395
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:462
 #, elixir-autogen, elixir-format
 msgid "Responsibility updated"
 msgstr "Responsabilité mise à jour"
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:883
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:976
 #, elixir-autogen, elixir-format
 msgid "Revision %{number}"
 msgstr "Révision %{number}"
@@ -15332,3 +15331,51 @@ msgstr "Historique des versions"
 #, elixir-autogen, elixir-format
 msgid "Written guidance is unavailable for this topic."
 msgstr "Aucune instruction écrite n’est disponible à ce sujet."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:122
+#, elixir-autogen, elixir-format
+msgid "All groups"
+msgstr "Tous les groupes"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:131
+#, elixir-autogen, elixir-format
+msgid "All requests"
+msgstr "Toutes les demandes"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:134
+#, elixir-autogen, elixir-format
+msgid "Assigned requests"
+msgstr "Demandes attribuées"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:141
+#, elixir-autogen, elixir-format
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:146
+#, elixir-autogen, elixir-format
+msgid "No requests match these filters."
+msgstr "Aucune demande ne correspond à ces filtres."
+
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:125
+#, elixir-autogen, elixir-format
+msgid "This request is unavailable."
+msgstr "Cette demande n’est pas disponible."
+
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:542
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:563
+#, elixir-autogen, elixir-format
+msgid "Unclaimed requests / total confirmed requests"
+msgstr "Demandes sans responsable / total des demandes confirmées"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:132
+#, elixir-autogen, elixir-format
+msgid "Waiting for follow-up"
+msgstr "En attente de suivi"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:216
+#, elixir-autogen, elixir-format
+msgid "Page %{page} of %{pages} · %{count} request"
+msgid_plural "Page %{page} of %{pages} · %{count} requests"
+msgstr[0] "Page %{page} sur %{pages} · %{count} demande"
+msgstr[1] "Page %{page} sur %{pages} · %{count} demandes"

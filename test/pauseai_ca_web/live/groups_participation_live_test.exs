@@ -4,6 +4,12 @@ defmodule PauseAiCaWeb.GroupsParticipationLiveTest do
   import PauseAiCa.AccountsFixtures
   alias PauseAiCa.{Accounts, Incubators, Newsletters, Participation, Repo, Volunteers}
 
+  setup do
+    previous = Application.fetch_env!(:pauseai_ca, :welcome_calls_enabled)
+    Application.put_env(:pauseai_ca, :welcome_calls_enabled, true)
+    on_exit(fn -> Application.put_env(:pauseai_ca, :welcome_calls_enabled, previous) end)
+  end
+
   for stage <- ["active", "incubator"] do
     test "#{stage} group interest reaches its organizer only after email confirmation", %{
       conn: conn
