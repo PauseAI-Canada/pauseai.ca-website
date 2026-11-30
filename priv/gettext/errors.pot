@@ -120,12 +120,12 @@ msgstr ""
 msgid "must be the first three characters of a Canadian postal code"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:104
+#: lib/pauseai_ca/participation/request.ex:110
 #, elixir-autogen, elixir-format
 msgid "choose at least one option"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:97
+#: lib/pauseai_ca/participation/request.ex:103
 #, elixir-autogen, elixir-format
 msgid "enter a city or postal area for local follow-up"
 msgstr ""
@@ -135,7 +135,7 @@ msgstr ""
 msgid "enter a phone number with 7 to 20 digits"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:86
+#: lib/pauseai_ca/participation/request.ex:92
 #, elixir-autogen, elixir-format
 msgid "enter the first three characters of your postal code"
 msgstr ""
@@ -159,17 +159,17 @@ msgstr ""
 msgid "use a valid local date, time and time zone"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1148
+#: lib/pauseai_ca/incubators.ex:1197
 #, elixir-autogen, elixir-format
 msgid "use a valid time zone"
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1093
+#: lib/pauseai_ca/incubators.ex:1142
 #, elixir-autogen, elixir-format
 msgid "Enter at least one service-area FSA before publishing."
 msgstr ""
 
-#: lib/pauseai_ca/incubators.ex:1086
+#: lib/pauseai_ca/incubators.ex:1135
 #, elixir-autogen, elixir-format
 msgid "Only a local group can be published in the directory."
 msgstr ""

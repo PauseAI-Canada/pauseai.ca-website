@@ -110,12 +110,12 @@ msgstr "doit avoir au plus deux décimales"
 msgid "must be the first three characters of a Canadian postal code"
 msgstr "doit correspondre aux trois premiers caractères d’un code postal canadien"
 
-#: lib/pauseai_ca/participation/request.ex:104
+#: lib/pauseai_ca/participation/request.ex:110
 #, elixir-autogen, elixir-format
 msgid "choose at least one option"
 msgstr "choisissez au moins une option"
 
-#: lib/pauseai_ca/participation/request.ex:97
+#: lib/pauseai_ca/participation/request.ex:103
 #, elixir-autogen, elixir-format
 msgid "enter a city or postal area for local follow-up"
 msgstr "indiquez une ville ou une région postale pour le suivi local"
@@ -126,7 +126,7 @@ msgid "enter a phone number with 7 to 20 digits"
 msgstr "indiquez un numéro de téléphone contenant de 7 à 20 chiffres"
 
 # From Ecto.Changeset.validate_format/3 (local context)
-#: lib/pauseai_ca/participation/request.ex:86
+#: lib/pauseai_ca/participation/request.ex:92
 #, elixir-autogen, elixir-format
 msgid "enter the first three characters of your postal code"
 msgstr "saisissez les trois premiers caractères de votre code postal"
@@ -150,17 +150,17 @@ msgstr "choisissez un groupe actif ou un incubateur"
 msgid "use a valid local date, time and time zone"
 msgstr "saisissez une date, une heure locale et un fuseau horaire valides"
 
-#: lib/pauseai_ca/incubators.ex:1148
+#: lib/pauseai_ca/incubators.ex:1197
 #, elixir-autogen, elixir-format
 msgid "use a valid time zone"
 msgstr "saisissez un fuseau horaire valide"
 
-#: lib/pauseai_ca/incubators.ex:1093
+#: lib/pauseai_ca/incubators.ex:1142
 #, elixir-autogen, elixir-format
 msgid "Enter at least one service-area FSA before publishing."
 msgstr "Entrez au moins une RTA du territoire desservi avant de publier."
 
-#: lib/pauseai_ca/incubators.ex:1086
+#: lib/pauseai_ca/incubators.ex:1135
 #, elixir-autogen, elixir-format
 msgid "Only a local group can be published in the directory."
 msgstr "Seul un groupe local peut figurer dans le répertoire."
