@@ -629,8 +629,8 @@ if System.get_env("ATDD") == "true" do
       |> show_email(receive_email(email))
       |> click_link("Confirm account")
       |> click_button("Confirm and continue")
-      |> assert_path("/en/learn")
       |> assert_has("#resource-pauseai-learn", text: "Saved")
+      |> assert_path("/en/learn")
       |> capture(
         id,
         "Confirm new delivery on another device",
