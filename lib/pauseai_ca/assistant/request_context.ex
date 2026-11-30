@@ -10,8 +10,12 @@ defmodule PauseAiCa.Assistant.RequestContext do
     features
     |> Enum.filter(&(ids == :all or &1.id in ids))
     |> Enum.map(fn feature ->
-      projected = Map.take(feature, @coaching_fields)
-      if projected[:controls] == [], do: Map.delete(projected, :controls), else: projected
+      feature
+      |> Map.take(@coaching_fields)
+      |> Map.reject(fn
+        {:reason, :verified_available} -> feature.status == :available
+        {_key, value} -> value in [nil, []]
+      end)
     end)
   end
 

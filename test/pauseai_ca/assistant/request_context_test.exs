@@ -50,7 +50,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
     path = Path.join(dir, "catalogue.json")
 
     scenarios =
-      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority),
+      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
           locale <- ~w(en fr),
           do: %{"id" => "#{key}-#{locale}", "status" => "success"}
 
@@ -67,7 +67,8 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
            %{
              "HIST-EMAIL-01" => "Synthetic import coaching.",
              "TASK-MEMBER-01" => "Synthetic responsibility coaching.",
-             "TASK-PAI-01" => "Synthetic task coaching."
+             "TASK-PAI-01" => "Synthetic task coaching.",
+             "VOL-ONBOARD-01" => "Synthetic onboarding coaching."
            }}
 
         projection_path ->
@@ -80,7 +81,8 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
     expected = %{
       "historical-email-import" => summaries["HIST-EMAIL-01"],
       "group-responsibilities" => summaries["TASK-MEMBER-01"],
-      "organizer-tasks" => summaries["TASK-PAI-01"]
+      "organizer-tasks" => summaries["TASK-PAI-01"],
+      "volunteer-onboarding" => summaries["VOL-ONBOARD-01"]
     }
 
     File.write!(path, Jason.encode!(Map.put(report, "assistant_summaries", summaries)))
@@ -148,6 +150,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
                Enum.find(sent_features, &(&1["id"] == "crm-guided"))
 
       refute Enum.any?(sent_features, &(&1["controls"] == []))
+      refute Enum.any?(sent_features, &(&1["reason"] == "verified_available"))
 
       if coverage? do
         assert Enum.all?(coaching, &(&1["status"] == "available"))
