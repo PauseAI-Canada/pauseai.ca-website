@@ -219,6 +219,7 @@ if System.get_env("ATDD") == "true" do
               tr(locale, "Step 5 of 5 · Review the saved list, then choose Compose newsletter.")
           )
           |> click_button("#site-assistant-guide-next", tr(locale, "Next"))
+          |> assert_has("#contact-list-compose-newsletter:focus")
           |> capture(
             locale,
             "Saved list and explicit Compose",

@@ -1033,8 +1033,8 @@ msgstr "Nous l’avons enregistrée comme étant en attente de confirmation."
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1287
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1467
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1476
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:548
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:608
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:555
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:615
 #: lib/pauseai_ca_web/live/donate_live.ex:555
 #: lib/pauseai_ca_web/live/incubators_live.ex:535
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:543
@@ -1171,7 +1171,7 @@ msgstr "Superadmin"
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:64
 #: lib/pauseai_ca_web/live/administrators_live.ex:24
 #: lib/pauseai_ca_web/live/administrators_live.ex:50
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:408
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:415
 #: lib/pauseai_ca_web/live/mailbox_access_live.ex:95
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:283
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:348
@@ -1211,7 +1211,7 @@ msgstr ""
 "actions enregistrées dans votre compte restent privées."
 
 #: lib/pauseai_ca_web/live/admin_contact_import_live.ex:485
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:388
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:395
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:878
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1025
 #: lib/pauseai_ca_web/live/volunteer_signups_live.ex:915
@@ -1250,8 +1250,8 @@ msgstr "Choisissez un fichier CSV à prévisualiser."
 #: lib/pauseai_ca_web/live/admin_contact_import_live.ex:481
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1032
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1517
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:400
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:471
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:407
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:478
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:979
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1022
 #, elixir-autogen, elixir-format
@@ -1750,8 +1750,8 @@ msgstr "Supprimer"
 msgid "Delete this private action?"
 msgstr "Supprimer cette action privée?"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:478
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:532
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:485
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:539
 #: lib/pauseai_ca_web/live/dashboard_live.ex:581
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:154
 #: lib/pauseai_ca_web/live/mp_guide_component.ex:216
@@ -5519,7 +5519,7 @@ msgstr "Notes des réviseurs"
 
 #: lib/pauseai_ca_web/components/data_grid_components.ex:31
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:393
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:557
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:564
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1052
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:333
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:350
@@ -5836,8 +5836,8 @@ msgid "Active drafts"
 msgstr "Brouillons actifs"
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:382
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:485
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:539
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:492
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:546
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1414
 #: lib/pauseai_ca_web/live/newsletters_live.ex:285
 #, elixir-autogen, elixir-format
@@ -5869,8 +5869,8 @@ msgstr "Aperçu de l’infolettre"
 msgid "Not observed yet"
 msgstr "Pas encore observé"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:492
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:546
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:499
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:553
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1415
 #, elixir-autogen, elixir-format
 msgid "Restore"
@@ -6319,7 +6319,7 @@ msgid "Choose a list"
 msgstr "Choisir une liste"
 
 #: lib/pauseai_ca_web/components/geography_filter_components.ex:37
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:618
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:625
 #: lib/pauseai_ca_web/live/newsletters_live.ex:270
 #: lib/pauseai_ca_web/live/newsletters_live.ex:350
 #, elixir-autogen, elixir-format
@@ -6375,8 +6375,8 @@ msgstr "Liste de diffusion · tous les membres admissibles"
 msgid "Matches: %{fields}"
 msgstr "Correspondance : %{fields}"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:424
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:606
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:431
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:613
 #: lib/pauseai_ca_web/live/newsletters_live.ex:291
 #, elixir-autogen, elixir-format
 msgid "New list"
@@ -6406,7 +6406,7 @@ msgstr "Région"
 msgid "Rules update membership automatically. Matching a list does not grant newsletter consent."
 msgstr "Les règles actualisent automatiquement les membres de la liste. La correspondance ne donne pas le consentement à l’infolettre."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:645
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:652
 #: lib/pauseai_ca_web/live/newsletters_live.ex:368
 #, elixir-autogen, elixir-format
 msgid "Save list"
@@ -7075,7 +7075,7 @@ msgstr "%{count} destinataires"
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1022
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1510
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:469
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:476
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:972
 #, elixir-autogen, elixir-format
 msgid "%{count} selected across pages"
@@ -7162,7 +7162,7 @@ msgstr "Sélectionnez des contacts disponibles avant de créer une invitation."
 
 #: lib/pauseai_ca_web/components/data_grid_components.ex:45
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1516
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:398
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:405
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:978
 #, elixir-autogen, elixir-format
 msgid "Select this page"
@@ -7214,7 +7214,7 @@ msgid "Complaints"
 msgstr "Plaintes"
 
 #: lib/pauseai_ca_web/live/contact_lists_live.ex:14
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:423
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:430
 #: lib/pauseai_ca_web/navigation.ex:94
 #, elixir-autogen, elixir-format
 msgid "Lists"
@@ -7292,7 +7292,7 @@ msgstr "Ouvertures par proxy"
 msgid "Recipient sending receipts"
 msgstr "Traces d’envoi par destinataire"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:619
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:626
 #: lib/pauseai_ca_web/live/newsletters_live.ex:355
 #, elixir-autogen, elixir-format
 msgid "Recorded regions"
@@ -10265,7 +10265,7 @@ msgid "Publish the complete language editions of this saved article?"
 msgstr "Publier les versions linguistiques complètes de cet article enregistré?"
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:223
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:434
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:441
 #, elixir-autogen, elixir-format
 msgid "Archived"
 msgstr "Archivé"
@@ -12332,7 +12332,7 @@ msgid "Write message"
 msgstr "Écrire le message"
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1015
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:571
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:578
 #, elixir-autogen, elixir-format
 msgid "%{count} matching contacts"
 msgstr "Contacts correspondants · %{count}"
@@ -12344,14 +12344,14 @@ msgstr "Contacts correspondants · %{count}"
 msgid "%{count} selected outside the current filters"
 msgstr "%{count} hors des filtres actuels"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:392
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:399
 #, elixir-autogen, elixir-format
 msgid "%{count} selected outside these filters"
 msgid_plural "%{count} selected outside these filters"
 msgstr[0] "%{count} liste sélectionnée hors de ces filtres"
 msgstr[1] "%{count} listes sélectionnées hors de ces filtres"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:639
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:646
 #, elixir-autogen, elixir-format
 msgid "Add selected people from Contacts or Accounts after saving this list."
 msgstr "Après avoir enregistré cette liste, ajoutez-y les personnes sélectionnées depuis Contacts ou Comptes."
@@ -12379,12 +12379,12 @@ msgstr "Toutes les éditions"
 msgid "All email results"
 msgstr "Tous les résultats d’envoi"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:430
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "All lists"
 msgstr "Toutes les listes"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:455
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:462
 #, elixir-autogen, elixir-format
 msgid "All types"
 msgstr "Tous les types"
@@ -12394,25 +12394,25 @@ msgstr "Tous les types"
 msgid "Complete · Your newsletter draft is open for review. Nothing was sent."
 msgstr "Terminé · Le brouillon de votre infolettre est ouvert pour vérification. Aucun envoi n’a été effectué."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:583
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "Compose email"
 msgstr "Rédiger un courriel"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:590
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:597
 #, elixir-autogen, elixir-format
 msgid "Compose newsletter"
 msgstr "Rédiger une infolettre"
 
 #: lib/pauseai_ca_web/components/data_grid_components.ex:29
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:457
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:555
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:613
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:464
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:562
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:620
 #, elixir-autogen, elixir-format
 msgid "Dynamic"
 msgstr "Dynamique"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:606
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:613
 #, elixir-autogen, elixir-format
 msgid "Edit list"
 msgstr "Modifier la liste"
@@ -12422,12 +12422,12 @@ msgstr "Modifier la liste"
 msgid "Enter a unique name and valid list rules. Your entries have been kept."
 msgstr "Saisissez un nom unique et des règles de liste valides. Les valeurs saisies ont été conservées."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:622
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:629
 #, elixir-autogen, elixir-format
 msgid "FSAs — first three postal-code characters"
 msgstr "RTA — trois premiers caractères du code postal"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:446
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:453
 #, elixir-autogen, elixir-format
 msgid "Find a list"
 msgstr "Rechercher une liste"
@@ -12448,7 +12448,7 @@ msgstr "Liste"
 msgid "List administration requires current superadmin access."
 msgstr "La gestion des listes nécessite un accès superadmin actif."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:426
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:433
 #, elixir-autogen, elixir-format
 msgid "List status"
 msgstr "État des listes"
@@ -12464,7 +12464,7 @@ msgstr "Plus de 5 000 fiches correspondent. Précisez les filtres avant de tout 
 msgid "Narrow the filters before selecting all."
 msgstr "Précisez les filtres avant de tout sélectionner."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:593
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:600
 #, elixir-autogen, elixir-format
 msgid "Newsletter recipients must also be subscribed and eligible for the selected edition."
 msgstr "Les destinataires de l’infolettre doivent aussi être abonnés et admissibles à l’édition choisie."
@@ -12474,20 +12474,20 @@ msgstr "Les destinataires de l’infolettre doivent aussi être abonnés et admi
 msgid "No contacts found."
 msgstr "Aucun contact trouvé."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:560
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:567
 #, elixir-autogen, elixir-format
 msgid "No lists match these filters."
 msgstr "Aucune liste ne correspond à ces filtres."
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1017
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1515
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:464
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:471
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:977
 #, elixir-autogen, elixir-format
 msgid "Select all matched"
 msgstr "Sélectionner tous les résultats"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:399
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:406
 #, elixir-autogen, elixir-format
 msgid "Select all matching"
 msgstr "Sélectionner tous les résultats"
@@ -12497,12 +12497,12 @@ msgstr "Sélectionner tous les résultats"
 msgid "Select one list to edit."
 msgstr "Sélectionnez une seule liste à modifier."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:626
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:633
 #, elixir-autogen, elixir-format
 msgid "Separate values with commas. A contact matches any city, recorded region or FSA rule."
 msgstr "Séparez les valeurs par des virgules. Une seule correspondance avec une ville, une région enregistrée ou une RTA suffit à inclure un contact."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:371
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:378
 #, elixir-autogen, elixir-format
 msgid "Some lists could not be changed. Review their current status."
 msgstr "Certaines listes n’ont pas pu être modifiées. Vérifiez leur état actuel."
@@ -12513,9 +12513,9 @@ msgid "Source records"
 msgstr "Données sources"
 
 #: lib/pauseai_ca_web/components/data_grid_components.ex:29
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:456
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:555
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:613
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:463
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:562
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:620
 #: lib/pauseai_ca_web/newsletter_audience_labels.ex:6
 #, elixir-autogen, elixir-format
 msgid "Static"
@@ -12588,25 +12588,25 @@ msgstr "Impossible de préparer un courriel pour les fiches sélectionnées. Vé
 msgid "These postal-locality candidates do not establish city boundaries. V6T includes UBC; V6S and V6N need boundary review. This guide selects recorded city Vancouver, without adding these FSAs to the audience."
 msgstr "Ces zones postales candidates ne définissent pas les limites de la ville. V6T comprend l’UBC. Les limites de V6S et V6N doivent être vérifiées. Ce guide sélectionne la ville enregistrée Vancouver, sans ajouter ces RTA aux critères de destinataires."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:634
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:641
 #, elixir-autogen, elixir-format
 msgid "This existing list requires every rule. Saving this form changes it to match any rule."
 msgstr "Cette liste existante exige que toutes les règles soient respectées. En enregistrant ce formulaire, vous la modifiez pour qu’une seule règle suffise."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:270
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:277
 #, elixir-autogen, elixir-format
 msgid "This list could not be prepared for a newsletter."
 msgstr "Impossible de préparer une infolettre pour cette liste."
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:288
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:295
 #, elixir-autogen, elixir-format
 msgid "This list could not be prepared for email. Check its current contacts."
 msgstr "Impossible de préparer un courriel pour cette liste. Vérifiez les contacts qu’elle contient actuellement."
 
 #: lib/pauseai_ca_web/components/data_grid_components.ex:28
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:453
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:554
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:612
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:460
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:561
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:619
 #, elixir-autogen, elixir-format
 msgid "Type"
 msgstr "Type"
@@ -12616,7 +12616,7 @@ msgstr "Type"
 msgid "Vancouver postal-area reference · 31 candidates"
 msgstr "Référence postale de Vancouver · 31 RTA candidates"
 
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:576
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "View contacts"
 msgstr "Voir les contacts"
@@ -12660,7 +12660,7 @@ msgid "Copy selected cells"
 msgstr "Copier les cellules sélectionnées"
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1080
-#: lib/pauseai_ca_web/live/contact_lists_live.ex:494
+#: lib/pauseai_ca_web/live/contact_lists_live.ex:501
 #, elixir-autogen, elixir-format
 msgid "Double-click a row to open its details."
 msgstr "Double-cliquez sur une ligne pour ouvrir sa fiche."
