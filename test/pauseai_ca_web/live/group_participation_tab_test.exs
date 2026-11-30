@@ -34,7 +34,11 @@ defmodule PauseAiCaWeb.GroupParticipationTabTest do
 
     render_click(element(view, "#group-panel-local-participation a", "Next"))
     assert has_element?(view, "#local-request-#{hd(rows).id}")
-    render_click(element(view, "#local-request-#{hd(rows).id} button"))
+
+    render_click(
+      element(view, "#local-request-#{hd(rows).id} button[phx-click=claim-local-interest]")
+    )
+
     assert has_element?(view, tab, "(25/26)")
     assert Repo.get!(Request, hd(rows).id).followup_owner_id == manager.id
 

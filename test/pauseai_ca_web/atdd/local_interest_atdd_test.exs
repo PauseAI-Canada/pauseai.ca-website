@@ -60,6 +60,7 @@ if System.get_env("ATDD") == "true" do
         scope = Accounts.Scope.for_user(operator)
         {:ok, ottawa} = Volunteers.create_group(scope, %{name: "Ottawa"})
         {:ok, toronto} = Volunteers.create_group(scope, %{name: "Toronto"})
+        {:ok, _grant} = Volunteers.assign_manager(scope, ottawa.id, other_organizer.email)
         request = confirmed_request("Alex Rivers", ottawa)
         other_ottawa = confirmed_request("Sam Roy", ottawa, other_organizer.id)
         other_city = confirmed_request("Jo Lee", toronto)
@@ -238,7 +239,8 @@ if System.get_env("ATDD") == "true" do
         expires_at: DateTime.add(now, 86_400),
         withdrawal_hash: :crypto.strong_rand_bytes(32),
         context: %{"incubator_group_id" => group.id},
-        followup_owner_id: owner_id
+        followup_owner_id: owner_id,
+        onboarding_status: if(owner_id, do: "in_followup", else: "new")
       })
     end
 

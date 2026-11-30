@@ -491,6 +491,206 @@ defmodule PauseAiCa.ParticipationTest do
     assert {:error, :unauthorized} = Participation.local_requests(scope, 1, filters)
   end
 
+  test "local organizers complete onboarding and choose membership separately" do
+    %{admin: admin, scope: scope, group: group, other_group: other_group} = onboarding_group()
+    volunteer = PauseAiCa.AccountsFixtures.user_fixture()
+    request = onboarding_request(group, volunteer.email)
+
+    assert %{waiting: 1, total: 1} = Participation.queue_counts(scope, group.id)
+    assert {:error, :unauthorized} = Participation.claim(scope, request.id, other_group.id)
+
+    assert {:ok, %{onboarding_status: "in_followup"}} =
+             Participation.claim(scope, request.id, group.id)
+
+    assert {:error, :already_claimed} = Participation.claim(admin, request.id, group.id)
+
+    assert {:error, :invalid_transition} =
+             Participation.transition(admin, request.id, group.id, :met)
+
+    assert %{waiting: 0, total: 1} = Participation.queue_counts(scope, group.id)
+
+    assert {:ok, %{onboarding_status: "met"}} =
+             Participation.transition(scope, request.id, group.id, :met)
+
+    assert {:ok, %{onboarding_status: "onboarded"}} =
+             Participation.transition(scope, request.id, group.id, :onboard)
+
+    assert is_nil(Repo.get_by(PauseAiCa.Incubators.Membership, user_id: volunteer.id))
+    assert %{waiting: 0, total: 0} = Participation.queue_counts(scope, group.id)
+
+    assert {:ok, %{entries: [%{onboarding_account: true, onboarding_membership: false}]}} =
+             Participation.local_requests(scope, 1, %{"followup" => "completed"})
+
+    assert {:ok, %{onboarding_status: "in_followup"}} =
+             Participation.transition(scope, request.id, group.id, :reopen)
+
+    assert {:ok, _} = Participation.transition(scope, request.id, group.id, :met)
+
+    assert {:ok, %{onboarding_status: "onboarded"}} =
+             Participation.transition(scope, request.id, group.id, :onboard, membership: true)
+
+    membership = Repo.get_by!(PauseAiCa.Incubators.Membership, user_id: volunteer.id)
+    assert membership.group_id == group.id
+    assert membership.status == "approved"
+    assert is_nil(membership.conduct_at)
+
+    assert {:ok, %{onboarding_status: "in_followup"}} =
+             Participation.transition(scope, request.id, group.id, :reopen)
+
+    assert Repo.reload!(membership) == membership
+
+    assert {:ok, %{entries: [%{onboarding_account: true, onboarding_membership: true}]}} =
+             Participation.local_requests(scope, 1, %{"followup" => "open"})
+  end
+
+  test "closed requests stay available for reopening and revoked organizers lose access" do
+    %{admin: admin, scope: scope, group: group, grant: grant} = onboarding_group()
+    request = onboarding_request(group, "new-request@example.org")
+
+    assert {:ok, %{onboarding_status: "closed"}} =
+             Participation.transition(scope, request.id, group.id, :close)
+
+    assert %{waiting: 0, total: 0} = Participation.queue_counts(scope, group.id)
+
+    assert {:ok, %{entries: []}} =
+             Participation.local_requests(scope, 1, %{"followup" => "unclaimed"})
+
+    owner_id = scope.user.id
+
+    assert {:ok, %{onboarding_status: "in_followup", followup_owner_id: ^owner_id}} =
+             Participation.transition(scope, request.id, group.id, :reopen)
+
+    assert %{waiting: 0, total: 1} = Participation.queue_counts(scope, group.id)
+    assert :ok = PauseAiCa.Volunteers.revoke_manager(admin, grant.id)
+
+    assert {:error, :unauthorized} =
+             Participation.transition(scope, request.id, group.id, :met)
+
+    assert %{waiting: 0, total: 0} = Participation.queue_counts(scope, group.id)
+    previous_owner_id = scope.user.id
+    assert %{waiting: 1, total: 1} = Participation.queue_counts(admin, group.id)
+
+    assert {:ok,
+            %{entries: [%{onboarding_owner_active: false, followup_owner_id: ^previous_owner_id}]}} =
+             Participation.local_requests(admin, 1, %{"followup" => "unclaimed"})
+
+    owner_id = admin.user.id
+
+    assert {:ok, %{onboarding_status: "in_followup", followup_owner_id: ^owner_id}} =
+             Participation.claim(admin, request.id, group.id)
+
+    assert %{waiting: 0, total: 1} = Participation.queue_counts(admin, group.id)
+  end
+
+  test "an account invitation is queued once and delivered through the volunteer mail route" do
+    %{scope: scope, group: group} = onboarding_group()
+    request = onboarding_request(group, "account-invitation@example.org")
+    assert {:ok, _} = Participation.claim(scope, request.id, group.id)
+    assert {:ok, _} = Participation.transition(scope, request.id, group.id, :met)
+
+    assert {:error, :confirmed_account_required} =
+             Participation.transition(scope, request.id, group.id, :onboard, membership: true)
+
+    assert {:ok, %{user_id: id, account_invited_at: queued_at, onboarding_status: "onboarded"}} =
+             Participation.transition(scope, request.id, group.id, :onboard, invite: true)
+
+    assert queued_at
+
+    assert {:ok, %{entries: [%{onboarding_invitation_status: "queued"}]}} =
+             Participation.local_requests(scope)
+
+    assert is_nil(Accounts.get_user!(id).confirmed_at)
+    assert is_nil(Repo.get_by(PauseAiCa.Incubators.Membership, user_id: id))
+
+    assert {:error, :invalid_transition} =
+             Participation.transition(scope, request.id, group.id, :onboard, invite: true)
+
+    assert {:ok, _} = Participation.transition(scope, request.id, group.id, :reopen)
+    assert {:ok, _} = Participation.transition(scope, request.id, group.id, :met)
+
+    assert {:error, :account_already_linked} =
+             Participation.transition(scope, request.id, group.id, :onboard, invite: true)
+
+    PauseAiCa.Volunteers.dispatch_pending()
+
+    assert %{id: invitation_id, status: "accepted"} =
+             Repo.get_by!(PauseAiCa.Volunteers.Invitation, participation_request_id: request.id)
+
+    assert {:error, :unauthorized} = PauseAiCa.Volunteers.resend(scope, invitation_id)
+
+    assert {:ok, %{entries: [%{onboarding_invitation_status: "accepted"}]}} =
+             Participation.local_requests(scope)
+
+    recipient = request.email
+    assert_receive {:email, %{to: [{"", ^recipient}]} = email}
+    assert email.text_body =~ "after meeting with you"
+
+    assert [_, token] = Regex.run(~r{/users/log-in/([A-Za-z0-9_-]+)}, email.text_body)
+
+    assert {:ok, {%{id: ^id, confirmed_at: confirmed_at}, _}} =
+             Accounts.login_user_by_magic_link(token)
+
+    assert confirmed_at
+    assert is_nil(Repo.get_by(PauseAiCa.Incubators.Membership, user_id: id))
+  end
+
+  test "the invitation worker respects do-not-contact and reports suppression" do
+    %{scope: scope, group: group} = onboarding_group()
+    request = onboarding_request(group, "do-not-contact-invitation@example.org")
+    assert {:ok, _} = Participation.claim(scope, request.id, group.id)
+    assert {:ok, _} = Participation.transition(scope, request.id, group.id, :met)
+
+    assert {:ok, _} =
+             Participation.transition(scope, request.id, group.id, :onboard, invite: true)
+
+    Repo.insert!(%PauseAiCa.ContactMigration.Contact{
+      email: request.email,
+      source: "test",
+      classification: "do_not_contact"
+    })
+
+    PauseAiCa.Volunteers.dispatch_pending()
+
+    assert {:ok, %{entries: [%{onboarding_invitation_status: "suppressed"}]}} =
+             Participation.local_requests(scope)
+
+    recipient = request.email
+    refute_receive {:email, %{to: [{"", ^recipient}]}}
+  end
+
+  defp onboarding_group do
+    admin =
+      PauseAiCa.AccountsFixtures.user_fixture()
+      |> Ecto.Changeset.change(superadmin: true)
+      |> Repo.update!()
+      |> Accounts.Scope.for_user()
+
+    organizer = PauseAiCa.AccountsFixtures.user_fixture()
+    {:ok, group} = PauseAiCa.Volunteers.create_group(admin, %{name: "Ottawa"})
+    {:ok, other_group} = PauseAiCa.Volunteers.create_group(admin, %{name: "Toronto"})
+    {:ok, grant} = PauseAiCa.Volunteers.assign_manager(admin, group.id, organizer.email)
+
+    %{
+      admin: admin,
+      scope: Accounts.Scope.for_user(organizer),
+      group: group,
+      other_group: other_group,
+      grant: grant
+    }
+  end
+
+  defp onboarding_request(group, email) do
+    Repo.insert!(%Request{
+      email: email,
+      state: "confirmed",
+      local_kind: "help",
+      context: %{"incubator_group_id" => group.id},
+      confirmed_at: DateTime.utc_now(),
+      expires_at: DateTime.add(DateTime.utc_now(), 86400),
+      withdrawal_hash: :crypto.hash(:sha256, email)
+    })
+  end
+
   test "staging volunteer confirmation blocked before dispatch records the failed operation" do
     previous = Application.fetch_env!(:pauseai_ca, :mail_environment)
     Application.put_env(:pauseai_ca, :mail_environment, :staging)

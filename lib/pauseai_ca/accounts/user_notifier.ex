@@ -68,6 +68,32 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     |> text_body(text)
   end
 
+  def deliver_participation_invitation(user, url, opts) do
+    {html, text} =
+      Layout.account(
+        "Your PauseAI Canada account invitation",
+        "Votre invitation à créer un compte PauseIA Canada",
+        [
+          {"A local organizer invited you to activate a website account after meeting with you. Use the link to confirm your email and sign in.",
+           "Une personne responsable de votre groupe local vous invite à activer un compte après votre rencontre. Utilisez le lien pour confirmer votre adresse courriel et vous connecter."},
+          {"You can ignore this email. This invitation leaves your group membership and newsletter choices as they are.",
+           "Vous pouvez ignorer ce courriel. Cette invitation ne change ni votre adhésion au groupe ni vos choix d’infolettres."}
+        ],
+        {"Activate account", "Activer mon compte", url},
+        footer:
+          {"You received this invitation after requesting local follow-up.",
+           "Vous recevez cette invitation à la suite de votre demande de suivi local."}
+      )
+
+    new()
+    |> to(user.email)
+    |> from(sender())
+    |> subject("Your account invitation · Votre invitation à créer un compte")
+    |> html_body(html)
+    |> text_body(text)
+    |> Mailer.deliver_account_access(opts)
+  end
+
   defp sender do
     Application.get_env(:pauseai_ca, :campaign_sender, @default_sender)
   end

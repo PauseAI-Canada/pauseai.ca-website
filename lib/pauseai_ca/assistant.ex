@@ -678,7 +678,7 @@ defmodule PauseAiCa.Assistant do
     organizer = chat_allowed?(scope)
 
     organizer_features =
-      ~w(group-admission group-public-events local-followup task-member-assignment organizer-tasks)
+      ~w(group-admission group-public-events local-followup volunteer-onboarding task-member-assignment organizer-tasks)
 
     authorized? = fn
       %{id: "historical-email-import"} ->

@@ -392,6 +392,7 @@ defmodule PauseAiCa.Assistant.FeatureCatalogueTest do
           {"group-responsibilities", ["TASK-MEMBER-01"], "0.8.26"},
           {"group-enrollment", ["GROUP-ADMIN-01"], "0.6.19"},
           {"group-public-events", ["PUBLIC-GROUPS-EVENTS-01", "GROUP-EVENT-EDITOR-01"], "0.7.0"},
+          {"volunteer-onboarding", ["VOL-ONBOARD-01"], "0.8.54"},
           {"local-followup", ["LOCAL-FOLLOWUP-01", "GROUP-PART-01"], "0.7.0"},
           {"task-member-assignment", ["TASK-MEMBER-01"], "0.7.0"}
         ] do
@@ -404,7 +405,7 @@ defmodule PauseAiCa.Assistant.FeatureCatalogueTest do
 
   test "release coaching uses only an explicit successful step agreed on by both language runs",
        context do
-    ids = ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01)
+    ids = ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 VOL-ONBOARD-01)
 
     steps = fn text ->
       [

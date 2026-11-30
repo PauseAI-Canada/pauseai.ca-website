@@ -605,16 +605,7 @@ defmodule PauseAiCa.Incubators do
         else
           membership =
             current ||
-              Repo.insert!(%Membership{
-                group_id: group_id,
-                user_id: user.id,
-                display_name:
-                  if(is_binary(user.name) and String.trim(user.name) != "",
-                    do: String.trim(user.name),
-                    else: user.email
-                  ),
-                conduct_at: nil
-              })
+              new_member!(group_id, user)
 
           approved =
             case decide(scope, group_id, membership.id, :approve, %{}, membership.revision) do
@@ -648,6 +639,64 @@ defmodule PauseAiCa.Incubators do
   end
 
   def add_existing_member(_, _, _, _), do: {:error, :forbidden}
+
+  @doc false
+  def enroll_local_participant(scope, group_id, %User{confirmed_at: confirmed_at} = user)
+      when not is_nil(confirmed_at) do
+    if uuid?(group_id) do
+      transaction(fn ->
+        lock_group!(scope, group_id)
+        current = Repo.get_by(Membership, group_id: group_id, user_id: user.id)
+
+        case current do
+          %Membership{external_removal_pending: false, status: status}
+          when status in ["approved", "admitted"] ->
+            {:ok, applicant_view(current)}
+
+          nil ->
+            approve_local_participant(scope, group_id, new_member!(group_id, user))
+
+          %Membership{status: "pending", external_removal_pending: false} ->
+            approve_local_participant(scope, group_id, current)
+
+          _ ->
+            Repo.rollback(:reactivation_not_allowed)
+        end
+      end)
+    else
+      {:error, :forbidden}
+    end
+  end
+
+  defp approve_local_participant(scope, group_id, membership) do
+    case decide(scope, group_id, membership.id, :approve, %{}, membership.revision) do
+      {:ok, approved} ->
+        event(scope, group_id, membership.id, "member_added", %{
+          source: "local_participation",
+          role: approved.role,
+          revision: approved.revision,
+          conduct_acknowledged: not is_nil(membership.conduct_at)
+        })
+
+        {:ok, approved}
+
+      {:error, reason} ->
+        Repo.rollback(reason)
+    end
+  end
+
+  defp new_member!(group_id, user) do
+    Repo.insert!(%Membership{
+      group_id: group_id,
+      user_id: user.id,
+      display_name:
+        if(is_binary(user.name) and String.trim(user.name) != "",
+          do: String.trim(user.name),
+          else: user.email
+        ),
+      conduct_at: nil
+    })
+  end
 
   def issue_reference(scope, group_id, revision) do
     with :ok <- confirmed(scope), true <- uuid?(group_id) do

@@ -48,6 +48,8 @@ defmodule PauseAiCa.Assistant.FeatureCatalogue do
     {"local-followup", "Local-interest follow-up",
      "Joiners open Get involved → Local groups, select their group, send their interests, and confirm by email. Organizers use Manage → Local participation to claim follow-up, contact the volunteer, or check onboarding calls.",
      "/manage/local-interest", ["LOCAL-FOLLOWUP-01", "GROUP-PART-01"], nil, "0.7.0"},
+    {"volunteer-onboarding", "Volunteer onboarding", {:journey, "VOL-ONBOARD-01"},
+     "/manage/local-interest", ["VOL-ONBOARD-01"], nil, "0.8.54"},
     {"group-responsibilities", "Ongoing group responsibilities", {:journey, "TASK-MEMBER-01"},
      "/manage/groups?tab=responsibilities", ["TASK-MEMBER-01"], :incubators_enabled, "0.8.26"},
     {"task-member-assignment", "Group member task assignment",

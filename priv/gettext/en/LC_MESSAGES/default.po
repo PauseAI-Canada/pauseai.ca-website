@@ -14915,17 +14915,6 @@ msgstr "Clear filters"
 msgid "No requests match these filters."
 msgstr "No requests match these filters."
 
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:125
-#, elixir-autogen, elixir-format
-msgid "This request is unavailable."
-msgstr "This request is unavailable."
-
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:542
-#: lib/pauseai_ca_web/live/incubator_management_live.ex:563
-#, elixir-autogen, elixir-format
-msgid "Unclaimed requests / total confirmed requests"
-msgstr "Unclaimed requests / total confirmed requests"
-
 #: lib/pauseai_ca_web/live/local_interest_live.ex:132
 #, elixir-autogen, elixir-format
 msgid "Waiting for follow-up"
@@ -14937,3 +14926,169 @@ msgid "Page %{page} of %{pages} · %{count} request"
 msgid_plural "Page %{page} of %{pages} · %{count} requests"
 msgstr[0] "Page %{page} of %{pages} · %{count} request"
 msgstr[1] "Page %{page} of %{pages} · %{count} requests"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:414
+#, elixir-autogen, elixir-format
+msgid "Add to the group with their agreement"
+msgstr "Add to the group with their agreement"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:384
+#, elixir-autogen, elixir-format
+msgid "Close request"
+msgstr "Close request"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:426
+#, elixir-autogen, elixir-format
+msgid "Closed"
+msgstr "Closed"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:368
+#, elixir-autogen, elixir-format
+msgid "Complete onboarding"
+msgstr "Complete onboarding"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:419
+#, elixir-autogen, elixir-format
+msgid "Complete onboarding only"
+msgstr "Complete onboarding only"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:208
+#, elixir-autogen, elixir-format
+msgid "Completed and closed requests"
+msgstr "Completed and closed requests"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:111
+#, elixir-autogen, elixir-format
+msgid "Follow-up assigned to you."
+msgstr "Follow-up assigned to you."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:239
+#, elixir-autogen, elixir-format
+msgid "Follow-up owner"
+msgstr "Follow-up owner"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:114
+#, elixir-autogen, elixir-format
+msgid "Follow-up reopened."
+msgstr "Follow-up reopened."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:250
+#, elixir-autogen, elixir-format
+msgid "Group membership"
+msgstr "Group membership"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:423
+#, elixir-autogen, elixir-format
+msgid "In follow-up"
+msgstr "In follow-up"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:434
+#, elixir-autogen, elixir-format
+msgid "Invitation pending"
+msgstr "Invitation pending"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:381
+#, elixir-autogen, elixir-format
+msgid "Mark as met"
+msgstr "Mark as met"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:112
+#, elixir-autogen, elixir-format
+msgid "Meeting recorded."
+msgstr "Meeting recorded."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:424
+#, elixir-autogen, elixir-format
+msgid "Met"
+msgstr "Met"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:422
+#, elixir-autogen, elixir-format
+msgid "New"
+msgstr "New"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:433
+#, elixir-autogen, elixir-format
+msgid "No membership"
+msgstr "No membership"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:425
+#, elixir-autogen, elixir-format
+msgid "Onboarded"
+msgstr "Onboarded"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:233
+#, elixir-autogen, elixir-format
+msgid "Onboarding"
+msgstr "Onboarding"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:117
+#, elixir-autogen, elixir-format
+msgid "Onboarding completed and membership recorded."
+msgstr "Onboarding completed and membership recorded."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:122
+#, elixir-autogen, elixir-format
+msgid "Onboarding completed."
+msgstr "Onboarding completed."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:204
+#, elixir-autogen, elixir-format
+msgid "Open requests"
+msgstr "Open requests"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:387
+#, elixir-autogen, elixir-format
+msgid "Reopen follow-up"
+msgstr "Reopen follow-up"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:113
+#, elixir-autogen, elixir-format
+msgid "Request closed."
+msgstr "Request closed."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:104
+#, elixir-autogen, elixir-format
+msgid "The request could not be updated. Check its current status and try again."
+msgstr "The request could not be updated. Check its current status and try again."
+
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:534
+#: lib/pauseai_ca_web/live/incubator_management_live.ex:555
+#, elixir-autogen, elixir-format
+msgid "Unclaimed requests / open requests"
+msgstr "Unclaimed requests / open requests"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:362
+#, elixir-autogen, elixir-format
+msgid "When completing onboarding"
+msgstr "When completing onboarding"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:444
+#, elixir-autogen, elixir-format
+msgid "Account invitation accepted for delivery"
+msgstr "Account invitation accepted for delivery"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:445
+#, elixir-autogen, elixir-format
+msgid "Account invitation delivery failed"
+msgstr "Account invitation delivery failed"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:446
+#, elixir-autogen, elixir-format
+msgid "Account invitation delivery unconfirmed"
+msgstr "Account invitation delivery unconfirmed"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:447
+#, elixir-autogen, elixir-format
+msgid "Account invitation was not sent"
+msgstr "Account invitation was not sent"
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:129
+#, elixir-autogen, elixir-format
+msgid "Onboarding completed and account invitation queued."
+msgstr "Onboarding completed and account invitation queued."
+
+#: lib/pauseai_ca_web/live/local_interest_live.ex:453
+#, elixir-autogen, elixir-format
+msgid "Previous owner no longer has access"
+msgstr "Previous owner no longer has access"

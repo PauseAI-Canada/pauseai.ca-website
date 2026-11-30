@@ -52,7 +52,9 @@ if System.get_env("ATDD") == "true" do
         |> PhoenixTest.Playwright.click(tab)
         |> assert_has("#local-request-queue", text: "Alex Rivers")
         |> refute_has("#interest-group")
-        |> PhoenixTest.Playwright.click("#local-request-queue li:first-child button")
+        |> PhoenixTest.Playwright.click(
+          "#local-request-queue li:first-child button[phx-click=claim-local-interest]"
+        )
         |> assert_has(tab, text: "(1/2)")
         |> assert_has("#local-request-queue", text: "Morgan Chen")
         |> PhoenixTest.Playwright.screenshot("group-participation-#{locale}.png")

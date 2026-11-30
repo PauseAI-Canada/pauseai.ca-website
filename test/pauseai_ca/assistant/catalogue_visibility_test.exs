@@ -10,7 +10,8 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
   @import_id "historical-email-import"
   @responsibilities_id "group-responsibilities"
   @tasks_id "organizer-tasks"
-  @ids [@import_id, @responsibilities_id, @tasks_id]
+  @onboarding_id "volunteer-onboarding"
+  @ids [@import_id, @responsibilities_id, @tasks_id, @onboarding_id]
 
   @tag :tmp_dir
   test "review refresh projects verified coaching and rechecks current group authority", %{
@@ -31,7 +32,8 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
     summaries = %{
       "HIST-EMAIL-01" => "Review the imported message.",
       "TASK-MEMBER-01" => "Save the ongoing responsibility.",
-      "TASK-PAI-01" => "Save the completed task."
+      "TASK-PAI-01" => "Save the completed task.",
+      "VOL-ONBOARD-01" => "Record the meeting."
     }
 
     config = projected_config(dir, summaries)
@@ -39,12 +41,14 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
     assert coaching(admin, config) == %{
              @import_id => {"available", summaries["HIST-EMAIL-01"]},
              @responsibilities_id => {"available", summaries["TASK-MEMBER-01"]},
-             @tasks_id => {"available", summaries["TASK-PAI-01"]}
+             @tasks_id => {"available", summaries["TASK-PAI-01"]},
+             @onboarding_id => {"available", summaries["VOL-ONBOARD-01"]}
            }
 
     assert coaching(manager_scope, config) == %{
              @responsibilities_id => {"available", summaries["TASK-MEMBER-01"]},
-             @tasks_id => {"available", summaries["TASK-PAI-01"]}
+             @tasks_id => {"available", summaries["TASK-PAI-01"]},
+             @onboarding_id => {"available", summaries["VOL-ONBOARD-01"]}
            }
 
     without_summary = projected_config(dir, Map.delete(summaries, "TASK-MEMBER-01"))
@@ -81,7 +85,7 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
     }
 
     scenarios =
-      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority),
+      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
           locale <- ~w(en fr),
           id = "#{key}-#{locale}",
           id != missing_scenario,

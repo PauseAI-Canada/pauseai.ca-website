@@ -12,7 +12,8 @@ defmodule PauseAiCaWeb.LocalInterestLiveTest do
   } do
     admin = organizer("Synthetic organizer")
     owner = organizer("Assigned organizer")
-    request = request(%{followup_owner_id: owner.id})
+    assigned = request(%{followup_owner_id: owner.id, onboarding_status: "in_followup"})
+    request = request(%{email: "unassigned@example.org"})
     pending = request(%{email: "pending@example.org", state: "pending"})
     withdrawn = request(%{email: "withdrawn@example.org", withdrawn_at: DateTime.utc_now()})
 
@@ -20,14 +21,16 @@ defmodule PauseAiCaWeb.LocalInterestLiveTest do
     row = "#local-request-#{request.id}"
     assert has_element?(view, "main .management-content > h1", "Local participation")
     assert has_element?(view, row, "Requested to join a local group")
-    assert has_element?(view, row, "Follow-up by Assigned organizer")
+    assigned_row = "#local-request-#{assigned.id}"
+    assert has_element?(view, assigned_row, "Follow-up by Assigned organizer")
+    refute has_element?(view, "#{assigned_row} button", "I’ll follow up")
     assert has_element?(view, "#{row} button", "I’ll follow up")
-    refute has_element?(view, "#{row} button", "Take ownership")
     refute has_element?(view, "#local-request-#{pending.id}")
     refute has_element?(view, "#local-request-#{withdrawn.id}")
 
     view |> element("#{row} button", "I’ll follow up") |> render_click()
     assert Repo.reload!(request).followup_owner_id == admin.id
+    assert Repo.reload!(assigned).followup_owner_id == owner.id
     assert has_element?(view, row, "Follow-up by Synthetic organizer")
     assert has_element?(view, row, "Your follow-up")
     refute has_element?(view, "#{row} button[phx-click=claim-local-interest]")

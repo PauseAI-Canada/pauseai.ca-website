@@ -7,6 +7,7 @@ defmodule PauseAiCa.Volunteers do
   alias PauseAiCa.{Accounts, Repo}
   alias PauseAiCa.Accounts.{Scope, User, UserToken}
   alias PauseAiCa.ContactMigration.Contact
+  alias PauseAiCa.Participation.Request
 
   alias PauseAiCa.Volunteers.{
     Batch,
@@ -479,10 +480,14 @@ defmodule PauseAiCa.Volunteers do
 
         event(
           invitation.actor_id,
-          invitation.signup.batch_id,
+          invitation.signup && invitation.signup.batch_id,
           invitation.signup_id,
           "invitation_unknown",
-          %{"invitation_id" => invitation.id, "reason" => "interrupted_dispatch"}
+          %{
+            "invitation_id" => invitation.id,
+            "reason" => "interrupted_dispatch",
+            "participation_request_id" => invitation.participation_request_id
+          }
         )
       end
     end)
@@ -605,20 +610,30 @@ defmodule PauseAiCa.Volunteers do
       )
 
     if claimed == 1 do
-      invitation = Repo.get!(Invitation, id) |> Repo.preload(signup: [:user])
-      signup = invitation.signup
+      invitation =
+        Repo.get!(Invitation, id) |> Repo.preload(signup: [:user], participation_request: [:user])
+
+      {email, user, batch_id} = invitation_target(invitation)
 
       outcome =
-        if Repo.exists?(
-             from c in Contact,
-               where: c.email == ^signup.email and c.classification == "do_not_contact"
-           ) do
+        if is_nil(user) or
+             Repo.exists?(
+               from c in Contact,
+                 where: c.email == ^email and c.classification == "do_not_contact"
+             ) do
           {:error, :suppressed}
         else
           try do
-            if is_function(deliver, 2),
-              do: deliver.(signup.user, invitation.actor_id),
-              else: deliver.(signup.user)
+            cond do
+              invitation.participation_request_id ->
+                deliver_participation_invitation(user, invitation.actor_id)
+
+              is_function(deliver, 2) ->
+                deliver.(user, invitation.actor_id)
+
+              true ->
+                deliver.(user)
+            end
           rescue
             _ -> {:error, :unknown}
           catch
@@ -640,7 +655,7 @@ defmodule PauseAiCa.Volunteers do
           {:error, reason} when reason in [:staging_admin_required, :mail_environment_blocked] ->
             {"suppressed", nil}
 
-          {:error, :rejected} ->
+          {:error, reason} when reason in [:rejected, :smtp_rejected] ->
             {"failed", nil}
 
           {:error, {code, _}}
@@ -658,15 +673,47 @@ defmodule PauseAiCa.Volunteers do
       |> change(status: status, provider_id: provider_id, completed_at: DateTime.utc_now(:second))
       |> Repo.update!()
 
-      event(invitation.actor_id, signup.batch_id, signup.id, "invitation_" <> status, %{
+      event(invitation.actor_id, batch_id, invitation.signup_id, "invitation_" <> status, %{
         "invitation_id" => id,
+        "participation_request_id" => invitation.participation_request_id,
         "provider_id" => provider_id
       })
 
       Logger.info(
-        "volunteer_invitation outcome=#{status} invitation_id=#{id} batch_id=#{signup.batch_id}"
+        "volunteer_invitation outcome=#{status} invitation_id=#{id} batch_id=#{batch_id}"
       )
     end
+  end
+
+  defp invitation_target(%Invitation{signup: %Signup{} = signup}),
+    do: {signup.email, signup.user, signup.batch_id}
+
+  defp invitation_target(%Invitation{
+         participation_request:
+           %Request{
+             state: "confirmed",
+             withdrawn_at: nil,
+             local_kind: kind,
+             user: %User{confirmed_at: nil} = user
+           } = request
+       })
+       when not is_nil(kind) do
+    if String.downcase(user.email) == request.email,
+      do: {request.email, user, nil},
+      else: {nil, nil, nil}
+  end
+
+  defp invitation_target(_), do: {nil, nil, nil}
+
+  defp deliver_participation_invitation(user, actor_id) do
+    {encoded, token} = UserToken.build_email_token(user, "login")
+    Repo.insert!(token)
+
+    PauseAiCa.Accounts.UserNotifier.deliver_participation_invitation(
+      user,
+      PauseAiCaWeb.Endpoint.url() <> "/users/log-in/" <> encoded,
+      admin_actor_id: actor_id
+    )
   end
 
   def deliver_invitation(user, actor_id \\ nil) do
@@ -688,8 +735,12 @@ defmodule PauseAiCa.Volunteers do
   defp invitation_for!(scope, id) do
     with true <- valid_id?(id),
          %Invitation{} = invitation <-
-           Repo.one(from i in Invitation, where: i.id == ^id, lock: "FOR UPDATE"),
-         invitation <- Repo.preload(invitation, :signup),
+           Repo.one(
+             from i in Invitation,
+               where: i.id == ^id and not is_nil(i.signup_id),
+               lock: "FOR UPDATE",
+               preload: [:signup]
+           ),
          true <- authorized_group?(scope, invitation.signup.group_id) do
       invitation
     else
