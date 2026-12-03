@@ -46,6 +46,60 @@ defmodule PauseAiCa.MailSafetyTest do
     assert_receive {:email, _}
   end
 
+  test "account mail uses the independent transport when the campaign transport fails", %{
+    admin: admin
+  } do
+    campaign = Application.fetch_env!(:pauseai_ca, Mailer)
+    original = Application.fetch_env(:pauseai_ca, :account_mail_transport)
+
+    on_exit(fn ->
+      Application.put_env(:pauseai_ca, Mailer, campaign)
+
+      case original do
+        {:ok, value} -> Application.put_env(:pauseai_ca, :account_mail_transport, value)
+        :error -> Application.delete_env(:pauseai_ca, :account_mail_transport)
+      end
+    end)
+
+    Application.put_env(:pauseai_ca, Mailer, adapter: PauseAiCa.SignupFailureAdapter)
+    Application.put_env(:pauseai_ca, :account_mail_transport, adapter: Swoosh.Adapters.Test)
+    opts = [admin_actor_id: admin.id]
+    assert {:error, :temporary_failure} = Mailer.deliver(message(), opts)
+
+    assert {:ok, _} =
+             PauseAiCa.Accounts.deliver_login_instructions(admin, fn _ ->
+               "https://example.org/sign-in"
+             end)
+
+    assert_receive {:email, sign_in}
+    assert sign_in.to == [{"Staging sign-in", admin.email}]
+
+    assert {:ok, _} =
+             PauseAiCa.Accounts.UserNotifier.deliver_volunteer_invitation(
+               admin,
+               "https://example.org/invite",
+               opts
+             )
+
+    assert_receive {:email, invitation}
+    assert invitation.to == [{"Staging admin", admin.email}]
+
+    Application.put_env(:pauseai_ca, Mailer, campaign)
+
+    Application.put_env(:pauseai_ca, :account_mail_transport,
+      adapter: PauseAiCa.SignupFailureAdapter
+    )
+
+    assert {:error, :temporary_failure} =
+             PauseAiCa.Accounts.UserNotifier.deliver_volunteer_invitation(
+               admin,
+               "https://example.org/invite",
+               opts
+             )
+
+    refute_receive {:email, _}
+  end
+
   test "missing, invalid and revoked authorization never submits", %{admin: admin} do
     assert {:error, :staging_admin_required} = Mailer.deliver(message())
     assert {:error, :staging_admin_required} = Mailer.deliver_many([message()])

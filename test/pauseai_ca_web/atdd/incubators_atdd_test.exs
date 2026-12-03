@@ -61,6 +61,7 @@ if System.get_env("ATDD") == "true" do
           "name_en" => "Synthetic local group",
           "name_fr" => "Groupe local de démonstration",
           "fsas" => "H2X",
+          "area_served" => "local",
           "published" => true,
           "whatsapp_enabled" => true,
           "whatsapp_approval_confirmed" => true,
@@ -80,14 +81,15 @@ if System.get_env("ATDD") == "true" do
         |> capture(
           locale,
           "Manager account menu: preceding screen",
-          "Click Local groups in the Management section of the account menu"
+          "Click Groups in the Management section of the account menu"
         )
         |> click_link(
           "#manage-menu [data-navigation-item='pauseai.groups']",
-          tr(locale, "Local groups"),
+          tr(locale, "Groups"),
           exact: true
         )
         |> connected()
+        |> PhoenixTest.Playwright.click("nav a[href*='tab=settings']")
         |> capture(
           locale,
           "Manager opens group configuration",
@@ -111,14 +113,18 @@ if System.get_env("ATDD") == "true" do
         |> capture(
           locale,
           "Applicant involvement menu: preceding screen",
-          "Click Local groups in Get involved"
+          "Click Groups in Get involved"
         )
         |> click_link("#act-local-groups", tr(locale, "Local groups"), exact: true)
         |> connected()
         |> assert_has("#group-#{group.id}", text: "Synthetic local activities")
         |> refute_has("a[href='https://chat.whatsapp.com/synthetic-local-review']")
-        |> capture(locale, "Applicant opens the public directory", "Click Request to join")
-        |> click_link(tr(locale, "Request to join"))
+        |> capture(
+          locale,
+          "Applicant opens the public directory",
+          "Open the membership link shared by the organizer"
+        )
+        |> visit("/groups/#{group.id}/join?locale=#{locale}")
         |> connected()
         |> assert_has("input[name='application[display_name]']", value: "Synthetic applicant")
         |> fill_in(tr(locale, "Your WhatsApp identifier"), with: "+15555550123")
@@ -210,6 +216,7 @@ if System.get_env("ATDD") == "true" do
           "Click Confirm external removal after the manual external check"
         )
         |> click_button(tr(locale, "Confirm external removal"))
+        |> PhoenixTest.Playwright.click("nav a[href*='tab=activity']")
         |> assert_has("#incubator-activity",
           text: tr(locale, "External removal confirmed"),
           exact: false

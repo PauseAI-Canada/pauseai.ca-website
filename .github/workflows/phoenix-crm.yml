@@ -107,6 +107,19 @@ jobs:
         env:
           MIX_ENV: prod
         run: mix assets.deploy
+      - name: Verify the digested browser error reporter is served
+        run: |
+          mix run --no-start -e '
+            static = Path.expand("priv/static")
+            manifest = Jason.decode!(File.read!(Path.join(static, "cache_manifest.json")))
+            path = Map.fetch!(manifest["latest"], "scripts/incident-reporter.js")
+            conn = Plug.Test.conn(:get, "/" <> path)
+            opts = Plug.Static.init(at: "/", from: static, only: PauseAiCaWeb.static_paths())
+            case Plug.Static.call(conn, opts) do
+              %{status: 200, halted: true} -> :ok
+              _ -> raise "The fingerprinted incident reporter is not served"
+            end
+          '
       - name: Build production release
         if: ${{ inputs.build-release }}
         env:
@@ -135,12 +148,14 @@ jobs:
             }
             projection = "tmp/atdd/assistant-features.json"
             with :ok <- PauseAiCa.Assistant.FeatureCatalogue.package_projection("tmp/atdd/evidence.json", projection, identity),
-                 {:ok, _} <- PauseAiCa.Assistant.FeatureCatalogue.load(identity, evidence_path: projection) do
+                 {:ok, loaded} <- PauseAiCa.Assistant.FeatureCatalogue.load(identity, evidence_path: projection),
+                 :ok <- PauseAiCa.Assistant.FeatureCatalogue.require_workflow_evidence(loaded) do
               :ok
             else
-              _ -> Mix.raise("Acceptance evidence is not bound to this release source, version and pipeline")
+              _ -> Mix.raise("Missing verified workflow coaching or mismatched acceptance release identity")
             end
           '
+          ASSISTANT_COACHING_PROJECTION=tmp/atdd/assistant-features.json mix test --only release_coaching test/pauseai_ca/assistant/request_context_test.exs
           version="$(cat _build/VERSION)"
           app="$(mix run --no-start -e 'IO.write(Mix.Project.config()[:app])')"
           destination="_build/prod/rel/$app/lib/$app-$version/priv/acceptance_evidence"

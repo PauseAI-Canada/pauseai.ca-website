@@ -67,10 +67,21 @@ defmodule PauseAiCaWeb.ContactListsLiveTest do
     assert has_element?(view, "#selected-contact-list", "1 matching contacts")
     {:ok, [list]} = ContactLists.list(c.scope)
     assert has_element?(view, "a[href*='saved_filter_id=#{list.id}']", "View contacts")
+    token = "synthetic-guided-observation"
+    render_hook(view, "assistant-guided-observe", %{"token" => token})
     view |> element("#contact-list-compose-newsletter") |> render_click()
+
+    assert_push_event(view, "paa:guided-command", %{
+      token: ^token,
+      expected_path: target_path,
+      actions: []
+    })
+
     {path, _flash} = assert_redirect(view)
     assert path =~ "/manage/mail/drafts/"
     [draft] = Repo.all(PauseAiCa.Newsletters.Draft)
+    assert target_path == "/manage/mail/drafts/#{draft.id}"
+    assert URI.parse(path).path == target_path
     assert draft.recipient_mode == "list"
     assert draft.mailing_list_id == list.id
     assert Repo.aggregate(PauseAiCa.Newsletters.Batch, :count) == 0

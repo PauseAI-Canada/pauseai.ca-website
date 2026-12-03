@@ -9,6 +9,14 @@ if System.get_env("ATDD") == "true" do
     @moduletag :atdd
     @scenarios [
       %{
+        id: "VOL-ASSIST-ACCESS-01",
+        title: "Organizer reads a coaching response and loses access after revocation",
+        roles: ["Group organizer"],
+        language: "English",
+        device: "Desktop",
+        source_file: __ENV__.file
+      },
+      %{
         id: "CRM-ASSIST-LAUNCHER-01-en",
         title: "Movable assistant leaves social links accessible",
         roles: ["Superadmin"],
@@ -146,6 +154,10 @@ if System.get_env("ATDD") == "true" do
       }
     ]
 
+    defmodule DisconnectedReviewer do
+      def review(_, _), do: {:error, :transport_failed}
+    end
+
     defmodule UncertainInput do
       def review(_, _) do
         {:ok,
@@ -218,6 +230,51 @@ if System.get_env("ATDD") == "true" do
         scope: Accounts.Scope.for_user(admin),
         other_scope: Accounts.Scope.for_user(other)
       }
+    end
+
+    @tag screenshot: true
+    test "VOL-ASSIST-ACCESS-01 organizer opens chat from My profile", c do
+      organizer = user_fixture(%{email: "synthetic-ottawa-organizer@example.org"})
+      {:ok, group} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Ottawa"})
+      {:ok, grant} = PauseAiCa.Volunteers.assign_manager(c.scope, group.id, organizer.email)
+      config = Application.fetch_env!(:pauseai_ca, :agent_assistant)
+      {module, opts} = config[:provider]
+      reply = "Open Manage → Tasks, choose Ottawa and select Add task."
+
+      Application.put_env(
+        :pauseai_ca,
+        :agent_assistant,
+        Keyword.put(config, :provider, {module, Keyword.put(opts, :response_text, reply)})
+      )
+
+      {:ok, _} = Assistant.set_enabled(c.scope, true)
+
+      b =
+        c.conn
+        |> login(organizer)
+        |> visit("/en/profile")
+        |> connected()
+        |> click_button("#site-assistant-launcher", "Assistant")
+        |> fill_in("#site-assistant-text", "Message", with: "Where can I assign the march video?")
+        |> click_button("#site-assistant-form button[type=submit]", "Send")
+        |> assert_has("#site-assistant-messages", text: reply)
+        |> capture(
+          "VOL-ASSIST-ACCESS-01",
+          "Organizer chat",
+          "My profile",
+          "Send",
+          "Synthetic provider response in the organizer’s conversation"
+        )
+
+      assert_receive {:assistant_generated, _, _}
+      :ok = PauseAiCa.Volunteers.revoke_manager(c.scope, grant.id)
+
+      b
+      |> fill_in("#site-assistant-text", "Message", with: "Continue")
+      |> refute_has("#site-assistant-launcher")
+
+      refute_receive {:assistant_generated, _, _}
+      success("VOL-ASSIST-ACCESS-01")
     end
 
     @tag screenshot: true
@@ -428,7 +485,7 @@ if System.get_env("ATDD") == "true" do
         |> switch_browser_identity(&login(&1, c.admin))
         |> visit("/admin/assistant?locale=fr")
         |> connected()
-        |> select("#assistant-token-limit-form select", tr(locale, "Admin"),
+        |> select("#assistant-token-limit-form select", tr(locale, "Account"),
           option: c.other.email,
           exact: false
         )
@@ -648,9 +705,8 @@ if System.get_env("ATDD") == "true" do
 
         message =
           if locale == "fr",
-            do:
-              "Le contrôle automatique a retenu votre demande avant la génération d’une réponse.",
-            else: "The automatic input review held your request before answer generation."
+            do: "Votre question doit être examinée",
+            else: "Your question needs a safety review"
 
         send_label = if locale == "fr", do: "Envoyer", else: "Send"
 
@@ -678,6 +734,42 @@ if System.get_env("ATDD") == "true" do
             "Assistant on Contacts",
             "Send the synthetic onboarding question with a75% fixture review",
             "The request is retained, the input phase is explained, and a protected review-details link is available. The fixture deliberately remains held; it does not claim a real classifier result."
+          )
+
+        refute_receive {:assistant_generated, _, _}
+
+        disconnected =
+          Keyword.put(config[:safety], :jev, {DisconnectedReviewer, [api_key: "fixture"]})
+
+        Application.put_env(
+          :pauseai_ca,
+          :agent_assistant,
+          Keyword.put(config, :safety, disconnected)
+        )
+
+        question = "Can I get a CSV of our email list?"
+
+        browser =
+          browser
+          |> fill_in("#site-assistant-text", "Message", with: question)
+          |> click_button("#site-assistant-form button[type=submit]", send_label)
+          |> assert_has("#site-assistant-error",
+            text:
+              tr(
+                locale,
+                "The Assistant couldn't check your question, so it stopped before answering. Your question is still here. You can try again later."
+              )
+          )
+          |> assert_has("#site-assistant-text", value: question)
+          |> click_link("#site-assistant-error a", details_label)
+          |> assert_has("#assistant-exchange-status", text: "JEV")
+          |> refute_has("#assistant-review-approve")
+          |> capture(
+            id,
+            "Why the Assistant stopped",
+            "Activity & security",
+            "Open the request details",
+            "The request shows the failed connection, its effect and who can act."
           )
 
         refute_receive {:assistant_generated, _, _}
@@ -943,7 +1035,7 @@ if System.get_env("ATDD") == "true" do
             text:
               tr(
                 locale,
-                "The automatic input review held your request before answer generation. Your message is retained."
+                "Your question needs a safety review before the Assistant can answer. Your message is saved for review."
               )
           )
           |> capture(
@@ -1335,7 +1427,7 @@ if System.get_env("ATDD") == "true" do
 
     defp set_limit(browser, email, limit, locale) do
       browser
-      |> select("#assistant-token-limit-form select", tr(locale, "Admin"),
+      |> select("#assistant-token-limit-form select", tr(locale, "Account"),
         option: email,
         exact: false
       )

@@ -7,7 +7,19 @@ defmodule PauseAiCa.Volunteers do
   alias PauseAiCa.{Accounts, Repo}
   alias PauseAiCa.Accounts.{Scope, User, UserToken}
   alias PauseAiCa.ContactMigration.Contact
-  alias PauseAiCa.Volunteers.{Batch, Event, Group, Input, Invitation, Manager, Profile, Signup}
+  alias PauseAiCa.Participation.Request
+
+  alias PauseAiCa.Volunteers.{
+    Batch,
+    Event,
+    Group,
+    Input,
+    Invitation,
+    Manager,
+    ManagerNotifications,
+    Profile,
+    Signup
+  }
 
   def allowed?(scope), do: superadmin?(scope) or groups(scope) != []
 
@@ -37,6 +49,57 @@ defmodule PauseAiCa.Volunteers do
 
   def groups(_), do: []
 
+  def my_group_work(%Scope{user: %{id: user_id}}) do
+    memberships =
+      from m in PauseAiCa.Incubators.Membership,
+        join: g in Group,
+        on: g.id == m.group_id,
+        join: u in User,
+        on: u.id == m.user_id,
+        where:
+          m.user_id == ^user_id and not is_nil(u.confirmed_at) and
+            m.status in ["approved", "admitted"] and not m.external_removal_pending
+
+    roles =
+      Repo.all(
+        from [m, g] in memberships,
+          join: r in PauseAiCa.Incubators.Responsibility,
+          on: r.membership_id == m.id,
+          where:
+            (is_nil(r.ends_on) or r.ends_on >= ^Date.utc_today()) and
+              r.starts_on <= ^Date.utc_today(),
+          order_by: [g.name, r.title],
+          select: %{group: g.name, title: r.title}
+      )
+
+    tasks =
+      Repo.all(
+        from t in PauseAiCa.Tasks.Task,
+          join: g in Group,
+          on: g.id == t.group_id,
+          join: u in User,
+          on: u.id == t.assignee_id,
+          where: u.id == ^user_id and not is_nil(u.confirmed_at),
+          where:
+            t.group_id in subquery(from [m, _g] in memberships, select: m.group_id) or
+              t.group_id in subquery(
+                from manager in Manager,
+                  where: manager.user_id == ^user_id,
+                  select: manager.group_id
+              ),
+          order_by: [asc_nulls_last: t.due_date, asc: t.title],
+          select: %{
+            group: g.name,
+            title: t.title,
+            description: t.description,
+            status: t.status,
+            due_date: t.due_date
+          }
+      )
+
+    %{roles: roles, tasks: tasks}
+  end
+
   def create_group(scope, attrs) do
     if superadmin?(scope) do
       %Group{}
@@ -59,14 +122,17 @@ defmodule PauseAiCa.Volunteers do
 
   def assign_manager(scope, group_id, email) do
     with true <- superadmin?(scope),
-         {:ok, _} <- Ecto.UUID.cast(group_id),
-         %Group{} <- Repo.get(Group, group_id),
-         %User{confirmed_at: confirmed, id: user_id} when not is_nil(confirmed) <-
-           Accounts.get_user_by_email(String.downcase(String.trim(email))) do
-      %Manager{}
-      |> change(group_id: group_id, user_id: user_id)
-      |> unique_constraint([:group_id, :user_id])
-      |> Repo.insert(on_conflict: :nothing)
+         {:ok, _} <- Ecto.UUID.cast(group_id) do
+      Repo.transaction(fn ->
+        with %Group{} = group <- lock_manager_group(group_id),
+             true <- superadmin?(scope),
+             %User{confirmed_at: confirmed, id: user_id} when not is_nil(confirmed) <-
+               Accounts.get_user_by_email(String.downcase(String.trim(email))) do
+          ManagerNotifications.grant!(group, user_id, scope.user.id)
+        else
+          _ -> Repo.rollback(:unauthorized)
+        end
+      end)
     else
       _ -> {:error, :unauthorized}
     end
@@ -74,12 +140,27 @@ defmodule PauseAiCa.Volunteers do
 
   def revoke_manager(scope, manager_id) do
     if superadmin?(scope) and valid_id?(manager_id) do
-      Repo.delete_all(from m in Manager, where: m.id == ^manager_id)
-      :ok
+      case Repo.transaction(fn ->
+             if assignment = Repo.get(Manager, manager_id) do
+               group = lock_manager_group(assignment.group_id)
+               if not superadmin?(scope), do: Repo.rollback(:unauthorized)
+
+               if group do
+                 query = from m in Manager, where: m.id == ^manager_id
+                 ManagerNotifications.remove!(query, group, scope.user.id)
+               end
+             end
+           end) do
+        {:ok, _} -> :ok
+        {:error, reason} -> {:error, reason}
+      end
     else
       {:error, :unauthorized}
     end
   end
+
+  defp lock_manager_group(group_id),
+    do: Repo.one(from g in Group, where: g.id == ^group_id, lock: "FOR UPDATE")
 
   def list_batches(scope) do
     if allowed?(scope) do
@@ -399,10 +480,14 @@ defmodule PauseAiCa.Volunteers do
 
         event(
           invitation.actor_id,
-          invitation.signup.batch_id,
+          invitation.signup && invitation.signup.batch_id,
           invitation.signup_id,
           "invitation_unknown",
-          %{"invitation_id" => invitation.id, "reason" => "interrupted_dispatch"}
+          %{
+            "invitation_id" => invitation.id,
+            "reason" => "interrupted_dispatch",
+            "participation_request_id" => invitation.participation_request_id
+          }
         )
       end
     end)
@@ -430,6 +515,45 @@ defmodule PauseAiCa.Volunteers do
     else
       {:error, errors}
     end
+  rescue
+    _ in [DBConnection.ConnectionError, Postgrex.Error] -> {:error, :unavailable}
+  end
+
+  def save_contribution(scope, attrs) do
+    fields = Input.contribution_fields()
+    attrs = Map.take(attrs, fields)
+
+    Repo.transact(fn ->
+      # Reserve the profile if this is the volunteer's first save. A concurrent
+      # import or save can create it first, so read the row again under lock.
+      with {:ok, _} <-
+             Repo.insert(%Profile{user_id: scope.user.id},
+               on_conflict: :nothing,
+               conflict_target: [:user_id]
+             ) do
+        profile =
+          Repo.one!(from p in Profile, where: p.user_id == ^scope.user.id, lock: "FOR UPDATE")
+
+        values =
+          Input.contribution_draft(profile.details, profile.draft)
+          |> Input.merge_profile(attrs)
+          |> Input.contribution_values()
+
+        case Input.profile_errors(values) do
+          errors when map_size(errors) > 0 ->
+            {:error, errors}
+
+          _ ->
+            profile
+            |> change(
+              draft: Map.merge(profile.draft, values),
+              details: Map.merge(profile.details, Input.profile_details(values)),
+              step: "review"
+            )
+            |> Repo.update()
+        end
+      end
+    end)
   rescue
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> {:error, :unavailable}
   end
@@ -486,20 +610,30 @@ defmodule PauseAiCa.Volunteers do
       )
 
     if claimed == 1 do
-      invitation = Repo.get!(Invitation, id) |> Repo.preload(signup: [:user])
-      signup = invitation.signup
+      invitation =
+        Repo.get!(Invitation, id) |> Repo.preload(signup: [:user], participation_request: [:user])
+
+      {email, user, batch_id} = invitation_target(invitation)
 
       outcome =
-        if Repo.exists?(
-             from c in Contact,
-               where: c.email == ^signup.email and c.classification == "do_not_contact"
-           ) do
+        if is_nil(user) or
+             Repo.exists?(
+               from c in Contact,
+                 where: c.email == ^email and c.classification == "do_not_contact"
+             ) do
           {:error, :suppressed}
         else
           try do
-            if is_function(deliver, 2),
-              do: deliver.(signup.user, invitation.actor_id),
-              else: deliver.(signup.user)
+            cond do
+              invitation.participation_request_id ->
+                deliver_participation_invitation(user, invitation.actor_id)
+
+              is_function(deliver, 2) ->
+                deliver.(user, invitation.actor_id)
+
+              true ->
+                deliver.(user)
+            end
           rescue
             _ -> {:error, :unknown}
           catch
@@ -521,7 +655,7 @@ defmodule PauseAiCa.Volunteers do
           {:error, reason} when reason in [:staging_admin_required, :mail_environment_blocked] ->
             {"suppressed", nil}
 
-          {:error, :rejected} ->
+          {:error, reason} when reason in [:rejected, :smtp_rejected] ->
             {"failed", nil}
 
           {:error, {code, _}}
@@ -539,15 +673,47 @@ defmodule PauseAiCa.Volunteers do
       |> change(status: status, provider_id: provider_id, completed_at: DateTime.utc_now(:second))
       |> Repo.update!()
 
-      event(invitation.actor_id, signup.batch_id, signup.id, "invitation_" <> status, %{
+      event(invitation.actor_id, batch_id, invitation.signup_id, "invitation_" <> status, %{
         "invitation_id" => id,
+        "participation_request_id" => invitation.participation_request_id,
         "provider_id" => provider_id
       })
 
       Logger.info(
-        "volunteer_invitation outcome=#{status} invitation_id=#{id} batch_id=#{signup.batch_id}"
+        "volunteer_invitation outcome=#{status} invitation_id=#{id} batch_id=#{batch_id}"
       )
     end
+  end
+
+  defp invitation_target(%Invitation{signup: %Signup{} = signup}),
+    do: {signup.email, signup.user, signup.batch_id}
+
+  defp invitation_target(%Invitation{
+         participation_request:
+           %Request{
+             state: "confirmed",
+             withdrawn_at: nil,
+             local_kind: kind,
+             user: %User{confirmed_at: nil} = user
+           } = request
+       })
+       when not is_nil(kind) do
+    if String.downcase(user.email) == request.email,
+      do: {request.email, user, nil},
+      else: {nil, nil, nil}
+  end
+
+  defp invitation_target(_), do: {nil, nil, nil}
+
+  defp deliver_participation_invitation(user, actor_id) do
+    {encoded, token} = UserToken.build_email_token(user, "login")
+    Repo.insert!(token)
+
+    PauseAiCa.Accounts.UserNotifier.deliver_participation_invitation(
+      user,
+      PauseAiCaWeb.Endpoint.url() <> "/users/log-in/" <> encoded,
+      admin_actor_id: actor_id
+    )
   end
 
   def deliver_invitation(user, actor_id \\ nil) do
@@ -569,8 +735,12 @@ defmodule PauseAiCa.Volunteers do
   defp invitation_for!(scope, id) do
     with true <- valid_id?(id),
          %Invitation{} = invitation <-
-           Repo.one(from i in Invitation, where: i.id == ^id, lock: "FOR UPDATE"),
-         invitation <- Repo.preload(invitation, :signup),
+           Repo.one(
+             from i in Invitation,
+               where: i.id == ^id and not is_nil(i.signup_id),
+               lock: "FOR UPDATE",
+               preload: [:signup]
+           ),
          true <- authorized_group?(scope, invitation.signup.group_id) do
       invitation
     else

@@ -12,9 +12,9 @@ defmodule PauseAiCaWeb.Navigation do
       item(
         "pauseai.local-interest",
         gettext_noop("Local participation"),
-        :admin,
+        :manage,
         :local_interest,
-        :admin,
+        :organizer,
         65
       ),
       item("pauseai.assistant", gettext_noop("Assistant"), :admin, :assistant, :admin, 64),
@@ -60,6 +60,7 @@ defmodule PauseAiCaWeb.Navigation do
         :admin,
         60
       ),
+      item("pauseai.editorial", gettext_noop("National pages"), :manage, :editorial, :admin, 33),
       item("pauseai.blog", gettext_noop("Blog"), :manage, :blog, :admin, 34),
       item(
         "pauseai.mp-templates",
@@ -70,14 +71,22 @@ defmodule PauseAiCaWeb.Navigation do
         36
       ),
       item("pauseai.donations", gettext_noop("Donation page"), :manage, :donations, :admin, 35),
-      item("pauseai.groups", gettext_noop("Local groups"), :manage, :groups, :groups, 14),
+      item("pauseai.groups", gettext_noop("Groups"), :manage, :groups, :groups, 14),
       item(
-        "pauseai.my-groups",
-        gettext_noop("Local groups"),
+        "pauseai.volunteer-profile",
+        gettext_noop("Volunteer profile"),
         :account,
-        :my_groups,
-        :incubators,
-        25
+        :volunteer_profile,
+        :self,
+        21
+      ),
+      item(
+        "pauseai.group-websites",
+        gettext_noop("Group websites"),
+        :manage,
+        :group_websites,
+        :groups,
+        15
       ),
       item("pauseai.tasks", gettext_noop("Tasks"), :manage, :tasks, :tasks, 15),
       item("pauseai.welcome", gettext_noop("Welcome calls"), :manage, :welcome, :welcome, 17),
@@ -130,6 +139,13 @@ defmodule PauseAiCaWeb.Navigation do
 
   def breadcrumb_context(_scope, _locale), do: %{roots: [], sections: []}
 
+  def profile_breadcrumb_context(locale) do
+    {:ok, href} = resolve_route(:my_dashboard, %{locale: locale})
+    label = Gettext.with_locale(PauseAiCaWeb.Gettext, locale, fn -> area_labels().account end)
+
+    %{roots: [%{href: href, label: label}], sections: []}
+  end
+
   def assistant_breadcrumb_context(scope, locale) do
     roots =
       if Volunteers.superadmin?(scope) do
@@ -179,11 +195,6 @@ defmodule PauseAiCaWeb.Navigation do
   def authorize(%{required_capability: :groups}, context),
     do: context.organizer and Application.get_env(:pauseai_ca, :incubators_enabled, false)
 
-  def authorize(%{required_capability: :incubators}, %{
-        actor: %Scope{user: %User{confirmed_at: at}}
-      }),
-      do: at != nil and Application.get_env(:pauseai_ca, :incubators_enabled, false)
-
   def authorize(%{required_capability: :slack}, %{actor: %Scope{user: %User{confirmed_at: at}}}),
     do: at != nil and Application.get_env(:pauseai_ca, :slack_enabled, false)
 
@@ -211,34 +222,95 @@ defmodule PauseAiCaWeb.Navigation do
   def resolve_route(key, %{locale: locale}) do
     route =
       case key do
-        :assistant -> "/admin/assistant"
-        :contacts -> "/admin/contacts"
-        :local_interest -> "/admin/local-interest"
-        :administrators -> "/manage/administrators"
-        :dashboard -> "/admin/dashboard"
-        :blog -> "/manage/blog"
-        :mp_templates -> "/manage/mp-templates"
-        :donations -> "/manage/donations"
-        :donation_pledges -> "/admin/donation-pledges"
-        :interac_donations -> "/admin/interac-donations"
-        :versions -> "/admin/versions"
-        :acceptance -> "/admin/acceptance"
-        :groups -> "/manage/groups"
-        :my_groups -> if(locale == "fr", do: "/fr/groupes", else: "/en/groups")
-        :slack -> "/community/slack"
-        :tasks -> "/manage/tasks"
-        :welcome -> "/manage/welcome-calls"
-        :my_welcome -> if(locale == "fr", do: "/fr/appels-accueil", else: "/en/welcome-calls")
-        :accounts -> "/manage/accounts"
-        :contact_lists -> "/manage/lists"
-        :mail -> "/manage/mail?workspace=emails"
-        :newsletters -> "/manage/mail?workspace=newsletters"
-        :questions -> "/manage/questions"
-        :my_dashboard -> if(locale == "fr", do: "/fr/tableau-de-bord", else: "/en/dashboard")
-        :my_profile -> if(locale == "fr", do: "/fr/profil", else: "/en/profile")
-        :password -> "/users/settings#password_form"
-        :settings -> "/users/settings"
-        _ -> nil
+        :assistant ->
+          "/admin/assistant"
+
+        :contacts ->
+          "/admin/contacts"
+
+        :local_interest ->
+          "/manage/local-interest"
+
+        :administrators ->
+          "/manage/administrators"
+
+        :dashboard ->
+          "/admin/dashboard"
+
+        :editorial ->
+          "/manage/editorial"
+
+        :blog ->
+          "/manage/blog"
+
+        :mp_templates ->
+          "/manage/mp-templates"
+
+        :donations ->
+          "/manage/donations"
+
+        :donation_pledges ->
+          "/admin/donation-pledges"
+
+        :interac_donations ->
+          "/admin/interac-donations"
+
+        :versions ->
+          "/admin/versions"
+
+        :acceptance ->
+          "/admin/acceptance"
+
+        :groups ->
+          "/manage/groups"
+
+        :group_websites ->
+          "/manage/group-websites"
+
+        :volunteer_profile ->
+          if(locale == "fr", do: "/fr/profil/benevolat", else: "/en/profile/volunteer")
+
+        :slack ->
+          "/community/slack"
+
+        :tasks ->
+          "/manage/tasks"
+
+        :welcome ->
+          "/manage/welcome-calls"
+
+        :my_welcome ->
+          if(locale == "fr", do: "/fr/appels-accueil", else: "/en/welcome-calls")
+
+        :accounts ->
+          "/manage/accounts"
+
+        :contact_lists ->
+          "/manage/lists"
+
+        :mail ->
+          "/manage/mail?workspace=emails"
+
+        :newsletters ->
+          "/manage/mail?workspace=newsletters"
+
+        :questions ->
+          "/manage/questions"
+
+        :my_dashboard ->
+          if(locale == "fr", do: "/fr/tableau-de-bord", else: "/en/dashboard")
+
+        :my_profile ->
+          if(locale == "fr", do: "/fr/profil", else: "/en/profile")
+
+        :password ->
+          "/users/settings#password_form"
+
+        :settings ->
+          "/users/settings"
+
+        _ ->
+          nil
       end
 
     if route do
@@ -247,7 +319,7 @@ defmodule PauseAiCaWeb.Navigation do
          key in [
            :my_dashboard,
            :my_profile,
-           :my_groups,
+           :volunteer_profile,
            :settings,
            :password,
            :versions,
@@ -268,6 +340,24 @@ defmodule PauseAiCaWeb.Navigation do
       uri
       | query: URI.encode_query(Map.put(URI.decode_query(uri.query || ""), "locale", locale))
     })
+  end
+
+  def manage_sections(items) do
+    sections = [
+      {"people", gettext("People"), ~w(contacts accounts contact_lists)},
+      {"groups", gettext("Group work"), ~w(groups group-websites tasks welcome local-interest)},
+      {"communications", gettext("Communications"), ~w(mail newsletters)},
+      {"content", gettext("Website content"), ~w(questions editorial blog mp-templates donations)}
+    ]
+
+    for {key, label, ids} <- sections,
+        links =
+          Enum.filter(
+            items,
+            &(&1.area == :manage and String.replace_prefix(&1.id, "pauseai.", "") in ids)
+          ),
+        links != [],
+        do: %{key: key, label: label, items: links}
   end
 
   def menu_items(scope, locale) do

@@ -19,12 +19,27 @@
     <link rel="icon" href={PauseAiCa.Environment.favicon_path()} type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180" />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <link
+      :if={PauseAiCaWeb.ChapterPagesLive.available?()}
+      phx-track-static
+      rel="stylesheet"
+      href="/pcms/phoenix_cms_web.css"
+    />
+    <script
+      :if={PauseAiCaWeb.ChapterPagesLive.available?()}
+      defer
+      phx-track-static
+      src="/pcms/phoenix_cms_web.js"
+    >
+    </script>
+    <script phx-track-static src={~p"/scripts/incident-reporter.js"}>
+    </script>
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
   </head>
   <body>
     {@inner_content}
-    <%= if PauseAiCa.Assistant.eligible?(@conn.assigns[:current_scope]) do %>
+    <%= if PauseAiCa.Assistant.chat_allowed?(@conn.assigns[:current_scope]) do %>
       {live_render(@conn, PauseAiCaWeb.AssistantLive,
         id: "persistent-assistant",
         sticky: true,

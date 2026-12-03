@@ -34,6 +34,7 @@ defmodule PauseAiCaWeb.AssistantLive do
     {:ok,
      assign(socket,
        current_scope: scope,
+       admin_controls: Assistant.eligible?(scope),
        guide_session: %{
          id: Ecto.UUID.generate(),
          login: Guide.session_fingerprint(session["user_token"])
@@ -202,6 +203,7 @@ defmodule PauseAiCaWeb.AssistantLive do
             pending_text: text,
             pending_request_id: request_id,
             pending_guided: guided,
+            guide_error: nil,
             error: nil,
             usage: usage,
             availability_error: nil
@@ -317,11 +319,18 @@ defmodule PauseAiCaWeb.AssistantLive do
     message =
       case reason do
         :input_safety_unavailable ->
-          gettext("The input review could not complete. Your message is retained.")
-
-        reason when reason in [:input_safety_review_required, :input_safety_blocked] ->
           gettext(
-            "The automatic input review held your request before answer generation. Your message is retained."
+            "The Assistant couldn't check your question, so it stopped before answering. Your question is still here. You can try again later."
+          )
+
+        :input_safety_blocked ->
+          gettext(
+            "The safety check blocked this request. The Assistant can help you use the website, but it can't share private records. If you're trying to email people, describe the group you want to reach without pasting addresses. Ask how to contact them through the CRM."
+          )
+
+        :input_safety_review_required ->
+          gettext(
+            "Your question needs a safety review before the Assistant can answer. Your message is saved for review."
           )
 
         :output_safety_unavailable ->
@@ -483,7 +492,7 @@ defmodule PauseAiCaWeb.AssistantLive do
             end
 
           assign(socket,
-            messages: messages,
+            messages: written_history(socket.assigns.current_scope, messages),
             pending_request_id:
               if(same_request and is_binary(notice.followup_ref),
                 do: notice.followup_ref,
@@ -532,6 +541,7 @@ defmodule PauseAiCaWeb.AssistantLive do
 
       assign(socket,
         eligible: true,
+        admin_controls: Assistant.eligible?(scope),
         guide_available: guide_available?(scope, socket.assigns.locale),
         conversation: reference,
         messages: messages,
@@ -553,6 +563,56 @@ defmodule PauseAiCaWeb.AssistantLive do
   defp guide_available?(scope, locale), do: match?({:ok, _, _}, Guide.manifest(scope, locale))
 
   defp reviewed_guide(%{assigns: %{pending_guided: true}} = socket, text) do
+    case written_response(socket.assigns.current_scope, text) do
+      {:ok, guidance} ->
+        {assign(socket, guide_state: nil, guide_error: nil), guidance}
+
+      :unknown ->
+        written_help_retry(socket)
+
+      :not_written ->
+        reviewed_plan(socket, text)
+    end
+  end
+
+  defp reviewed_guide(socket, text), do: {socket, text}
+
+  defp written_response(scope, text) do
+    case Jason.decode(text) do
+      {:ok, %{"written_feature" => id} = answer} when map_size(answer) == 1 ->
+        case is_binary(id) && Assistant.written_guide(scope, id) do
+          %{"summary" => summary, "entry_path" => path, "title" => title} ->
+            {:ok, summary <> "\n\n[" <> title <> "](" <> path <> ")"}
+
+          _ ->
+            :unknown
+        end
+
+      _ ->
+        :not_written
+    end
+  end
+
+  defp written_history(scope, messages) do
+    Enum.map(messages, fn
+      %{role: "assistant", text: text} = message ->
+        case written_response(scope, text) do
+          {:ok, guidance} ->
+            %{message | text: guidance}
+
+          :unknown ->
+            %{message | text: gettext("Written guidance is unavailable for this topic.")}
+
+          :not_written ->
+            message
+        end
+
+      message ->
+        message
+    end)
+  end
+
+  defp reviewed_plan(socket, text) do
     case Guide.start(
            socket.assigns.current_scope,
            text,
@@ -564,13 +624,18 @@ defmodule PauseAiCaWeb.AssistantLive do
          gettext("Your guide is ready. Use Next to continue.")}
 
       _ ->
-        {assign(socket,
-           guide_error: gettext("The guide could not be verified. Your message is retained.")
-         ), gettext("The guide could not be verified. Your message is retained.")}
+        written_help_retry(socket)
     end
   end
 
-  defp reviewed_guide(socket, text), do: {socket, text}
+  defp written_help_retry(socket) do
+    message =
+      gettext(
+        "There is no verified walkthrough for this request. Select Send for written help with your question."
+      )
+
+    {assign(socket, guide_mode: false, guide_state: nil, guide_error: message), message}
+  end
 
   defp guide_failed(socket) do
     socket
@@ -626,7 +691,7 @@ defmodule PauseAiCaWeb.AssistantLive do
   defp load_conversation(scope) do
     with {:ok, reference} <- Assistant.conversation(scope),
          {:ok, messages} <- Assistant.history(scope, reference) do
-      {reference, messages}
+      {reference, written_history(scope, messages)}
     else
       _ -> {nil, []}
     end
@@ -689,9 +754,16 @@ defmodule PauseAiCaWeb.AssistantLive do
 
   defp draft_key(_), do: nil
 
-  defp usage_summary(nil), do: nil
+  defp usage_summary(nil, _admin), do: nil
 
-  defp usage_summary(usage) do
+  defp usage_summary(usage, false) do
+    gettext("%{remaining} / %{limit} tokens remaining today",
+      remaining: usage.remaining_tokens,
+      limit: usage.limit
+    )
+  end
+
+  defp usage_summary(usage, true) do
     locale = Gettext.get_locale(PauseAiCaWeb.Gettext)
 
     date =
@@ -764,13 +836,13 @@ defmodule PauseAiCaWeb.AssistantLive do
       draft_key={draft_key(assigns)}
       messages={@messages}
       pending={@pending}
-      error={@error || @availability_error || @guide_error}
+      error={@error || @availability_error || (@guide_state && @guide_error)}
       error_href={
         cond do
-          @error && @pending_request_id ->
+          @admin_controls && @error && @pending_request_id ->
             "/admin/assistant/activity/requests/#{@pending_request_id}?locale=#{@locale}"
 
-          @availability_error ->
+          @admin_controls && @availability_error ->
             "/admin/assistant?locale=#{@locale}"
 
           true ->
@@ -780,7 +852,7 @@ defmodule PauseAiCaWeb.AssistantLive do
       guided_available={@guide_available}
       guided_mode={@guide_mode}
       allow_new={true}
-      usage_summary={usage_summary(@usage)}
+      usage_summary={usage_summary(@usage, @admin_controls)}
       usage_percent={@usage && div(@usage.remaining_tokens * 100, max(@usage.limit, 1))}
       quota_exhausted={not is_nil(@availability_error)}
       labels={

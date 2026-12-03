@@ -248,16 +248,23 @@ defmodule PauseAiCaWeb.ContactListsLive do
     with %{id: id} <- socket.assigns.selected_list,
          {:ok, draft} <-
            PauseAiCa.Newsletters.Drafts.create_for_list(socket.assigns.current_scope, id) do
-      if socket.assigns.guide_token do
-        PauseAiCa.Assistant.GuidedMode.observe_list(
-          socket.assigns.current_scope,
-          socket.assigns.guide_token,
-          socket.assigns.current_uri,
-          socket.assigns.guided_login,
-          id,
-          draft.id
-        )
-      end
+      # Push the observation target on this socket before navigation removes Compose.
+      # The guide verifies the saved list and draft again on the destination page.
+      socket =
+        case socket.assigns.guide_token do
+          token when is_binary(token) and byte_size(token) in 1..64 ->
+            command =
+              PauseAiCa.Assistant.VancouverGuide.draft_handoff(
+                token,
+                draft.id,
+                socket.assigns.locale
+              )
+
+            push_event(socket, "paa:guided-command", command)
+
+          _ ->
+            socket
+        end
 
       {:noreply,
        push_navigate(socket,

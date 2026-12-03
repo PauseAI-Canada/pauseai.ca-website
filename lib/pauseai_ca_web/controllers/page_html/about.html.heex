@@ -5,34 +5,31 @@
   locale={@locale}
   translated_path={if(@locale == "fr", do: ~p"/en/about", else: ~p"/fr/a-propos")}
 >
+  <p :if={assigns[:editorial_preview]} role="status" class="mx-auto max-w-4xl px-5 pt-6">
+    {gettext("Draft preview")}
+  </p>
   <article id="about" class="mx-auto max-w-4xl px-5 py-16 sm:py-24">
-    <p class="eyebrow">{gettext("PauseAI Canada")}</p>
+    <p class="eyebrow">{@editorial["eyebrow"]}</p>
     <h1 class="mt-3 font-heading text-4xl text-stone-950 sm:text-5xl">
-      {gettext("Who we are")}
+      {@editorial["title"]}
     </h1>
     <p class="mt-7 text-xl leading-9 text-stone-700">
-      {gettext(
-        "PauseAI Canada is a citizens’ group calling for an international pause in the development of advanced AI until its safety can be established."
-      )}
+      {@editorial["introduction"]}
     </p>
     <div class="mt-10 space-y-8 leading-8 text-stone-600">
       <section>
         <h2 class="font-heading text-3xl text-stone-950">
-          {gettext("Our role")}
+          {@editorial["role_heading"]}
         </h2><p class="mt-3">
-          {gettext(
-            "We organize meetings and demonstrations, share information in French and English, and help people contact their elected representatives."
-          )}
+          {@editorial["role"]}
         </p>
       </section>
       <section>
         <h2 class="font-heading text-3xl text-stone-950">
-          {gettext("Our recent actions")}
+          {@editorial["actions_heading"]}
         </h2>
         <p class="mt-3">
-          {gettext(
-            "See our September Montréal demonstration and the November 14 marches in Montréal and Toronto."
-          )}
+          {@editorial["actions"]}
         </p>
         <.link
           id="about-protest-link"
@@ -42,61 +39,57 @@
               do: ~p"/fr/nos-actions",
               else: ~p"/en/our-actions"
           }
-        >{gettext("See our actions and photos")}</.link>
+        >{@editorial["actions_link"]}</.link>
       </section>
       <section>
         <h2 class="font-heading text-3xl text-stone-950">
-          {gettext("Part of an international movement")}
+          {@editorial["movement_heading"]}
         </h2><p class="mt-3">
-          {gettext("We collaborate with")}
+          {@editorial["movement"]}
           <a
             class="font-semibold underline decoration-brand underline-offset-4"
             href="https://pauseai.info/"
-          >{gettext("PauseAI Global")}</a>
+          >{@editorial["movement_link"]}</a>
         </p>
       </section>
       <section>
         <h2 class="font-heading text-3xl text-stone-950">
-          {gettext("Contact us")}
+          {@editorial["contact_heading"]}
         </h2><p class="mt-3">
-          {gettext("Want to participate? Join PauseAI Canada.")}
+          {@editorial["contact"]}
         </p><.link
           class="mt-4 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-stone-950"
           navigate={
             if(@locale == "fr", do: ~p"/fr/comprendre#updates", else: ~p"/en/learn#updates")
           }
-        >{gettext("Join Us")}</.link>
+        >{@editorial["join_link"]}</.link>
       </section>
       <section id="technical" class="scroll-mt-64 sm:scroll-mt-40 border-t border-stone-200 pt-8">
         <h2 class="font-heading text-3xl text-stone-950">
-          {gettext("This website")}
+          {@editorial["website_heading"]}
         </h2>
         <p class="mt-3">
-          {gettext(
-            "The website application runs on an OVHcloud server in Beauharnois, Québec, Canada, where its application database is also hosted."
-          )}
+          {@editorial["hosting"]}
         </p>
         <p class="mt-3">
-          {gettext(
-            "You can report a problem, suggest clearer wording, improve translations or contribute code."
-          )}
+          {@editorial["contributing"]}
         </p>
         <ul class="mt-3 list-disc space-y-2 pl-5">
           <li>
-            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website">{gettext(
-              "Source code on GitHub"
-            )}</a>
+            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website">{@editorial[
+              "source_link"
+            ]}</a>
           </li>
           <li>
             <a
               class="underline"
               href="https://github.com/ogourment/pauseai.ca-website/blob/main/CONTRIBUTING.md"
-            >{gettext("How to contribute")}</a>
+            >{@editorial["contribute_link"]}</a>
           </li>
           <li>
-            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website/issues">{gettext(
-              "Report a problem or suggest a change"
-            )}</a>
+            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website/issues">{@editorial[
+              "issue_link"
+            ]}</a>
           </li>
         </ul>
         <p class="mt-3">
@@ -108,7 +101,7 @@
                 else: ~p"/en/privacy#hosting"
               )
             }
-          >{gettext("Read our privacy policy.")}</.link>
+          >{@editorial["privacy_link"]}</.link>
         </p>
       </section>
     </div>

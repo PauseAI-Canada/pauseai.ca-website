@@ -24,6 +24,17 @@ defmodule PauseAiCaWeb.Router do
     get "/sitemap.xml", PauseAiCaWeb.SitemapController, :index
   end
 
+  pipeline :browser_reports do
+    plug :accepts, ["json"]
+    plug :fetch_session
+    plug :protect_from_forgery
+  end
+
+  scope "/", PauseAiCaWeb do
+    pipe_through :browser_reports
+    post "/client-errors", ClientErrorController, :create
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end
@@ -172,6 +183,8 @@ defmodule PauseAiCaWeb.Router do
 
     get "/volunteer-profile", VolunteerProfileRedirectController, :index
 
+    get "/manage/mail/originals/:conversation_id/:message_id", HistoricalEmailController, :show
+
     get "/manage/mail/attachments/:receipt_id/:item_index/:attachment_index",
         OutreachAttachmentController,
         :show
@@ -187,17 +200,36 @@ defmodule PauseAiCaWeb.Router do
       end
 
       live "/groups/:id/join", IncubatorsLive, :join
+      live "/manage/group-websites", ChapterLive, :index
+      live "/manage", ManageLive, :index
+      live "/manage/editorial", EditorialLive, :index
+      live "/manage/editorial/:page/:locale", EditorialLive, :edit
+      live "/manage/editorial/:page/:locale/review/:field", EditorialLive, :review
+      live "/manage/editorial/:page/:locale/history", EditorialLive, :history
       live "/manage/blog", BlogEditorLive, :index
       live "/manage/blog/:id", BlogEditorLive, :show
       live "/manage/mp-templates", MPTemplatesLive, :index
       live "/manage/mp-templates/:id", MPTemplatesLive, :edit
       live "/manage/donations", DonationPageLive, :index
+      live "/manage/groups/:id/homepage", ChapterLive, :edit
+      live "/manage/groups/:id/homepage/history", ChapterHistoryLive, :homepage
+
+      if Code.ensure_loaded?(PhoenixCMSWeb) do
+        live "/manage/groups/:id/pages", ChapterPagesLive, :index
+        live "/manage/groups/:id/new-page", ChapterPagesLive, :new
+        live "/manage/groups/:id/pages/:page", ChapterPagesLive, :edit
+        live "/manage/groups/:id/pages/:page/history", ChapterHistoryLive, :page
+        live "/manage/groups/:id/pages/:page/review", ChapterPagesLive, :review
+        live "/manage/groups/:id/pages/:page/preview", ChapterPagesLive, :preview
+      end
+
       live "/manage/groups", IncubatorManagementLive, :index
       live "/community/slack", SlackCommunityLive, :index
       live "/manage/tasks", TasksLive, :index
       live "/manage/tasks/new", TasksLive, :new
       live "/manage/tasks/:id", TasksLive, :show
       live "/manage/accounts", ManagedAccountsLive, :index
+      live "/manage/local-interest", LocalInterestLive, :index
       live "/manage/welcome-calls", WelcomeManagementLive, :index
       live "/manage/welcome-calls/new", WelcomeManagementLive, :new
       live "/manage/welcome-calls/:id", WelcomeManagementLive, :show
@@ -211,6 +243,7 @@ defmodule PauseAiCaWeb.Router do
       live "/manage/questions/:id", QuestionDraftsLive, :show
       live "/manage/lists", ContactListsLive, :index
       live "/manage/mail", MailDraftsLive, :index
+      live "/manage/mail/import", HistoricalEmailImportLive, :index
       live "/manage/mail/inbox", OutreachInboxLive, :index
       live "/manage/mail/conversations/:id", OutreachInboxLive, :show
       live "/manage/mail/results", NewsletterResultsLive, :index
@@ -231,10 +264,13 @@ defmodule PauseAiCaWeb.Router do
       live "/fr/tableau-de-bord", DashboardLive, :fr
       live "/en/profile", ProfileLive, :en
       live "/fr/profil", ProfileLive, :fr
+      live "/en/profile/volunteer", VolunteerProfileLive, :en
+      live "/fr/profil/benevolat", VolunteerProfileLive, :fr
       live "/users/settings", UserLive.Settings, :edit
       live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
     end
 
+    get "/manage/editorial/:page/:locale/preview", PageController, :editorial_preview
     post "/users/update-password", UserSessionController, :update_password
     post "/bookmarks/:resource", BookmarkController, :create
   end
@@ -245,6 +281,10 @@ defmodule PauseAiCaWeb.Router do
     # Public campaign pages. They work signed in or signed out, so they are not
     # in :require_authenticated_user — but they do carry :require_invited, which
     # closes them on staging only. The sign-in routes below must not carry it.
+    get "/groups", PageController, :groups_en
+    get "/groupes", PageController, :groups_fr
+    get "/toronto", PageController, :toronto
+
     live_session :public_content,
       on_mount: [{PauseAiCaWeb.UserAuth, :require_invited}] do
       live "/en/blog", BlogLive, :index_en
@@ -253,6 +293,12 @@ defmodule PauseAiCaWeb.Router do
       live "/fr/blogue/:slug", BlogLive, :show_fr
       live "/en/mp-templates/:slug", MPTemplateLive, :en
       live "/fr/modeles-de-lettre/:slug", MPTemplateLive, :fr
+      live "/groups/:slug", ChapterLive, :show
+
+      if Code.ensure_loaded?(PhoenixCMSWeb) do
+        live "/groups/:slug/pages/:page", ChapterPagesLive, :show
+      end
+
       live "/en/groups", IncubatorsLive, :en
       live "/fr/groupes", IncubatorsLive, :fr
       live "/en/donate", DonateLive, :en

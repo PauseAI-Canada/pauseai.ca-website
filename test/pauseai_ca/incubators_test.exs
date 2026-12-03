@@ -16,6 +16,7 @@ defmodule PauseAiCa.IncubatorsTest do
     attrs = %{
       "name_en" => "Local group",
       "name_fr" => "Groupe local",
+      "area_served" => "local",
       "published" => true,
       "fsas" => "H2X, H2Y",
       "whatsapp_enabled" => true,
@@ -35,6 +36,34 @@ defmodule PauseAiCa.IncubatorsTest do
       grant: grant,
       profile: profile
     }
+  end
+
+  test "local directory publication requires a local service area and keeps the office private",
+       c do
+    {:ok, group} = Volunteers.create_group(c.admin, %{name: "Locality test"})
+
+    attrs = %{
+      "name_en" => "Test",
+      "name_fr" => "Test",
+      "published" => true,
+      "office_address" => "Private office"
+    }
+
+    assert {:error, %Ecto.Changeset{}} =
+             Incubators.configure(c.admin, group.id, Map.put(attrs, "fsas", "K1P"))
+
+    local = Map.put(attrs, "area_served", "local")
+    assert {:error, %Ecto.Changeset{}} = Incubators.configure(c.admin, group.id, local)
+
+    assert {:ok, profile} =
+             Incubators.configure(c.admin, group.id, Map.put(local, "fsas", "h2w 1a1, M5H"))
+
+    assert profile.fsas == ["H2W", "M5H"]
+    assert {:ok, public} = Incubators.public_group(group.id)
+    refute Map.has_key?(public, :office_address)
+
+    assert {:error, %Ecto.Changeset{}} =
+             Incubators.configure(c.admin, group.id, %{fsas: ""}, profile.revision)
   end
 
   test "legacy active stage and configurable incubator event use local time without private fields",
@@ -76,6 +105,121 @@ defmodule PauseAiCa.IncubatorsTest do
 
     assert {:ok, %{revision: revision}} = Incubators.configuration(c.admin, c.group.id)
     assert revision == c.profile.revision
+  end
+
+  test "group responsibilities are scoped, revisioned, and keep membership permissions", c do
+    member =
+      Repo.insert!(%Membership{
+        group_id: c.group.id,
+        user_id: c.member.user.id,
+        display_name: "Synthetic Editor",
+        conduct_at: DateTime.utc_now(),
+        status: "approved"
+      })
+
+    attrs = %{title: "Video Editor", starts_on: ~D[2026-11-19]}
+
+    assert {:error, :forbidden} =
+             Incubators.add_responsibility(
+               c.member,
+               c.group.id,
+               member.id,
+               member.revision,
+               attrs
+             )
+
+    assert {:ok, role} =
+             Incubators.add_responsibility(
+               c.manager,
+               c.group.id,
+               member.id,
+               member.revision,
+               attrs
+             )
+
+    assert {:error, :not_found} =
+             Incubators.edit_responsibility(c.admin, c.other.id, role.id, role.revision, attrs)
+
+    assert {:ok, edited} =
+             Incubators.edit_responsibility(c.manager, c.group.id, role.id, role.revision, %{
+               attrs
+               | title: "Video Lead"
+             })
+
+    assert {:error, :stale} =
+             Incubators.end_responsibility(
+               c.manager,
+               c.group.id,
+               role.id,
+               role.revision,
+               ~D[2026-11-20]
+             )
+
+    assert {:ok, ended} =
+             Incubators.end_responsibility(
+               c.manager,
+               c.group.id,
+               edited.id,
+               edited.revision,
+               ~D[2026-11-20]
+             )
+
+    assert {:ok, [record]} = Incubators.responsibilities(c.manager, c.group.id)
+    assert record.id == ended.id and record.ends_on == ~D[2026-11-20]
+    assert Repo.get!(Membership, member.id).role == "member"
+
+    assert {:ok, events} = Incubators.activity(c.manager, c.group.id)
+    assert Enum.count(events, &String.starts_with?(&1.action, "responsibility_")) == 3
+  end
+
+  test "organizers see only opted-in published contribution fields of their current members", c do
+    member =
+      Repo.insert!(%Membership{
+        group_id: c.group.id,
+        user_id: c.member.user.id,
+        display_name: "Synthetic Editor",
+        conduct_at: DateTime.utc_now(),
+        status: "approved"
+      })
+
+    attrs = %{
+      "selected_skills" => ["video_editing", "", "other", "video_editing"],
+      "experience" => %{"video_editing" => "guide", "photography" => "done"},
+      "share_contribution" => "true",
+      "availability_hours_per_week" => "0",
+      "other_skills" => "Private notes"
+    }
+
+    assert {:ok, _} = Volunteers.save_profile(c.member, attrs, "contribution")
+    assert {:ok, [%{contribution: %{}} = draft_view]} = Incubators.roster(c.manager, c.group.id)
+    assert draft_view.contribution == %{}
+
+    assert {:ok, _} = Volunteers.save_profile(c.member, attrs, "review", true)
+    assert {:ok, [shared]} = Incubators.roster(c.manager, c.group.id)
+
+    assert shared.contribution == %{
+             "selected_skills" => ["video_editing"],
+             "experience" => %{"video_editing" => "guide"},
+             "availability_hours_per_week" => 0
+           }
+
+    assert {:error, :forbidden} = Incubators.roster(c.manager, c.other.id)
+
+    assert {:ok, _} =
+             Volunteers.save_profile(
+               c.member,
+               %{attrs | "share_contribution" => false},
+               "review",
+               true
+             )
+
+    assert {:ok, [private]} = Incubators.roster(c.manager, c.group.id)
+    assert private.contribution == %{}
+
+    assert {:ok, _} = Volunteers.save_profile(c.member, attrs, "review", true)
+    Repo.update!(change(member, status: "suspended"))
+    assert {:ok, [inactive]} = Incubators.roster(c.manager, c.group.id)
+    assert inactive.contribution == %{}
   end
 
   defp apply_request(c, identifier \\ "@synthetic_member") do
@@ -170,6 +314,8 @@ defmodule PauseAiCa.IncubatorsTest do
              Incubators.configure(c.admin, c.other.id, %{
                "name_en" => "Second",
                "name_fr" => "Deuxième",
+               "area_served" => "local",
+               "fsas" => "H2X",
                "published" => true
              })
 

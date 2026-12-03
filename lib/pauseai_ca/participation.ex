@@ -1,12 +1,15 @@
 defmodule PauseAiCa.Participation do
   @moduledoc "One explicit signup request, separate purpose choices and one email-ownership confirmation. Local requests are not group membership."
   import Ecto.Query
-  alias PauseAiCa.{Repo, Newsletters}
-  alias PauseAiCa.Accounts.Onboarding
+  alias PauseAiCa.{Accounts, Incubators, Newsletters, Repo}
+  alias PauseAiCa.Accounts.{Onboarding, User}
+  alias PauseAiCa.Incubators.Membership
+  alias PauseAiCa.Volunteers.{Group, Invitation, Manager}
   alias PauseAiCa.Participation.{Request, Notifier}
   @account_offer_salt "participation account offer v1"
   def change(attrs), do: Request.changeset(%Request{}, attrs)
 
+  @open_statuses ~w(new in_followup met)
   @choices_salt "participation choices v1"
 
   def choices_token(%Request{} = request) do
@@ -77,7 +80,9 @@ defmodule PauseAiCa.Participation do
               ~w(name phone fsa city help_text newsletter account local_kind locale)a
 
             if Map.take(recent, fields) == Map.take(values, fields) and
-                 local_group_key(recent.context) == group_key,
+                 local_group_key(recent.context) == group_key and
+                 Map.get(recent.context, "interests", []) == Map.get(context, "interests", []) and
+                 Map.get(recent.context, "experience", %{}) == Map.get(context, "experience", %{}),
                do: Repo.rollback(:cooldown),
                else: Repo.rollback(:changed_choices_cooldown)
           end
@@ -152,8 +157,12 @@ defmodule PauseAiCa.Participation do
       )
 
     case PauseAiCa.Mailer.deliver(email) do
-      {:ok, _} -> delivered(request, nil, :accepted)
-      _ -> delivered(request, nil, :failed)
+      {:ok, _} ->
+        delivered(request, nil, :accepted)
+
+      {:error, reason} ->
+        PauseAiCa.Incidents.confirmation(reason, request.id)
+        delivered(request, nil, :failed)
     end
   end
 
@@ -412,6 +421,7 @@ defmodule PauseAiCa.Participation do
 
           changes = [
             local_kind: nil,
+            context: Map.drop(request.context, ["interests", "experience", "incubator_group_id"]),
             help_text: nil,
             city: nil,
             followup_owner_id: nil,
@@ -440,12 +450,9 @@ defmodule PauseAiCa.Participation do
     end)
   end
 
-  def local_requests(scope, requested_page \\ 1) do
-    if PauseAiCa.Volunteers.superadmin?(scope) do
-      query =
-        from r in Request,
-          where: r.state == "confirmed" and not is_nil(r.local_kind) and is_nil(r.withdrawn_at)
-
+  def local_requests(scope, requested_page \\ 1, filters \\ %{}) do
+    with {:ok, authorized} <- followup_queue(scope) do
+      query = filter_requests(authorized, filters, scope.user.id)
       total = Repo.aggregate(query, :count)
       pages = max(1, Integer.ceil_div(total, 25))
 
@@ -457,31 +464,336 @@ defmodule PauseAiCa.Participation do
 
       page = min(max(parsed, 1), pages)
 
+      owner = active_owner_query()
+
       entries =
         Repo.all(
           from r in query,
             order_by: [desc: r.confirmed_at, desc: r.id],
             limit: 25,
             offset: ^((page - 1) * 25),
-            preload: [:followup_owner]
+            preload: [:followup_owner],
+            select_merge: %{onboarding_owner_active: exists(subquery(owner))}
         )
 
-      {:ok, %{entries: entries, page: page, pages: pages, total: total}}
-    else
-      {:error, :unauthorized}
+      {:ok, %{entries: onboarding_details(entries), page: page, pages: pages, total: total}}
     end
   end
 
-  def claim(scope, id) do
-    with true <- PauseAiCa.Volunteers.superadmin?(scope),
-         {:ok, id} <- Ecto.UUID.cast(id),
-         %Request{state: "confirmed", withdrawn_at: nil, local_kind: kind} = request
-         when not is_nil(kind) <- Repo.get(Request, id) do
-      request |> Ecto.Changeset.change(followup_owner_id: scope.user.id) |> Repo.update()
+  defp filter_requests(query, filters, user_id) do
+    scoped = for_group(query, filters["group"])
+
+    case filters["followup"] do
+      "unclaimed" ->
+        owner = active_owner_query()
+        where(open_requests(scoped), not exists(subquery(owner)))
+
+      "open" ->
+        open_requests(scoped)
+
+      "completed" ->
+        where(scoped, [r], r.onboarding_status not in ^@open_statuses)
+
+      "mine" ->
+        where(scoped, [r], r.followup_owner_id == ^user_id)
+
+      "claimed" ->
+        where(scoped, [r], not is_nil(r.followup_owner_id))
+
+      _ ->
+        scoped
+    end
+  end
+
+  defp for_group(query, group) when is_binary(group) and group != "",
+    do: where(query, [r], fragment("?->>'incubator_group_id'", r.context) == ^group)
+
+  defp for_group(query, _), do: query
+
+  defp open_requests(query), do: where(query, [r], r.onboarding_status in ^@open_statuses)
+
+  defp onboarding_details([]), do: []
+
+  defp onboarding_details(entries) do
+    emails = Enum.map(entries, & &1.email)
+
+    users =
+      from(u in User, where: u.email in ^emails and not is_nil(u.confirmed_at))
+      |> Repo.all()
+      |> Map.new(&{String.downcase(&1.email), &1})
+
+    group_ids =
+      entries
+      |> Enum.flat_map(fn entry ->
+        case Ecto.UUID.cast(local_group_key(entry.context)) do
+          {:ok, id} -> [id]
+          :error -> []
+        end
+      end)
+
+    user_ids = Enum.map(users, fn {_email, user} -> user.id end)
+
+    memberships =
+      Repo.all(
+        from m in Membership,
+          where: m.group_id in ^group_ids and m.user_id in ^user_ids,
+          where: m.status in ["approved", "admitted"] and not m.external_removal_pending,
+          select: {m.group_id, m.user_id}
+      )
+      |> MapSet.new()
+
+    invitation_request_ids = for entry <- entries, entry.account_invited_at, do: entry.id
+
+    invitation_statuses =
+      Repo.all(
+        from i in Invitation,
+          where: i.participation_request_id in ^invitation_request_ids,
+          select: {i.participation_request_id, i.status}
+      )
+      |> Map.new()
+
+    Enum.map(entries, fn entry ->
+      user = Map.get(users, entry.email)
+      available = user != nil and entry.user_id in [nil, user.id]
+
+      %{
+        entry
+        | onboarding_account: available,
+          onboarding_invitation_status: Map.get(invitation_statuses, entry.id),
+          onboarding_membership:
+            available and MapSet.member?(memberships, {local_group_key(entry.context), user.id})
+      }
+    end)
+  end
+
+  defp active_owner_query do
+    from u in User,
+      left_join: m in Manager,
+      on:
+        m.user_id == u.id and
+          fragment("?::text", m.group_id) ==
+            fragment("?->>'incubator_group_id'", parent_as(:local_request).context),
+      where:
+        u.id == parent_as(:local_request).followup_owner_id and
+          not is_nil(u.confirmed_at) and (u.superadmin or not is_nil(m.id)),
+      select: 1
+  end
+
+  defp current_owner_authorized?(%Request{followup_owner_id: nil}), do: false
+
+  defp current_owner_authorized?(%Request{id: id}) do
+    owner = active_owner_query()
+
+    Repo.exists?(
+      from r in Request,
+        as: :local_request,
+        where: r.id == ^id and exists(subquery(owner))
+    )
+  end
+
+  def queue_counts(scope, group_id) do
+    with {:ok, group} <- Ecto.UUID.cast(group_id),
+         {:ok, query} <- followup_queue(scope) do
+      owner = active_owner_query()
+
+      query
+      |> for_group(group)
+      |> open_requests()
+      |> select(%{waiting: filter(count(), not exists(subquery(owner))), total: count()})
+      |> Repo.one!()
+    else
+      _ -> %{waiting: 0, total: 0}
+    end
+  end
+
+  defp followup_queue(scope) do
+    confirmed =
+      from r in Request,
+        as: :local_request,
+        where: r.state == "confirmed" and not is_nil(r.local_kind) and is_nil(r.withdrawn_at)
+
+    cond do
+      PauseAiCa.Volunteers.superadmin?(scope) ->
+        {:ok, confirmed}
+
+      true ->
+        ids = Enum.map(PauseAiCa.Volunteers.groups(scope), & &1.id)
+
+        if ids == [],
+          do: {:error, :unauthorized},
+          else:
+            {:ok,
+             from(r in confirmed, where: fragment("?->>'incubator_group_id'", r.context) in ^ids)}
+    end
+  end
+
+  def claim(scope, id), do: claim_request(scope, id, nil)
+
+  def claim(scope, id, group_id) do
+    case Ecto.UUID.cast(group_id) do
+      {:ok, group} -> claim_request(scope, id, group)
+      _ -> {:error, :unauthorized}
+    end
+  end
+
+  defp claim_request(scope, id, group) do
+    update_onboarding(scope, id, group, fn request ->
+      cond do
+        request.onboarding_status not in @open_statuses ->
+          Repo.rollback(:invalid_transition)
+
+        request.followup_owner_id == scope.user.id ->
+          request
+
+        current_owner_authorized?(request) ->
+          Repo.rollback(:already_claimed)
+
+        true ->
+          status =
+            if request.onboarding_status == "new",
+              do: "in_followup",
+              else: request.onboarding_status
+
+          save_onboarding(request, followup_owner_id: scope.user.id, onboarding_status: status)
+      end
+    end)
+  end
+
+  def transition(scope, id, group_id, action, opts \\ []) do
+    with {:ok, group} <- optional_group(group_id) do
+      update_onboarding(scope, id, group, fn request ->
+        owner? = request.followup_owner_id == scope.user.id
+        unassigned? = is_nil(request.followup_owner_id)
+        status = request.onboarding_status
+
+        cond do
+          action == :met and status == "in_followup" and owner? ->
+            save_onboarding(request, onboarding_status: "met")
+
+          action == :onboard and status == "met" and owner? ->
+            complete_onboarding(scope, request, opts)
+
+          action == :close and status in @open_statuses and (owner? or unassigned?) ->
+            save_onboarding(request, onboarding_status: "closed")
+
+          action == :reopen and status in ["onboarded", "closed"] and
+              (owner? or not current_owner_authorized?(request)) ->
+            save_onboarding(request,
+              onboarding_status: "in_followup",
+              followup_owner_id: scope.user.id
+            )
+
+          true ->
+            Repo.rollback(:invalid_transition)
+        end
+      end)
+    end
+  end
+
+  defp optional_group(nil), do: {:ok, nil}
+
+  defp optional_group(id) do
+    case Ecto.UUID.cast(id) do
+      {:ok, group} -> {:ok, group}
+      :error -> {:error, :unauthorized}
+    end
+  end
+
+  defp update_onboarding(scope, id, group, fun) do
+    with {:ok, id} <- Ecto.UUID.cast(id),
+         {:ok, queue} <- followup_queue(scope),
+         %Request{} = original <- Repo.one(from r in for_group(queue, group), where: r.id == ^id) do
+      Repo.transaction(fn ->
+        case Ecto.UUID.cast(local_group_key(original.context)) do
+          {:ok, group_id} ->
+            Repo.one(from g in Group, where: g.id == ^group_id, lock: "FOR UPDATE") ||
+              Repo.rollback(:unauthorized)
+
+          :error ->
+            :ok
+        end
+
+        lock(original.email)
+        authorized = authorized_queue!(scope)
+
+        request =
+          Repo.one(from r in for_group(authorized, group), where: r.id == ^id, lock: "FOR UPDATE") ||
+            Repo.rollback(:unauthorized)
+
+        fun.(request)
+      end)
     else
       _ -> {:error, :unauthorized}
     end
   end
+
+  defp authorized_queue!(scope) do
+    case followup_queue(scope) do
+      {:ok, queue} -> queue
+      {:error, reason} -> Repo.rollback(reason)
+    end
+  end
+
+  defp save_onboarding(request, changes) do
+    # Organizer work does not invalidate the volunteer's private choices link.
+    {1, [updated]} =
+      Repo.update_all(from(r in Request, where: r.id == ^request.id, select: r), set: changes)
+
+    updated
+  end
+
+  defp complete_onboarding(_scope, request, []) do
+    save_onboarding(request, onboarding_status: "onboarded")
+  end
+
+  defp complete_onboarding(scope, request, membership: true) do
+    with {:ok, group_id} <- Ecto.UUID.cast(local_group_key(request.context)),
+         %User{confirmed_at: confirmed_at} = user when not is_nil(confirmed_at) <-
+           Repo.one(from u in User, where: u.email == ^request.email, lock: "FOR SHARE"),
+         true <- request.user_id in [nil, user.id] do
+      case Incubators.enroll_local_participant(scope, group_id, user) do
+        {:ok, _} ->
+          save_onboarding(request, onboarding_status: "onboarded", user_id: user.id)
+
+        {:error, reason} ->
+          Repo.rollback(reason)
+      end
+    else
+      _ -> Repo.rollback(:confirmed_account_required)
+    end
+  end
+
+  defp complete_onboarding(scope, request, invite: true) do
+    if request.user_id || request.account_invited_at,
+      do: Repo.rollback(:account_already_linked)
+
+    user =
+      case Accounts.get_user_by_email(request.email) do
+        %User{confirmed_at: nil, hashed_password: nil} = user ->
+          user
+
+        nil ->
+          case Accounts.register_user(%{"email" => request.email},
+                 signup_entry_point: "volunteer_signup"
+               ) do
+            {:ok, user} -> user
+            {:error, reason} -> Repo.rollback(reason)
+          end
+
+        _ ->
+          Repo.rollback(:account_already_linked)
+      end
+
+    Repo.insert!(%Invitation{participation_request_id: request.id, actor_id: scope.user.id})
+
+    save_onboarding(request,
+      onboarding_status: "onboarded",
+      user_id: user.id,
+      account_invited_at: DateTime.utc_now()
+    )
+  end
+
+  defp complete_onboarding(_scope, _request, _opts), do: Repo.rollback(:invalid_transition)
 
   defp local_group_key(%{"incubator_group_id" => id}) when is_binary(id), do: id
   defp local_group_key(_), do: ""

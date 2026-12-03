@@ -7,8 +7,13 @@ defmodule PauseAiCa.Incubators.Profile do
     field :name_fr, :string
     field :summary_en, :string, default: ""
     field :summary_fr, :string, default: ""
+    field :office_address, :string
+    field :area_served, :string, default: "internal"
     field :fsas, {:array, :string}, default: []
     field :published, :boolean, default: false
+    field :chapter_slug, :string
+    field :chapter_draft, :map, default: %{}
+    field :chapter_content, :map
     field :stage, :string, default: "active"
     field :events_url, :string
     field :next_event_title_en, :string
