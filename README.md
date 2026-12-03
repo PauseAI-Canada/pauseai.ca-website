@@ -102,9 +102,9 @@ hosted in Canada.
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for development and editorial guidance.
-Contributions can include clearer wording, translations, source corrections,
-accessibility improvements, and code.
+To update a chapter page, correct a source, translate text or propose code, start
+with [How to contribute](CONTRIBUTING.md). It explains where to send a change
+and what to include for review.
 
 ## Newsletter provider synchronization · 0.7.3
 
