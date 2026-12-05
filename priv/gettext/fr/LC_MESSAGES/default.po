@@ -14327,11 +14327,6 @@ msgstr "Cet identifiant Message-ID existe déjà. La confirmation vérifie s’i
 msgid "This Message-ID is already recorded with different content. Review the existing conversation."
 msgstr "Cet identifiant Message-ID est déjà enregistré avec un contenu différent. Consultez la conversation existante."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:305
-#, elixir-autogen, elixir-format
-msgid "Choose one .eml or original-source .txt file up to 5 MB."
-msgstr "Choisissez un fichier .eml ou .txt contenant la source originale complète, de 5 Mo maximum."
-
 #: lib/pauseai_ca_web/live/historical_email_import_live.ex:286
 #, elixir-autogen, elixir-format
 msgid "Complete original message source"
@@ -14387,11 +14382,6 @@ msgstr "Ouvrez le message, puis le menu Plus (trois points) sous les coordonnée
 msgid "Open the message’s three-dot More menu and choose Download message."
 msgstr "Ouvrez le menu Plus (trois points) du message et choisissez Télécharger le message."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:292
-#, elixir-autogen, elixir-format
-msgid "Original email (.eml or .txt, up to 5 MB)"
-msgstr "Courriel original (.eml ou .txt, 5 Mo maximum)"
-
 #: lib/pauseai_ca_web/live/historical_email_import_live.ex:192
 #, elixir-autogen, elixir-format
 msgid "Outlook"
@@ -14421,11 +14411,6 @@ msgstr "Proton Mail"
 #, elixir-autogen, elixir-format
 msgid "Proton Mail’s export instructions"
 msgstr "Instructions d’exportation de Proton Mail"
-
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:81
-#, elixir-autogen, elixir-format
-msgid "Provide complete original message source up to 5 MB, including sender, recipients, Date and Message-ID."
-msgstr "Fournissez la source originale complète du message, de 5 Mo maximum, avec l’expéditeur, les destinataires, la date et l’identifiant Message-ID."
 
 #: lib/pauseai_ca_web/live/historical_email_import_live.ex:164
 #, elixir-autogen, elixir-format
@@ -15540,3 +15525,19 @@ msgstr "L’accueil est terminé et l’invitation à créer un compte est en at
 #, elixir-autogen, elixir-format
 msgid "Previous owner no longer has access"
 msgstr "L’ancien responsable n’a plus accès"
+
+#, elixir-autogen, elixir-format
+msgid "Choose one .eml or original-source .txt file up to %{size} MB."
+msgstr "Choisissez un fichier .eml ou .txt contenant la source originale, de %{size} Mo au maximum."
+
+#, elixir-autogen, elixir-format
+msgid "Original email (.eml or .txt, up to %{size} MB)"
+msgstr "Courriel original (.eml ou .txt, jusqu’à %{size} Mo)"
+
+#, elixir-autogen, elixir-format
+msgid "Provide complete original message source up to %{size} MB, including sender, recipients, Date and Message-ID."
+msgstr "Fournissez la source originale complète du message, de %{size} Mo au maximum, avec l’expéditeur, les destinataires, la date et le Message-ID."
+
+#, elixir-autogen, elixir-format
+msgid "The original message exceeds the %{size} MB limit."
+msgstr "Le message original dépasse la limite de %{size} Mo."

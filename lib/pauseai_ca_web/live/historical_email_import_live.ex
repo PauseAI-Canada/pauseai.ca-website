@@ -20,6 +20,8 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
         "original_source" => ""
       }
 
+      source_limit = HistoricalImport.source_limit()
+
       {:ok,
        socket
        |> assign(
@@ -32,12 +34,16 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
          raw: nil,
          error: nil,
          saved: nil,
-         connected: connected?(socket)
+         connected: connected?(socket),
+         source_limit: source_limit,
+         source_limit_mb: div(source_limit, 1_000_000)
        )
        |> allow_upload(:email,
          accept: ~w(.eml .txt),
          max_entries: 1,
-         max_file_size: 5_000_000
+         max_file_size: source_limit,
+         auto_upload: true,
+         progress: &upload_progress/3
        )}
     else
       {:ok, redirect(socket, to: ~p"/manage/mail/inbox?locale=#{locale}")}
@@ -59,31 +65,21 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
   end
 
   def handle_event("preview", %{"import" => attrs}, socket) do
-    with {:ok, raw} <- preview_source(socket, attrs),
-         {:ok, preview} <-
-           HistoricalImport.preview(socket.assigns.current_scope, attrs["mailbox_ref"], raw) do
-      {:noreply,
-       assign(socket,
-         raw: raw,
-         preview: preview,
-         attrs: attrs,
-         form: to_form(attrs, as: "import"),
-         error: nil
-       )}
-    else
-      {:error, :uploading} ->
-        {:noreply, assign(socket, preview: nil, error: gettext("Your file is still uploading."))}
+    case preview_source(socket, attrs) do
+      {:ok, raw} ->
+        {:noreply, preview(socket, attrs, raw)}
 
-      {:error, _} ->
-        {:noreply,
-         assign(socket,
-           error:
-             gettext(
-               "Provide complete original message source up to 5 MB, including sender, recipients, Date and Message-ID."
-             )
-         )}
+      {:error, reason} ->
+        {:noreply, assign(socket, preview: nil, error: source_error(socket, reason))}
     end
   end
+
+  def handle_event("paste-too-large", _, socket),
+    do:
+      {:noreply, assign(socket, raw: nil, preview: nil, error: source_error(socket, :too_large))}
+
+  def handle_event("paste-edited", _, socket),
+    do: {:noreply, assign(socket, raw: nil, preview: nil, error: nil)}
 
   def handle_event(
         "confirm",
@@ -227,7 +223,7 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
             )}
           </p>
         </details>
-        <p :if={@error} role="alert" class="crm-error">{@error}</p>
+        <p :if={@error} id="email-import-error" role="alert" class="crm-error">{@error}</p>
         <%= if @saved do %>
           <section id="email-import-result" role="status" class="crm-panel space-y-3">
             <p>
@@ -248,6 +244,8 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
             id="email-import-form"
             phx-change="validate"
             phx-submit="preview"
+            phx-hook=".HistoricalSource"
+            data-source-limit={@source_limit}
             class="crm-panel space-y-4"
           >
             <fieldset disabled={!@connected} class="space-y-4">
@@ -278,38 +276,48 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
                 ]}
               />
               <%= if @attrs["source_kind"] == "paste" do %>
-                <.input
-                  field={@form[:original_source]}
-                  type="textarea"
-                  rows="10"
-                  maxlength="5000000"
-                  label={gettext("Complete original message source")}
-                  placeholder={
-                    gettext("Paste the original headers, a blank line, and the message body.")
-                  }
-                />
-              <% else %>
-                <label for={@uploads.email.ref} class="block font-bold">{gettext(
-                  "Original email (.eml or .txt, up to 5 MB)"
-                )}</label>
-                <.live_file_input upload={@uploads.email} />
-                <div :for={entry <- @uploads.email.entries}>
-                  <span>{entry.client_name} · {entry.progress}%</span>
-                  <button
-                    type="button"
-                    phx-click="cancel-upload"
-                    phx-value-ref={entry.ref}
-                    class="underline"
-                  >{gettext("Remove")}</button>
-                  <p :for={_error <- upload_errors(@uploads.email, entry)} role="alert">
-                    {gettext("Choose one .eml or original-source .txt file up to 5 MB.")}
-                  </p>
+                <div id="historical-pasted-source" class="fieldset" phx-update="ignore">
+                  <label for="historical-paste" class="label mb-1">
+                    {gettext("Complete original message source")}
+                  </label>
+                  <textarea
+                    id="historical-paste"
+                    rows="10"
+                    class="w-full"
+                    placeholder={
+                      gettext("Paste the original headers, a blank line, and the message body.")
+                    }
+                  ></textarea>
                 </div>
+              <% else %>
+                <label for={@uploads.email.ref} class="block font-bold">
+                  {gettext("Original email (.eml or .txt, up to %{size} MB)", size: @source_limit_mb)}
+                </label>
               <% end %>
+              <.live_file_input
+                upload={@uploads.email}
+                class={if @attrs["source_kind"] == "paste", do: "hidden"}
+              />
+              <div :for={entry <- @uploads.email.entries}>
+                <span>{entry.client_name} · {entry.progress}%</span>
+                <button
+                  type="button"
+                  phx-click="cancel-upload"
+                  phx-value-ref={entry.ref}
+                  class="underline"
+                >{gettext("Remove")}</button>
+                <p :for={_error <- upload_errors(@uploads.email, entry)} role="alert">
+                  {gettext("Choose one .eml or original-source .txt file up to %{size} MB.",
+                    size: @source_limit_mb
+                  )}
+                </p>
+              </div>
               <button
                 class="crm-button"
                 disabled={
-                  @attrs["source_kind"] != "paste" and not file_ready?(@uploads.email.entries, @raw)
+                  if @attrs["source_kind"] == "paste",
+                    do: @uploads.email.entries != [],
+                    else: not file_ready?(@uploads.email.entries, @raw)
                 }
                 phx-disable-with={gettext("Preparing preview…")}
               >{gettext("Preview import")}</button>
@@ -390,28 +398,103 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLive do
           </section>
         <% end %>
       </section>
+      <script :type={Phoenix.LiveView.ColocatedHook} name=".HistoricalSource">
+        export default {
+          mounted() {
+            this.submitPaste = event => {
+              const source = this.el.querySelector("#historical-paste")
+              if (!source || !source.value) return
+
+              event.preventDefault()
+              event.stopImmediatePropagation()
+              const file = new File([source.value], "original-source.txt", {type: "text/plain"})
+
+              if (file.size > Number(this.el.dataset.sourceLimit)) {
+                this.pushEvent("paste-too-large", {})
+              } else {
+                this.upload("email", [file])
+              }
+            }
+            this.editPaste = event => {
+              if (event.target.id === "historical-paste" &&
+                  this.el.parentElement.querySelector("#email-import-preview")) {
+                this.pushEvent("paste-edited", {})
+              }
+            }
+            this.el.addEventListener("input", this.editPaste)
+            this.el.addEventListener("submit", this.submitPaste, true)
+          },
+          destroyed() {
+            this.el.removeEventListener("input", this.editPaste)
+            this.el.removeEventListener("submit", this.submitPaste, true)
+          }
+        }
+      </script>
     </Layouts.management>
     """
   end
 
-  defp preview_source(_socket, %{"source_kind" => "paste"} = attrs),
-    do: {:ok, attrs["original_source"] || ""}
+  defp upload_progress(:email, %{done?: true} = entry, socket) do
+    if socket.assigns.attrs["source_kind"] == "paste" do
+      raw = consume_uploaded_entry(socket, entry, &read_source/1)
+      {:noreply, preview(socket, socket.assigns.attrs, raw)}
+    else
+      {:noreply, socket}
+    end
+  end
 
-  defp preview_source(socket, _attrs) do
+  defp upload_progress(:email, _entry, socket), do: {:noreply, socket}
+
+  defp preview(socket, attrs, raw) do
+    socket =
+      assign(socket, attrs: attrs, form: to_form(attrs, as: "import"), preview: nil, saved: nil)
+
+    case HistoricalImport.preview(socket.assigns.current_scope, attrs["mailbox_ref"], raw) do
+      {:ok, preview} -> assign(socket, raw: raw, preview: preview, error: nil)
+      {:error, reason} -> assign(socket, raw: nil, error: source_error(socket, reason))
+    end
+  end
+
+  defp source_error(_socket, :uploading), do: gettext("Your file is still uploading.")
+
+  defp source_error(socket, :too_large),
+    do:
+      gettext("The original message exceeds the %{size} MB limit.",
+        size: socket.assigns.source_limit_mb
+      )
+
+  defp source_error(socket, _),
+    do:
+      gettext(
+        "Provide complete original message source up to %{size} MB, including sender, recipients, Date and Message-ID.",
+        size: socket.assigns.source_limit_mb
+      )
+
+  defp preview_source(_socket, %{"source_kind" => "paste"} = attrs),
+    do: {:ok, attrs["original_source"]}
+
+  defp preview_source(socket, %{"source_kind" => "file"}) do
     case uploaded_entries(socket, :email) do
       {[], []} ->
         {:ok, socket.assigns.raw}
 
       {[_], []} ->
         [raw] =
-          consume_uploaded_entries(socket, :email, fn %{path: path}, _ ->
-            {:ok, File.read!(path)}
-          end)
+          consume_uploaded_entries(socket, :email, fn metadata, _ -> read_source(metadata) end)
 
         {:ok, raw}
 
       _ ->
         {:error, :uploading}
+    end
+  end
+
+  defp preview_source(_socket, _attrs), do: {:error, :invalid_message}
+
+  defp read_source(%{path: path}) do
+    case File.read(path) do
+      {:ok, raw} -> {:ok, raw}
+      {:error, _} -> {:ok, nil}
     end
   end
 

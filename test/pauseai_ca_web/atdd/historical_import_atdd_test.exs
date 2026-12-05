@@ -77,14 +77,21 @@ if System.get_env("ATDD") == "true" do
           "Open Manage on the homepage",
           "Emails is available under Communications."
         )
-        |> click_link("#manage-menu [data-navigation-item='pauseai.mail']", tr(locale, "Emails"),
+        |> click_link(
+          "#manage-menu [data-navigation-item='pauseai.mail']",
+          tr(locale, "Emails"),
           exact: true
         )
         |> assert_path("/manage/mail")
         |> assert_has("[data-phx-main].phx-connected")
         |> click("#mail-more > summary")
         |> assert_has("#mail-more[open]")
-        |> capture(scenario, 2, "Open Emails More", "The historical import action is available.")
+        |> capture(
+          scenario,
+          2,
+          "Open Emails More",
+          "The historical import action is available."
+        )
         |> click_link(tr(locale, "Import an existing email"))
         |> assert_has("#email-import-form",
           text:
@@ -103,7 +110,12 @@ if System.get_env("ATDD") == "true" do
           """,
           &assert(&1 == ["outreach_demo", "archive@example.org"])
         )
-        |> upload(tr(locale, "Original email (.eml or .txt, up to 5 MB)"), @fixture)
+        |> upload(
+          tr(locale, "Original email (.eml or .txt, up to %{size} MB)",
+            size: div(PauseAiCa.Outreach.HistoricalImport.source_limit(), 1_000_000)
+          ),
+          @fixture
+        )
         |> assert_has("#email-import-form", text: Path.basename(@fixture))
         |> click_button(tr(locale, "Preview import"))
         |> assert_has("#email-import-preview > p", text: "<organizer@example.org>")
@@ -142,6 +154,7 @@ if System.get_env("ATDD") == "true" do
           "The saved conversation appears in contact history.",
           %{"assistant_summary" => @assistant_summary}
         )
+        |> verify_paste(scenario, locale)
 
         message =
           Repo.get_by!(PhoenixCRM.Message, rfc_message_id: "<march-rehearsal@example.org>")
@@ -159,11 +172,70 @@ if System.get_env("ATDD") == "true" do
       end
     end
 
+    defp verify_paste(browser, scenario, locale) do
+      paste_browser =
+        browser
+        |> visit("/manage/mail/import?locale=#{locale}")
+        |> assert_has("[data-phx-main].phx-connected")
+        |> select(
+          "#email-import-form select[name='import[source_kind]']",
+          tr(locale, "Import from"),
+          exact: false,
+          option: tr(locale, "Paste original message source")
+        )
+        |> fill_in("#historical-paste", tr(locale, "Complete original message source"),
+          with: File.read!(@fixture)
+        )
+        |> click_button(tr(locale, "Preview import"))
+        |> assert_has("#email-import-preview", text: tr(locale, "Contact matches"))
+        |> capture(
+          scenario,
+          6,
+          "Preview pasted original source",
+          "The pasted original reaches the same contact review as the uploaded email."
+        )
+
+      if scenario.device == "Desktop" do
+        limit = PauseAiCa.Outreach.HistoricalImport.source_limit()
+
+        paste_browser
+        |> evaluate(
+          """
+          (() => {
+            const source = document.querySelector("#historical-paste")
+            const bytes = new TextEncoder().encode(source.value).length
+            source.value += "%".repeat(#{limit + 1} - bytes)
+            source.dispatchEvent(new Event("input", {bubbles: true}))
+            return new TextEncoder().encode(source.value).length
+          })()
+          """,
+          &assert(&1 == limit + 1)
+        )
+        |> click_button("Preview import")
+        |> assert_has("#email-import-error",
+          text: "exceeds the #{div(limit, 1_000_000)} MB limit"
+        )
+        |> refute_has("#email-import-preview")
+        |> evaluate(
+          """
+          (() => {
+            const source = document.querySelector("#historical-paste")
+            source.value = source.value.slice(0, -1)
+            return new TextEncoder().encode(source.value).length
+          })()
+          """,
+          &assert(&1 == limit)
+        )
+        |> click_button("Preview import")
+        |> assert_has("#email-import-preview", text: "Contact matches")
+      end
+    end
+
     defp app_version(app), do: app |> Application.spec(:vsn) |> to_string()
 
-    defp tr(locale, text) do
+    defp tr(locale, text, bindings \\ []) do
       Gettext.with_locale(PauseAiCaWeb.Gettext, locale, fn ->
-        Gettext.gettext(PauseAiCaWeb.Gettext, text)
+        Gettext.gettext(PauseAiCaWeb.Gettext, text, bindings)
       end)
     end
 

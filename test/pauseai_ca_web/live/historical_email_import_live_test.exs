@@ -100,6 +100,70 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLiveTest do
     assert denied.status in [302, 404]
   end
 
+  test "preview resolves a recipient batch once and retains canonical names and unmatched order",
+       c do
+    canonical = Repo.insert!(%PhoenixCRM.Person{name: "Canonical person"})
+    c.person |> Ecto.Changeset.change(canonical_id: canonical.id) |> Repo.update!()
+
+    additional = for n <- 1..97, do: "fixture-#{n}@example.org"
+    recipients = ["unknown@example.org", "ALICE@EXAMPLE.ORG" | additional]
+
+    raw =
+      String.replace(
+        email("batch"),
+        "Alice <alice@example.org>, unknown@example.org",
+        Enum.join(recipients, ", ")
+      )
+
+    handler = {__MODULE__, make_ref()}
+
+    :ok =
+      :telemetry.attach(
+        handler,
+        Keyword.fetch!(Repo.config(), :telemetry_prefix) ++ [:query],
+        fn _, _, metadata, test_process ->
+          if metadata.source in ["crm_addresses", "crm_people"],
+            do: send(test_process, :lookup_query)
+        end,
+        self()
+      )
+
+    on_exit(fn -> :telemetry.detach(handler) end)
+    assert {:ok, preview} = HistoricalImport.preview(c.scope, "outreach_en", raw)
+    assert_receive :lookup_query
+    refute_received :lookup_query
+
+    expected = PhoenixCRM.Conversation.normalize_participants(["jeremy@example.org" | recipients])
+    assert Enum.map(preview.contacts, & &1.email) == expected
+
+    assert Enum.find(preview.contacts, &(&1.email == "alice@example.org")) ==
+             %{email: "alice@example.org", name: "Canonical person", person_id: canonical.id}
+
+    assert Enum.find(preview.contacts, &(&1.email == "unknown@example.org")) ==
+             %{email: "unknown@example.org", name: nil, person_id: nil}
+  end
+
+  test "paste rejects source bytes over the same effective limit as file uploads", c do
+    {:ok, view, _} = live(log_in_user(c.conn, c.admin), "/manage/mail/import?locale=en")
+    bytes = HistoricalImport.source_limit()
+    mb = div(bytes, 1_000_000)
+    assert has_element?(view, "label", "Original email (.eml or .txt, up to #{mb} MB)")
+    view |> form("#email-import-form", import: %{source_kind: "paste"}) |> render_change()
+    large = email("large") <> :binary.copy("é", div(bytes, 2))
+
+    render_submit(view, "preview", %{
+      "import" => %{
+        "mailbox_ref" => "outreach_en",
+        "source_kind" => "paste",
+        "original_source" => large
+      }
+    })
+
+    assert has_element?(view, "[role=alert]", "The original message exceeds the #{mb} MB limit.")
+    refute has_element?(view, "#email-import-preview")
+    assert Repo.aggregate(PhoenixCRM.Message, :count) == 0
+  end
+
   test "a partial upload cannot be previewed and completes without losing the file", c do
     {:ok, view, _} = live(log_in_user(c.conn, c.admin), "/manage/mail/import?locale=en")
     assert has_element?(view, "#email-import-form button[disabled]", "Preview import")
@@ -215,16 +279,14 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLiveTest do
     view |> form("#email-import-form", import: %{source_kind: "paste"}) |> render_change()
     source = String.replace(email(), "\r\n", "\n")
 
-    view
-    |> form("#email-import-form",
-      import: %{
-        source_kind: "paste",
-        original_source: source,
-        mailbox_ref: "outreach_en",
-        context: "Montréal"
+    render_submit(view, "preview", %{
+      "import" => %{
+        "source_kind" => "paste",
+        "original_source" => source,
+        "mailbox_ref" => "outreach_en",
+        "context" => "Montréal"
       }
-    )
-    |> render_submit()
+    })
 
     assert has_element?(view, "#email-import-preview", "Montréal march")
     view |> form("#email-import-confirm", confirmation: %{reviewed: "true"}) |> render_submit()
@@ -261,11 +323,13 @@ defmodule PauseAiCaWeb.HistoricalEmailImportLiveTest do
     render_upload(original, "original.eml")
     view |> form("#email-import-form", import: %{source_kind: "paste"}) |> render_change()
 
-    view
-    |> form("#email-import-form",
-      import: %{source_kind: "paste", original_source: "Just the email body"}
-    )
-    |> render_submit()
+    render_submit(view, "preview", %{
+      "import" => %{
+        "mailbox_ref" => "outreach_en",
+        "source_kind" => "paste",
+        "original_source" => "Just the email body"
+      }
+    })
 
     assert has_element?(view, "[role=alert]", "Provide complete original message source")
     refute has_element?(view, "#email-import-preview")

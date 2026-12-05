@@ -6,11 +6,27 @@ defmodule PauseAiCa.Outreach.HistoricalImport do
   alias PhoenixCRM.{Conversations, Conversation, Message, Address, Person}
   alias PhoenixMailWorkflow.HistoricalEmail
 
+  @legacy_source_limit 5_000_000
+  @maximum_source_limit 10_000_000
+
+  def source_limit do
+    if Code.ensure_loaded?(HistoricalEmail) and
+         function_exported?(HistoricalEmail, :max_source_bytes, 0) do
+      case apply(HistoricalEmail, :max_source_bytes, []) do
+        bytes when is_integer(bytes) and bytes > 0 -> min(bytes, @maximum_source_limit)
+        _ -> @legacy_source_limit
+      end
+    else
+      @legacy_source_limit
+    end
+  end
+
   def preview(scope, mailbox_ref, raw) do
     with true <- Volunteers.superadmin?(scope),
          {:ok, mailbox} <- Mailboxes.fetch(scope, mailbox_ref),
+         :ok <- validate_source(raw),
          {:ok, message} <- HistoricalEmail.parse(raw) do
-      rows = participants(message) |> Enum.map(&match_contact/1)
+      rows = message |> participants() |> match_contacts()
       existing = find_existing(mailbox.id, message.rfc_message_id)
 
       {:ok,
@@ -158,16 +174,30 @@ defmodule PauseAiCa.Outreach.HistoricalImport do
         | message.envelope["to"] ++ message.envelope["cc"] ++ message.envelope["bcc"]
       ])
 
-  defp match_contact(email) do
-    case Repo.get_by(Address, email: email) do
-      nil ->
-        %{email: email, person_id: nil, name: nil}
+  defp validate_source(raw) when is_binary(raw) and byte_size(raw) > 0 do
+    if byte_size(raw) <= source_limit(), do: :ok, else: {:error, :too_large}
+  end
 
-      address ->
-        person = Repo.get!(Person, address.person_id)
-        person = Repo.get!(Person, person.canonical_id || person.id)
-        %{email: email, person_id: person.id, name: person.name}
-    end
+  defp validate_source(_), do: {:error, :invalid_message}
+
+  defp match_contacts(emails) do
+    matches =
+      Repo.all(
+        from address in Address,
+          join: person in Person,
+          on: person.id == address.person_id,
+          join: canonical in Person,
+          on: canonical.id == coalesce(person.canonical_id, person.id),
+          where: address.email in ^emails,
+          select: {address.email, %{person_id: canonical.id, name: canonical.name}}
+      )
+      |> Map.new()
+
+    Enum.map(emails, fn email ->
+      matches
+      |> Map.get(email, %{person_id: nil, name: nil})
+      |> Map.put(:email, email)
+    end)
   end
 
   defp match_fingerprint(rows),
