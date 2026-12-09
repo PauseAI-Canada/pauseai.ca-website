@@ -7,6 +7,60 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
   alias PauseAiCa.Donations.{Page, PageRevision, Pages, Pledge}
   alias PauseAiCaWeb.DonationPageContent
 
+  test "national checkout supports both languages, chapter choices and each public page mode", %{
+    conn: conn
+  } do
+    once = "https://donate.stripe.com/NationalOnceExample"
+    month = "https://buy.stripe.com/NationalMonthlyExample"
+    stripe = Application.get_env(:pauseai_ca, :stripe_donations)
+    campaign = Application.get_env(:pauseai_ca, :manifund_donations_enabled)
+
+    on_exit(fn ->
+      Application.put_env(:pauseai_ca, :stripe_donations, stripe)
+      Application.put_env(:pauseai_ca, :manifund_donations_enabled, campaign)
+    end)
+
+    Application.put_env(:pauseai_ca, :stripe_donations,
+      once: once,
+      monthly: [{25, month}, {50, "https://donate.stripe.com.example.org/invalid"}]
+    )
+
+    for mode <- [:pledge, :campaign, :published] do
+      Application.put_env(:pauseai_ca, :manifund_donations_enabled, mode != :pledge)
+      if mode == :published, do: publish(payload())
+
+      for {path, label} <- [
+            {"/en/donate", "Give once"},
+            {"/fr/faire-un-don", "Faire un don unique"}
+          ] do
+        {:ok, view, _} = live(conn, path)
+        assert has_element?(view, "#stripe-once[href='#{once}']", label)
+        assert has_element?(view, "#stripe-monthly-25[href='#{month}']")
+        refute has_element?(view, "#stripe-monthly-50")
+        assert has_element?(view, "#donate-interac")
+        assert redirected_to(get(conn, path <> "?gift=once")) == once
+        assert redirected_to(get(conn, path <> "?gift=monthly-25")) == month
+        assert html_response(get(conn, path <> "?gift=monthly-50"), 200) =~ "donate-interac"
+      end
+    end
+
+    preview =
+      render_component(&DonationPageContent.content/1,
+        page: payload(),
+        locale: "en",
+        preview_mode: true
+      )
+      |> LazyHTML.from_fragment()
+
+    assert LazyHTML.query(preview, "#stripe-once[aria-disabled='true']") |> Enum.count() == 1
+    assert LazyHTML.query(preview, "#stripe-donations a[href]") |> Enum.empty?()
+
+    Application.put_env(:pauseai_ca, :stripe_donations, once: nil, monthly: [])
+    {:ok, view, _} = live(conn, "/en/donate?gift=once")
+    refute has_element?(view, "#stripe-donations")
+    assert has_element?(view, "#donate-interac")
+  end
+
   test "public fallback reads do not create CMS records", %{conn: conn} do
     for path <- ["/en/donate", "/fr/faire-un-don"] do
       {:ok, view, _} = live(conn, path)

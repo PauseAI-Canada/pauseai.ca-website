@@ -15541,3 +15541,23 @@ msgstr "Fournissez la source originale complète du message, de %{size} Mo au ma
 #, elixir-autogen, elixir-format
 msgid "The original message exceeds the %{size} MB limit."
 msgstr "Le message original dépasse la limite de %{size} Mo."
+
+#, elixir-autogen, elixir-format
+msgid "Donate by card"
+msgstr "Faire un don par carte"
+
+#, elixir-autogen, elixir-format
+msgid "Choose a gift in Canadian dollars for PauseAI Canada."
+msgstr "Choisissez un montant en dollars canadiens pour soutenir PauseIA Canada."
+
+#, elixir-autogen, elixir-format
+msgid "Give once"
+msgstr "Faire un don unique"
+
+#, elixir-autogen, elixir-format
+msgid "Give monthly"
+msgstr "Faire un don mensuel"
+
+#, elixir-autogen, elixir-format
+msgid "CA$%{amount} / month"
+msgstr "%{amount} $ CA par mois"

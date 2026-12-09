@@ -15099,3 +15099,23 @@ msgstr "Provide complete original message source up to %{size} MB, including sen
 #, elixir-autogen, elixir-format
 msgid "The original message exceeds the %{size} MB limit."
 msgstr "The original message exceeds the %{size} MB limit."
+
+#, elixir-autogen, elixir-format
+msgid "Donate by card"
+msgstr "Donate by card"
+
+#, elixir-autogen, elixir-format
+msgid "Choose a gift in Canadian dollars for PauseAI Canada."
+msgstr "Choose a gift in Canadian dollars for PauseAI Canada."
+
+#, elixir-autogen, elixir-format
+msgid "Give once"
+msgstr "Give once"
+
+#, elixir-autogen, elixir-format
+msgid "Give monthly"
+msgstr "Give monthly"
+
+#, elixir-autogen, elixir-format
+msgid "CA$%{amount} / month"
+msgstr "CA$%{amount} / month"

@@ -84,6 +84,7 @@ defmodule PauseAiCaWeb.DonationPageContent do
     >
       {render_slot(@before_heading)}
       <h1 class="font-heading text-4xl text-stone-950 sm:text-5xl">{text(@copy, "title")}</h1>
+      <PauseAiCaWeb.StripeDonations.options preview_mode={@preview_mode} />
       <div class={["mt-5 grid items-start gap-5", @countdown && "md:grid-cols-[minmax(0,1fr)_20rem]"]}>
         <aside
           :if={@countdown}

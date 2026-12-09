@@ -41,6 +41,16 @@ defmodule PauseAiCaWeb.DonateLive do
   end
 
   @impl true
+  def handle_params(%{"gift" => choice}, _uri, socket) do
+    case Donations.StripeLinks.checkout(choice) do
+      nil -> {:noreply, socket}
+      url -> {:noreply, redirect(socket, external: url)}
+    end
+  end
+
+  def handle_params(_params, _uri, socket), do: {:noreply, socket}
+
+  @impl true
   def handle_event("validate_interac", %{"interac" => attrs}, socket) when is_map(attrs) do
     if socket.assigns.interac_saved do
       {:noreply, socket}
@@ -276,6 +286,7 @@ defmodule PauseAiCaWeb.DonateLive do
         <h1 class="font-heading text-4xl sm:text-5xl text-stone-950">
           {gettext("Support PauseAI Canada")}
         </h1>
+        <PauseAiCaWeb.StripeDonations.options />
         <.brochure_link />
         <p class="mt-5 text-xl leading-8 text-stone-700">
           {gettext(
@@ -383,6 +394,7 @@ defmodule PauseAiCaWeb.DonateLive do
         <h1 class="font-heading text-5xl text-stone-950">
           {gettext("Support PauseAI Canada")}
         </h1>
+        <PauseAiCaWeb.StripeDonations.options />
         <.brochure_link />
         <div class="mt-7 grid items-start gap-8 md:grid-cols-[1fr_0.9fr]">
           <div>
