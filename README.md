@@ -59,7 +59,7 @@ Exact package versions are recorded in [`mix.lock`](mix.lock).
 
 ## Card donations
 
-The English and French donation pages display Stripe-hosted Payment Links supplied at release runtime. Set `PAUSEAI_STRIPE_ONCE_URL` to the verified PauseAI Canada link for a donor-chosen CAD amount. For monthly CAD gifts, set `PAUSEAI_STRIPE_MONTHLY_<amount>_URL` for 5, 10, 25, 50, 100 and 250. Verify each link in the national account's live Payment Links list, including its price and billing interval. These settings take public checkout URLs only. An unset or invalid link hides that option. Manifund and Interac continue to work independently.
+The English and French donation pages display Stripe-hosted Payment Links supplied at release runtime. Set `PAUSEAI_STRIPE_ONCE_URL` to the verified PauseAI Canada link for a donor-chosen CAD amount. For monthly CAD gifts, set `PAUSEAI_STRIPE_MONTHLY_<amount>_URL` for 5, 10, 25, 50, 100 and 250. Verify each link in the national account's live Payment Links list, including its price and billing interval. These settings take public checkout URLs only. An unset or invalid link hides that option. The former chapter checkout links are rejected even if copied into the release settings. Manifund and Interac continue to work independently.
 
 ## Local development
 
