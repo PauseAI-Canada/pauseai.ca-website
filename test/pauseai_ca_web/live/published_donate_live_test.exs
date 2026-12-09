@@ -59,6 +59,7 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
       once: "https://donate.stripe.com/9B6cN76ZP4r651m5ot4Rq00",
       monthly: [{25, "https://donate.stripe.com/9B6bJ3gApg9ObpK6sx4Rq03"}]
     )
+
     {:ok, view, _} = live(conn, "/en/donate?gift=once")
     refute has_element?(view, "#stripe-donations")
     assert has_element?(view, "#donate-interac")
