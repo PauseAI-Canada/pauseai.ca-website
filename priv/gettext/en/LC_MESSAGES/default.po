@@ -13220,8 +13220,8 @@ msgstr "Drag this button to move it, or use the arrow keys when focused. Home re
 
 #: lib/pauseai_ca_web/components/donation_page_content.ex:177
 #, elixir-autogen, elixir-format
-msgid "Manifund reports %{usd} raised (%{cad}). USD converted at %{rate} CAD on %{date} (Bank of Canada)."
-msgstr "Manifund reports %{usd} raised (%{cad}). USD converted at %{rate} CAD on %{date} (Bank of Canada)."
+msgid "We have raised %{usd} through Manifund (%{cad})."
+msgstr "We have raised %{usd} through Manifund (%{cad})."
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:190
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:339
@@ -15099,3 +15099,12 @@ msgstr "Provide complete original message source up to %{size} MB, including sen
 #, elixir-autogen, elixir-format
 msgid "The original message exceeds the %{size} MB limit."
 msgstr "The original message exceeds the %{size} MB limit."
+
+msgid "Current milestone"
+msgstr "Current milestone"
+
+msgid "Full funding goal"
+msgstr "Full funding goal"
+
+msgid "Read our 2027 outlook (PDF, English)"
+msgstr "Read our 2027 outlook (PDF, English)"

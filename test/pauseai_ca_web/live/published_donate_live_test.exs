@@ -300,7 +300,19 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
 
     for path <- ["/en/donate", "/fr/faire-un-don"] do
       {:ok, view, _} = live(conn, path)
-      assert has_element?(view, "#donation-funding-raised")
+
+      {voice, pilot, full} =
+        if path == "/en/donate",
+          do: {"We have raised", "C$38,000", "C$1,595,000"},
+          else: {"Nous avons recueilli", "38 000 $ CA", "1 595 000 $ CA"}
+
+      assert has_element?(view, "#donation-funding-raised", voice)
+      assert has_element?(view, "#donation-goals", pilot)
+      assert has_element?(view, "#donation-goals", full)
+      assert has_element?(view, "a#donation-outlook[href='/documents/paic-outlook-2027.pdf']")
+      pdf = get(conn, "/documents/paic-outlook-2027.pdf")
+      assert response(pdf, 200) =~ "%PDF-"
+      assert get_resp_header(pdf, "content-type") |> List.first() =~ "application/pdf"
       assert has_element?(view, "#donation-buckets [role='progressbar']")
       refute has_element?(view, "#donation-funding-unknown")
       refute has_element?(view, "#donation-funding-source")

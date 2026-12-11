@@ -17,7 +17,7 @@ defmodule PauseAiCaWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images scripts favicon.ico robots.txt)
+  def static_paths, do: ~w(assets documents fonts images scripts favicon.ico robots.txt)
 
   def router do
     quote do
