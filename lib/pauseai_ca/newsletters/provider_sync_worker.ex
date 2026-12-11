@@ -19,27 +19,46 @@ defmodule PauseAiCa.Newsletters.ProviderSyncWorker do
   @impl true
   def handle_info(:reconcile, state) do
     if enabled?() do
-      case PauseAiCa.Newsletters.ProviderSync.run() do
-        {:ok, %{last_error: error}} when not is_nil(error) ->
-          Logger.error(
-            "Newsletter provider reconciliation needs attention; inspect /manage/mail/results"
-          )
+      delay =
+        case PauseAiCa.Newsletters.ProviderSync.run() do
+          {:ok, %{last_error: "rate_limited", retry_after_seconds: retry_after}} ->
+            delay =
+              if is_integer(retry_after) do
+                max(@interval, :timer.seconds(retry_after + 1))
+              else
+                :timer.minutes(30)
+              end
 
-        # Another scheduled or manual pass owns the shared database lock.
-        # This pass has no failed work and must not trigger operations alerts.
-        {:error, :busy} ->
-          :ok
+            Logger.warning(
+              "Newsletter provider reconciliation rate-limited; next poll in #{div(delay, 1000)} seconds"
+            )
 
-        {:error, _} ->
-          Logger.error(
-            "Newsletter provider reconciliation failed; inspect synchronization status"
-          )
+            delay
 
-        _ ->
-          :ok
-      end
+          {:ok, %{last_error: error}} when not is_nil(error) ->
+            Logger.error(
+              "Newsletter provider reconciliation needs attention; inspect /manage/mail/results"
+            )
 
-      Process.send_after(self(), :reconcile, @interval)
+            @interval
+
+          # Another scheduled or manual pass owns the shared database lock.
+          # This pass has no failed work and must not trigger operations alerts.
+          {:error, :busy} ->
+            @interval
+
+          {:error, _} ->
+            Logger.error(
+              "Newsletter provider reconciliation failed; inspect synchronization status"
+            )
+
+            @interval
+
+          _ ->
+            @interval
+        end
+
+      Process.send_after(self(), :reconcile, delay)
     end
 
     {:noreply, state}

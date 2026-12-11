@@ -17,7 +17,10 @@ defmodule PauseAiCa.Newsletters.ProviderSync do
   def status, do: Repo.get(ProviderSyncState, @id)
 
   @doc "One bounded reconciliation pass. The supervised worker separately enforces production-only enablement."
-  def run(fetcher \\ &ProviderHistory.fetch_page/1, now \\ DateTime.utc_now()) do
+  def run(
+        fetcher \\ &ProviderHistory.fetch_page(&1, retry_after: true),
+        now \\ DateTime.utc_now()
+      ) do
     result =
       Repo.transaction(
         fn ->
@@ -62,6 +65,12 @@ defmodule PauseAiCa.Newsletters.ProviderSync do
                 {:error, reason} ->
                   Repo.rollback(reason)
               end
+
+            {:error, {:rate_limited, retry_after}} ->
+              state
+              |> Ecto.Changeset.change(last_attempt_at: now, last_error: "rate_limited")
+              |> Repo.update!()
+              |> Map.put(:retry_after_seconds, retry_after)
 
             {:error, reason} ->
               Repo.update!(

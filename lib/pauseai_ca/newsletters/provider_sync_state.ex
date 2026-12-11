@@ -12,6 +12,7 @@ defmodule PauseAiCa.Newsletters.ProviderSyncState do
     field :last_attempt_at, :utc_datetime_usec
     field :last_success_at, :utc_datetime_usec
     field :last_error, :string
+    field :retry_after_seconds, :integer, virtual: true
     field :counts, :map, default: %{}
   end
 end

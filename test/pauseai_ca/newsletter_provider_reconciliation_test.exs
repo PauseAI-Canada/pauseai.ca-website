@@ -417,8 +417,41 @@ defmodule PauseAiCa.NewsletterProviderReconciliationTest do
     Application.put_env(:pauseai_ca, :brevo_api_key, "synthetic")
     now = DateTime.utc_now()
 
-    assert {:ok, %{last_error: "rate_limited"}} =
-             ProviderSync.run(fn _ -> {:error, :rate_limited} end, now)
+    Application.put_env(:pauseai_ca, :brevo_history_req_options,
+      plug: fn conn ->
+        conn
+        |> Plug.Conn.put_resp_header("retry-after", "900")
+        |> Plug.Conn.put_resp_header("x-sib-ratelimit-reset", "2500")
+        |> Plug.Conn.send_resp(429, "")
+      end
+    )
+
+    assert {:ok, %{last_error: "rate_limited", retry_after_seconds: 2500}} =
+             ProviderSync.run()
+
+    log =
+      ExUnit.CaptureLog.capture_log(fn ->
+        assert {:noreply, nil} = ProviderSyncWorker.handle_info(:reconcile, nil)
+      end)
+
+    assert log =~ "next poll in 2501 seconds"
+
+    caller = self()
+
+    Application.put_env(:pauseai_ca, :brevo_history_req_options,
+      plug: fn conn ->
+        conn = Plug.Conn.fetch_query_params(conn)
+        offset = conn.query_params["offset"]
+        send(caller, {:brevo_page, offset, System.monotonic_time(:millisecond)})
+        events = if offset == "0", do: List.duplicate(%{}, ProviderHistory.page_size()), else: []
+        Req.Test.json(conn, %{"events" => events})
+      end
+    )
+
+    assert {:ok, %{partial: false}} = ProviderHistory.pages(Date.utc_today(), Date.utc_today())
+    assert_received {:brevo_page, "0", first}
+    assert_received {:brevo_page, "500", second}
+    assert second - first >= 1_100
 
     for empty_body <- [%{}, %{"events" => []}] do
       Application.put_env(:pauseai_ca, :brevo_history_req_options,
