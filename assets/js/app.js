@@ -1,3 +1,4 @@
+import {watchConnection} from "./client_errors"
 import {installJourneyBreadcrumbs} from "phoenix_app_shell/assets/js/journey.mjs"
 // If you want to use Phoenix channels, run `mix help phx.gen.channel`
 // to get started and then uncomment the line below.
@@ -21,6 +22,7 @@ import {installJourneyBreadcrumbs} from "phoenix_app_shell/assets/js/journey.mjs
 // Include phoenix_html to handle method=PUT/DELETE in forms and buttons.
 import "phoenix_html"
 import "./signup_analytics"
+import "./toronto_ridings"
 import {FormDraft} from "./form_draft"
 import "./learning_journey"
 import "./rogue_window"
@@ -39,7 +41,7 @@ const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, PhoenixDataGrid, PhoenixMarkdownEditor, PhoenixAgentAssistant, PhoenixAgentAssistantGuided, PhoenixAgentAssistantTime, FormDraft},
+  hooks: {...colocatedHooks, ...window.PhoenixCMSWeb?.hooks, PhoenixDataGrid, PhoenixMarkdownEditor, PhoenixAgentAssistant, PhoenixAgentAssistantGuided, PhoenixAgentAssistantTime, FormDraft},
   disconnectedTimeout: 1500,
 })
 
@@ -49,6 +51,7 @@ window.addEventListener("phx:page-loading-start", _info => topbar.show(300))
 window.addEventListener("phx:page-loading-stop", _info => topbar.hide())
 
 // connect if there are any LiveViews on the page
+watchConnection(liveSocket.socket)
 liveSocket.connect()
 installJourneyBreadcrumbs({startSelector: "[data-journey-start] a[href]"})
 
@@ -331,3 +334,32 @@ document.addEventListener('toggle', event => {
   bubble.style.left=Math.max(12,Math.min(innerWidth-bubble.offsetWidth-12,rect.right-bubble.offsetWidth))+'px'
   bubble.style.top=Math.max(12,Math.min(innerHeight-bubble.offsetHeight-12,rect.top-bubble.offsetHeight-10))+'px'
 }, true)
+
+
+// Insert the selected library image into the edition being edited.
+document.addEventListener("chapter:insert-image", event => {
+  const button = event.target.closest("button[data-snippet]")
+  const field = button?.closest("[data-chapter-editor]")?.querySelector("[data-pme-source], textarea[name='content[body]']")
+  if (!field) return
+  field.setRangeText(button.dataset.snippet, field.selectionStart, field.selectionEnd, "end")
+  field.dispatchEvent(new Event("input", {bubbles: true}))
+  field.focus()
+})
+
+document.addEventListener("keydown", event => {
+  const tab = event.target.closest?.("#group-management-tabs [role=tab]")
+  if (!tab) return
+  const tabs = Array.from(tab.parentElement.querySelectorAll("[role=tab]"))
+  const index = tabs.indexOf(tab)
+  const targets = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index + tabs.length - 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1
+  }
+  if (!(event.key in targets)) return
+  event.preventDefault()
+  const next = tabs[targets[event.key]]
+  next.focus()
+  next.click()
+})

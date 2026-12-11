@@ -5,6 +5,7 @@ defmodule PauseAiCa.Assistant do
   alias PhoenixAgentAssistant.{Catalog, History, Modes, Runner, Store}
   alias PauseAiCa.{Repo, Volunteers}
   alias PauseAiCa.Accounts.Scope
+  alias PauseAiCa.Assistant.{Instruction, RequestContext}
 
   def store, do: Store.new(Repo, "pauseai-canada")
 
@@ -26,11 +27,12 @@ defmodule PauseAiCa.Assistant do
 
     case config[:provider] do
       {module, options} when is_list(options) ->
-        Keyword.put(
-          config,
-          :provider,
-          {module, Keyword.put(options, :instructions, instructions.source)}
-        )
+        options =
+          options
+          |> Keyword.put(:instructions, instructions.source)
+          |> Keyword.put_new(:max_instruction_bytes, Instruction.max_source_bytes())
+
+        Keyword.put(config, :provider, {module, options})
 
       _ ->
         config
@@ -157,9 +159,22 @@ defmodule PauseAiCa.Assistant do
   end
 
   def eligible?(scope), do: Volunteers.superadmin?(scope)
+
+  defp chat_accounts do
+    managers = from m in Volunteers.Manager, select: m.user_id
+
+    from u in PauseAiCa.Accounts.User,
+      where: not is_nil(u.confirmed_at) and (u.superadmin or u.id in subquery(managers))
+  end
+
+  def chat_allowed?(%Scope{user: %{id: id}}),
+    do: Repo.exists?(from u in chat_accounts(), where: u.id == ^id)
+
+  def chat_allowed?(_), do: false
+
   # Allocated users retain history access while readiness or daily headroom recovers.
   def launcher_visible?(scope),
-    do: eligible?(scope) and Store.enabled?(store()) and positive_token_allocation?(scope)
+    do: chat_allowed?(scope) and Store.enabled?(store()) and positive_token_allocation?(scope)
 
   defp positive_token_allocation?(scope) do
     config = Application.get_env(:pauseai_ca, :agent_assistant, [])
@@ -204,7 +219,8 @@ defmodule PauseAiCa.Assistant do
       {:audit_anchor, operations.audit_anchor == true},
       {:price_policy, match?({:ok, _}, PhoenixAgentAssistant.Pricing.bound(config))},
       {:feature_catalogue, catalogue_ready?(config)},
-      {:instructions, config[:instruction_binding][:revision] != :unavailable}
+      {:instructions, config[:instruction_binding][:revision] != :unavailable},
+      {:instruction_capacity, instructions_fit?(config)}
     ]
 
     checks =
@@ -292,7 +308,7 @@ defmodule PauseAiCa.Assistant do
   end
 
   def mode(scope) do
-    if eligible?(scope), do: Store.mode(store(), actor(scope)), else: {:error, :forbidden}
+    if chat_allowed?(scope), do: Store.mode(store(), actor(scope)), else: {:error, :forbidden}
   end
 
   def set_mode(scope, mode) do
@@ -359,7 +375,7 @@ defmodule PauseAiCa.Assistant do
   end
 
   def token_usage(scope) do
-    if eligible?(scope) do
+    if chat_allowed?(scope) do
       config = configuration()
       day = Date.utc_today()
 
@@ -475,12 +491,7 @@ defmodule PauseAiCa.Assistant do
       day = Date.utc_today()
       namespace = store().namespace
 
-      current =
-        Repo.all(
-          from(u in PauseAiCa.Accounts.User,
-            where: u.superadmin == true and not is_nil(u.confirmed_at)
-          )
-        )
+      current = Repo.all(chat_accounts())
 
       historical =
         Repo.all(
@@ -510,7 +521,8 @@ defmodule PauseAiCa.Assistant do
         %{
           id: id,
           email: user && user.email,
-          current_admin: MapSet.member?(current_ids, id),
+          current_admin: !!(user && user.superadmin && MapSet.member?(current_ids, id)),
+          chat_allowed: MapSet.member?(current_ids, id),
           usage:
             Store.token_usage(
               store(),
@@ -558,8 +570,8 @@ defmodule PauseAiCa.Assistant do
     with true <- eligible?(scope),
          true <-
            is_integer(limit) and limit >= 0 and limit <= configuration()[:max_daily_token_limit],
-         %PauseAiCa.Accounts.User{superadmin: true, confirmed_at: at} when not is_nil(at) <-
-           Repo.get(PauseAiCa.Accounts.User, target_id) do
+         {:ok, target_id} <- Ecto.UUID.cast(target_id),
+         true <- Repo.exists?(from u in chat_accounts(), where: u.id == ^target_id) do
       result =
         Store.set_token_limit(
           store(),
@@ -656,21 +668,98 @@ defmodule PauseAiCa.Assistant do
     end
   end
 
+  def written_guide(scope, id) when is_binary(id) do
+    reviewed_catalogue(scope, configuration(), AcceptanceHarness.Health.payload(), false)
+    |> Enum.find(&(&1["id"] == id and &1["status"] in ["available", "new"]))
+  end
+
   defp reviewed_catalogue(scope, config, identity, guided) do
+    admin = eligible?(scope)
+    organizer = chat_allowed?(scope)
+
+    organizer_features =
+      ~w(group-admission group-public-events local-followup volunteer-onboarding task-member-assignment organizer-tasks)
+
+    authorized? = fn
+      %{id: "historical-email-import"} ->
+        admin
+
+      %{id: "group-responsibilities"} ->
+        organizer and (not admin or Repo.exists?(Volunteers.Group))
+
+      feature ->
+        admin or (organizer and feature.id in organizer_features)
+    end
+
+    coaching_catalogue(config, identity, authorized?, guided)
+  end
+
+  defp coaching_catalogue(config, identity, authorized?, guided) do
     runtime = %{
       version: identity.version,
       build: identity.release_id,
       evidence: config[:feature_evidence] || %{}
     }
 
-    catalogue = Catalog.for_actor(config[:features] || [], runtime, fn _ -> eligible?(scope) end)
+    catalogue = Catalog.for_actor(config[:features] || [], runtime, authorized?)
 
-    json(
-      PauseAiCa.Assistant.RequestContext.catalogue(
-        catalogue,
-        if(guided, do: ["crm-guided", "crm-vancouver-guided"], else: :all)
-      )
-    )
+    features = RequestContext.catalogue(catalogue)
+
+    if guided do
+      for feature <- features,
+          feature.status in [:available, :new],
+          do: [feature.id, feature.title]
+    else
+      json(features)
+    end
+  end
+
+  def draft_instructions_fit?(source) do
+    config = configuration()
+
+    case config[:provider] do
+      {provider, options} when is_list(options) ->
+        config
+        |> Keyword.put(:provider, {provider, Keyword.put(options, :instructions, source)})
+        |> instructions_fit?()
+
+      _ ->
+        true
+    end
+  end
+
+  defp instructions_fit?(config) do
+    case config[:provider] do
+      {provider, _}
+      when provider in [
+             PhoenixAgentAssistant.Anthropic,
+             PhoenixAgentAssistant.OpenAI,
+             PhoenixAgentAssistant.OpenRouter
+           ] ->
+        identity = AcceptanceHarness.Health.payload()
+
+        request = %{
+          "text" => "Hello",
+          "attachments" => [],
+          "context" => %{
+            "app_version" => identity.version,
+            "build" => identity.release_id,
+            "locale" => "en",
+            "features" => coaching_catalogue(config, identity, fn _ -> true end, false),
+            "history" => []
+          }
+        }
+
+        allowed_modes = config[:allowed_modes] || ~w(fast normal high)
+        models = config[:models] || %{}
+
+        allowed_modes
+        |> Enum.filter(&match?({:ok, _}, Modes.resolve(&1, models, allowed_modes)))
+        |> Enum.all?(&match?({:ok, _}, RequestContext.prepare(request, [], config, &1)))
+
+      _ ->
+        true
+    end
   end
 
   defp guided_request(_scope, request, _locale, false), do: {:ok, request}
@@ -688,7 +777,7 @@ defmodule PauseAiCa.Assistant do
 
   defp guided_request(_, _, _, _), do: {:error, :unavailable}
 
-  defp guided_references(request, %{"vancouver_example_json" => _}) do
+  defp guided_references(request, %{"vancouver_city" => "Vancouver"}) do
     put_in(
       request,
       ["context", "canadian_references"],
@@ -745,6 +834,7 @@ defmodule PauseAiCa.Assistant do
         {module,
          options
          |> Keyword.put_new_lazy(:instructions, fn -> instruction_snapshot().source end)
+         |> Keyword.put_new(:max_instruction_bytes, Instruction.max_source_bytes())
          |> Map.new()}
 
       _ ->

@@ -24,6 +24,12 @@ defmodule PauseAiCa.Participation.Request do
     field :withdrawal_hash, :binary
     field :expires_at, :utc_datetime_usec
     field :confirmed_at, :utc_datetime_usec
+    field :onboarding_status, :string, default: "new"
+    field :account_invited_at, :utc_datetime_usec
+    field :onboarding_account, :boolean, virtual: true, default: false
+    field :onboarding_invitation_status, :string, virtual: true
+    field :onboarding_owner_active, :boolean, virtual: true, default: false
+    field :onboarding_membership, :boolean, virtual: true, default: false
     field :withdrawn_at, :utc_datetime_usec
     field :context, :map, default: %{}
     belongs_to :user, PauseAiCa.Accounts.User, type: :binary_id

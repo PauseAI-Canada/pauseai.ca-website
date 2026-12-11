@@ -25,6 +25,7 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
         Incubators.configure(admin, group.id, %{
           "name_en" => "Review local group",
           "name_fr" => "Groupe local de démonstration",
+          "area_served" => "local",
           "published" => true,
           "fsas" => "H2X",
           "whatsapp_enabled" => true,
@@ -42,6 +43,295 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
         profile: profile
       }
     end
+  end
+
+  @tag :empty_groups
+  test "visitors see Montréal, Toronto with a march photo, then Ottawa in both editions", c do
+    for city <- ["Ottawa", "Toronto", "Montréal"] do
+      {:ok, group} = Volunteers.create_group(c.admin, %{name: city})
+
+      {:ok, _} =
+        Incubators.configure(c.admin, group.id, %{
+          "name_en" => city,
+          "name_fr" => city,
+          "area_served" => "local",
+          "published" => true,
+          "fsas" => "H2X"
+        })
+    end
+
+    for path <- ["/en/groups", "/fr/groupes"] do
+      {:ok, view, _} = live(build_conn(), path)
+      assert has_element?(view, ".chapter-card:nth-child(1) h2", "Montréal")
+      assert has_element?(view, ".chapter-card:nth-child(2) h2", "Toronto")
+      assert has_element?(view, ".chapter-card:nth-child(2) img[src$='/t-treaty.jpg']")
+      assert has_element?(view, ".chapter-card:nth-child(3) h2", "Ottawa")
+    end
+  end
+
+  test "Manage remembers each organizer’s last visit and scopes new activity to their groups",
+       c do
+    conn = log_in_user(build_conn(), c.manager)
+    {:ok, first, _} = live(conn, "/manage")
+    assert has_element?(first, "#group-snapshot", "Your next visit")
+    {:ok, other} = Volunteers.create_group(c.admin, %{name: "Other group"})
+
+    for group <- [c.group, other] do
+      Repo.insert!(%Incubators.Event{
+        group_id: group.id,
+        actor_id: c.admin.user.id,
+        action: "configure"
+      })
+    end
+
+    {:ok, second, _} = live(conn, "/manage")
+    assert has_element?(second, "#group-snapshot", "1 group activity entry")
+    assert has_element?(second, "#group-snapshot a", c.group.name)
+    refute has_element?(second, "#group-snapshot", other.name)
+    {:ok, third, _} = live(conn, "/manage")
+    assert has_element?(third, "#group-snapshot", "0 group activity entries")
+  end
+
+  test "group history stays off the members page and pages through older records", c do
+    for _ <- 1..15 do
+      Repo.insert!(%Incubators.Event{
+        group_id: c.group.id,
+        actor_id: c.manager.id,
+        action: "configured"
+      })
+    end
+
+    path = "/manage/groups?group=#{c.group.id}&locale=en"
+    {:ok, view, _} = live(log_in_user(build_conn(), c.manager), path)
+    refute has_element?(view, "#incubator-activity")
+    view |> element("nav a", "Activity") |> render_click()
+    first = view |> element("#incubator-activity ul") |> render()
+    assert has_element?(view, "#incubator-activity li:nth-child(10)")
+    refute has_element?(view, "#incubator-activity li:nth-child(11)")
+    view |> element("#incubator-activity a", "Next") |> render_click()
+    assert has_element?(view, "#incubator-activity a", "Previous")
+    refute has_element?(view, "#incubator-activity a", "Next")
+    view |> element("#incubator-activity a", "Previous") |> render_click()
+
+    assert first == view |> element("#incubator-activity ul") |> render()
+  end
+
+  test "group activity identifies the affected member separately from the organizer", c do
+    {:ok, group} = Volunteers.create_group(c.admin, %{name: "Group activity review"})
+    {:ok, _} = Volunteers.assign_manager(c.admin, group.id, c.manager.email)
+    {:ok, member} = Incubators.add_existing_member(c.admin, group.id, c.member.email, "member")
+    event = Repo.get_by!(Incubators.Event, membership_id: member.id, action: "member_added")
+
+    older =
+      Repo.insert!(%Incubators.Event{group_id: group.id, actor_id: c.manager.id, action: "admit"})
+
+    {:ok, view, _} =
+      live(
+        log_in_user(build_conn(), c.manager),
+        "/manage/groups?group=#{group.id}&tab=activity&locale=en"
+      )
+
+    assert has_element?(view, "#group-event-#{older.id}", "Unknown member")
+    assert has_element?(view, "#group-event-#{event.id}", "Member: Review member")
+    assert has_element?(view, "#group-event-#{event.id}", "Recorded by #{c.admin.user.email}")
+  end
+
+  test "group activity combines role changes and website revisions within the manager's group",
+       c do
+    {:ok, other} = Volunteers.create_group(c.admin, %{name: "Other group"})
+    {:ok, role} = Volunteers.assign_manager(c.admin, c.group.id, c.member.email)
+    :ok = Volunteers.revoke_manager(c.admin, role.id)
+
+    for {group, slug} <- [{c.group, "workshops"}, {other, "foreign-page"}] do
+      page = Repo.insert!(%Incubators.ChapterPage{group_id: group.id, slug: slug, draft: %{}})
+
+      Repo.insert!(%Incubators.ChapterPageEdit{
+        page_id: page.id,
+        actor_id: c.manager.id,
+        revision: 2,
+        action: "saved",
+        content: %{"en" => "Private draft text"}
+      })
+    end
+
+    Repo.insert!(%Incubators.ChapterEdit{
+      group_id: c.group.id,
+      actor_id: c.manager.id,
+      revision: 5,
+      action: "published",
+      content: %{}
+    })
+
+    {:ok, view, _} =
+      live(
+        log_in_user(build_conn(), c.manager),
+        "/manage/groups?group=#{c.group.id}&locale=en&tab=activity"
+      )
+
+    assert has_element?(view, "#group-tab-activity[aria-selected=true]")
+    assert has_element?(view, "#group-panel-activity li", "Manager access removed")
+    assert has_element?(view, "#group-panel-activity li", "Member: Review member")
+    assert has_element?(view, "#group-panel-activity li", "Chapter homepage published")
+    assert has_element?(view, "#group-panel-activity li", "Revision 5")
+    assert has_element?(view, "#group-panel-activity li", "workshops")
+    refute render(view) =~ "foreign-page"
+    refute render(view) =~ "Private draft text"
+  end
+
+  test "directory shortcuts and the Toronto chapter shortcut preserve the query", %{conn: conn} do
+    for {short, canonical} <- [
+          {"/groups", "/en/groups"},
+          {"/groupes", "/fr/groupes"}
+        ] do
+      assert redirected_to(get(conn, short <> "?from=event"), 301) == canonical <> "?from=event"
+    end
+
+    assert redirected_to(get(conn, "/toronto?from=event"), 301) ==
+             "/groups/toronto?from=event&locale=en"
+
+    assert redirected_to(get(conn, "/toronto?locale=fr"), 301) ==
+             "/groups/toronto?locale=fr"
+  end
+
+  test "CHAPTER-PUBLISH-01 scoped draft, preview, publication and revocation", c do
+    {:ok, view, _} =
+      live(log_in_user(build_conn(), c.manager), "/manage/groups/#{c.group.id}/homepage")
+
+    fields = %{chapter: %{slug: "toronto", en: "First welcome", fr: "Bienvenue"}}
+    view |> form("#chapter-form", fields) |> render_submit()
+    assert has_element?(view, "#chapter-editor-en [data-pme-preview]")
+    refute has_element?(view, "#chapter-preview")
+    assert_raise Ecto.NoResultsError, fn -> live(build_conn(), "/groups/toronto") end
+    view |> form("#chapter-form") |> put_submitter("#chapter-publish") |> render_submit()
+    {:ok, _, public} = live(build_conn(), "/groups/toronto")
+    assert public =~ "First welcome"
+
+    for {route, locale, text} <- [
+          {"/toronto", "en", "First welcome"},
+          {"/toronto?locale=fr", "fr", "Bienvenue"}
+        ] do
+      alias_conn = build_conn() |> Plug.Test.init_test_session(%{site_locale: "fr"}) |> get(route)
+
+      published_page =
+        alias_conn
+        |> recycle()
+        |> get(redirected_to(alias_conn, 301))
+        |> html_response(200)
+
+      html = LazyHTML.from_document(published_page)
+      assert Enum.count(LazyHTML.query(html, ~s(html[lang="#{locale}"]))) == 1
+
+      assert published_page =~ text
+    end
+
+    view
+    |> form("#chapter-form", put_in(fields, [:chapter, :en], "Private revision"))
+    |> render_submit()
+
+    {:ok, _, still_public} = live(build_conn(), "/groups/toronto")
+    refute still_public =~ "Private revision"
+    {:ok, second} = Volunteers.create_group(c.admin, %{name: "Other chapter"})
+
+    assert {:error, {:redirect, _}} =
+             live(log_in_user(build_conn(), c.manager), "/manage/groups/#{second.id}/homepage")
+
+    {:ok, _} =
+      Incubators.configure(c.admin, second.id, %{
+        "name_en" => "Ottawa",
+        "name_fr" => "Ottawa",
+        "area_served" => "local",
+        "fsas" => "H2X",
+        "published" => true
+      })
+
+    {:ok, second_editor, _} =
+      live(log_in_user(build_conn(), c.admin.user), "/manage/groups/#{second.id}/homepage")
+
+    second_editor
+    |> form("#chapter-form",
+      chapter: %{slug: "ottawa", en: "Ottawa welcome", fr: "Accueil Ottawa"}
+    )
+    |> put_submitter("#chapter-publish")
+    |> render_submit()
+
+    {:ok, _, french} = live(build_conn(), "/groups/ottawa?locale=fr")
+    assert french =~ "Accueil Ottawa"
+    refute french =~ "First welcome"
+    Volunteers.revoke_manager(c.admin, c.grant.id)
+    view |> form("#chapter-form") |> put_submitter("#chapter-publish") |> render_submit()
+    {:ok, _, after_revoke} = live(build_conn(), "/groups/toronto")
+    assert after_revoke =~ "First welcome"
+    refute after_revoke =~ "Private revision"
+  end
+
+  test "a stale homepage publication preserves the submitted text and the other editor’s draft",
+       c do
+    path = "/manage/groups/#{c.group.id}/homepage"
+    first = %{"slug" => "ottawa", "en" => "Published welcome", "fr" => ""}
+    {:ok, page} = Incubators.publish_chapter(c.admin, c.group.id, c.profile.revision, first)
+
+    {:ok, stale, _} = live(log_in_user(build_conn(), c.manager), path)
+
+    {:ok, saved} =
+      Incubators.save_chapter(c.admin, c.group.id, page.revision, %{
+        first
+        | "en" => "Other editor's draft"
+      })
+
+    stale
+    |> form("#chapter-form", chapter: %{en: "My unsaved text", fr: "Bienvenue"})
+    |> put_submitter("#chapter-publish")
+    |> render_submit()
+
+    assert has_element?(stale, "#flash-error", "The group changed")
+    assert has_element?(stale, "textarea[name='chapter[en]']", "My unsaved text")
+    assert %{content: %{"en" => "Published welcome"}} = Incubators.published_chapter!("ottawa")
+    assert {:ok, ^saved} = Incubators.configuration(c.admin, c.group.id)
+  end
+
+  test "a group manager adds, edits and ends a responsibility on the group screen", c do
+    member =
+      Repo.insert!(%Incubators.Membership{
+        group_id: c.group.id,
+        user_id: c.member.id,
+        display_name: "Review member",
+        conduct_at: DateTime.utc_now(),
+        status: "approved"
+      })
+
+    {:ok, view, _} =
+      live(log_in_user(build_conn(), c.manager), "/manage/groups?group=#{c.group.id}&locale=en")
+
+    view |> element("#group-responsibilities button", "Add responsibility") |> render_click()
+
+    view
+    |> form("#group-responsibility-form",
+      responsibility: %{
+        member: "#{member.id}:#{member.revision}",
+        title: "Video Editor",
+        starts_on: "2026-11-19"
+      }
+    )
+    |> render_submit()
+
+    assert has_element?(view, "#group-responsibilities li", "Video Editor")
+    view |> element("#group-responsibilities li button", "Edit") |> render_click()
+
+    view
+    |> form("#group-responsibility-form",
+      responsibility: %{title: "Video Lead", starts_on: "2026-11-19"}
+    )
+    |> render_submit()
+
+    assert has_element?(view, "#group-responsibilities li", "Video Lead")
+    view |> element("#group-responsibilities li button", "End responsibility") |> render_click()
+
+    view
+    |> form("#group-responsibility-form", responsibility: %{ends_on: "2026-11-20"})
+    |> render_submit()
+
+    assert has_element?(view, "#group-responsibilities li time[datetime='2026-11-20']")
+    refute has_element?(view, "#group-responsibilities li button", "End responsibility")
   end
 
   @tag :empty_groups
@@ -105,7 +395,7 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
            )
 
     view |> element("#incubator-next-event summary") |> render_click()
-    assert_patch(view, path)
+    assert_patch(view, path <> "&tab=settings")
     refute has_element?(view, "#incubator-next-event[open]")
     view |> element("#incubator-next-event summary") |> render_click()
     assert_patch(view, path <> "&section=next-event")
@@ -176,8 +466,7 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
 
     {:ok, view, _} = live(build_conn(), "/en/groups")
     card = "#group-#{c.group.id}"
-    assert has_element?(view, card <> " button", "Join the waitlist")
-    assert has_element?(view, card <> " button[phx-value-kind=help]", "I can help")
+    assert has_element?(view, card <> " a", "Get involved")
     refute has_element?(view, card <> " a[href*=join]")
 
     assert has_element?(
@@ -399,7 +688,7 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
   test "bilingual public directory exposes configured groups without invitation or roster", c do
     {:ok, english, html} = live(build_conn(), "/en/groups")
     assert has_element?(english, "h2", "Review local group")
-    assert has_element?(english, "a[href='/groups/#{c.group.id}/join?locale=en']")
+    assert has_element?(english, "#group-#{c.group.id} a", "Get involved")
     assert html =~ "first three characters"
     refute html =~ "private-review-only"
     refute html =~ c.member.email

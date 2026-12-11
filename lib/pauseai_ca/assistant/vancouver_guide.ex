@@ -205,6 +205,16 @@ defmodule PauseAiCa.Assistant.VancouverGuide do
     end
   end
 
+  def draft_handoff(token, draft_id, locale) do
+    %{
+      token: token,
+      actions: [],
+      expected_path: "/manage/mail/drafts/" <> draft_id,
+      locale: locale,
+      human_step: true
+    }
+  end
+
   defp verify_draft(scope, state, data, locale) do
     if is_nil(data["draft_id"]) && valid_route?(data["url"], "/manage/lists", locale) do
       :waiting
@@ -219,14 +229,7 @@ defmodule PauseAiCa.Assistant.VancouverGuide do
              valid_route?(data["url"], "/manage/lists", locale) ||
                valid_route?(data["url"], "/manage/mail/drafts/" <> draft.id, locale) do
         if valid_route?(data["url"], "/manage/lists", locale) do
-          {:handoff, state,
-           %{
-             token: state.token,
-             actions: [],
-             expected_path: "/manage/mail/drafts/" <> draft.id,
-             locale: locale,
-             human_step: true
-           }}
+          {:handoff, state, draft_handoff(state.token, draft.id, locale)}
         else
           {:ok, put_in(state, [:vancouver, :draft_id], draft.id), 0}
         end

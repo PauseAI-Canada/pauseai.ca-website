@@ -6,6 +6,7 @@ if System.get_env("ATDD") == "true" do
     alias PauseAiCa.{Accounts, Incubators, Repo, Tasks, Volunteers}
     alias PauseAiCaWeb.{AtddEvidence, AtddNavigation}
 
+    @assistant_summary "In Manage → Groups, select the group and open Responsibilities → Add responsibility. Choose the approved member, enter the responsibility title and start date, then Save responsibility. The group roster of responsibilities shows the holder. Members see their own under My account → Volunteer profile → My group work. Track a discrete deliverable separately in Tasks."
     @moduletag :atdd
     @scenarios (for {locale, language, device} <- [
                       {"en", "English", "Desktop"},
@@ -44,17 +45,19 @@ if System.get_env("ATDD") == "true" do
       Ecto.Adapters.SQL.Sandbox.mode(Repo, {:shared, self()})
       admin = named_user("Synthetic administrator", true)
       manager = named_user("Synthetic organizer")
-      member = named_user("Synthetic newsletter member")
+      member = named_user("Synthetic video editor")
       admin_scope = Accounts.Scope.for_user(admin)
       manager_scope = Accounts.Scope.for_user(manager)
       member_scope = Accounts.Scope.for_user(member)
-      {:ok, group} = Volunteers.create_group(admin_scope, %{name: "Synthetic newsletter group"})
+      {:ok, group} = Volunteers.create_group(admin_scope, %{name: "Synthetic Ottawa group"})
       {:ok, _} = Volunteers.assign_manager(admin_scope, group.id, manager.email)
 
       {:ok, _} =
         Incubators.configure(admin_scope, group.id, %{
-          "name_en" => "Synthetic newsletter group",
-          "name_fr" => "Groupe de bulletin synthétique",
+          "name_en" => "Synthetic Ottawa group",
+          "name_fr" => "Groupe fictif d’Ottawa",
+          "area_served" => "local",
+          "fsas" => "H2X",
           "published" => true,
           "whatsapp_enabled" => false
         })
@@ -76,10 +79,35 @@ if System.get_env("ATDD") == "true" do
       baseline = protected_counts()
       id = "TASK-MEMBER-01-#{locale}"
 
+      role_title = if locale == "fr", do: "Montage vidéo", else: "Video Editor"
+
+      browser =
+        browser
+        |> visit("/manage/groups?group=#{group.id}&locale=#{locale}")
+        |> PhoenixTest.Playwright.click("nav a[href*='tab=responsibilities']")
+        |> assert_has("[data-phx-main].phx-connected")
+        |> click_button(tr(locale, "Add responsibility"))
+        |> select("#group-responsibility-form select", tr(locale, "Member"),
+          exact: false,
+          option: member.name
+        )
+        |> fill_in(tr(locale, "Responsibility"), with: role_title)
+        |> fill_in(tr(locale, "Start date"), with: Date.to_iso8601(Date.utc_today()))
+        |> click_button(tr(locale, "Save responsibility"))
+        |> assert_has("#group-responsibilities li", text: role_title)
+        |> assert_has("#group-responsibilities li", text: member.name)
+        |> capture(
+          id,
+          "Save a group responsibility",
+          "Group responsibilities",
+          tr(locale, "Save responsibility"),
+          %{"assistant_summary" => @assistant_summary}
+        )
+
       title =
         if locale == "fr",
-          do: "Bulletin toutes les deux semaines",
-          else: "Newsletter every two weeks"
+          do: "Monter la vidéo de la marche du 14 novembre",
+          else: "Edit the November 14 march footage"
 
       browser =
         browser
@@ -139,6 +167,26 @@ if System.get_env("ATDD") == "true" do
       assert {:error, :unauthorized} = Tasks.members(member_scope, group.id)
       assert protected_counts() == baseline
       refute_received {:email, _}
+      {member_token, _} = generate_user_magic_link_token(member)
+      profile = if locale == "fr", do: "/fr/profil/benevolat", else: "/en/profile/volunteer"
+
+      viewport =
+        if locale == "fr", do: %{width: 390, height: 844}, else: %{width: 1280, height: 900}
+
+      config = PhoenixTest.Playwright.Config.validate!(browser_context_opts: [viewport: viewport])
+
+      PhoenixTest.Playwright.Case.new_session(config, c)
+      |> visit("/users/log-in/#{member_token}")
+      |> click_button("Keep me logged in on this device")
+      |> assert_path("/")
+      |> visit("/#{locale}")
+      |> AtddNavigation.open_section("account")
+      |> click("#account-menu a[href='#{profile}']")
+      |> assert_path(profile)
+      |> assert_has("#my-group-work", text: title)
+      |> assert_has("#my-group-work", text: role_title)
+      |> capture(id, "Member reads their assignment", "My account menu", "Volunteer profile")
+
       AtddEvidence.mark_scenario_success!(Enum.find(@scenarios, &(&1.id == id)))
       browser
     end
@@ -178,7 +226,7 @@ if System.get_env("ATDD") == "true" do
           Gettext.gettext(PauseAiCaWeb.Gettext, text)
         end)
 
-    defp capture(browser, id, title, preceding, control) do
+    defp capture(browser, id, title, preceding, control, extra_metadata \\ %{}) do
       evaluate(browser, "document.documentElement.scrollWidth <= innerWidth", &assert(&1))
       step = Process.get({:task_member_step, id}, 0) + 1
       Process.put({:task_member_step, id}, step)
@@ -195,6 +243,8 @@ if System.get_env("ATDD") == "true" do
         "control" => control,
         "fixture" => "Synthetic local accounts and newsletter task; no email delivery"
       }
+
+      metadata = Map.merge(metadata, extra_metadata)
 
       outcome = "Approved ordinary member is assigned, with unchanged group and global authority."
       AcceptanceHarness.Evidence.record_pending_step(filename, title, outcome, metadata)

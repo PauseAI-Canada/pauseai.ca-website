@@ -20,6 +20,15 @@ defmodule PauseAiCa.Volunteers.Dispatcher do
       _ -> Logger.error("volunteer_invitation queue processing failed; queued records retained")
     end
 
+    try do
+      if Application.get_env(:pauseai_ca, :mail_environment) not in [:staging, :production] or
+           Application.get_env(:pauseai_ca, :account_mail_transport) do
+        PauseAiCa.Volunteers.ManagerNotifications.dispatch_pending()
+      end
+    rescue
+      _ -> Logger.error("manager_notice queue processing failed; queued records retained")
+    end
+
     Process.send_after(self(), :dispatch, 30_000)
     {:noreply, state}
   end

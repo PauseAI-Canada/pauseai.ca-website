@@ -115,7 +115,8 @@ if System.get_env("ATDD") == "true" do
       device =
         device
         |> click_link("Confirmer le compte")
-        |> click_button("Confirmer et continuer")
+        |> confirm_email("Confirmer et continuer")
+        |> assert_has("h1", text: "Mon tableau de bord", exact: true)
         |> assert_path("/fr/tableau-de-bord")
         |> capture(id, "Confirm ownership", "French member next step and saved progress")
 
@@ -178,9 +179,9 @@ if System.get_env("ATDD") == "true" do
         |> show_email(delivered)
         |> capture(id, "Read actual delivered sign-in", "No new account or creation event")
         |> click_link("Sign in")
-        |> click_button("Confirm and continue")
-        |> assert_path("/en/learn")
+        |> confirm_email("Confirm and continue")
         |> assert_has("#resource-pauseai-learn", text: "Saved")
+        |> assert_path("/en/learn")
         |> capture(
           id,
           "Prove ownership and return to the resource",
@@ -263,7 +264,8 @@ if System.get_env("ATDD") == "true" do
         |> show_email(receive_email(email))
         |> capture(id, "Open delivered confirmation", "Separate ownership stage")
         |> click_link("Confirmer le compte")
-        |> click_button("Confirmer et rester connecté")
+        |> confirm_email("Confirmer et rester connecté")
+        |> assert_has("h1", text: "Mon tableau de bord", exact: true)
         |> assert_path("/fr/tableau-de-bord")
         |> capture(
           id,
@@ -431,7 +433,7 @@ if System.get_env("ATDD") == "true" do
       late_browser
       |> show_email(receive_email(late.email))
       |> click_link("Confirm account")
-      |> click_button("Confirm and continue")
+      |> confirm_email("Confirm and continue")
       |> assert_has("#action-editor")
       |> capture(
         id,
@@ -627,9 +629,9 @@ if System.get_env("ATDD") == "true" do
       new_device(context)
       |> show_email(receive_email(email))
       |> click_link("Confirm account")
-      |> click_button("Confirm and continue")
-      |> assert_path("/en/learn")
+      |> confirm_email("Confirm and continue")
       |> assert_has("#resource-pauseai-learn", text: "Saved")
+      |> assert_path("/en/learn")
       |> capture(
         id,
         "Confirm new delivery on another device",
@@ -1030,6 +1032,12 @@ if System.get_env("ATDD") == "true" do
       assert Repo.aggregate(PauseAiCa.Donations.Pledge, :count) == 1
       refute_receive {:email, _}
       finish(id)
+    end
+
+    defp confirm_email(browser, label) do
+      browser
+      |> assert_has("[data-phx-main].phx-connected form[phx-submit='submit']")
+      |> click_button(label)
     end
 
     defp new_device(context, opts \\ []) do

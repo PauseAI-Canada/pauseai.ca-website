@@ -4,7 +4,7 @@ defmodule PauseAiCa.MixProject do
   def project do
     [
       app: :pauseai_ca,
-      version: "0.8.24",
+      version: "0.8.62",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -46,7 +46,7 @@ defmodule PauseAiCa.MixProject do
       _ ->
         {:phoenix_mail_workflow,
          git: "https://github.com/ogourment/phoenix_mail_workflow-compiled.git",
-         ref: "6b02ff9545ce42e3fb154f252915894549d6ee3f"}
+         ref: "68f62e17fdaaccc7f06da0dfc81aa02786f44acb"}
     end
   end
 
@@ -70,7 +70,7 @@ defmodule PauseAiCa.MixProject do
       _ ->
         {:phoenix_agent_assistant,
          git: "https://github.com/ogourment/phoenix_agent_assistant-compiled.git",
-         ref: "7421807c4f08b268ebc67caea7ac228c71fe6a99"}
+         ref: "3315ddbf2cf86d25d9d1ce97751c09e6bb62e58a"}
     end
   end
 
@@ -97,6 +97,7 @@ defmodule PauseAiCa.MixProject do
       {:ecto_sql, "~> 3.13"},
       {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
+      {:plug, "~> 1.20.4"},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:phoenix_live_view, "~> 1.2.0"},
       {:lazy_html, ">= 0.1.0", only: :test},
@@ -129,6 +130,7 @@ defmodule PauseAiCa.MixProject do
        app: false,
        compile: false,
        depth: 1},
+      {:gen_smtp, "~> 1.3"},
       {:swoosh, "~> 1.16"},
       {:req, "~> 0.5"},
       {:telemetry_metrics, "~> 1.0"},
@@ -137,7 +139,7 @@ defmodule PauseAiCa.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "1.14.1"}
-    ]
+    ] ++ cms_web_dependencies()
   end
 
   # Aliases are shortcuts or tasks specific to the current project.
@@ -198,7 +200,7 @@ defmodule PauseAiCa.MixProject do
       _ ->
         {:phoenix_donations,
          git: "https://github.com/ogourment/phoenix_donations-compiled.git",
-         ref: "a70b04b9c38492bd3855379960f59cfa103fa936"}
+         ref: "8dd9bbf57220ceb938e21ceb34f5c61e93801263"}
     end
   end
 
@@ -222,7 +224,7 @@ defmodule PauseAiCa.MixProject do
       _ ->
         {:phoenix_community,
          git: "https://github.com/ogourment/phoenix_community-compiled.git",
-         ref: "4bcc56dca718c8720414f0d89ef4bbf5d4b0c2be"}
+         ref: "d04934009c4c199ca4e9e3a0bda5eabdb0a81646"}
     end
   end
 
@@ -250,6 +252,24 @@ defmodule PauseAiCa.MixProject do
     end
   end
 
+  defp cms_web_dependencies do
+    case System.get_env("PHOENIX_CMS_WEB_PATH") do
+      path when is_binary(path) and path != "" ->
+        unless System.get_env("PHOENIX_CMS_PATH") not in [nil, ""],
+          do: raise("PHOENIX_CMS_WEB_PATH requires the matching PHOENIX_CMS_PATH")
+
+        [{:phoenix_cms_web, path: Path.expand(path)}]
+
+      _ ->
+        [
+          {:phoenix_cms_web,
+           git: "https://github.com/ogourment/phoenix_cms-compiled.git",
+           ref: "606117e74ca626f07e6140af0b3b9ea1062cc2e3",
+           subdir: "packages/phoenix_cms_web"}
+        ]
+    end
+  end
+
   defp cms_dependency do
     case System.get_env("PHOENIX_CMS_PATH") do
       path when is_binary(path) and path != "" ->
@@ -258,7 +278,8 @@ defmodule PauseAiCa.MixProject do
       _ ->
         {:phoenix_cms,
          git: "https://github.com/ogourment/phoenix_cms-compiled.git",
-         ref: "8d750caebdc0e0d99a380bd9feaea6ea676be3eb"}
+         ref: "0ce9fb1b097e20054ea305a600a9e1c05ef7f610",
+         override: true}
     end
   end
 

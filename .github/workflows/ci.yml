@@ -49,3 +49,35 @@ jobs:
       staging-ssh-private-key: ${{ secrets.STAGING_SSH_PRIVATE_KEY }}
       staging-ssh-known-hosts: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
       staging-remote-deploy-script: ${{ secrets.STAGING_REMOTE_DEPLOY_SCRIPT }}
+
+  staging-restoration-receipt:
+    needs: delivery
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify restoration receipt identity checks
+        run: python3 -m unittest discover -s scripts -p test_staging_restoration_receipt.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: pauseai-ca-release
+          path: tmp/retained-release
+      - name: Record current staging and retained artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" > tmp/release-artifacts.json
+          python3 scripts/staging_restoration_receipt.py \
+            --metadata tmp/release-artifacts.json \
+            --release-dir tmp/retained-release \
+            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --health-url https://staging.pauseai.ca/health \
+            --output tmp/staging-restoration-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-restoration-receipt
+          path: tmp/staging-restoration-receipt.json
+          if-no-files-found: error
+          retention-days: 30

@@ -32,10 +32,14 @@ defmodule PauseAiCaWeb.LibraryLiveTest do
     test "a French visitor gets the page in French", %{conn: conn} do
       {:ok, view, _html} = live(conn, ~p"/fr/comprendre")
 
-      assert has_element?(
-               view,
-               "#announcement-banners > #fundraising-campaign-banner:first-child"
-             )
+      if PauseAiCa.Donations.Campaign.countdown() do
+        assert has_element?(
+                 view,
+                 "#announcement-banners > #fundraising-campaign-banner:first-child"
+               )
+      else
+        refute has_element?(view, "#fundraising-campaign-banner")
+      end
 
       refute has_element?(view, "#warning-shot-banner")
       assert has_element?(view, "#voices")

@@ -85,18 +85,17 @@ defmodule PauseAiCa.Assistant.GuidedMode do
         "manifest_json" => Jason.encode!(manifest),
         "example_json" => Jason.encode!(example),
         "instruction" =>
-          "Return only one JSON object matching a registered journey example. Use the exact manifest_digest, ordered steps and registered controls. No URLs, selectors, code, extra fields, prose or tools. Choose one configured area for the read-only area journey. Human Save and Compose actions in the Vancouver journey must never be automated. Postal candidates are public reference evidence, not the city audience rule."
+          "If a journey matches the requested task, return its JSON plan. Otherwise select the closest verified written-help topic from context.features ([id,title] pairs) and return only {\"written_feature\":\"its id\"}; use null if none matches. Never substitute a Contacts journey for another task. For a plan: Use the exact manifest_digest, ordered steps and registered controls. No URLs, selectors, code, extra fields, prose or tools. Choose one configured area for the read-only area journey. For Vancouver, copy the Vancouver journey steps and set select_options arguments.values to [vancouver_city]. Human Save and Compose actions must never be automated. Postal candidates are public reference evidence, not the city audience rule."
       }
 
       context =
-        if Map.has_key?(manifest["journeys"], VancouverGuide.journey()),
-          do:
-            Map.put(
-              context,
-              "vancouver_example_json",
-              Jason.encode!(VancouverGuide.example_plan(manifest))
-            ),
-          else: context
+        if Map.has_key?(manifest["journeys"], VancouverGuide.journey()) do
+          # The manifest already contains the Vancouver steps. Only the selected city
+          # differs from the argument shape shown by the area example above.
+          Map.put(context, "vancouver_city", "Vancouver")
+        else
+          context
+        end
 
       {:ok, context}
     end

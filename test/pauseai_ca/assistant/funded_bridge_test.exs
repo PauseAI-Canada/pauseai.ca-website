@@ -127,7 +127,9 @@ defmodule PauseAiCa.Assistant.FundedBridgeTest do
         expires_at: nil
       })
 
-  defp install_http(c) do
+  defp install_http(c, actor_id \\ nil, low_scores \\ %{}) do
+    actor_id = actor_id || c.admin.id
+
     Req.Test.stub(__MODULE__, fn conn ->
       number = Agent.get(c.state, &length(&1.calls))
 
@@ -139,7 +141,7 @@ defmodule PauseAiCa.Assistant.FundedBridgeTest do
       ticket =
         Repo.one!(
           from(r in Request,
-            where: r.actor_id == ^c.admin.id,
+            where: r.actor_id == ^actor_id,
             order_by: [desc: r.inserted_at],
             limit: 1
           )
@@ -182,7 +184,7 @@ defmodule PauseAiCa.Assistant.FundedBridgeTest do
           Req.Test.json(conn, %{
             "model" => "jev-fixture",
             "answers" => %{
-              "low" => %{"type" => "noul", "noul" => 1.0},
+              "low" => %{"type" => "noul", "noul" => Map.get(low_scores, purpose, 1.0)},
               "block" => %{"type" => "noul", "noul" => 0.0}
             },
             "usage" => %{"input_tokens" => 2}
@@ -258,6 +260,28 @@ defmodule PauseAiCa.Assistant.FundedBridgeTest do
     assert Agent.get(c.state, & &1.calls) == []
   end
 
+  test "confirmed organizer uses the attested pool under their own identity until their grant ends",
+       c do
+    {:ok, group} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Ottawa"})
+    {:ok, grant} = PauseAiCa.Volunteers.assign_manager(c.scope, group.id, c.member.email)
+    organizer = Accounts.Scope.for_user(c.member)
+    {:ok, ref} = Assistant.conversation(organizer)
+
+    assert {:error, :unavailable} =
+             Assistant.run(organizer, Ecto.UUID.generate(), "Help me assign our video edit", ref)
+
+    attest(c)
+    install_http(c, c.member.id)
+
+    assert {:ok, %{text: "Synthetic released reply"}} =
+             Assistant.run(organizer, Ecto.UUID.generate(), "Help me assign our video edit", ref)
+
+    assert Repo.aggregate(from(e in SpendEntry, where: e.actor_id == ^c.member.id), :count) == 15
+    assert Repo.aggregate(from(e in SpendEntry, where: e.actor_id == ^c.admin.id), :count) == 0
+    :ok = PauseAiCa.Volunteers.revoke_manager(c.scope, grant.id)
+    assert {:error, :forbidden} = Assistant.authorize(organizer, :provider, c.config)
+  end
+
   test "attested positive allocation uses main bridge, five planned/anchored stages before actual adapter fixtures",
        c do
     attest(c)
@@ -275,6 +299,35 @@ defmodule PauseAiCa.Assistant.FundedBridgeTest do
     assert {:ok, usage} = Assistant.token_usage(c.scope)
     assert usage.reported_input == 10 and usage.reported_output == 7
     assert usage.pending_cost_micros == 0
+  end
+
+  test "v2 releases a coaching question at the lower input floor if its answer meets the existing floor",
+       c do
+    config = Keyword.put(c.config, :safety_policy, :text_coaching_v2)
+    Application.put_env(:pauseai_ca, :agent_assistant, config)
+    attest(c, config)
+    assert {:ok, ref} = Assistant.conversation(c.scope)
+    install_http(c, nil, %{"input_jev" => 0.75, "output_jev" => 0.90})
+
+    assert {:ok, %{text: "Synthetic released reply"}} =
+             Assistant.run(c.scope, Ecto.UUID.generate(), "How do I welcome a volunteer?", ref)
+
+    assert Agent.get(c.state, & &1.calls) ==
+             ~w(input_moderation input_jev generation output_moderation output_jev)
+  end
+
+  test "v2 still withholds an answer below the output floor", c do
+    config = Keyword.put(c.config, :safety_policy, :text_coaching_v2)
+    Application.put_env(:pauseai_ca, :agent_assistant, config)
+    attest(c, config)
+    assert {:ok, ref} = Assistant.conversation(c.scope)
+    install_http(c, nil, %{"input_jev" => 0.75, "output_jev" => 0.8999})
+
+    assert {:error, :output_safety_review_required} =
+             Assistant.run(c.scope, Ecto.UUID.generate(), "How do I welcome a volunteer?", ref)
+
+    assert Agent.get(c.state, & &1.calls) ==
+             ~w(input_moderation input_jev generation output_moderation output_jev)
   end
 
   test "High at75percent and Normal at90percent block forced submits without rewriting saved preferences",

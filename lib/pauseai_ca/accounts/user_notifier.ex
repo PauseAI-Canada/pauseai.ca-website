@@ -15,7 +15,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
 
   @default_sender {"PauseAI Canada", "info@pauseai.ca"}
 
-  defp deliver(recipient, subject, {html, text}, opts \\ []) do
+  defp deliver(recipient, subject, {html, text}, opts) do
     email =
       new()
       |> to(recipient)
@@ -26,8 +26,13 @@ defmodule PauseAiCa.Accounts.UserNotifier do
 
     result =
       case Keyword.fetch(opts, :sign_in_user_id) do
-        {:ok, id} -> Mailer.deliver_sign_in(email, id)
-        :error -> Mailer.deliver(email, opts)
+        {:ok, id} ->
+          Mailer.deliver_sign_in(email, id)
+
+        :error ->
+          if opts[:account_access],
+            do: Mailer.deliver_account_access(email, []),
+            else: Mailer.deliver(email, opts)
       end
 
     with {:ok, _metadata} <- result do
@@ -36,11 +41,11 @@ defmodule PauseAiCa.Accounts.UserNotifier do
   end
 
   def deliver_volunteer_invitation(user, url, opts \\ []),
-    do: user |> volunteer_invitation(url) |> Mailer.deliver(opts)
+    do: user |> volunteer_invitation(url) |> Mailer.deliver_account_access(opts)
 
   def volunteer_invitation(user, url) do
     {html, text} =
-      Layout.render(
+      Layout.account(
         "Welcome to PauseAI Canada",
         "Bienvenue à PauseAI Canada",
         [
@@ -63,6 +68,32 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     |> text_body(text)
   end
 
+  def deliver_participation_invitation(user, url, opts) do
+    {html, text} =
+      Layout.account(
+        "Your PauseAI Canada account invitation",
+        "Votre invitation à créer un compte PauseIA Canada",
+        [
+          {"A local organizer invited you to activate a website account after meeting with you. Use the link to confirm your email and sign in.",
+           "Une personne responsable de votre groupe local vous invite à activer un compte après votre rencontre. Utilisez le lien pour confirmer votre adresse courriel et vous connecter."},
+          {"You can ignore this email. This invitation leaves your group membership and newsletter choices as they are.",
+           "Vous pouvez ignorer ce courriel. Cette invitation ne change ni votre adhésion au groupe ni vos choix d’infolettres."}
+        ],
+        {"Activate account", "Activer mon compte", url},
+        footer:
+          {"You received this invitation after requesting local follow-up.",
+           "Vous recevez cette invitation à la suite de votre demande de suivi local."}
+      )
+
+    new()
+    |> to(user.email)
+    |> from(sender())
+    |> subject("Your account invitation · Votre invitation à créer un compte")
+    |> html_body(html)
+    |> text_body(text)
+    |> Mailer.deliver_account_access(opts)
+  end
+
   defp sender do
     Application.get_env(:pauseai_ca, :campaign_sender, @default_sender)
   end
@@ -74,7 +105,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       "Confirm your new address · Confirmez votre nouvelle adresse",
-      Layout.render(
+      Layout.account(
         "Confirm your new address",
         "Confirmez votre nouvelle adresse",
         [
@@ -84,7 +115,8 @@ defmodule PauseAiCa.Accounts.UserNotifier do
            "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message: rien ne changera."}
         ],
         {"Confirm address", "Confirmer l'adresse", url}
-      )
+      ),
+      account_access: true
     )
   end
 
@@ -127,7 +159,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       localized_subject({"Your sign-in link", "Votre lien de connexion"}, locale),
-      Layout.render(
+      Layout.account(
         "Your sign-in link",
         "Votre lien de connexion",
         [
@@ -148,7 +180,7 @@ defmodule PauseAiCa.Accounts.UserNotifier do
     deliver(
       user.email,
       localized_subject({"Confirm your account", "Confirmez votre compte"}, locale),
-      Layout.render(
+      Layout.account(
         "Confirm your account",
         "Confirmez votre compte",
         [
@@ -162,7 +194,8 @@ defmodule PauseAiCa.Accounts.UserNotifier do
         {"Confirm account", "Confirmer le compte", url},
         locale: locale,
         language_actions: true
-      )
+      ),
+      account_access: true
     )
   end
 

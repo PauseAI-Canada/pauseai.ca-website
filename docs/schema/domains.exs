@@ -7,8 +7,8 @@
   },
   %{
     id: "blog",
-    title: "Blog articles and CMS history",
-    tables: ~w(blog_articles blog_article_revisions)
+    title: "Blog articles, national pages and CMS history",
+    tables: ~w(blog_articles blog_article_revisions editorial_pages editorial_page_edits)
   },
   %{
     id: "slack_conversations",
@@ -24,7 +24,8 @@
   %{
     id: "incubator_admission",
     title: "Local groups and admission",
-    tables: ~w(incubator_profiles incubator_memberships incubator_membership_events)
+    tables:
+      ~w(incubator_profiles incubator_memberships incubator_membership_events group_responsibilities chapter_edits chapter_pages chapter_page_edits)
   },
   %{id: "identity", title: "Identity", tables: ["users", "users_tokens"]},
   %{
@@ -84,6 +85,7 @@
     tables: [
       "volunteer_groups",
       "volunteer_group_managers",
+      "manager_notifications",
       "volunteer_batches",
       "volunteer_profiles",
       "volunteer_signups",
@@ -116,5 +118,9 @@
       "acceptance_harness_steps"
     ]
   },
-  %{id: "platform", title: "Database platform", tables: ["schema_migrations"]}
+  %{
+    id: "platform",
+    title: "Database platform",
+    tables: ~w(schema_migrations operational_incidents operational_alert_attempts)
+  }
 ]

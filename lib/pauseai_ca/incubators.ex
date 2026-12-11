@@ -5,12 +5,24 @@ defmodule PauseAiCa.Incubators do
   import Ecto.Changeset
   alias PauseAiCa.{Repo, Volunteers}
   alias PauseAiCa.Accounts.{Scope, User}
-  alias PauseAiCa.Volunteers.{Group, Manager}
-  alias PauseAiCa.Incubators.{Profile, Membership, Event}
+  alias PauseAiCa.Volunteers.{Group, Manager, ManagerNotifications}
+  alias PauseAiCa.Volunteers.Profile, as: VolunteerProfile
 
+  alias PauseAiCa.Incubators.{
+    ChapterPage,
+    ChapterPageEdit,
+    Profile,
+    Membership,
+    Event,
+    Responsibility
+  }
+
+  @chapter_content_limit 50_000
   @public ~w(group_id name_en name_fr summary_en summary_fr fsas stage events_url next_event_title_en next_event_title_fr next_event_starts_at next_event_timezone next_event_url whatsapp_enabled)a
   @profile_fields Enum.reject(@public, &(&1 == :group_id)) ++
                     [
+                      :area_served,
+                      :office_address,
                       :published,
                       :moderator_contact,
                       :whatsapp_invite_url,
@@ -19,7 +31,9 @@ defmodule PauseAiCa.Incubators do
 
   def public_groups(fsa \\ nil) do
     Repo.all(from p in Profile, where: p.published, order_by: p.name_en)
-    |> Enum.map(&Map.take(&1, @public))
+    |> Enum.map(fn p ->
+      Map.put(Map.take(p, @public), :chapter_slug, p.chapter_content && p.chapter_slug)
+    end)
     |> Enum.sort_by(fn p -> {fsa not in p.fsas, p.name_en} end)
   end
 
@@ -34,9 +48,336 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
+  def published_chapter!(slug) do
+    published_chapter(slug) || raise Ecto.NoResultsError, queryable: Profile
+  end
+
+  def published_chapter(slug) when is_binary(slug) do
+    profile =
+      Repo.one(
+        from p in Profile,
+          where: p.published and p.chapter_slug == ^slug and not is_nil(p.chapter_content)
+      )
+
+    if profile,
+      do: Map.merge(Map.take(profile, @public), %{slug: slug, content: profile.chapter_content})
+  end
+
+  def chapter_pages(scope, group_id) do
+    with :ok <- manager(scope, group_id),
+         %Profile{published: true, chapter_content: content} = profile <-
+           Repo.get_by(Profile, group_id: group_id),
+         true <- is_map(content) do
+      pages =
+        Repo.all(from p in ChapterPage, where: p.group_id == ^group_id, order_by: p.slug)
+
+      {:ok, profile, pages}
+    else
+      _ -> {:error, :forbidden}
+    end
+  end
+
+  def published_chapter_pages(group_id) do
+    Repo.all(
+      from p in ChapterPage,
+        join: profile in Profile,
+        on: profile.group_id == p.group_id,
+        where:
+          p.group_id == ^group_id and profile.published and
+            not is_nil(profile.chapter_content) and not is_nil(p.published),
+        select: {p.slug, p.published}
+    )
+  end
+
+  def save_chapter_page(scope, group_id, slug, revision, attrs) when is_map(attrs),
+    do: edit_chapter_page(scope, group_id, slug, revision, {:save, attrs})
+
+  def publish_chapter_page(scope, group_id, slug, revision) when is_binary(slug),
+    do: edit_chapter_page(scope, group_id, slug, revision, :publish)
+
+  def publish_chapter_page(scope, group_id, slug, revision, attrs) when is_map(attrs),
+    do: edit_chapter_page(scope, group_id, slug, revision, {:publish, attrs})
+
+  def chapter_page_review(page) do
+    PauseAiCa.PageReview.sync(page.review, "#{page.group_id}/#{page.slug}", page.draft["body"])
+  end
+
+  def review_chapter_page(scope, group_id, slug, revision, operation, params) do
+    edit_chapter_page(scope, group_id, slug, revision, {:review, operation, params})
+  end
+
+  defp edit_chapter_page(scope, group_id, slug, revision, operation) do
+    with :ok <- manager(scope, group_id) do
+      Repo.transaction(fn ->
+        lock_group!(scope, group_id)
+        lock_chapter_grant!(scope, group_id)
+
+        unless Repo.one(
+                 from p in Profile,
+                   where:
+                     p.group_id == ^group_id and p.published and not is_nil(p.chapter_content),
+                   select: p.id,
+                   lock: "FOR SHARE"
+               ),
+               do: Repo.rollback(:not_found)
+
+        page =
+          if slug do
+            Repo.get_by(ChapterPage, group_id: group_id, slug: slug) ||
+              Repo.rollback(:not_found)
+          else
+            %ChapterPage{group_id: group_id, revision: 0}
+          end
+
+        if page.revision != revision, do: Repo.rollback(:stale)
+        persist_chapter_page!(scope, page, operation)
+      end)
+    end
+  end
+
+  defp persist_chapter_page!(scope, page, {action, attrs}) when action in [:save, :publish] do
+    slug = page.slug || attrs["slug"]
+    title = attrs["title"]
+    body = attrs["body"]
+    order = attrs["navigation_order"]
+
+    errors =
+      %{}
+      |> chapter_page_error(
+        "slug",
+        is_binary(slug) and slug != "home" and String.length(slug) <= 80 and
+          Regex.match?(~r/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/, slug),
+        :bad_address
+      )
+      |> chapter_page_error(
+        "title",
+        is_binary(title) and String.trim(title) != "" and
+          String.length(title) <= 150,
+        :bad_title
+      )
+      |> chapter_page_error(
+        "body",
+        is_binary(body) and String.length(body) <= @chapter_content_limit,
+        :bad_body
+      )
+      |> chapter_page_error(
+        "navigation_order",
+        is_nil(order) or
+          (is_integer(order) and order in 0..9999),
+        :bad_order
+      )
+
+    if errors != %{}, do: Repo.rollback({:invalid, errors})
+
+    draft = %{"title" => String.trim(title), "body" => body, "navigation_order" => order}
+
+    changeset =
+      page
+      |> change(
+        slug: slug,
+        draft: draft,
+        review: PauseAiCa.PageReview.sync(page.review, "#{page.group_id}/#{slug}", body)
+      )
+      |> unique_constraint([:group_id, :slug], error_key: :slug)
+
+    if action == :publish,
+      do: publish_chapter_page!(scope, changeset),
+      else: write_chapter_page!(scope, changeset, "saved")
+  end
+
+  defp persist_chapter_page!(scope, page, {:review, operation, params}) do
+    case PauseAiCa.PageReview.apply_action(
+           chapter_page_review(page),
+           scope.user.id,
+           operation,
+           params
+         ) do
+      {:ok, doc} ->
+        if String.length(doc["source"]) > @chapter_content_limit, do: Repo.rollback(:invalid)
+
+        write_chapter_page!(
+          scope,
+          change(page, review: doc, draft: Map.put(page.draft, "body", doc["source"])),
+          "reviewed"
+        )
+
+      {:error, reason} ->
+        Repo.rollback(reason)
+    end
+  end
+
+  defp persist_chapter_page!(scope, page, :publish),
+    do: publish_chapter_page!(scope, change(page))
+
+  defp publish_chapter_page!(scope, changeset) do
+    draft = get_field(changeset, :draft)
+
+    if String.trim(draft["body"]) == "",
+      do: Repo.rollback({:invalid, %{"body" => :empty_publication}})
+
+    write_chapter_page!(scope, put_change(changeset, :published, draft), "published")
+  end
+
+  defp chapter_page_error(errors, _key, true, _reason), do: errors
+  defp chapter_page_error(errors, key, false, reason), do: Map.put(errors, key, reason)
+
+  defp write_chapter_page!(scope, changeset, action) do
+    revision = changeset.data.revision + 1
+
+    case changeset |> put_change(:revision, revision) |> Repo.insert_or_update() do
+      {:ok, saved} ->
+        Repo.insert!(%ChapterPageEdit{
+          page_id: saved.id,
+          revision: revision,
+          actor_id: scope.user.id,
+          action: action,
+          content: saved.draft
+        })
+
+        saved
+
+      {:error, changeset} ->
+        if changeset.errors[:slug],
+          do: Repo.rollback({:invalid, %{"slug" => :address_taken}}),
+          else: Repo.rollback(:save_failed)
+    end
+  end
+
+  defp lock_chapter_grant!(scope, group_id) do
+    unless Volunteers.superadmin?(scope) do
+      grant =
+        Repo.one(
+          from m in Manager,
+            where: m.user_id == ^scope.user.id and m.group_id == ^group_id,
+            lock: "FOR SHARE"
+        )
+
+      unless grant, do: Repo.rollback(:forbidden)
+    end
+  end
+
+  def save_chapter(scope, group_id, revision, attrs) when is_map(attrs),
+    do: edit_chapter(scope, group_id, revision, :draft, attrs)
+
+  def publish_chapter(scope, group_id, revision),
+    do: edit_chapter(scope, group_id, revision, :publish, nil)
+
+  def publish_chapter(scope, group_id, revision, attrs) when is_map(attrs),
+    do: edit_chapter(scope, group_id, revision, :publish, attrs)
+
+  defp edit_chapter(scope, group_id, revision, action, attrs) do
+    with :ok <- manager(scope, group_id) do
+      Repo.transaction(fn ->
+        lock_group!(scope, group_id)
+
+        lock_chapter_grant!(scope, group_id)
+
+        profile = Repo.get_by(Profile, group_id: group_id, published: true)
+        unless profile, do: Repo.rollback(:not_found)
+        if profile.revision != revision, do: Repo.rollback(:stale)
+
+        changeset = if attrs, do: chapter_draft_changeset(profile, attrs), else: change(profile)
+
+        {changeset, label} =
+          if action == :publish do
+            content = get_field(changeset, :chapter_draft)
+
+            unless get_field(changeset, :chapter_slug) &&
+                     Enum.any?(~w(en fr), &(String.trim(content[&1] || "") != "")),
+                   do: Repo.rollback(:incomplete)
+
+            {put_change(changeset, :chapter_content, content), "published"}
+          else
+            {changeset, "saved"}
+          end
+
+        case PhoenixCMS.Revisions.update(
+               Repo,
+               put_change(changeset, :revision, revision + 1),
+               PauseAiCa.Incubators.ChapterEdit,
+               fn saved ->
+                 %{
+                   group_id: group_id,
+                   actor_id: scope.user.id,
+                   revision: saved.revision,
+                   action: label,
+                   inserted_at: DateTime.utc_now(:second),
+                   content: saved.chapter_draft
+                 }
+               end
+             ) do
+          {:ok, saved} -> saved
+          {:error, reason} -> Repo.rollback(reason)
+        end
+      end)
+    end
+  end
+
+  defp chapter_draft_changeset(profile, attrs) do
+    content = Map.take(attrs, ~w(en fr))
+
+    unless Enum.all?(~w(en fr), fn key ->
+             is_binary(content[key]) and String.length(content[key]) <= @chapter_content_limit
+           end),
+           do: Repo.rollback(:invalid)
+
+    profile
+    |> cast(%{"chapter_slug" => profile.chapter_slug || attrs["slug"]}, [:chapter_slug])
+    |> put_change(:chapter_draft, content)
+    |> validate_required(:chapter_slug)
+    |> validate_format(:chapter_slug, ~r/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    |> validate_length(:chapter_slug, max: 80)
+    |> unique_constraint(:chapter_slug)
+  end
+
+  def chapter_content_limit, do: @chapter_content_limit
+
   def upcoming_event?(profile, now \\ DateTime.utc_now()) do
     match?(%DateTime{}, profile.next_event_starts_at) &&
       DateTime.compare(profile.next_event_starts_at, now) == :gt
+  end
+
+  def manage_overview(scope, record_visit?) do
+    ids = Enum.map(managed_groups(scope), & &1.id)
+
+    {:ok, stats} =
+      Repo.transaction(fn ->
+        query = from u in User, where: u.id == ^scope.user.id, select: u.last_manage_visit_at
+
+        previous =
+          Repo.one!(if record_visit?, do: from(u in query, lock: "FOR UPDATE"), else: query)
+
+        now = DateTime.utc_now()
+
+        pending =
+          Repo.aggregate(
+            from(m in Membership, where: m.group_id in ^ids and m.status == "pending"),
+            :count
+          )
+
+        changes =
+          if previous do
+            Repo.all(
+              from e in Event,
+                join: g in Group,
+                on: g.id == e.group_id,
+                where: e.group_id in ^ids and e.inserted_at > ^previous and e.inserted_at <= ^now,
+                group_by: [g.id, g.name],
+                order_by: g.name,
+                select: %{id: g.id, name: g.name, count: count(e.id)}
+            )
+          end
+
+        if record_visit?,
+          do:
+            Repo.update_all(from(u in User, where: u.id == ^scope.user.id),
+              set: [last_manage_visit_at: now]
+            )
+
+        %{groups: length(ids), pending: pending, changes: changes}
+      end)
+
+    stats
   end
 
   def managed_groups(scope), do: Volunteers.groups(scope)
@@ -75,7 +416,7 @@ defmodule PauseAiCa.Incubators do
         changeset =
           current
           |> cast(attrs, @profile_fields)
-          |> validate_required([:name_en, :name_fr, :stage])
+          |> validate_required([:name_en, :name_fr, :stage, :area_served])
           |> validate_length(:name_en, max: 100)
           |> validate_length(:name_fr, max: 100)
           |> validate_length(:summary_en, max: 2000)
@@ -89,6 +430,9 @@ defmodule PauseAiCa.Incubators do
                do: [],
                else: [fsas: "use the first three postal-code characters, for example H2X"]
           end)
+          |> validate_inclusion(:area_served, ["local", "internal"])
+          |> validate_length(:office_address, max: 250)
+          |> validate_directory(current)
           |> validate_inclusion(:stage, ["active", "incubator"])
           |> validate_length(:next_event_title_en, max: 200)
           |> validate_length(:next_event_title_fr, max: 200)
@@ -261,16 +605,7 @@ defmodule PauseAiCa.Incubators do
         else
           membership =
             current ||
-              Repo.insert!(%Membership{
-                group_id: group_id,
-                user_id: user.id,
-                display_name:
-                  if(is_binary(user.name) and String.trim(user.name) != "",
-                    do: String.trim(user.name),
-                    else: user.email
-                  ),
-                conduct_at: nil
-              })
+              new_member!(group_id, user)
 
           approved =
             case decide(scope, group_id, membership.id, :approve, %{}, membership.revision) do
@@ -304,6 +639,64 @@ defmodule PauseAiCa.Incubators do
   end
 
   def add_existing_member(_, _, _, _), do: {:error, :forbidden}
+
+  @doc false
+  def enroll_local_participant(scope, group_id, %User{confirmed_at: confirmed_at} = user)
+      when not is_nil(confirmed_at) do
+    if uuid?(group_id) do
+      transaction(fn ->
+        lock_group!(scope, group_id)
+        current = Repo.get_by(Membership, group_id: group_id, user_id: user.id)
+
+        case current do
+          %Membership{external_removal_pending: false, status: status}
+          when status in ["approved", "admitted"] ->
+            {:ok, applicant_view(current)}
+
+          nil ->
+            approve_local_participant(scope, group_id, new_member!(group_id, user))
+
+          %Membership{status: "pending", external_removal_pending: false} ->
+            approve_local_participant(scope, group_id, current)
+
+          _ ->
+            Repo.rollback(:reactivation_not_allowed)
+        end
+      end)
+    else
+      {:error, :forbidden}
+    end
+  end
+
+  defp approve_local_participant(scope, group_id, membership) do
+    case decide(scope, group_id, membership.id, :approve, %{}, membership.revision) do
+      {:ok, approved} ->
+        event(scope, group_id, membership.id, "member_added", %{
+          source: "local_participation",
+          role: approved.role,
+          revision: approved.revision,
+          conduct_acknowledged: not is_nil(membership.conduct_at)
+        })
+
+        {:ok, approved}
+
+      {:error, reason} ->
+        Repo.rollback(reason)
+    end
+  end
+
+  defp new_member!(group_id, user) do
+    Repo.insert!(%Membership{
+      group_id: group_id,
+      user_id: user.id,
+      display_name:
+        if(is_binary(user.name) and String.trim(user.name) != "",
+          do: String.trim(user.name),
+          else: user.email
+        ),
+      conduct_at: nil
+    })
+  end
 
   def issue_reference(scope, group_id, revision) do
     with :ok <- confirmed(scope), true <- uuid?(group_id) do
@@ -347,11 +740,107 @@ defmodule PauseAiCa.Incubators do
     with :ok <- manager(scope, group_id) do
       {:ok,
        Repo.all(
-         from m in Membership, where: m.group_id == ^group_id, order_by: [desc: m.updated_at]
+         from m in Membership,
+           left_join: p in VolunteerProfile,
+           on:
+             p.user_id == m.user_id and m.status in ["approved", "admitted"] and
+               not m.external_removal_pending,
+           where: m.group_id == ^group_id,
+           order_by: [desc: m.updated_at],
+           select: {m, p.details}
        )
-       |> Enum.map(&Map.drop(Map.from_struct(&1), [:code_hash]))}
+       |> Enum.map(fn {member, details} ->
+         member
+         |> Map.from_struct()
+         |> Map.drop([:code_hash])
+         |> Map.put(:contribution, PhoenixCommunity.ContributionProfile.shared(details))
+       end)}
     end
   end
+
+  def responsibilities(scope, group_id) do
+    with :ok <- manager(scope, group_id) do
+      {:ok,
+       Repo.all(
+         from r in Responsibility,
+           join: m in assoc(r, :membership),
+           where: m.group_id == ^group_id,
+           order_by: [asc_nulls_first: r.ends_on, asc: r.title, asc: r.id],
+           preload: [membership: m]
+       )}
+    end
+  end
+
+  def add_responsibility(scope, group_id, membership_id, membership_revision, attrs) do
+    manage(scope, group_id, membership_id, membership_revision, fn member ->
+      save_responsibility(
+        scope,
+        member,
+        %Responsibility{membership_id: member.id},
+        :responsibility_added,
+        PhoenixCommunity.Responsibility.add(member.status, attrs)
+      )
+    end)
+  end
+
+  def edit_responsibility(scope, group_id, id, revision, attrs) do
+    manage_responsibility(scope, group_id, id, :responsibility_edited, fn member,
+                                                                          responsibility ->
+      PhoenixCommunity.Responsibility.edit(member.status, responsibility, revision, attrs)
+    end)
+  end
+
+  def end_responsibility(scope, group_id, id, revision, %Date{} = date) do
+    manage_responsibility(scope, group_id, id, :responsibility_ended, fn _member,
+                                                                         responsibility ->
+      PhoenixCommunity.Responsibility.finish(responsibility, revision, date)
+    end)
+  end
+
+  defp manage_responsibility(scope, group_id, id, action, plan) do
+    with :ok <- manager(scope, group_id), true <- uuid?(id) do
+      transaction(fn ->
+        lock_group!(scope, group_id)
+
+        case Repo.one(
+               from r in Responsibility,
+                 join: m in assoc(r, :membership),
+                 where: r.id == ^id and m.group_id == ^group_id,
+                 select: {r, m}
+             ) do
+          {responsibility, member} ->
+            save_responsibility(
+              scope,
+              member,
+              responsibility,
+              action,
+              plan.(member, responsibility)
+            )
+
+          nil ->
+            Repo.rollback(:not_found)
+        end
+      end)
+    else
+      _ -> {:error, :forbidden}
+    end
+  end
+
+  defp save_responsibility(scope, member, responsibility, action, {:ok, changes}) do
+    saved = responsibility |> change(changes) |> Repo.insert_or_update!()
+
+    event(scope, member.group_id, member.id, Atom.to_string(action), %{
+      "responsibility_id" => saved.id,
+      "title" => saved.title,
+      "starts_on" => Date.to_iso8601(saved.starts_on),
+      "ends_on" => saved.ends_on && Date.to_iso8601(saved.ends_on),
+      "revision" => saved.revision
+    })
+
+    {:ok, saved}
+  end
+
+  defp save_responsibility(_, _, _, _, {:error, reason}), do: Repo.rollback(reason)
 
   def activity(scope, group_id) do
     with :ok <- manager(scope, group_id),
@@ -363,6 +852,12 @@ defmodule PauseAiCa.Incubators do
                 order_by: [desc: e.inserted_at],
                 limit: 100
             )}
+  end
+
+  def activity_page(scope, group_id, page) when is_integer(page) and page > 0 do
+    with :ok <- manager(scope, group_id) do
+      PauseAiCa.Incubators.Activity.page(group_id, page)
+    end
   end
 
   def match_reference(scope, group_id, id, code, revision) do
@@ -422,7 +917,7 @@ defmodule PauseAiCa.Incubators do
 
       case PhoenixCommunity.Admission.transition(m.status, action, context) do
         {:ok, status} ->
-          if action in [:suspend, :remove], do: revoke_role!(m)
+          if action in [:suspend, :remove], do: revoke_role!(m, scope.user.id)
 
           updated =
             Repo.update!(
@@ -465,7 +960,7 @@ defmodule PauseAiCa.Incubators do
 
         case PhoenixCommunity.Admission.transition(m.status, :withdraw, %{actor: :applicant}) do
           {:ok, status} ->
-            revoke_role!(m)
+            revoke_role!(m, scope.user.id)
 
             updated =
               Repo.update!(
@@ -512,11 +1007,10 @@ defmodule PauseAiCa.Incubators do
       if !user || !user.confirmed_at, do: Repo.rollback(:forbidden)
 
       if role == "manager" do
-        Repo.insert!(change(%Manager{}, group_id: group_id, user_id: m.user_id),
-          on_conflict: :nothing
-        )
+        group = Repo.get!(Group, group_id)
+        ManagerNotifications.grant!(group, m.user_id, scope.user.id)
       else
-        revoke_role!(m)
+        revoke_role!(m, scope.user.id)
       end
 
       updated = Repo.update!(change(m, role: role, revision: m.revision + 1))
@@ -554,7 +1048,7 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
-  defp revoke_role!(m) do
+  defp revoke_role!(m, actor_id) do
     if Repo.exists?(
          from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
        ) do
@@ -571,9 +1065,9 @@ defmodule PauseAiCa.Incubators do
 
       if remaining == 0, do: Repo.rollback(:last_manager)
 
-      Repo.delete_all(
-        from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
-      )
+      group = Repo.get!(Group, m.group_id)
+      query = from x in Manager, where: x.group_id == ^m.group_id and x.user_id == ^m.user_id
+      ManagerNotifications.remove!(query, group, actor_id)
     end
   end
 
@@ -629,11 +1123,43 @@ defmodule PauseAiCa.Incubators do
   defp blank?(value), do: value in [nil, ""]
   defp truthy?(value), do: value in [true, "true", "on"]
 
+  defp validate_directory(cs, current) do
+    cond do
+      !get_field(cs, :published) ->
+        cs
+
+      get_field(cs, :area_served) != "local" ->
+        add_error(
+          cs,
+          :area_served,
+          dgettext_noop("errors", "Only a local group can be published in the directory.")
+        )
+
+      get_field(cs, :fsas) == [] and (!current.published or current.fsas != []) ->
+        add_error(
+          cs,
+          :fsas,
+          dgettext_noop("errors", "Enter at least one service-area FSA before publishing.")
+        )
+
+      true ->
+        cs
+    end
+  end
+
   defp parse_fsas(value) when is_binary(value),
-    do: value |> String.upcase() |> String.split(~r/[\s,;]+/, trim: true) |> Enum.uniq()
+    do:
+      value
+      |> String.upcase()
+      |> String.replace(
+        ~r/\b([ABCEGHJKLMNPRSTVXY]\d[ABCEGHJKLMNPRSTVWXYZ]) ?\d[ABCEGHJKLMNPRSTVWXYZ]\d\b/,
+        "\\1"
+      )
+      |> String.split(~r/[\s,;]+/, trim: true)
+      |> Enum.uniq()
 
   defp parse_fsas(value) when is_list(value),
-    do: value |> Enum.map(&String.upcase(String.trim(&1))) |> Enum.uniq()
+    do: value |> Enum.join(",") |> parse_fsas()
 
   defp parse_fsas(_), do: []
 

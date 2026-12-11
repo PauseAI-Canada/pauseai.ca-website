@@ -33,6 +33,17 @@ browsers do not count. These are browser-visit measurements, not a count of peop
 
 ## HTTP security baseline
 
+Plug 1.20.4 or later in the 1.20 series is required so empty multipart headers
+count toward the request size limit. The multipart budget regression covers
+rejection of excessive framing and acceptance of an ordinary small form.
+
+After a successful staging deployment, CI publishes a
+`staging-restoration-receipt` artifact with the current release/source identity,
+retained release artifact digest and expiry, and public health result. Restoration
+still requires a fresh data/schema/upload preservation baseline, a current owner
+window, and exact rollback/reapply checks. The receipt grants no deployment or
+data-restore authority.
+
 The website pins Bandit 1.14.1 with its required HPAX 1.1.0 and Thousand Island
 1.6.0 dependencies, retaining Decimal 3.1.2 and plug_crypto 2.2.1. Feature releases
 carry this tested security baseline through the normal CI and staging checks.

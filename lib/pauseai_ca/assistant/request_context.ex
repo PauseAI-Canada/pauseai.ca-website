@@ -2,12 +2,21 @@ defmodule PauseAiCa.Assistant.RequestContext do
   @moduledoc "Keeps model context within the configured turn ceiling without changing the question or spending policy."
   alias PhoenixAgentAssistant.{Context, Modes}
 
+  @coaching_fields ~w(id title summary introduced_in removed_in entry_path controls status reason)a
+
   def catalogue(features, ids \\ :all) do
     # The request already carries build/version. Test IDs belong to audit evidence,
     # rather than the model's coaching context. Availability and controls remain.
     features
     |> Enum.filter(&(ids == :all or &1.id in ids))
-    |> Enum.map(&Map.drop(&1, [:build, :app_version, :scenarios]))
+    |> Enum.map(fn feature ->
+      feature
+      |> Map.take(@coaching_fields)
+      |> Map.reject(fn
+        {:reason, :verified_available} -> feature.status == :available
+        {_key, value} -> value in [nil, []]
+      end)
+    end)
   end
 
   def prepare(request, messages, config, mode) do

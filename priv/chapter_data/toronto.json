@@ -1,0 +1,152 @@
+{
+  "source": "https://pauseaitoronto.info",
+  "reviewed": "2026-11-16",
+  "ridings": [
+    {
+      "riding": "Beaches—East York",
+      "mp": "Tanveer Shahnawaz",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/beaches-east-york(1059)",
+      "slug": "beaches-east-york"
+    },
+    {
+      "riding": "Davenport",
+      "mp": "Julie Dzerowicz",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/davenport(1074)",
+      "slug": "davenport"
+    },
+    {
+      "riding": "Don Valley North",
+      "mp": "Maggie Chi",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/don-valley-north(1075)",
+      "slug": "don-valley-north"
+    },
+    {
+      "riding": "Don Valley West",
+      "mp": "Robert Oliphant",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/don-valley-west(1076)",
+      "slug": "don-valley-west"
+    },
+    {
+      "riding": "Eglinton—Lawrence",
+      "mp": "Vince Gasparro",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/eglinton-lawrence(1078)",
+      "slug": "eglinton-lawrence"
+    },
+    {
+      "riding": "Etobicoke Centre",
+      "mp": "Yvan Baker",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/etobicoke-centre(1081)",
+      "slug": "etobicoke-centre"
+    },
+    {
+      "riding": "Etobicoke North",
+      "mp": "John Zerucelli",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/etobicoke-north(1083)",
+      "slug": "etobicoke-north"
+    },
+    {
+      "riding": "Etobicoke—Lakeshore",
+      "mp": "James Maloney",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/etobicoke-lakeshore(1082)",
+      "slug": "etobicoke-lakeshore"
+    },
+    {
+      "riding": "Humber River—Black Creek",
+      "mp": "Judy A. Sgro",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/humber-river-black-creek(1093)",
+      "slug": "humber-river-black-creek"
+    },
+    {
+      "riding": "North York",
+      "mp": "Roman Baber",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/north-york(1300)",
+      "slug": "north-york",
+      "formerly": "York Centre"
+    },
+    {
+      "riding": "Scarborough Centre—Don Valley East",
+      "mp": "Salma Zahid",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-centre-don-valley-east(1145)",
+      "slug": "scarborough-centre-don-valley-east"
+    },
+    {
+      "riding": "Scarborough North",
+      "mp": null,
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-north(1147)",
+      "slug": "scarborough-north"
+    },
+    {
+      "riding": "Scarborough Southwest",
+      "mp": "Doly Begum",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-southwest(1148)",
+      "slug": "scarborough-southwest"
+    },
+    {
+      "riding": "Scarborough—Agincourt",
+      "mp": "Jean Yip",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-agincourt(1144)",
+      "slug": "scarborough-agincourt"
+    },
+    {
+      "riding": "Scarborough—Guildwood—Rouge Park",
+      "mp": "Gary Anandasangaree",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-guildwood-rouge-park(1146)",
+      "slug": "scarborough-guildwood-rouge-park"
+    },
+    {
+      "riding": "Scarborough—Woburn",
+      "mp": "Michael Coteau",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/scarborough-woburn(1149)",
+      "slug": "scarborough-woburn"
+    },
+    {
+      "riding": "Spadina—Harbourfront",
+      "mp": "Chi Nguyen",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/spadina-harbourfront(1152)",
+      "slug": "spadina-harbourfront"
+    },
+    {
+      "riding": "Taiaiako'n—Parkdale—High Park",
+      "mp": "Karim Bardeesy",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/taiaiakon-parkdale-high-park(1157)",
+      "slug": "taiaiakon-parkdale-high-park"
+    },
+    {
+      "riding": "Toronto Centre",
+      "mp": "Evan Solomon",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/toronto-centre(1161)",
+      "slug": "toronto-centre"
+    },
+    {
+      "riding": "Toronto—Danforth",
+      "mp": "Julie Dabrusin",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/toronto-danforth(1162)",
+      "slug": "toronto-danforth"
+    },
+    {
+      "riding": "Toronto—St. Paul's",
+      "mp": "Leslie Church",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/toronto-st-pauls(1163)",
+      "slug": "toronto-st-pauls"
+    },
+    {
+      "riding": "University—Rosedale",
+      "mp": "Danielle Martin",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/university-rosedale(1164)",
+      "slug": "university-rosedale"
+    },
+    {
+      "riding": "Willowdale",
+      "mp": "Ali Ehsassi",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/willowdale(1169)",
+      "slug": "willowdale"
+    },
+    {
+      "riding": "York South—Weston—Etobicoke",
+      "mp": "Ahmed Hussen",
+      "url": "https://www.ourcommons.ca/members/en/constituencies/york-south-weston-etobicoke(1174)",
+      "slug": "york-south-weston-etobicoke"
+    }
+  ],
+  "template": "Subject: Please back an international AI treaty\n\nDear {mp},\n\nI live in {riding}, and I’m writing about the race to build AI systems that are more capable than people. I don’t think that race should continue before anyone can show these systems will stay under human control.\n\n[In a sentence or two, say why this matters to you.]\n\nWill you support Canada proposing an international treaty that prohibits the development of superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public support? I would also welcome a short meeting to discuss what Canada can do.\n\nThank you,\n[Your name]\n[Your address and postal code]"
+}

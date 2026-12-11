@@ -3,6 +3,7 @@ defmodule PauseAiCa.Volunteers.Input do
 
   @fields ~w(name email postal_code city country group_id notes bio discord_handle signal_number whatsapp_number contact_preference contact_notes availability_hours_per_week skills other_skills application_message)
   @profile_fields ~w(bio city country discord_handle signal_number whatsapp_number contact_preference contact_notes availability_hours_per_week skills other_skills application_message)
+  @contribution_fields ~w(bio availability_hours_per_week skills other_skills application_message selected_skills experience share_contribution)
   @aliases %{
     "local_group" => "group_id",
     "location" => "city",
@@ -21,8 +22,51 @@ defmodule PauseAiCa.Volunteers.Input do
     "pays" => "country"
   }
 
+  @skill_groups [
+    {"public", ~w(flyers posters tabling calls outreach)},
+    {"creative", ~w(photography filming video_editing design writing translation signs)},
+    {"press", ~w(pitch interview press_release social)},
+    {"events", ~w(venue logistics workshop march event_support facilitation)},
+    {"care", ~w(welcome buddy access care_breaks)},
+    {"research", ~w(research_issue brief mp notes)},
+    {"operations", ~w(coordination funding expenses website technology)}
+  ]
+  @skill_ids Enum.flat_map(@skill_groups, &elem(&1, 1)) ++ ["first_task"]
+  def skill_groups, do: @skill_groups
+
+  def experience(values, selected),
+    do:
+      PhoenixCommunity.ContributionProfile.experience(
+        values,
+        selected -- ["first_task"],
+        ~w(learn done guide)
+      )
+
+  def skill_ids, do: @skill_ids
   def fields, do: @fields
   def profile_fields, do: @profile_fields
+  def contribution_fields, do: @contribution_fields
+
+  def contribution_values(attrs), do: Map.take(profile(attrs), @contribution_fields)
+
+  def contribution_draft(details, draft) do
+    details
+    |> Map.take(@contribution_fields)
+    |> Map.update("skills", "", &format_detailed_skills/1)
+    |> Map.update("availability_hours_per_week", "", &format_hours/1)
+    |> Map.merge(Map.take(draft, @contribution_fields))
+  end
+
+  defp format_detailed_skills(skills) when is_list(skills) do
+    Enum.map_join(skills, "\n", fn skill ->
+      "#{skill["category"]} / #{skill["name"]}: #{skill["proficiency"]}"
+    end)
+  end
+
+  defp format_detailed_skills(skills), do: clean(skills)
+
+  defp format_hours(hours) when is_integer(hours), do: Integer.to_string(hours)
+  defp format_hours(hours), do: clean(hours)
 
   def csv(contents) when byte_size(contents) <= 5_000_000 do
     if String.valid?(contents) do
@@ -160,7 +204,26 @@ defmodule PauseAiCa.Volunteers.Input do
     )
   end
 
-  def profile(attrs), do: Map.take(normalize(attrs), @profile_fields)
+  def merge_profile(values, attrs) do
+    merged = Map.merge(values, attrs)
+    Map.put(merged, "experience", experience(merged["experience"], selections(merged)))
+  end
+
+  defp selections(attrs),
+    do: PhoenixCommunity.ContributionProfile.selections(attrs["selected_skills"], skill_ids())
+
+  def profile(attrs) do
+    normalize(attrs)
+    |> Map.take(@profile_fields)
+    |> Map.put(
+      "selected_skills",
+      selections(attrs)
+    )
+    |> then(fn profile ->
+      Map.put(profile, "experience", experience(attrs["experience"], profile["selected_skills"]))
+    end)
+    |> Map.put("share_contribution", attrs["share_contribution"] in [true, "true"])
+  end
 
   def profile_details(attrs) do
     {:ok, skills} = parse_skills(attrs["skills"] || "")

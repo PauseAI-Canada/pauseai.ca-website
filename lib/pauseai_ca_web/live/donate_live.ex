@@ -220,7 +220,9 @@ defmodule PauseAiCaWeb.DonateLive do
           input_error={@gift_error}
           observation={@funding_observation}
           campaign_active={@campaign_mode}
-        />
+        >
+          <:before_heading><.chapter_donation_bookmarks /></:before_heading>
+        </PauseAiCaWeb.DonationPageContent.content>
       </Layouts.app>
     <% else %>
       <%= if @campaign_mode do %>
@@ -229,6 +231,18 @@ defmodule PauseAiCaWeb.DonateLive do
         <.legacy_pledge_page {assigns} />
       <% end %>
     <% end %>
+    """
+  end
+
+  defp chapter_donation_bookmarks(assigns) do
+    ~H"""
+    <span
+      :for={anchor <- ~w(monthly once one-off donate)}
+      id={anchor}
+      class="chapter-fragment-alias"
+      data-chapter-donation-bookmark
+      aria-hidden="true"
+    ></span>
     """
   end
 
@@ -258,6 +272,7 @@ defmodule PauseAiCaWeb.DonateLive do
       translated_path={if @locale == "fr", do: ~p"/en/donate", else: ~p"/fr/faire-un-don"}
     >
       <section id="donate-page" class="mx-auto max-w-3xl px-5 py-12">
+        <.chapter_donation_bookmarks />
         <h1 class="font-heading text-4xl sm:text-5xl text-stone-950">
           {gettext("Support PauseAI Canada")}
         </h1>
@@ -292,7 +307,7 @@ defmodule PauseAiCaWeb.DonateLive do
               class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-brand px-5 py-3 font-semibold text-stone-950 hover:bg-brand-strong"
             >
               <span>{gettext("Donate on Manifund")}</span>
-              <span class="shrink-0" aria-hidden="true">↗</span>
+
               <span class="sr-only">{gettext("Opens in a new tab")}</span>
             </a>
             <p id="manifund-account-requirement" class="mt-3 text-sm leading-6 text-stone-700">
@@ -364,6 +379,7 @@ defmodule PauseAiCaWeb.DonateLive do
       translated_path={if @locale == "fr", do: ~p"/en/donate", else: ~p"/fr/faire-un-don"}
     >
       <section id="donate-page" class="mx-auto max-w-5xl px-5 py-14">
+        <.chapter_donation_bookmarks />
         <h1 class="font-heading text-5xl text-stone-950">
           {gettext("Support PauseAI Canada")}
         </h1>
@@ -613,7 +629,7 @@ defmodule PauseAiCaWeb.DonateLive do
         rel="noopener noreferrer"
         class="font-semibold underline underline-offset-4"
       >
-        {gettext("Read our brochure (PDF)")} <span aria-hidden="true">↗</span>
+        {gettext("Read our brochure (PDF)")}
         <span class="sr-only">{gettext("Opens in a new tab")}</span>
       </a>
     </p>

@@ -70,7 +70,11 @@ defmodule PauseAiCaWeb.AssistantGuidedLiveTest do
 
     render_click(view, "assistant-guided-mode", %{"enabled" => "true"})
     render_submit(view, "assistant-submit", %{"assistant" => %{"text" => "show me"}})
-    assert render_async(view, 5_000) =~ "input review held"
+
+    assert render_async(view, 5_000) =~
+             "Your question needs a safety review before the Assistant can answer."
+
+    assert has_element?(view, "#site-assistant-error a", "Review details")
     refute_receive {:guided_provider_called, _}
     import Ecto.Query
 
@@ -165,6 +169,58 @@ defmodule PauseAiCaWeb.AssistantGuidedLiveTest do
            )
   end
 
+  test "Ottawa welcome question returns verified written instructions without running a Contacts guide",
+       c do
+    config = Assistant.configuration()
+    [guide] = config[:features]
+
+    topic = %{
+      guide
+      | id: "local-followup",
+        title: "Local participation",
+        summary: "Find Ottawa in the request list. Select I’ll follow up.",
+        entry_path: "/manage/local-interest"
+    }
+
+    {provider, options} = config[:provider]
+    response = Jason.encode!(%{"written_feature" => topic.id})
+
+    config =
+      config
+      |> Keyword.put(:features, [guide, topic])
+      |> Keyword.put(:provider, {provider, Keyword.put(options, :response_text, response)})
+
+    Application.put_env(:pauseai_ca, :agent_assistant, config)
+    session = %{"user_token" => c.token, "site_locale" => "en"}
+    {:ok, view, _} = live_isolated(c.conn, PauseAiCaWeb.AssistantLive, session: session)
+    render_click(view, "assistant-guided-mode", %{"enabled" => "true"})
+
+    render_submit(view, "assistant-submit", %{
+      "assistant" => %{"text" => "How can I find the two people to welcome to Ottawa?"}
+    })
+
+    render_async(view, 5_000)
+    assert_received {:guided_provider_called, request}
+
+    assert ["local-followup", "Local participation"] in request["context"][
+             "features"
+           ]
+
+    for shown <- [
+          view,
+          elem(live_isolated(c.conn, PauseAiCaWeb.AssistantLive, session: session), 1)
+        ] do
+      assert render(shown) =~ topic.summary
+      assert has_element?(shown, "a[href='/manage/local-interest']", topic.title)
+      refute has_element?(shown, "#site-assistant-guide")
+      refute render(shown) =~ "written_feature"
+    end
+
+    refute_received {:guided_provider_called, _}
+    refute Assistant.written_guide(c.scope, "missing-topic")
+    refute Assistant.written_guide(Accounts.Scope.for_user(user_fixture()), topic.id)
+  end
+
   test "unverified structured output retains the draft without executing a guide", c do
     config = Assistant.configuration()
     {provider, options} = config[:provider]
@@ -190,7 +246,8 @@ defmodule PauseAiCaWeb.AssistantGuidedLiveTest do
     })
 
     html = render_async(view, 5_000)
-    assert html =~ "The guide could not be verified. Your message is retained."
+    assert length(Regex.scan(~r/There is no verified walkthrough for this request/, html)) == 1
+    assert html =~ "Select Send for written help"
     assert has_element?(view, "#site-assistant-text", "Keep this guide request")
     refute has_element?(view, "#site-assistant-guide")
     assert_received {:guided_provider_called, _}

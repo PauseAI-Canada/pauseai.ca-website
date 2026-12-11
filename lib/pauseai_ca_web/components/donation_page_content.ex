@@ -16,6 +16,8 @@ defmodule PauseAiCaWeb.DonationPageContent do
   attr :input_error, :string, default: nil
   attr :preview_event, :string, default: nil
 
+  slot :before_heading
+
   def content(assigns) do
     copy = get_in(assigns.page, ["editions", assigns.locale]) || %{}
     display = assigns.page["display"] || %{}
@@ -68,6 +70,7 @@ defmodule PauseAiCaWeb.DonationPageContent do
           (assigns.preview_mode || not is_nil(projection)) &&
             !match?(%{baseline_known?: true}, projection),
         active_stage: active,
+        full_stage: List.last(stages),
         cards: rows,
         card_json: Jason.encode!(rows),
         prefix: if(assigns.preview_mode, do: "donation-cms-preview", else: "donation"),
@@ -80,6 +83,7 @@ defmodule PauseAiCaWeb.DonationPageContent do
       id={if @preview_mode, do: "donation-cms-preview", else: "donate-page"}
       class="donation-authored mx-auto max-w-5xl px-5 py-10"
     >
+      {render_slot(@before_heading)}
       <h1 class="font-heading text-4xl text-stone-950 sm:text-5xl">{text(@copy, "title")}</h1>
       <div class={["mt-5 grid items-start gap-5", @countdown && "md:grid-cols-[minmax(0,1fr)_20rem]"]}>
         <aside
@@ -138,6 +142,16 @@ defmodule PauseAiCaWeb.DonationPageContent do
         >
           {text(@copy, note(@projection))}
         </p>
+        <div :if={@full_stage} id={"#{@prefix}-goals"} class="mt-3 space-y-1">
+          <p :if={@active_stage && @active_stage["id"] != @full_stage["id"]}>
+            <strong>{gettext("Current milestone")}:</strong>
+            {money(@active_stage["target_minor"], @locale)} · {label(@active_stage, @locale)}
+          </p>
+          <p>
+            <strong>{gettext("Full funding goal")}:</strong>
+            {money(@full_stage["target_minor"], @locale)} · {label(@full_stage, @locale)}
+          </p>
+        </div>
         <p
           :if={@funding_unknown}
           id={"#{@prefix}-funding-unknown"}
@@ -164,6 +178,17 @@ defmodule PauseAiCaWeb.DonationPageContent do
             amount: money(@observation.amount_minor, @locale),
             rate: @observation.fx_rate,
             date: Date.to_iso8601(@observation.fx_date)
+          )}
+        </p>
+        <p
+          :if={!@preview_mode && @show_projection && match?(%{measure: :raised}, @observation)}
+          id="donation-funding-raised"
+          class="mt-3 text-sm text-stone-600"
+        >
+          {gettext(
+            "We have raised %{usd} through Manifund (%{cad}).",
+            usd: money(@observation.raised_minor, @locale, "USD"),
+            cad: money(@observation.amount_minor, @locale)
           )}
         </p>
         <p
@@ -196,12 +221,6 @@ defmodule PauseAiCaWeb.DonationPageContent do
               class="mt-4 font-semibold"
             >
               {text(@copy, "complete_note")}
-            </p>
-            <p
-              :if={@active_stage && present?(@copy, "budget_label")}
-              class="mt-4 text-sm text-stone-600"
-            >
-              {text(@copy, "budget_label")}: {money(@active_stage["target_minor"], @locale)}
             </p>
           </div>
           <aside class={if @show_projection, do: "donation-gift-controls"}>
@@ -249,11 +268,17 @@ defmodule PauseAiCaWeb.DonationPageContent do
                 class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-5 py-3 font-semibold text-stone-950 hover:bg-brand-strong"
               >
                 <span class="min-w-0">{text(@copy, "cta_label")}</span>
-                <span class="shrink-0" aria-hidden="true">↗</span><span
+                <span
                   :if={!@preview_mode}
                   class="sr-only"
                 >{gettext("Opens in a new tab")}</span>
               </a>
+              <a
+                id={"#{@prefix}-outlook"}
+                href={if !@preview_mode, do: ~p"/documents/paic-outlook-2027.pdf"}
+                aria-disabled={if @preview_mode, do: "true"}
+                class="font-semibold underline underline-offset-4"
+              >{gettext("Read our 2027 outlook (PDF, English)")}</a>
               <a
                 :if={@brochure_url && present?(@copy, "brochure_label")}
                 id={if @preview_mode, do: "donation-cms-preview-brochure", else: "donation-brochure"}
@@ -265,9 +290,7 @@ defmodule PauseAiCaWeb.DonationPageContent do
                 aria-disabled={if @preview_mode, do: "true"}
                 class="font-semibold underline underline-offset-4"
               >{text(@copy, "brochure_label")}
-              <span aria-hidden="true">↗</span><span :if={!@preview_mode} class="sr-only">{gettext(
-                "Opens in a new tab"
-              )}</span></a>
+              <span :if={!@preview_mode} class="sr-only">{gettext("Opens in a new tab")}</span></a>
             </div>
             <p
               :if={@campaign_url && present?(@copy, "account_requirement")}
