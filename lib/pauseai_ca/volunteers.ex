@@ -78,8 +78,12 @@ defmodule PauseAiCa.Volunteers do
           join: g in Group,
           on: g.id == t.group_id,
           join: u in User,
-          on: u.id == t.assignee_id,
-          where: u.id == ^user_id and not is_nil(u.confirmed_at),
+          on: u.id == ^user_id,
+          where: not is_nil(u.confirmed_at),
+          where:
+            t.assignee_id == ^user_id or
+              fragment("? @> ?", t.work, type(^%{"people" => [user_id]}, :map)) or
+              fragment("? @> ?", t.work, type(^%{"steps" => [%{"owner" => user_id}]}, :map)),
           where:
             t.group_id in subquery(from [m, _g] in memberships, select: m.group_id) or
               t.group_id in subquery(
@@ -92,10 +96,24 @@ defmodule PauseAiCa.Volunteers do
             group: g.name,
             title: t.title,
             description: t.description,
+            steps: fragment("?->'steps'", t.work),
             status: t.status,
             due_date: t.due_date
           }
       )
+
+    tasks =
+      Enum.map(tasks, fn t ->
+        %{
+          t
+          | steps:
+              for(
+                step <- t.steps || [],
+                step["owner"] == user_id,
+                do: Map.take(step, ["title", "done"])
+              )
+        }
+      end)
 
     %{roles: roles, tasks: tasks}
   end

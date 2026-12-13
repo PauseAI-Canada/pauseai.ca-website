@@ -491,6 +491,21 @@ defmodule PauseAiCa.Chat.Slack do
   def recover_attempt(scope, id, revision),
     do: mutate_draft(scope, id, revision, &transition!(&1, :recover, %{}))
 
+  def task_actor(team, user, channel) do
+    with %SlackLink{} = link <-
+           Repo.get_by(SlackLink, [team_id: team, provider_user_id: user, active: true],
+             log: false
+           ),
+         %Accounts.User{} = account <- Repo.get(Accounts.User, link.user_id),
+         scope = Scope.for_user(account),
+         {:ok, proof} <- access(scope, channel, :read, []),
+         true <- proof.id == link.id and proof.revision == link.revision do
+      {:ok, scope, link}
+    else
+      _ -> {:error, :access_denied}
+    end
+  end
+
   defp access(scope, channel, action, opts) do
     with :ok <- ready(),
          {:ok, user} <- user(scope),

@@ -159,4 +159,37 @@ defmodule PauseAiCaWeb.TasksLiveTest do
                "/manage/tasks?group=#{c.group.id}&locale=en"
              )
   end
+
+  test "organizers add a team step, claim it, comment and find it after reload", c do
+    c.manager |> Ecto.Changeset.change(name: "Alex") |> Repo.update!()
+
+    {:ok, task} =
+      Tasks.create(
+        c.scope,
+        c.group.id,
+        %{title: "Toronto website", accountable_id: c.manager.id},
+        "new"
+      )
+
+    path = "/manage/tasks/#{task.id}?group=#{c.group.id}&locale=en"
+    {:ok, view, _} = live(c.conn, path)
+    view |> form("#add-step", title: "Review the links", owner: "team") |> render_submit()
+    assert has_element?(view, "#task-steps", "Review the links")
+    view |> element("#task-steps button", "Claim") |> render_click()
+    assert has_element?(view, "#task-steps li p", "Alex")
+    view |> form("#task-comment", body: "Links work") |> render_submit()
+    {:ok, view, _} = live(c.conn, path)
+    assert has_element?(view, "#task-editor", "Links work")
+    view |> element("#task-steps button", "Done") |> render_click()
+    assert has_element?(view, "#task-steps", "Reopen")
+    {:ok, list, _} = live(c.conn, "/manage/tasks?locale=en&group=#{c.group.id}")
+
+    list
+    |> form("#task-filters", filter: "mine", q: "Toronto", layout: "board")
+    |> render_change()
+
+    assert has_element?(list, "#task-board", "Toronto website")
+    list |> form("#task-filters", filter: "team", q: "nothing", layout: "list") |> render_change()
+    refute has_element?(list, "#task-list article")
+  end
 end

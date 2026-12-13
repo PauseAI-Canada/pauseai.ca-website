@@ -4,6 +4,7 @@ defmodule PauseAiCa.Tasks do
   alias PauseAiCa.{Repo, Volunteers}
   alias PauseAiCa.Accounts.{Scope, User}
   alias PauseAiCa.Tasks.{Dependency, Event, Task}
+  alias PhoenixTasks.Collaboration, as: Work
   alias PauseAiCa.Volunteers.{Group, Manager}
   alias PauseAiCa.Incubators.Membership
 
@@ -54,6 +55,68 @@ defmodule PauseAiCa.Tasks do
   def update(scope, group_id, id, attrs, revision, command_id),
     do: mutate(scope, group_id, :update, id, attrs, revision, command_id)
 
+  def work(scope, group_id, id, revision, command_id, %{"action" => _} = attrs)
+      when is_binary(command_id) and byte_size(command_id) in 1..128 and is_integer(revision) do
+    with :ok <- authorize(scope, group_id) do
+      Repo.transaction(fn ->
+        lock_group!(scope, group_id)
+
+        task =
+          case get(scope, group_id, id) do
+            {:ok, task} -> task
+            {:error, reason} -> Repo.rollback(reason)
+          end
+
+        actor = scope.user.id
+
+        context = %{
+          actor: actor,
+          revision: revision,
+          team: "website",
+          new_id: &Ecto.UUID.generate/0,
+          members: Enum.map(eligible_members(group_id), & &1.id),
+          previous: prior_command(group_id, actor, command_id)
+        }
+
+        case Work.plan(task, attrs, context) do
+          :replay ->
+            task
+
+          {:error, reason} ->
+            Repo.rollback(reason)
+
+          {:ok, changes, event} ->
+            saved = task |> Ecto.Changeset.change(changes) |> Repo.update!()
+
+            Repo.insert!(%Event{
+              group_id: group_id,
+              task_id: id,
+              actor_id: actor,
+              command_id: command_id,
+              fingerprint: event.fingerprint,
+              action: event.action,
+              revision: saved.revision,
+              details: event.details,
+              result: %{"task" => %{"title" => saved.title}}
+            })
+
+            saved
+        end
+      end)
+    end
+  end
+
+  def work(_, _, _, _, _, _), do: {:error, :invalid}
+
+  defp lock_group!(scope, group_id) do
+    group = Repo.one(from g in Group, where: g.id == ^group_id, lock: "FOR UPDATE")
+    if is_nil(group) or authorize(scope, group_id) != :ok, do: Repo.rollback(:unauthorized)
+  end
+
+  defp prior_command(group_id, actor, command_id) do
+    Repo.get_by(Event, group_id: group_id, actor_id: actor, command_id: command_id)
+  end
+
   defp mutate(scope, group_id, action, id, attrs, revision, command_id) do
     with :ok <- authorize(scope, group_id),
          {:ok, command} <-
@@ -66,19 +129,9 @@ defmodule PauseAiCa.Tasks do
            }) do
       Repo.transaction(fn ->
         # All task commands in one group serialize here, including opposite DAG links.
-        group = Repo.one(from g in Group, where: g.id == ^group_id, lock: "FOR UPDATE")
-        if is_nil(group), do: Repo.rollback(:unauthorized)
-        if authorize(scope, group_id) != :ok, do: Repo.rollback(:unauthorized)
-
+        lock_group!(scope, group_id)
         tasks = load_tasks(group_id)
-
-        prior =
-          Repo.one(
-            from e in Event,
-              where:
-                e.group_id == ^group_id and e.actor_id == ^scope.user.id and
-                  e.command_id == ^command_id
-          )
+        prior = prior_command(group_id, scope.user.id, command_id)
 
         context = %{
           scope_id: group_id,
@@ -106,6 +159,8 @@ defmodule PauseAiCa.Tasks do
     current =
       Enum.find(tasks, &(&1.id == core.id)) ||
         %Task{id: core.id, group_id: group_id, requester_id: core.requester_id}
+
+    if core.status == "done" and Work.open_steps?(current), do: Repo.rollback(:unfinished_steps)
 
     attrs = Map.take(core, @task_fields)
 
@@ -151,7 +206,7 @@ defmodule PauseAiCa.Tasks do
 
   defp replay(nil), do: nil
 
-  defp replay(event) do
+  defp replay(%Event{result: %{"event" => _}} = event) do
     %{
       task: core_from_json(event.result["task"]),
       event: event_from_json(event.result["event"]),
@@ -159,6 +214,8 @@ defmodule PauseAiCa.Tasks do
       replay?: false
     }
   end
+
+  defp replay(%Event{}), do: Repo.rollback(:command_conflict)
 
   defp to_core(task), do: task |> Map.take(@task_fields) |> Map.put(:scope_id, task.group_id)
 

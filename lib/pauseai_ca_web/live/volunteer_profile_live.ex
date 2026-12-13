@@ -137,6 +137,11 @@ defmodule PauseAiCaWeb.VolunteerProfileLive do
               <p><strong>{t.title}</strong> · {t.group}</p>
               <p class="text-sm">{PauseAiCaWeb.TasksLive.status(t.status)}</p>
               <p :if={t.description} class="whitespace-pre-line">{t.description}</p>
+              <ul :if={t.steps != []} class="list-disc pl-5">
+                <li :for={step <- t.steps}>
+                  {step["title"]} · {if step["done"], do: gettext("Done"), else: gettext("Open")}
+                </li>
+              </ul>
               <p :if={t.due_date}>
                 {gettext("Due date")} ·
                 <time datetime={Date.to_iso8601(t.due_date)}>{t.due_date}</time>

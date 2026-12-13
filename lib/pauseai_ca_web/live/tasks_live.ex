@@ -2,6 +2,9 @@ defmodule PauseAiCaWeb.TasksLive do
   use PauseAiCaWeb, :live_view
   alias PauseAiCa.{Tasks, Incubators}
 
+  alias PhoenixTasks.Components, as: TaskUI
+  alias PhoenixTasks.Collaboration, as: Work
+
   @impl true
   def mount(params, _, socket) do
     locale = PauseAiCaWeb.Site.locale(params, socket)
@@ -23,6 +26,14 @@ defmodule PauseAiCaWeb.TasksLive do
          record: nil,
          editing: false,
          view: "tasks",
+         filter: "all",
+         task_layout: "list",
+         q: "",
+         work_command: Ecto.UUID.generate(),
+         work_error: nil,
+         drafts: %{},
+         step_key: Ecto.UUID.generate(),
+         comment_key: Ecto.UUID.generate(),
          form: to_form(%{}, as: "task"),
          command_id: Ecto.UUID.generate(),
          error: nil,
@@ -82,6 +93,11 @@ defmodule PauseAiCaWeb.TasksLive do
            members: members,
            events: events,
            record: record,
+           work_command: Ecto.UUID.generate(),
+           work_error: nil,
+           drafts: %{},
+           step_key: Ecto.UUID.generate(),
+           comment_key: Ecto.UUID.generate(),
            editing: socket.assigns.live_action in [:new, :show],
            view: if(params["view"] == "activity", do: "activity", else: "tasks"),
            form: to_form(values, as: "task"),
@@ -125,6 +141,9 @@ defmodule PauseAiCaWeb.TasksLive do
          assign(socket,
            record: record,
            form: to_form(values(record), as: "task"),
+           work_error: nil,
+           work_command: Ecto.UUID.generate(),
+           drafts: %{},
            command_id: Ecto.UUID.generate(),
            error: nil,
            conflict: false,
@@ -145,6 +164,8 @@ defmodule PauseAiCaWeb.TasksLive do
         {:noreply,
          assign(socket,
            record: record,
+           work_error: nil,
+           work_command: Ecto.UUID.generate(),
            command_id: Ecto.UUID.generate(),
            field_errors: %{},
            blocked: [],
@@ -157,6 +178,81 @@ defmodule PauseAiCaWeb.TasksLive do
         {:noreply, unavailable(socket)}
     end
   end
+
+  def handle_event("filter", %{"filter" => filter, "q" => q, "layout" => layout}, socket)
+      when filter in ["all", "mine", "team"] and layout in ["list", "board"] and is_binary(q) do
+    {:noreply, assign(socket, filter: filter, q: String.slice(q, 0, 120), task_layout: layout)}
+  end
+
+  def handle_event("work_draft", %{"ref" => ref} = params, socket) do
+    if socket.assigns.record && ref == Work.ref(socket.assigns.record),
+      do: {:noreply, update(socket, :drafts, &Work.draft(&1, params))},
+      else: {:noreply, socket}
+  end
+
+  def handle_event("work", %{"ref" => ref} = params, socket) do
+    a = socket.assigns
+
+    if a.record && ref == Work.ref(a.record) do
+      attrs = Map.take(params, ~w(action person team title owner step body))
+
+      socket = update(socket, :drafts, &Work.draft(&1, attrs))
+
+      case Tasks.work(
+             a.current_scope,
+             a.group_id,
+             a.record.id,
+             a.record.revision,
+             a.work_command,
+             attrs
+           ) do
+        {:ok, record} ->
+          with {:ok, events} <- Tasks.activity(a.current_scope, a.group_id, record.id),
+               {:ok, members} <- Tasks.members(a.current_scope, a.group_id) do
+            {:noreply,
+             assign(socket,
+               record: record,
+               events: events,
+               members: members,
+               work_command: Ecto.UUID.generate(),
+               work_error: nil,
+               drafts: Work.saved(a.drafts, attrs["action"]),
+               step_key:
+                 if(attrs["action"] == "add_step", do: Ecto.UUID.generate(), else: a.step_key),
+               comment_key:
+                 if(attrs["action"] == "comment", do: Ecto.UUID.generate(), else: a.comment_key)
+             )}
+          else
+            _ -> {:noreply, unavailable(socket)}
+          end
+
+        {:error, reason} when reason in [:unauthorized, :not_found] ->
+          {:noreply, unavailable(socket)}
+
+        {:error, :stale} ->
+          {:noreply, assign(socket, conflict: true, work_error: error_text(:conflict))}
+
+        {:error, reason} ->
+          {:noreply, assign(socket, work_error: work_error(reason))}
+      end
+    else
+      {:noreply, socket}
+    end
+  end
+
+  def handle_event(event, _, socket) when event in ["work", "work_draft", "filter"],
+    do: {:noreply, socket}
+
+  defp work_error(:invalid_member), do: gettext("Choose a current group member.")
+
+  defp work_error(:pending_team),
+    do: gettext("Assign the team's open steps before removing the team.")
+
+  defp work_error(:duplicate), do: gettext("This person is already helping.")
+  defp work_error(:invalid), do: gettext("Enter a step or a comment before saving.")
+
+  defp work_error(_),
+    do: gettext("This step is unavailable. Reload the task to check its status.")
 
   defp handle_task_event("validate", %{"task" => attrs}, socket) do
     case Tasks.list(socket.assigns.current_scope, socket.assigns.group_id) do
@@ -272,17 +368,17 @@ defmodule PauseAiCaWeb.TasksLive do
   defp list_path(group, locale, view \\ "tasks"),
     do: ~p"/manage/tasks?#{%{group: group, locale: locale, view: view}}"
 
-  defp task_path(id, group, locale),
+  def task_path(id, group, locale),
     do: ~p"/manage/tasks/#{id}?#{%{group: group, locale: locale}}"
 
-  defp person(id, members) do
+  def person(id, members) do
     case Enum.find(members, &(&1.id == id)) do
       nil -> if(id, do: gettext("Recorded account %{id}", id: id), else: gettext("Unassigned"))
       user -> user.name || user.email
     end
   end
 
-  defp assignment_options(members, current) do
+  def assignment_options(members, current) do
     options = Enum.map(members, &{&1.name || &1.email, &1.id})
 
     if current not in [nil, ""] and not Enum.any?(members, &(&1.id == current)),
@@ -296,37 +392,43 @@ defmodule PauseAiCaWeb.TasksLive do
   def status("done"), do: gettext("Done")
   def status("cancelled"), do: gettext("Cancelled")
   def status(_), do: gettext("Unknown")
-  defp action("created"), do: gettext("Created")
-  defp action("updated"), do: gettext("Updated")
-  defp action("delegated"), do: gettext("Reassigned")
-  defp action("transitioned"), do: gettext("Status changed")
-  defp action(_), do: gettext("Changed")
+  def action("created"), do: gettext("Created")
+  def action("updated"), do: gettext("Updated")
+  def action("delegated"), do: gettext("Reassigned")
+  def action("transitioned"), do: gettext("Status changed")
+  def action("add_person"), do: gettext("Added a collaborator")
+  def action("remove_person"), do: gettext("Removed a collaborator")
+  def action("team"), do: gettext("Changed the team")
+  def action("add_step"), do: gettext("Added a step")
+  def action("claim"), do: gettext("Claimed a step")
+  def action("complete"), do: gettext("Completed a step")
+  def action("reopen"), do: gettext("Reopened a step")
+  def action("assign"), do: gettext("Reassigned a step")
+  def action("comment"), do: gettext("Added a note")
+  def action("request_help"), do: gettext("Requested agent help")
+  def action("approve_help"), do: gettext("Approved agent help")
+  def action("cancel_help"), do: gettext("Cancelled the request")
+  def action(_), do: gettext("Changed")
 
-  defp event_changes(event) do
-    event.details
-    |> Map.get("changes", %{})
-    |> Enum.filter(fn {field, _} ->
-      field in ~w(title status accountable_id assignee_id backup_id due_date)
-    end)
-    |> Enum.sort_by(&elem(&1, 0))
-  end
+  def field_label("title"), do: gettext("Title")
+  def field_label("status"), do: gettext("Status")
+  def field_label("accountable_id"), do: gettext("Accountable owner")
+  def field_label("assignee_id"), do: gettext("Assigned to")
+  def field_label("backup_id"), do: gettext("Backup")
+  def field_label("due_date"), do: gettext("Due date")
 
-  defp field_label("title"), do: gettext("Title")
-  defp field_label("status"), do: gettext("Status")
-  defp field_label("accountable_id"), do: gettext("Accountable owner")
-  defp field_label("assignee_id"), do: gettext("Assigned to")
-  defp field_label("backup_id"), do: gettext("Backup")
-  defp field_label("due_date"), do: gettext("Due date")
+  def change_value(field, value, members)
+      when field in ["accountable_id", "assignee_id", "backup_id"], do: person(value, members)
 
-  defp change_value(field, value, members)
-       when field in ["accountable_id", "assignee_id", "backup_id"], do: person(value, members)
-
-  defp change_value("status", value, _) when is_binary(value), do: status(value)
-  defp change_value(_, nil, _), do: "—"
-  defp change_value(_, value, _), do: to_string(value)
+  def change_value("status", value, _) when is_binary(value), do: status(value)
+  def change_value(_, nil, _), do: "—"
+  def change_value(_, value, _), do: to_string(value)
 
   defp error_text(reason) when reason in [:conflict, :stale_revision],
     do: gettext("This task changed in another tab. Your draft has been retained.")
+
+  defp error_text(:unfinished_steps),
+    do: gettext("Finish all open steps before marking this task done.")
 
   defp error_text(:command_conflict),
     do: gettext("This save key was already used. Reload the task before saving again.")
@@ -563,9 +665,21 @@ defmodule PauseAiCaWeb.TasksLive do
               </div>
             </.form>
           </div>
-          <h3 :if={@record} class="mt-5 font-semibold">{gettext("Task history")}</h3>
-          <.activity
+          <TaskUI.collaboration
             :if={@record}
+            ui={__MODULE__}
+            task={@record}
+            members={@members}
+            actor={@current_scope.user.id}
+            error={@work_error}
+            drafts={@drafts}
+            step_key={@step_key}
+            comment_key={@comment_key}
+          />
+          <h3 :if={@record} class="mt-5 font-semibold">{gettext("Task history")}</h3>
+          <TaskUI.activity
+            :if={@record}
+            ui={__MODULE__}
             events={Enum.filter(@events, &(&1.task_id == @record.id))}
             members={@members}
             group_id={@group_id}
@@ -577,63 +691,74 @@ defmodule PauseAiCaWeb.TasksLive do
           class="mt-6 space-y-3"
           id="task-list"
         >
-          <p :if={@tasks == []}>{gettext("No tasks yet. Add the first task for this group.")}</p>
-          <article :for={task <- @tasks} class="rounded-xl border border-base-300 p-4">
-            <.link patch={task_path(task.id, @group_id, @locale)} class="font-semibold underline">{task.title}</.link>
-            <p class="text-sm mt-2">
-              {status(task.status)} · {gettext("Assigned to")}: {person(task.assignee_id, @members)}
-            </p>
-            <p :if={task.due_date} class="text-sm">{gettext("Due date")}: {task.due_date}</p>
-          </article>
+          <TaskUI.board
+            ui={__MODULE__}
+            tasks={@tasks}
+            actor={@current_scope.user.id}
+            members={@members}
+            locale={@locale}
+            q={@q}
+            filter={@filter}
+            task_layout={@task_layout}
+          />
         </div>
         <div :if={!@editing and @view == "activity"} class="mt-6" id="group-task-activity">
-          <.activity events={@events} members={@members} group_id={@group_id} locale={@locale} />
+          <TaskUI.activity
+            ui={__MODULE__}
+            events={@events}
+            members={@members}
+            group_id={@group_id}
+            locale={@locale}
+          />
         </div>
       </section>
     </Layouts.management>
     """
   end
 
-  attr :events, :list, required: true
-  attr :members, :list, required: true
-  attr :group_id, :string, required: true
-  attr :locale, :string, required: true
+  def team, do: "website"
+  def remove_label(name), do: gettext("Remove %{name}", name: name)
+  def task_label(:search_tasks), do: gettext("Search tasks")
+  def task_label(:show), do: gettext("Show")
+  def task_label(:all_tasks), do: gettext("All tasks")
+  def task_label(:my_tasks), do: gettext("My tasks")
+  def task_label(:team), do: gettext("Website team")
+  def task_label(:view), do: gettext("View")
+  def task_label(:list), do: gettext("List")
+  def task_label(:board), do: gettext("Board")
+  def task_label(:empty), do: gettext("No tasks yet. Add the first task for this group.")
+  def task_label(:no_match), do: gettext("No matching tasks. Try a different search or filter.")
+  def task_label(:assigned_to), do: gettext("Assigned to")
+  def task_label(:helping), do: gettext("Helping")
+  def task_label(:due_date), do: gettext("Due date")
+  def task_label(:steps), do: gettext("Steps")
+  def task_label(:working_together), do: gettext("Working together")
+  def task_label(:remove_team), do: gettext("Remove team")
+  def task_label(:add_team), do: gettext("Add website team")
+  def task_label(:remove), do: gettext("Remove")
+  def task_label(:who_else_can_help), do: gettext("Who else can help?")
+  def task_label(:choose_a_member), do: gettext("Choose a member")
+  def task_label(:add_person), do: gettext("Add person")
+  def task_label(:claim), do: gettext("Claim")
+  def task_label(:reopen), do: gettext("Reopen")
+  def task_label(:done), do: gettext("Done")
+  def task_label(:reassign_or_request_help), do: gettext("Reassign or request help")
+  def task_label(:assign), do: gettext("Assign")
 
-  defp activity(assigns) do
-    ~H"""
-    <div class="space-y-3">
-      <p :if={@events == []}>{gettext("No task activity yet.")}</p>
-      <article
-        :for={event <- @events}
-        id={"task-event-" <> event.id}
-        class="rounded border border-base-300 p-3 text-sm"
-      >
-        <p>
-          {person(event.actor_id, @members)} · {action(event.action)} ·
-          <time>{Calendar.strftime(event.inserted_at, "%Y-%m-%d %H:%M UTC")}</time>
-        </p>
-        <.link patch={task_path(event.task_id, @group_id, @locale)} class="underline">{get_in(
-          event.result,
-          ["task", "title"]
-        ) || gettext("Open task")}</.link>
-        <dl class="mt-2">
-          <div :for={{field, change} <- event_changes(event)}>
-            <dt class="inline font-semibold">{field_label(field)}:</dt>
-            <dd class="inline">
-              {change_value(field, change["from"], @members)} → {change_value(
-                field,
-                change["to"],
-                @members
-              )}
-            </dd>
-          </div>
-        </dl>
-        <p :if={Map.get(event.details, "reason") not in [nil, ""]}>
-          {Map.get(event.details, "reason")}
-        </p>
-        <p class="text-xs break-all">{gettext("Event ID")}: {event.id}</p>
-      </article>
-    </div>
-    """
-  end
+  def task_label(:help_notice),
+    do: gettext("The task owner reviews requests here. Nothing is sent to an agent.")
+
+  def task_label(:request_agent_help), do: gettext("Request agent help")
+  def task_label(:waiting_for_owner_review), do: gettext("Waiting for owner review")
+  def task_label(:approved), do: gettext("Approved by owner. No agent has started.")
+  def task_label(:approve_help), do: gettext("Approve help")
+  def task_label(:cancel_request), do: gettext("Cancel request")
+  def task_label(:next_step), do: gettext("Next step")
+  def task_label(:add_step), do: gettext("Add step")
+  def task_label(:note), do: gettext("Note for group managers")
+  def task_label(:add_note), do: gettext("Add note")
+  def task_label(:no_task_activity_yet), do: gettext("No task activity yet.")
+  def task_label(:open_task), do: gettext("Open task")
+  def task_label(:no_team), do: gettext("No team")
+  def task_label(:event_id), do: gettext("Event ID")
 end

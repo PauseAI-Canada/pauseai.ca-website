@@ -399,6 +399,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:623
 #: lib/pauseai_ca_web/live/profile_live.ex:437
 #: lib/pauseai_ca_web/live/profile_live.ex:470
+#: lib/pauseai_ca_web/live/tasks_live.ex:738
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr ""
@@ -410,7 +411,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/dashboard_live.ex:521
 #: lib/pauseai_ca_web/live/profile_live.ex:362
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:183
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:188
 #, elixir-autogen, elixir-format
 msgid "Save changes"
 msgstr ""
@@ -2316,7 +2317,7 @@ msgid "This draft is unavailable."
 msgstr ""
 
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:386
-#: lib/pauseai_ca_web/live/tasks_live.ex:361
+#: lib/pauseai_ca_web/live/tasks_live.ex:463
 #, elixir-autogen, elixir-format
 msgid "This field is required."
 msgstr ""
@@ -2491,8 +2492,8 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:851
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:299
-#: lib/pauseai_ca_web/live/tasks_live.ex:315
-#: lib/pauseai_ca_web/live/tasks_live.ex:518
+#: lib/pauseai_ca_web/live/tasks_live.ex:414
+#: lib/pauseai_ca_web/live/tasks_live.ex:620
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "Status"
@@ -2750,8 +2751,8 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/local_interest_live.ex:461
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:558
-#: lib/pauseai_ca_web/live/tasks_live.ex:280
-#: lib/pauseai_ca_web/live/tasks_live.ex:492
+#: lib/pauseai_ca_web/live/tasks_live.ex:376
+#: lib/pauseai_ca_web/live/tasks_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "Unassigned"
 msgstr ""
@@ -2900,8 +2901,8 @@ msgstr ""
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1253
 #: lib/pauseai_ca_web/live/newsletters_live.ex:367
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:586
-#: lib/pauseai_ca_web/live/tasks_live.ex:557
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:181
+#: lib/pauseai_ca_web/live/tasks_live.ex:659
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:186
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:440
 #, elixir-autogen, elixir-format
 msgid "Saving…"
@@ -3275,7 +3276,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/donate_live.ex:608
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1194
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:586
-#: lib/pauseai_ca_web/live/tasks_live.ex:559
+#: lib/pauseai_ca_web/live/tasks_live.ex:661
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:440
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -3570,8 +3571,8 @@ msgstr ""
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:525
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:950
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:977
-#: lib/pauseai_ca_web/live/tasks_live.ex:75
-#: lib/pauseai_ca_web/live/tasks_live.ex:414
+#: lib/pauseai_ca_web/live/tasks_live.ex:86
+#: lib/pauseai_ca_web/live/tasks_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Activity"
 msgstr ""
@@ -5131,7 +5132,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1052
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:333
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:350
-#: lib/pauseai_ca_web/live/tasks_live.ex:442
+#: lib/pauseai_ca_web/live/tasks_live.ex:544
 #, elixir-autogen, elixir-format
 msgid "Revision"
 msgstr ""
@@ -6383,7 +6384,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/assistant_audit_live.ex:967
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:1000
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1084
-#: lib/pauseai_ca_web/live/tasks_live.ex:298
+#: lib/pauseai_ca_web/live/tasks_live.ex:394
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "Unknown"
@@ -7105,6 +7106,7 @@ msgid "Whole mailing list"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1310
+#: lib/pauseai_ca_web/live/tasks_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "Add note"
 msgstr ""
@@ -7291,65 +7293,65 @@ msgstr ""
 msgid "From: %{email}"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:365
+#: lib/pauseai_ca_web/live/tasks_live.ex:467
 #, elixir-autogen, elixir-format
 msgid "A prerequisite is unavailable in this group."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:316
-#: lib/pauseai_ca_web/live/tasks_live.ex:481
+#: lib/pauseai_ca_web/live/tasks_live.ex:415
+#: lib/pauseai_ca_web/live/tasks_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "Accountable owner"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:74
-#: lib/pauseai_ca_web/live/tasks_live.ex:390
-#: lib/pauseai_ca_web/live/tasks_live.ex:439
+#: lib/pauseai_ca_web/live/tasks_live.ex:85
+#: lib/pauseai_ca_web/live/tasks_live.ex:492
+#: lib/pauseai_ca_web/live/tasks_live.ex:541
 #, elixir-autogen, elixir-format
 msgid "Add task"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:317
-#: lib/pauseai_ca_web/live/tasks_live.ex:490
-#: lib/pauseai_ca_web/live/tasks_live.ex:584
+#: lib/pauseai_ca_web/live/tasks_live.ex:416
+#: lib/pauseai_ca_web/live/tasks_live.ex:592
+#: lib/pauseai_ca_web/live/tasks_live.ex:731
 #, elixir-autogen, elixir-format
 msgid "Assigned to"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:560
+#: lib/pauseai_ca_web/live/tasks_live.ex:662
 #, elixir-autogen, elixir-format
 msgid "Back to tasks"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:318
-#: lib/pauseai_ca_web/live/tasks_live.ex:499
+#: lib/pauseai_ca_web/live/tasks_live.ex:417
+#: lib/pauseai_ca_web/live/tasks_live.ex:601
 #, elixir-autogen, elixir-format
 msgid "Backup"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/slack_community_live.ex:342
-#: lib/pauseai_ca_web/live/tasks_live.ex:297
+#: lib/pauseai_ca_web/live/tasks_live.ex:393
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:293
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:303
+#: lib/pauseai_ca_web/live/tasks_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "Changed"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:344
+#: lib/pauseai_ca_web/live/tasks_live.ex:446
 #, elixir-autogen, elixir-format
 msgid "Check the title, date, assignments, reassignment reason and prerequisites. Your draft has been retained."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:370
+#: lib/pauseai_ca_web/live/tasks_live.ex:472
 #, elixir-autogen, elixir-format
 msgid "Check this value."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:356
+#: lib/pauseai_ca_web/live/tasks_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Choose a different person from the assignee."
 msgstr ""
@@ -7359,7 +7361,7 @@ msgstr ""
 msgid "Choose a manager"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:336
+#: lib/pauseai_ca_web/live/tasks_live.ex:438
 #, elixir-autogen, elixir-format
 msgid "Complete these prerequisites first: %{titles}"
 msgstr ""
@@ -7367,176 +7369,179 @@ msgstr ""
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:218
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1126
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:189
-#: lib/pauseai_ca_web/live/tasks_live.ex:299
+#: lib/pauseai_ca_web/live/tasks_live.ex:395
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:271
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:543
-#: lib/pauseai_ca_web/live/tasks_live.ex:549
+#: lib/pauseai_ca_web/live/tasks_live.ex:645
+#: lib/pauseai_ca_web/live/tasks_live.ex:651
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:296
+#: lib/pauseai_ca_web/live/tasks_live.ex:392
+#: lib/pauseai_ca_web/live/tasks_live.ex:744
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:142
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:319
-#: lib/pauseai_ca_web/live/tasks_live.ex:510
-#: lib/pauseai_ca_web/live/tasks_live.ex:586
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:141
+#: lib/pauseai_ca_web/live/tasks_live.ex:418
+#: lib/pauseai_ca_web/live/tasks_live.ex:612
+#: lib/pauseai_ca_web/live/tasks_live.ex:733
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:146
 #, elixir-autogen, elixir-format
 msgid "Due date"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:439
+#: lib/pauseai_ca_web/live/tasks_live.ex:541
 #, elixir-autogen, elixir-format
 msgid "Edit task"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:634
+#: lib/pauseai_ca_web/live/tasks_live.ex:763
 #, elixir-autogen, elixir-format
 msgid "Event ID"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:488
 #: lib/pauseai_ca_web/live/local_interest_live.ex:201
-#: lib/pauseai_ca_web/live/tasks_live.ex:399
+#: lib/pauseai_ca_web/live/tasks_live.ex:501
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:354
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:294
+#: lib/pauseai_ca_web/live/tasks_live.ex:390
 #, elixir-autogen, elixir-format
 msgid "In progress"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:295
+#: lib/pauseai_ca_web/live/tasks_live.ex:391
 #, elixir-autogen, elixir-format
 msgid "In review"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:455
+#: lib/pauseai_ca_web/live/tasks_live.ex:557
 #, elixir-autogen, elixir-format
 msgid "Keep my draft for review"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:501
+#: lib/pauseai_ca_web/live/tasks_live.ex:603
 #, elixir-autogen, elixir-format
 msgid "No backup"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:605
+#: lib/pauseai_ca_web/live/tasks_live.ex:760
 #, elixir-autogen, elixir-format
 msgid "No task activity yet."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:580
+#: lib/pauseai_ca_web/live/tasks_live.ex:729
 #, elixir-autogen, elixir-format
 msgid "No tasks yet. Add the first task for this group."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:293
+#: lib/pauseai_ca_web/live/tasks_live.ex:389
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:142
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:618
+#: lib/pauseai_ca_web/live/tasks_live.ex:761
 #, elixir-autogen, elixir-format
 msgid "Open task"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:340
+#: lib/pauseai_ca_web/live/tasks_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Please correct the highlighted fields."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:535
+#: lib/pauseai_ca_web/live/tasks_live.ex:637
 #, elixir-autogen, elixir-format
 msgid "Prerequisites"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:527
+#: lib/pauseai_ca_web/live/tasks_live.ex:629
 #, elixir-autogen, elixir-format
 msgid "Reason for reassignment"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:301
+#: lib/pauseai_ca_web/live/tasks_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Reassigned"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:454
+#: lib/pauseai_ca_web/live/tasks_live.ex:556
 #, elixir-autogen, elixir-format
 msgid "Reload current values"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:368
+#: lib/pauseai_ca_web/live/tasks_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "Reopen a completed or cancelled task before changing its status."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:451
+#: lib/pauseai_ca_web/live/tasks_live.ex:553
 #, elixir-autogen, elixir-format
 msgid "Requested by"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:302
+#: lib/pauseai_ca_web/live/tasks_live.ex:398
 #, elixir-autogen, elixir-format
 msgid "Status changed"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:442
+#: lib/pauseai_ca_web/live/tasks_live.ex:544
 #, elixir-autogen, elixir-format
 msgid "Task ID"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:566
+#: lib/pauseai_ca_web/live/tasks_live.ex:679
 #, elixir-autogen, elixir-format
 msgid "Task history"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:404
+#: lib/pauseai_ca_web/live/tasks_live.ex:506
 #, elixir-autogen, elixir-format
 msgid "Task views"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:16
-#: lib/pauseai_ca_web/live/tasks_live.ex:76
-#: lib/pauseai_ca_web/live/tasks_live.ex:385
-#: lib/pauseai_ca_web/live/tasks_live.ex:409
+#: lib/pauseai_ca_web/live/tasks_live.ex:19
+#: lib/pauseai_ca_web/live/tasks_live.ex:87
+#: lib/pauseai_ca_web/live/tasks_live.ex:487
+#: lib/pauseai_ca_web/live/tasks_live.ex:511
 #: lib/pauseai_ca_web/navigation.ex:91
 #, elixir-autogen, elixir-format
 msgid "Tasks"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:362
+#: lib/pauseai_ca_web/live/tasks_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "These prerequisites would create a cycle."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:243
+#: lib/pauseai_ca_web/live/tasks_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "This group or task is unavailable."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:332
+#: lib/pauseai_ca_web/live/tasks_live.ex:434
 #, elixir-autogen, elixir-format
 msgid "This save key was already used. Reload the task before saving again."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:329
+#: lib/pauseai_ca_web/live/tasks_live.ex:428
 #, elixir-autogen, elixir-format
 msgid "This task changed in another tab. Your draft has been retained."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:99
-#: lib/pauseai_ca_web/live/tasks_live.ex:314
-#: lib/pauseai_ca_web/live/tasks_live.ex:471
+#: lib/pauseai_ca_web/live/tasks_live.ex:413
+#: lib/pauseai_ca_web/live/tasks_live.ex:573
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:382
 #, elixir-autogen, elixir-format
 msgid "Title"
@@ -7544,19 +7549,19 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1130
 #: lib/pauseai_ca_web/live/outreach_inbox_live.ex:284
-#: lib/pauseai_ca_web/live/tasks_live.ex:300
+#: lib/pauseai_ca_web/live/tasks_live.ex:396
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:272
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:153
+#: lib/pauseai_ca_web/live/tasks_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Your draft is retained. Review it, then save against the current revision."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:280
+#: lib/pauseai_ca_web/live/tasks_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "Recorded account %{id}"
 msgstr ""
@@ -9460,17 +9465,17 @@ msgstr ""
 msgid "Withdrawals attributed to this send"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:428
+#: lib/pauseai_ca_web/live/tasks_live.ex:530
 #, elixir-autogen, elixir-format
 msgid "Manage groups and managers"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:418
+#: lib/pauseai_ca_web/live/tasks_live.ex:520
 #, elixir-autogen, elixir-format
 msgid "No organizer groups yet"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:420
+#: lib/pauseai_ca_web/live/tasks_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Tasks belong to organizer groups. Create a group and assign its managers to start organizing tasks."
 msgstr ""
@@ -9573,7 +9578,7 @@ msgid "No groups have been created yet."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:505
-#: lib/pauseai_ca_web/live/tasks_live.ex:393
+#: lib/pauseai_ca_web/live/tasks_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "You have full access as a superadmin. You are not a member of this group."
 msgstr ""
@@ -11732,12 +11737,12 @@ msgstr ""
 msgid "Cause not supplied"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:359
+#: lib/pauseai_ca_web/live/tasks_live.ex:461
 #, elixir-autogen, elixir-format
 msgid "Choose a current confirmed member or manager of this group."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:483
+#: lib/pauseai_ca_web/live/tasks_live.ex:585
 #, elixir-autogen, elixir-format
 msgid "Choose a member or manager"
 msgstr ""
@@ -11833,7 +11838,7 @@ msgstr ""
 msgid "Operator alert audit verification"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:289
+#: lib/pauseai_ca_web/live/tasks_live.ex:385
 #, elixir-autogen, elixir-format
 msgid "Previously assigned account"
 msgstr ""
@@ -12006,6 +12011,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1210
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:868
+#: lib/pauseai_ca_web/live/tasks_live.ex:727
 #, elixir-autogen, elixir-format
 msgid "List"
 msgstr ""
@@ -13243,11 +13249,13 @@ msgid "Check the title and dates."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:113
+#: lib/pauseai_ca_web/live/tasks_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Choose a current group member."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:179
+#: lib/pauseai_ca_web/live/tasks_live.ex:740
 #, elixir-autogen, elixir-format
 msgid "Choose a member"
 msgstr ""
@@ -14114,7 +14122,7 @@ msgstr ""
 msgid "Activities and experience"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:153
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "Add an optional postal code or prefix to help identify volunteer opportunities near you."
 msgstr ""
@@ -14144,12 +14152,12 @@ msgstr ""
 msgid "Contact details"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:191
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:196
 #, elixir-autogen, elixir-format
 msgid "Edit my contact details"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:157
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:162
 #, elixir-autogen, elixir-format
 msgid "Edit my location"
 msgstr ""
@@ -15110,4 +15118,239 @@ msgstr ""
 #: lib/pauseai_ca_web/components/donation_page_content.ex:281
 #, elixir-autogen
 msgid "Read our 2027 outlook (PDF, English)"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:741
+#, elixir-autogen, elixir-format
+msgid "Add person"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:757
+#, elixir-autogen, elixir-format
+msgid "Add step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:737
+#, elixir-autogen, elixir-format
+msgid "Add website team"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:399
+#, elixir-autogen, elixir-format
+msgid "Added a collaborator"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:407
+#, elixir-autogen, elixir-format
+msgid "Added a note"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:402
+#, elixir-autogen, elixir-format
+msgid "Added a step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:723
+#, elixir-autogen, elixir-format
+msgid "All tasks"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:754
+#, elixir-autogen, elixir-format
+msgid "Approve help"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:409
+#, elixir-autogen, elixir-format
+msgid "Approved agent help"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:753
+#, elixir-autogen, elixir-format
+msgid "Approved by owner. No agent has started."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:746
+#, elixir-autogen, elixir-format
+msgid "Assign"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:249
+#, elixir-autogen, elixir-format
+msgid "Assign the team's open steps before removing the team."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:728
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:755
+#, elixir-autogen, elixir-format
+msgid "Cancel request"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:410
+#, elixir-autogen, elixir-format
+msgid "Cancelled the request"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:401
+#, elixir-autogen, elixir-format
+msgid "Changed the team"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:742
+#, elixir-autogen, elixir-format
+msgid "Claim"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:403
+#, elixir-autogen, elixir-format
+msgid "Claimed a step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:404
+#, elixir-autogen, elixir-format
+msgid "Completed a step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:252
+#, elixir-autogen, elixir-format
+msgid "Enter a step or a comment before saving."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:431
+#, elixir-autogen, elixir-format
+msgid "Finish all open steps before marking this task done."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:732
+#, elixir-autogen, elixir-format
+msgid "Helping"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:724
+#, elixir-autogen, elixir-format
+msgid "My tasks"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:756
+#, elixir-autogen, elixir-format
+msgid "Next step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:730
+#, elixir-autogen, elixir-format
+msgid "No matching tasks. Try a different search or filter."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:762
+#, elixir-autogen, elixir-format
+msgid "No team"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:758
+#, elixir-autogen, elixir-format
+msgid "Note for group managers"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:745
+#, elixir-autogen, elixir-format
+msgid "Reassign or request help"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:406
+#, elixir-autogen, elixir-format
+msgid "Reassigned a step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:720
+#, elixir-autogen, elixir-format
+msgid "Remove %{name}"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:736
+#, elixir-autogen, elixir-format
+msgid "Remove team"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:400
+#, elixir-autogen, elixir-format
+msgid "Removed a collaborator"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:743
+#, elixir-autogen, elixir-format
+msgid "Reopen"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:405
+#, elixir-autogen, elixir-format
+msgid "Reopened a step"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:751
+#, elixir-autogen, elixir-format
+msgid "Request agent help"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:408
+#, elixir-autogen, elixir-format
+msgid "Requested agent help"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:721
+#, elixir-autogen, elixir-format
+msgid "Search tasks"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:722
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:734
+#, elixir-autogen, elixir-format
+msgid "Steps"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:749
+#, elixir-autogen, elixir-format
+msgid "The task owner reviews requests here. Nothing is sent to an agent."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:251
+#, elixir-autogen, elixir-format
+msgid "This person is already helping."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:255
+#, elixir-autogen, elixir-format
+msgid "This step is unavailable. Reload the task to check its status."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:726
+#, elixir-autogen, elixir-format
+msgid "View"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:752
+#, elixir-autogen, elixir-format
+msgid "Waiting for owner review"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:725
+#, elixir-autogen, elixir-format
+msgid "Website team"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:739
+#, elixir-autogen, elixir-format
+msgid "Who else can help?"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:735
+#, elixir-autogen, elixir-format
+msgid "Working together"
 msgstr ""

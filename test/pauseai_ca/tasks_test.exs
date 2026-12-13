@@ -465,4 +465,188 @@ defmodule PauseAiCa.TasksTest do
   end
 
   defp unboxed(fun), do: Ecto.Adapters.SQL.Sandbox.unboxed_run(Repo, fun)
+
+  test "shared tasks survive reload and only one manager can claim a step", c do
+    {:ok, task} = Tasks.create(c.scope, c.group.id, %{title: "Toronto homepage"}, "new")
+
+    work = fn scope, rev, key, attrs ->
+      Tasks.work(scope, c.group.id, task.id, rev, key, attrs)
+    end
+
+    assert {:error, :invalid_member} =
+             work.(c.scope, 1, "invalid", %{
+               "action" => "add_person",
+               "person" => user_fixture().id
+             })
+
+    assert {:ok, _} =
+             work.(c.scope, 1, "add", %{"action" => "add_person", "person" => c.blair.id})
+
+    assert {:ok, _} = work.(c.scope, 2, "team", %{"action" => "team", "team" => "website"})
+    params = %{"action" => "add_step", "title" => "Check links", "owner" => "team"}
+    assert {:ok, _} = work.(c.scope, 3, "step", params)
+    assert {:ok, _} = work.(c.scope, 3, "step", params)
+
+    assert {:error, :command_conflict} =
+             work.(c.scope, 3, "step", Map.put(params, "title", "Changed"))
+
+    assert {:ok, saved} = Tasks.get(c.scope, c.group.id, task.id)
+    assert saved.work["people"] == [c.blair.id]
+    assert [%{"id" => id, "owner" => "team"}] = saved.work["steps"]
+
+    assert {:error, :unfinished_steps} =
+             Tasks.update(c.scope, c.group.id, task.id, %{status: "done"}, 4, "early")
+
+    claim = %{"action" => "claim", "step" => id}
+    assert {:ok, _} = work.(Scope.for_user(c.blair), 4, "claim", claim)
+    assert {:error, :stale} = work.(c.scope, 4, "late", claim)
+    assert {:error, :unavailable_step} = work.(c.scope, 5, "again", claim)
+    assert {:ok, result} = work.(c.scope, 5, "finish", %{"action" => "complete", "step" => id})
+    assert hd(result.work["steps"])["owner"] == c.blair.id
+    assert {:ok, done} = Tasks.update(c.scope, c.group.id, task.id, %{status: "done"}, 6, "done")
+    assert done.work == result.work
+    assert {:error, :closed} = work.(c.scope, 7, "reopen", %{"action" => "reopen", "step" => id})
+    assert {:error, :unauthorized} = work.(Scope.for_user(user_fixture()), 7, "intrude", params)
+    assert {:error, :not_found} = Tasks.work(c.admin, c.foreign.id, task.id, 7, "cross", params)
+    assert {:ok, events} = Tasks.activity(c.scope, c.group.id, task.id)
+    assert length(events) == 7
+  end
+
+  test "collaborators and step owners see only their work, and lose it after removal", c do
+    user = user_fixture()
+    member = Scope.for_user(user)
+
+    membership =
+      Repo.insert!(%PauseAiCa.Incubators.Membership{
+        group_id: c.group.id,
+        user_id: user.id,
+        display_name: "Editor",
+        status: "approved"
+      })
+
+    {:ok, task} = Tasks.create(c.scope, c.group.id, %{title: "Homepage"}, "create")
+
+    change = fn rev, attrs ->
+      Tasks.work(c.scope, c.group.id, task.id, rev, "change-#{rev}", attrs)
+    end
+
+    {:ok, _} = change.(1, %{"action" => "add_person", "person" => user.id})
+    assert %{tasks: [%{title: "Homepage", steps: []}]} = Volunteers.my_group_work(member)
+    {:ok, _} = change.(2, %{"action" => "remove_person", "person" => user.id})
+    assert %{tasks: []} = Volunteers.my_group_work(member)
+
+    {:ok, _} =
+      change.(3, %{"action" => "add_step", "title" => "Check mobile", "owner" => user.id})
+
+    {:ok, _} =
+      change.(4, %{"action" => "add_step", "title" => "Check desktop", "owner" => c.blair.id})
+
+    assert %{tasks: [%{steps: [%{"title" => "Check mobile", "done" => false}]}]} =
+             Volunteers.my_group_work(member)
+
+    assert {:error, :unauthorized} =
+             Tasks.work(member, c.group.id, task.id, 5, "forbidden", %{
+               "action" => "comment",
+               "body" => "Test"
+             })
+
+    membership |> Ecto.Changeset.change(status: "removed") |> Repo.update!()
+    assert %{tasks: []} = Volunteers.my_group_work(member)
+
+    assert {:error, :invalid_member} =
+             change.(5, %{"action" => "add_person", "person" => user.id})
+  end
+
+  test "only the accountable owner approves help and completion closes the request", c do
+    {:ok, task} =
+      Tasks.create(
+        c.scope,
+        c.group.id,
+        %{title: "Review a page", accountable_id: c.alex.id},
+        "create"
+      )
+
+    {:ok, task} =
+      Tasks.work(c.scope, c.group.id, task.id, 1, "step", %{
+        "action" => "add_step",
+        "owner" => c.blair.id,
+        "title" => "Check mobile"
+      })
+
+    id = hd(task.work["steps"])["id"]
+
+    update = fn user, rev, action ->
+      Tasks.work(Scope.for_user(user), c.group.id, task.id, rev, action, %{
+        "action" => action,
+        "step" => id
+      })
+    end
+
+    assert {:ok, _} = update.(c.blair, 2, "request_help")
+    assert {:error, :unavailable_step} = update.(c.blair, 3, "approve_help")
+    assert {:ok, approved} = update.(c.alex, 3, "approve_help")
+    assert hd(approved.work["steps"])["help"]["state"] == "approved"
+    assert {:ok, finished} = update.(c.blair, 4, "complete")
+    refute hd(finished.work["steps"])["help"]
+    :ok = Volunteers.revoke_manager(c.admin, hd(c.grants).id)
+    assert {:error, :unauthorized} = update.(c.alex, 5, "reopen")
+  end
+
+  test "simultaneous claims commit exactly one attributed winner" do
+    {group, users, task} =
+      unboxed(fn ->
+        admin = user_fixture() |> change(superadmin: true) |> Repo.update!()
+        scope = Scope.for_user(admin)
+        users = [admin, user_fixture()]
+        {:ok, group} = Volunteers.create_group(scope, %{name: "Race #{Ecto.UUID.generate()}"})
+        for user <- users, do: {:ok, _} = Volunteers.assign_manager(scope, group.id, user.email)
+        {:ok, task} = Tasks.create(scope, group.id, %{title: "Shared queue"}, "create")
+
+        {:ok, task} =
+          Tasks.work(scope, group.id, task.id, 1, "step", %{
+            "action" => "add_step",
+            "title" => "Claim me",
+            "owner" => "team"
+          })
+
+        {group, users, task}
+      end)
+
+    ids = Enum.map(users, & &1.id)
+
+    try do
+      step = hd(task.work["steps"])["id"]
+
+      jobs =
+        for user <- users do
+          Elixir.Task.async(fn ->
+            unboxed(fn ->
+              Tasks.work(Scope.for_user(user), group.id, task.id, task.revision, "claim", %{
+                "action" => "claim",
+                "step" => step
+              })
+            end)
+          end)
+        end
+
+      results = Enum.map(jobs, &Elixir.Task.await(&1, 10000))
+      assert Enum.count(results, &match?({:ok, _}, &1)) == 1
+      assert {:error, :stale} in results
+
+      unboxed(fn ->
+        winner = Repo.get_by!(Event, task_id: task.id, action: "claim").actor_id
+        assert winner in ids
+        assert hd(Repo.get!(Task, task.id).work["steps"])["owner"] == winner
+      end)
+    after
+      unboxed(fn ->
+        Repo.delete_all(from e in Event, where: e.group_id == ^group.id)
+        Repo.delete_all(from t in Task, where: t.group_id == ^group.id)
+        Repo.delete_all(from m in PauseAiCa.Volunteers.Manager, where: m.group_id == ^group.id)
+        Repo.delete_all(from g in PauseAiCa.Volunteers.Group, where: g.id == ^group.id)
+        Repo.delete_all(from t in PauseAiCa.Accounts.UserToken, where: t.user_id in ^ids)
+        Repo.delete_all(from u in PauseAiCa.Accounts.User, where: u.id in ^ids)
+      end)
+    end
+  end
 end

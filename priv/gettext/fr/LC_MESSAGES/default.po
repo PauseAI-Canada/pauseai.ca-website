@@ -406,11 +406,12 @@ msgstr "Noter en privé"
 
 #: lib/pauseai_ca_web/components/learning_journey.ex:201
 #: lib/pauseai_ca_web/live/administrators_live.ex:129
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:303
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:308
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:533
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:623
 #: lib/pauseai_ca_web/live/profile_live.ex:437
 #: lib/pauseai_ca_web/live/profile_live.ex:470
+#: lib/pauseai_ca_web/live/tasks_live.ex:738
 #, elixir-autogen, elixir-format
 msgid "Remove"
 msgstr "Retirer"
@@ -422,7 +423,7 @@ msgstr "Ressource enregistrée."
 
 #: lib/pauseai_ca_web/live/dashboard_live.ex:521
 #: lib/pauseai_ca_web/live/profile_live.ex:362
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:183
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:188
 #, elixir-autogen, elixir-format
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
@@ -489,7 +490,7 @@ msgstr "Commencez ici"
 msgid "Start where you have questions."
 msgstr "Commencez là où vous avez des questions."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:320
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:328
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:621
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:719
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1140
@@ -2421,7 +2422,7 @@ msgid "This draft is unavailable."
 msgstr "Ce brouillon est indisponible."
 
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:386
-#: lib/pauseai_ca_web/live/tasks_live.ex:361
+#: lib/pauseai_ca_web/live/tasks_live.ex:463
 #, elixir-autogen, elixir-format
 msgid "This field is required."
 msgstr "Ce champ est obligatoire."
@@ -2599,8 +2600,8 @@ msgstr "Rechercher des comptes"
 
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:851
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:299
-#: lib/pauseai_ca_web/live/tasks_live.ex:315
-#: lib/pauseai_ca_web/live/tasks_live.ex:518
+#: lib/pauseai_ca_web/live/tasks_live.ex:414
+#: lib/pauseai_ca_web/live/tasks_live.ex:620
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:437
 #, elixir-autogen, elixir-format
 msgid "Status"
@@ -2878,8 +2879,8 @@ msgstr "Courriels transactionnels"
 
 #: lib/pauseai_ca_web/live/local_interest_live.ex:461
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:558
-#: lib/pauseai_ca_web/live/tasks_live.ex:280
-#: lib/pauseai_ca_web/live/tasks_live.ex:492
+#: lib/pauseai_ca_web/live/tasks_live.ex:376
+#: lib/pauseai_ca_web/live/tasks_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "Unassigned"
 msgstr "Non attribué"
@@ -2915,7 +2916,7 @@ msgstr "Montant que vous souhaitez donner (CAD, facultatif)"
 msgid "Browser visits — all time"
 msgstr "Visites de navigateurs — total cumulé"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:339
+#: lib/pauseai_ca_web/components/donation_page_content.ex:348
 #: lib/pauseai_ca_web/live/donate_live.ex:361
 #: lib/pauseai_ca_web/live/donate_live.ex:611
 #, elixir-autogen, elixir-format
@@ -2934,7 +2935,7 @@ msgstr ""
 msgid "Contact permission recorded"
 msgstr "Autorisation de contact enregistrée"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:339
+#: lib/pauseai_ca_web/components/donation_page_content.ex:348
 #: lib/pauseai_ca_web/live/donate_live.ex:361
 #: lib/pauseai_ca_web/live/donate_live.ex:611
 #, elixir-autogen, elixir-format
@@ -2997,7 +2998,7 @@ msgstr "Pagination"
 
 #: lib/pauseai_ca/outreach_notifier.ex:29
 #: lib/pauseai_ca_web/components/auth_layout.ex:20
-#: lib/pauseai_ca_web/components/donation_page_content.ex:339
+#: lib/pauseai_ca_web/components/donation_page_content.ex:348
 #: lib/pauseai_ca_web/components/layouts.ex:123
 #: lib/pauseai_ca_web/components/layouts.ex:347
 #: lib/pauseai_ca_web/components/layouts.ex:644
@@ -3033,8 +3034,8 @@ msgstr "Montant promis"
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1253
 #: lib/pauseai_ca_web/live/newsletters_live.ex:367
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:586
-#: lib/pauseai_ca_web/live/tasks_live.ex:557
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:181
+#: lib/pauseai_ca_web/live/tasks_live.ex:659
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:186
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:440
 #, elixir-autogen, elixir-format
 msgid "Saving…"
@@ -3489,7 +3490,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/donate_live.ex:608
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1194
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:586
-#: lib/pauseai_ca_web/live/tasks_live.ex:559
+#: lib/pauseai_ca_web/live/tasks_live.ex:661
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:440
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -3870,8 +3871,8 @@ msgstr "Compte et historique Brevo"
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:525
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:950
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:977
-#: lib/pauseai_ca_web/live/tasks_live.ex:75
-#: lib/pauseai_ca_web/live/tasks_live.ex:414
+#: lib/pauseai_ca_web/live/tasks_live.ex:86
+#: lib/pauseai_ca_web/live/tasks_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Activity"
 msgstr "Activité"
@@ -5527,7 +5528,7 @@ msgstr "Notes des réviseurs"
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1052
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:333
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:350
-#: lib/pauseai_ca_web/live/tasks_live.ex:442
+#: lib/pauseai_ca_web/live/tasks_live.ex:544
 #, elixir-autogen, elixir-format
 msgid "Revision"
 msgstr "Révision"
@@ -6822,7 +6823,7 @@ msgstr "Le dernier lien Markdown est incomplet. Terminez son URL et fermez la pa
 #: lib/pauseai_ca_web/live/assistant_audit_live.ex:967
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:1000
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1084
-#: lib/pauseai_ca_web/live/tasks_live.ex:298
+#: lib/pauseai_ca_web/live/tasks_live.ex:394
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "Unknown"
@@ -7544,6 +7545,7 @@ msgid "Whole mailing list"
 msgstr "Toute la liste de diffusion"
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1310
+#: lib/pauseai_ca_web/live/tasks_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "Add note"
 msgstr "Ajouter la note"
@@ -7730,65 +7732,65 @@ msgstr "Vos coordonnées et vos choix"
 msgid "From: %{email}"
 msgstr "De : %{email}"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:365
+#: lib/pauseai_ca_web/live/tasks_live.ex:467
 #, elixir-autogen, elixir-format
 msgid "A prerequisite is unavailable in this group."
 msgstr "Un préalable est indisponible dans ce groupe."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:316
-#: lib/pauseai_ca_web/live/tasks_live.ex:481
+#: lib/pauseai_ca_web/live/tasks_live.ex:415
+#: lib/pauseai_ca_web/live/tasks_live.ex:583
 #, elixir-autogen, elixir-format
 msgid "Accountable owner"
 msgstr "Responsable"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:74
-#: lib/pauseai_ca_web/live/tasks_live.ex:390
-#: lib/pauseai_ca_web/live/tasks_live.ex:439
+#: lib/pauseai_ca_web/live/tasks_live.ex:85
+#: lib/pauseai_ca_web/live/tasks_live.ex:492
+#: lib/pauseai_ca_web/live/tasks_live.ex:541
 #, elixir-autogen, elixir-format
 msgid "Add task"
 msgstr "Ajouter une tâche"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:317
-#: lib/pauseai_ca_web/live/tasks_live.ex:490
-#: lib/pauseai_ca_web/live/tasks_live.ex:584
+#: lib/pauseai_ca_web/live/tasks_live.ex:416
+#: lib/pauseai_ca_web/live/tasks_live.ex:592
+#: lib/pauseai_ca_web/live/tasks_live.ex:731
 #, elixir-autogen, elixir-format
 msgid "Assigned to"
 msgstr "Attribuée à"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:560
+#: lib/pauseai_ca_web/live/tasks_live.ex:662
 #, elixir-autogen, elixir-format
 msgid "Back to tasks"
 msgstr "Retour aux tâches"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:318
-#: lib/pauseai_ca_web/live/tasks_live.ex:499
+#: lib/pauseai_ca_web/live/tasks_live.ex:417
+#: lib/pauseai_ca_web/live/tasks_live.ex:601
 #, elixir-autogen, elixir-format
 msgid "Backup"
 msgstr "Relève"
 
 #: lib/pauseai_ca_web/live/slack_community_live.ex:342
-#: lib/pauseai_ca_web/live/tasks_live.ex:297
+#: lib/pauseai_ca_web/live/tasks_live.ex:393
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:293
 #, elixir-autogen, elixir-format
 msgid "Cancelled"
 msgstr "Annulée"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:303
+#: lib/pauseai_ca_web/live/tasks_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "Changed"
 msgstr "Modification"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:344
+#: lib/pauseai_ca_web/live/tasks_live.ex:446
 #, elixir-autogen, elixir-format
 msgid "Check the title, date, assignments, reassignment reason and prerequisites. Your draft has been retained."
 msgstr "Vérifiez le titre, la date, les attributions, le motif de réattribution et les préalables. Votre brouillon a été conservé."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:370
+#: lib/pauseai_ca_web/live/tasks_live.ex:472
 #, elixir-autogen, elixir-format
 msgid "Check this value."
 msgstr "Vérifiez cette valeur."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:356
+#: lib/pauseai_ca_web/live/tasks_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Choose a different person from the assignee."
 msgstr "Choisissez une autre personne que celle à qui la tâche est attribuée."
@@ -7798,7 +7800,7 @@ msgstr "Choisissez une autre personne que celle à qui la tâche est attribuée.
 msgid "Choose a manager"
 msgstr "Choisir un gestionnaire"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:336
+#: lib/pauseai_ca_web/live/tasks_live.ex:438
 #, elixir-autogen, elixir-format
 msgid "Complete these prerequisites first: %{titles}"
 msgstr "Terminez d’abord ces préalables : %{titles}"
@@ -7806,176 +7808,179 @@ msgstr "Terminez d’abord ces préalables : %{titles}"
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:218
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1126
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:189
-#: lib/pauseai_ca_web/live/tasks_live.ex:299
+#: lib/pauseai_ca_web/live/tasks_live.ex:395
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:271
 #, elixir-autogen, elixir-format
 msgid "Created"
 msgstr "Création"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:543
-#: lib/pauseai_ca_web/live/tasks_live.ex:549
+#: lib/pauseai_ca_web/live/tasks_live.ex:645
+#: lib/pauseai_ca_web/live/tasks_live.ex:651
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Description"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:296
+#: lib/pauseai_ca_web/live/tasks_live.ex:392
+#: lib/pauseai_ca_web/live/tasks_live.ex:744
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:142
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr "Terminée"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:319
-#: lib/pauseai_ca_web/live/tasks_live.ex:510
-#: lib/pauseai_ca_web/live/tasks_live.ex:586
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:141
+#: lib/pauseai_ca_web/live/tasks_live.ex:418
+#: lib/pauseai_ca_web/live/tasks_live.ex:612
+#: lib/pauseai_ca_web/live/tasks_live.ex:733
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:146
 #, elixir-autogen, elixir-format
 msgid "Due date"
 msgstr "Échéance"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:439
+#: lib/pauseai_ca_web/live/tasks_live.ex:541
 #, elixir-autogen, elixir-format
 msgid "Edit task"
 msgstr "Modifier la tâche"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:634
+#: lib/pauseai_ca_web/live/tasks_live.ex:763
 #, elixir-autogen, elixir-format
 msgid "Event ID"
 msgstr "ID de l’événement"
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:488
 #: lib/pauseai_ca_web/live/local_interest_live.ex:201
-#: lib/pauseai_ca_web/live/tasks_live.ex:399
+#: lib/pauseai_ca_web/live/tasks_live.ex:501
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:354
 #, elixir-autogen, elixir-format
 msgid "Group"
 msgstr "Groupe"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:294
+#: lib/pauseai_ca_web/live/tasks_live.ex:390
 #, elixir-autogen, elixir-format
 msgid "In progress"
 msgstr "En cours"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:295
+#: lib/pauseai_ca_web/live/tasks_live.ex:391
 #, elixir-autogen, elixir-format
 msgid "In review"
 msgstr "En révision"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:455
+#: lib/pauseai_ca_web/live/tasks_live.ex:557
 #, elixir-autogen, elixir-format
 msgid "Keep my draft for review"
 msgstr "Conserver mon brouillon pour révision"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:501
+#: lib/pauseai_ca_web/live/tasks_live.ex:603
 #, elixir-autogen, elixir-format
 msgid "No backup"
 msgstr "Aucune relève"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:605
+#: lib/pauseai_ca_web/live/tasks_live.ex:760
 #, elixir-autogen, elixir-format
 msgid "No task activity yet."
 msgstr "Aucune activité liée aux tâches pour le moment."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:580
+#: lib/pauseai_ca_web/live/tasks_live.ex:729
 #, elixir-autogen, elixir-format
 msgid "No tasks yet. Add the first task for this group."
 msgstr "Aucune tâche pour le moment. Ajoutez la première tâche de ce groupe."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:293
+#: lib/pauseai_ca_web/live/tasks_live.ex:389
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:142
 #, elixir-autogen, elixir-format
 msgid "Open"
 msgstr "À faire"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:618
+#: lib/pauseai_ca_web/live/tasks_live.ex:761
 #, elixir-autogen, elixir-format
 msgid "Open task"
 msgstr "Ouvrir la tâche"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:340
+#: lib/pauseai_ca_web/live/tasks_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Please correct the highlighted fields."
 msgstr "Veuillez corriger les champs signalés."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:535
+#: lib/pauseai_ca_web/live/tasks_live.ex:637
 #, elixir-autogen, elixir-format
 msgid "Prerequisites"
 msgstr "Préalables"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:527
+#: lib/pauseai_ca_web/live/tasks_live.ex:629
 #, elixir-autogen, elixir-format
 msgid "Reason for reassignment"
 msgstr "Motif de réattribution"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:301
+#: lib/pauseai_ca_web/live/tasks_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Reassigned"
 msgstr "Réattribution"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:454
+#: lib/pauseai_ca_web/live/tasks_live.ex:556
 #, elixir-autogen, elixir-format
 msgid "Reload current values"
 msgstr "Recharger les valeurs actuelles"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:368
+#: lib/pauseai_ca_web/live/tasks_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "Reopen a completed or cancelled task before changing its status."
 msgstr "Rouvrez une tâche terminée ou annulée avant de modifier son état."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:451
+#: lib/pauseai_ca_web/live/tasks_live.ex:553
 #, elixir-autogen, elixir-format
 msgid "Requested by"
 msgstr "Demandée par"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:302
+#: lib/pauseai_ca_web/live/tasks_live.ex:398
 #, elixir-autogen, elixir-format
 msgid "Status changed"
 msgstr "Changement d’état"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:442
+#: lib/pauseai_ca_web/live/tasks_live.ex:544
 #, elixir-autogen, elixir-format
 msgid "Task ID"
 msgstr "ID de la tâche"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:566
+#: lib/pauseai_ca_web/live/tasks_live.ex:679
 #, elixir-autogen, elixir-format
 msgid "Task history"
 msgstr "Historique de la tâche"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:404
+#: lib/pauseai_ca_web/live/tasks_live.ex:506
 #, elixir-autogen, elixir-format
 msgid "Task views"
 msgstr "Vues des tâches"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:16
-#: lib/pauseai_ca_web/live/tasks_live.ex:76
-#: lib/pauseai_ca_web/live/tasks_live.ex:385
-#: lib/pauseai_ca_web/live/tasks_live.ex:409
+#: lib/pauseai_ca_web/live/tasks_live.ex:19
+#: lib/pauseai_ca_web/live/tasks_live.ex:87
+#: lib/pauseai_ca_web/live/tasks_live.ex:487
+#: lib/pauseai_ca_web/live/tasks_live.ex:511
 #: lib/pauseai_ca_web/navigation.ex:91
 #, elixir-autogen, elixir-format
 msgid "Tasks"
 msgstr "Tâches"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:362
+#: lib/pauseai_ca_web/live/tasks_live.ex:464
 #, elixir-autogen, elixir-format
 msgid "These prerequisites would create a cycle."
 msgstr "Ces préalables créeraient un cycle."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:243
+#: lib/pauseai_ca_web/live/tasks_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "This group or task is unavailable."
 msgstr "Ce groupe ou cette tâche est indisponible."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:332
+#: lib/pauseai_ca_web/live/tasks_live.ex:434
 #, elixir-autogen, elixir-format
 msgid "This save key was already used. Reload the task before saving again."
 msgstr "Cette clé d’enregistrement a déjà été utilisée. Rechargez la tâche avant de l’enregistrer à nouveau."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:329
+#: lib/pauseai_ca_web/live/tasks_live.ex:428
 #, elixir-autogen, elixir-format
 msgid "This task changed in another tab. Your draft has been retained."
 msgstr "Cette tâche a été modifiée dans un autre onglet. Votre brouillon a été conservé."
 
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:99
-#: lib/pauseai_ca_web/live/tasks_live.ex:314
-#: lib/pauseai_ca_web/live/tasks_live.ex:471
+#: lib/pauseai_ca_web/live/tasks_live.ex:413
+#: lib/pauseai_ca_web/live/tasks_live.ex:573
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:382
 #, elixir-autogen, elixir-format
 msgid "Title"
@@ -7983,19 +7988,19 @@ msgstr "Titre"
 
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1130
 #: lib/pauseai_ca_web/live/outreach_inbox_live.ex:284
-#: lib/pauseai_ca_web/live/tasks_live.ex:300
+#: lib/pauseai_ca_web/live/tasks_live.ex:396
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:272
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:279
 #, elixir-autogen, elixir-format
 msgid "Updated"
 msgstr "Mise à jour"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:153
+#: lib/pauseai_ca_web/live/tasks_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Your draft is retained. Review it, then save against the current revision."
 msgstr "Votre brouillon est conservé. Vérifiez-le, puis enregistrez-le à partir de la révision actuelle."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:280
+#: lib/pauseai_ca_web/live/tasks_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "Recorded account %{id}"
 msgstr "Compte enregistré %{id}"
@@ -9236,8 +9241,8 @@ msgid "Help Canadians make the case for an international pause on the developmen
 msgstr "Aidez les Canadiennes et les Canadiens à défendre une pause internationale dans le développement des systèmes d’IA les plus puissants. Votre don aide à organiser des activités locales, à expliquer les risques et à présenter des demandes concrètes aux personnes élues."
 
 #: lib/pauseai_ca_web/components/core_components.ex:208
-#: lib/pauseai_ca_web/components/donation_page_content.ex:271
-#: lib/pauseai_ca_web/components/donation_page_content.ex:284
+#: lib/pauseai_ca_web/components/donation_page_content.ex:274
+#: lib/pauseai_ca_web/components/donation_page_content.ex:293
 #: lib/pauseai_ca_web/controllers/page_html.ex:75
 #: lib/pauseai_ca_web/editorial_copy.ex:173
 #: lib/pauseai_ca_web/live/donate_live.ex:311
@@ -9736,18 +9741,18 @@ msgstr "Laissez ce champ vide pour afficher un financement inconnu dans l’aper
 msgid "The threshold applies separately to the active stage budget and to the full programme budget."
 msgstr "Le seuil s’applique séparément au budget de l’étape active et au budget du programme complet."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:530
+#: lib/pauseai_ca_web/components/donation_page_content.ex:539
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:513
-#: lib/pauseai_ca_web/components/donation_page_content.ex:523
+#: lib/pauseai_ca_web/components/donation_page_content.ex:522
+#: lib/pauseai_ca_web/components/donation_page_content.ex:532
 #, elixir-autogen, elixir-format
 msgid "Try a donation"
 msgstr "Simuler un don"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:165
+#: lib/pauseai_ca_web/components/donation_page_content.ex:176
 #, elixir-autogen, elixir-format
 msgid "Pending Manifund offers: %{amount}. These offers have not been received. USD converted at %{rate} CAD on %{date} (Bank of Canada)."
 msgstr "Offres Manifund en attente : %{amount}. Ces fonds n’ont pas été reçus. Conversion des dollars américains au taux de %{rate} CAD le %{date} (Banque du Canada)."
@@ -9899,17 +9904,17 @@ msgstr "Rejet temporaire non classé"
 msgid "Withdrawals attributed to this send"
 msgstr "Désabonnements attribués à cet envoi"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:428
+#: lib/pauseai_ca_web/live/tasks_live.ex:530
 #, elixir-autogen, elixir-format
 msgid "Manage groups and managers"
 msgstr "Gérer les groupes et les responsables"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:418
+#: lib/pauseai_ca_web/live/tasks_live.ex:520
 #, elixir-autogen, elixir-format
 msgid "No organizer groups yet"
 msgstr "Aucun groupe d’organisation pour le moment"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:420
+#: lib/pauseai_ca_web/live/tasks_live.ex:522
 #, elixir-autogen, elixir-format
 msgid "Tasks belong to organizer groups. Create a group and assign its managers to start organizing tasks."
 msgstr "Les tâches sont rattachées aux groupes d’organisation. Créez un groupe et désignez ses responsables pour commencer à organiser les tâches."
@@ -10012,7 +10017,7 @@ msgid "No groups have been created yet."
 msgstr "Aucun groupe n’a encore été créé."
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:505
-#: lib/pauseai_ca_web/live/tasks_live.ex:393
+#: lib/pauseai_ca_web/live/tasks_live.ex:495
 #, elixir-autogen, elixir-format
 msgid "You have full access as a superadmin. You are not a member of this group."
 msgstr "Vous disposez de tous les accès en tant que superadmin. Vous n’êtes pas membre de ce groupe."
@@ -10396,7 +10401,7 @@ msgstr "Choisissez une boîte disponible et saisissez une adresse courriel de de
 msgid "Compose outreach email"
 msgstr "Rédiger un courriel de partenariat"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:322
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:330
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:853
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:854
 #: lib/pauseai_ca_web/live/outreach_inbox_live.ex:335
@@ -10591,7 +10596,7 @@ msgstr "Voir la conversation"
 msgid "This sending address is not activated. Save the draft and finish mailbox setup before sending."
 msgstr "Cette adresse d’expédition n’est pas activée. Enregistrez le brouillon et terminez la configuration de la boîte avant l’envoi."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:434
+#: lib/pauseai_ca_web/components/donation_page_content.ex:443
 #, elixir-autogen, elixir-format
 msgid "A Manifund account is required to donate"
 msgstr "Un compte Manifund est nécessaire pour faire un don"
@@ -10753,7 +10758,7 @@ msgid "Record donation"
 msgstr "Déclarer le don"
 
 #: lib/pauseai_ca_web/components/interac_declaration_form.ex:106
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:386
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:394
 #, elixir-autogen, elixir-format
 msgid "Recording…"
 msgstr "Enregistrement…"
@@ -12095,27 +12100,27 @@ msgstr "Votre compte ou votre adresse d’envoi a changé. Reconnectez-vous avan
 msgid "Your sent letter is recorded in your account. This confirms the website outcome, not that your MP has read it."
 msgstr "Votre lettre envoyée est inscrite dans votre compte. Cela confirme l’envoi par le site, sans confirmer sa lecture par votre député·e."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:709
+#: lib/pauseai_ca_web/components/donation_page_content.ex:718
 #, elixir-autogen, elixir-format
 msgid "%{percent}% of the minimum"
 msgstr "%{percent} % du minimum"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:190
+#: lib/pauseai_ca_web/components/donation_page_content.ex:199
 #, elixir-autogen, elixir-format
 msgid "Funds become available after the minimum is reached, Manifund approves the project and the grant agreement is signed."
 msgstr "Les fonds deviennent disponibles une fois le minimum atteint, le projet approuvé par Manifund et la convention de subvention signée."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:718
+#: lib/pauseai_ca_web/components/donation_page_content.ex:727
 #, elixir-autogen, elixir-format
 msgid "Minimum funding target"
 msgstr "Objectif minimum de financement"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:742
+#: lib/pauseai_ca_web/components/donation_page_content.ex:751
 #, elixir-autogen, elixir-format
 msgid "Minimum reached"
 msgstr "Minimum atteint"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:724
+#: lib/pauseai_ca_web/components/donation_page_content.ex:733
 #, elixir-autogen, elixir-format
 msgid "%{amount} / %{minimum} pledged"
 msgstr "%{amount} / %{minimum} en promesses de don"
@@ -12171,12 +12176,12 @@ msgstr "Groupe actif"
 msgid "Cause not supplied"
 msgstr "Cause non précisée"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:359
+#: lib/pauseai_ca_web/live/tasks_live.ex:461
 #, elixir-autogen, elixir-format
 msgid "Choose a current confirmed member or manager of this group."
 msgstr "Choisissez un membre ou un responsable actuel de ce groupe dont le compte est confirmé."
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:483
+#: lib/pauseai_ca_web/live/tasks_live.ex:585
 #, elixir-autogen, elixir-format
 msgid "Choose a member or manager"
 msgstr "Choisissez un membre ou un responsable"
@@ -12272,7 +12277,7 @@ msgstr "Prochain événement du groupe"
 msgid "Operator alert audit verification"
 msgstr "Vérification indépendante des alertes"
 
-#: lib/pauseai_ca_web/live/tasks_live.ex:289
+#: lib/pauseai_ca_web/live/tasks_live.ex:385
 #, elixir-autogen, elixir-format
 msgid "Previously assigned account"
 msgstr "Compte précédemment assigné"
@@ -12445,6 +12450,7 @@ msgstr "Source publique GeoNames · version figée au 9 novembre 2026"
 
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1210
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:868
+#: lib/pauseai_ca_web/live/tasks_live.ex:727
 #, elixir-autogen, elixir-format
 msgid "List"
 msgstr "Liste"
@@ -13660,7 +13666,7 @@ msgstr "Nouvelles"
 msgid "Drag this button to move it, or use the arrow keys when focused. Home resets its position."
 msgstr "Faites glisser ce bouton pour le déplacer, ou utilisez les touches fléchées lorsqu’il est sélectionné. La touche Début rétablit sa position."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:177
+#: lib/pauseai_ca_web/components/donation_page_content.ex:188
 #, elixir-autogen, elixir-format
 msgid "We have raised %{usd} through Manifund (%{cad})."
 msgstr "Nous avons recueilli %{usd} sur Manifund (%{cad})."
@@ -13692,11 +13698,13 @@ msgid "Check the title and dates."
 msgstr "Vérifiez le titre et les dates."
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:113
+#: lib/pauseai_ca_web/live/tasks_live.ex:246
 #, elixir-autogen, elixir-format
 msgid "Choose a current group member."
 msgstr "Choisissez un membre actif du groupe."
 
 #: lib/pauseai_ca_web/live/group_responsibilities_component.ex:179
+#: lib/pauseai_ca_web/live/tasks_live.ex:740
 #, elixir-autogen, elixir-format
 msgid "Choose a member"
 msgstr "Choisir un membre"
@@ -14179,37 +14187,37 @@ msgstr "Insérer l’image"
 msgid "## Next meetup\n\nJoin **local volunteers**.\n\n- Bring a friend\n- [Find an event](https://pauseai.ca/en/groups)"
 msgstr "## Prochaine rencontre\n\nRejoignez les **bénévoles du groupe**.\n\n- Invitez un proche\n- [Trouver un événement](https://pauseai.ca/fr/groupes)"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:124
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:120
 #, elixir-autogen, elixir-format
 msgid "Access or contact matches changed. Preview the email again before importing."
 msgstr "Les droits d’accès ou les correspondances de contacts ont changé. Prévisualisez de nouveau le courriel avant de l’importer."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:235
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:231
 #, elixir-autogen, elixir-format
 msgid "Already recorded. The existing message was retained."
 msgstr "Déjà enregistré. Le message existant a été conservé."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:366
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:374
 #, elixir-autogen, elixir-format
 msgid "Bcc includes only addresses present in the original file. Delivery and reading status remain unknown."
 msgstr "Le champ Cci contient uniquement les adresses présentes dans le fichier original. La livraison et la lecture restent inconnues."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:386
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:394
 #, elixir-autogen, elixir-format
 msgid "Confirm import"
 msgstr "Confirmer l’importation"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:136
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:132
 #, elixir-autogen, elixir-format
 msgid "Confirm that you reviewed the message and recipient matches."
 msgstr "Confirmez que vous avez vérifié le message et les correspondances des destinataires."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:345
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:353
 #, elixir-autogen, elixir-format
 msgid "Contact matches"
 msgstr "Correspondances de contacts"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:267
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:265
 #, elixir-autogen, elixir-format
 msgid "Context (optional)"
 msgstr "Contexte (facultatif)"
@@ -14224,12 +14232,12 @@ msgstr "Télécharger le courriel original"
 msgid "Email conversations"
 msgstr "Échanges par courriel"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:236
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:232
 #, elixir-autogen, elixir-format
 msgid "Email recorded."
 msgstr "Courriel enregistré."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:269
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:267
 #, elixir-autogen, elixir-format
 msgid "For example, Montréal march outreach"
 msgstr "Par exemple, invitation à la marche de Montréal"
@@ -14244,19 +14252,19 @@ msgstr "Importation historique"
 msgid "Historical import · delivery unknown"
 msgstr "Importation historique · livraison inconnue"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:169
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:165
 #, elixir-autogen, elixir-format
 msgid "Historical imports preserve the original sender and recipients. They create no contacts or subscriptions and send no email or notifications."
 msgstr "Les importations historiques conservent l’expéditeur et les destinataires d’origine. Elles ne créent aucun contact ni abonnement et n’envoient aucun courriel ni notification."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:382
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:390
 #, elixir-autogen, elixir-format
 msgid "I reviewed the original message, recipient matches and mailbox access."
 msgstr "J’ai vérifié le message original, les correspondances des destinataires et l’accès à la boîte courriel."
 
 #: lib/pauseai_ca_web/components/mail_navigation.ex:44
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:27
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:162
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:29
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "Import an existing email"
 msgstr "Importer un courriel existant"
@@ -14266,17 +14274,17 @@ msgstr "Importer un courriel existant"
 msgid "Imported email"
 msgstr "Courriel importé"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:362
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:370
 #, elixir-autogen, elixir-format
 msgid "Message content"
 msgstr "Contenu du message"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:331
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:339
 #, elixir-autogen, elixir-format
 msgid "Message-ID"
 msgstr "Message-ID"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:357
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:365
 #, elixir-autogen, elixir-format
 msgid "No matching contact. Address retained in the message."
 msgstr "Aucun contact correspondant. L’adresse est conservée dans le message."
@@ -14286,23 +14294,23 @@ msgstr "Aucun contact correspondant. L’adresse est conservée dans le message.
 msgid "No recorded conversations."
 msgstr "Aucun échange enregistré."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:243
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:344
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:239
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:352
 #, elixir-autogen, elixir-format
 msgid "Open conversation"
 msgstr "Ouvrir la conversation"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:327
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:335
 #, elixir-autogen, elixir-format
 msgid "Original date"
 msgstr "Date d’origine"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:314
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:322
 #, elixir-autogen, elixir-format
 msgid "Preparing preview…"
 msgstr "Préparation de l’aperçu…"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:315
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:323
 #, elixir-autogen, elixir-format
 msgid "Preview import"
 msgstr "Prévisualiser l’importation"
@@ -14312,87 +14320,87 @@ msgstr "Prévisualiser l’importation"
 msgid "Recorded by"
 msgstr "Enregistré par"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:319
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:327
 #, elixir-autogen, elixir-format
 msgid "Review the import"
 msgstr "Vérifier l’importation"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:336
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:344
 #, elixir-autogen, elixir-format
 msgid "This Message-ID already exists. Confirmation checks for an exact duplicate."
 msgstr "Cet identifiant Message-ID existe déjà. La confirmation vérifie s’il s’agit d’un doublon exact."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:115
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:111
 #, elixir-autogen, elixir-format
 msgid "This Message-ID is already recorded with different content. Review the existing conversation."
 msgstr "Cet identifiant Message-ID est déjà enregistré avec un contenu différent. Consultez la conversation existante."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:286
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:281
 #, elixir-autogen, elixir-format
 msgid "Complete original message source"
 msgstr "Source originale complète du message"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:276
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:274
 #, elixir-autogen, elixir-format
 msgid "Email file (.eml or original-source .txt)"
 msgstr "Fichier courriel (.eml ou source originale .txt)"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:225
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:221
 #, elixir-autogen, elixir-format
 msgid "For another person’s sent email, ask them for their original export to retain any available Bcc recipients."
 msgstr "Pour un courriel envoyé par une autre personne, demandez-lui son exportation originale afin de conserver les destinataires en Cci qui y figurent."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:176
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:172
 #, elixir-autogen, elixir-format
 msgid "Gmail on a computer"
 msgstr "Gmail sur ordinateur"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:189
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:185
 #, elixir-autogen, elixir-format
 msgid "Gmail’s download instructions"
 msgstr "Instructions de téléchargement de Gmail"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:174
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:170
 #, elixir-autogen, elixir-format
 msgid "How do I get the original email?"
 msgstr "Comment obtenir le courriel original?"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:274
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:272
 #, elixir-autogen, elixir-format
 msgid "Import from"
 msgstr "Importer à partir de"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:194
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:190
 #, elixir-autogen, elixir-format
 msgid "In Outlook on the web, open the message and choose More actions → Download. In new Outlook, choose More actions → Save as. Select EML when a format choice is offered."
 msgstr "Dans Outlook sur le web, ouvrez le message et choisissez Autres actions → Télécharger. Dans le nouvel Outlook, choisissez Autres actions → Enregistrer sous. Sélectionnez EML si plusieurs formats sont proposés."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:178
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Open the message in Gmail. For a sent email, start in Sent."
 msgstr "Ouvrez le message dans Gmail. Pour un courriel envoyé, ouvrez d’abord Messages envoyés."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:208
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "Open the message, choose the three-dot More menu under the sender details, then Export. Save the email file and upload it here."
 msgstr "Ouvrez le message, puis le menu Plus (trois points) sous les coordonnées de l’expéditeur. Choisissez Exporter, enregistrez le fichier courriel et téléversez-le ici."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:180
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Open the message’s three-dot More menu and choose Download message."
 msgstr "Ouvrez le menu Plus (trois points) du message et choisissez Télécharger le message."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:192
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:188
 #, elixir-autogen, elixir-format
 msgid "Outlook"
 msgstr "Outlook"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:203
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:199
 #, elixir-autogen, elixir-format
 msgid "Outlook’s save instructions"
 msgstr "Instructions d’enregistrement d’Outlook"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:277
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:275
 #, elixir-autogen, elixir-format
 msgid "Paste original message source"
 msgstr "Coller la source originale du message"
@@ -14402,37 +14410,37 @@ msgstr "Coller la source originale du message"
 msgid "Paste the original headers, a blank line, and the message body."
 msgstr "Collez les en-têtes d’origine, une ligne vide et le corps du message."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:206
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:202
 #, elixir-autogen, elixir-format
 msgid "Proton Mail"
 msgstr "Proton Mail"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:217
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:213
 #, elixir-autogen, elixir-format
 msgid "Proton Mail’s export instructions"
 msgstr "Instructions d’exportation de Proton Mail"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:164
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:160
 #, elixir-autogen, elixir-format
 msgid "Record an earlier sent or received email and connect its participants to existing CRM contacts."
 msgstr "Enregistrez un courriel déjà envoyé ou reçu et reliez les personnes de cet échange aux contacts existants du CRM."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:182
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:178
 #, elixir-autogen, elixir-format
 msgid "Upload the downloaded .eml file here, then preview the import."
 msgstr "Téléversez le fichier .eml téléchargé ici, puis prévisualisez l’importation."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:220
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:216
 #, elixir-autogen, elixir-format
 msgid "You can also paste the complete original message source or upload it as a .txt file. Include its headers and body so the CRM can match addresses, preserve the date and recognize repeat imports."
 msgstr "Vous pouvez aussi coller la source originale complète du message ou la téléverser dans un fichier .txt. Incluez les en-têtes et le corps du message pour permettre au CRM de trouver les adresses correspondantes, de conserver la date et de reconnaître les importations répétées."
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:154
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:150
 #, elixir-autogen, elixir-format
 msgid "Back to Emails"
 msgstr "Retour aux courriels"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:75
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Your file is still uploading."
 msgstr "Le téléversement de votre fichier est en cours."
@@ -14445,12 +14453,12 @@ msgstr "Le téléversement de votre fichier est en cours."
 msgid "Groups"
 msgstr "Groupes"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:257
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Save to mailbox"
 msgstr "Enregistrer dans la boîte de réception"
 
-#: lib/pauseai_ca_web/live/historical_email_import_live.ex:261
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:259
 #, elixir-autogen, elixir-format
 msgid "People with access to this mailbox can read the copy. Sender and recipients come from the original email."
 msgstr "Les personnes ayant accès à cette boîte peuvent lire la copie. Le courriel original fournit les adresses de l’expéditeur et des destinataires."
@@ -14563,7 +14571,7 @@ msgstr "Le brouillon enregistré dépasse la limite configurée pour les requêt
 msgid "Activities and experience"
 msgstr "Activités et expérience"
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:153
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:158
 #, elixir-autogen, elixir-format
 msgid "Add an optional postal code or prefix to help identify volunteer opportunities near you."
 msgstr "Ajoutez un code postal ou ses trois premiers caractères pour aider à repérer les occasions de bénévolat près de chez vous."
@@ -14593,12 +14601,12 @@ msgstr "Vérifiez les champs signalés, puis enregistrez de nouveau."
 msgid "Contact details"
 msgstr "Coordonnées"
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:191
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:196
 #, elixir-autogen, elixir-format
 msgid "Edit my contact details"
 msgstr "Modifier mes coordonnées"
 
-#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:157
+#: lib/pauseai_ca_web/live/volunteer_profile_live.ex:162
 #, elixir-autogen, elixir-format
 msgid "Edit my location"
 msgstr "Modifier mon lieu"
@@ -15526,27 +15534,272 @@ msgstr "L’accueil est terminé et l’invitation à créer un compte est en at
 msgid "Previous owner no longer has access"
 msgstr "L’ancien responsable n’a plus accès"
 
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:310
 #, elixir-autogen, elixir-format
 msgid "Choose one .eml or original-source .txt file up to %{size} MB."
 msgstr "Choisissez un fichier .eml ou .txt contenant la source originale, de %{size} Mo au maximum."
 
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:294
 #, elixir-autogen, elixir-format
 msgid "Original email (.eml or .txt, up to %{size} MB)"
 msgstr "Courriel original (.eml ou .txt, jusqu’à %{size} Mo)"
 
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:468
 #, elixir-autogen, elixir-format
 msgid "Provide complete original message source up to %{size} MB, including sender, recipients, Date and Message-ID."
 msgstr "Fournissez la source originale complète du message, de %{size} Mo au maximum, avec l’expéditeur, les destinataires, la date et le Message-ID."
 
+#: lib/pauseai_ca_web/live/historical_email_import_live.ex:462
 #, elixir-autogen, elixir-format
 msgid "The original message exceeds the %{size} MB limit."
 msgstr "Le message original dépasse la limite de %{size} Mo."
 
+#: lib/pauseai_ca_web/components/donation_page_content.ex:147
+#, elixir-autogen
 msgid "Current milestone"
 msgstr "Palier actuel"
 
+#: lib/pauseai_ca_web/components/donation_page_content.ex:151
+#, elixir-autogen
 msgid "Full funding goal"
 msgstr "Objectif de financement total"
 
+#: lib/pauseai_ca_web/components/donation_page_content.ex:281
+#, elixir-autogen
 msgid "Read our 2027 outlook (PDF, English)"
 msgstr "Lire nos perspectives pour 2027 (PDF en anglais)"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:741
+#, elixir-autogen, elixir-format
+msgid "Add person"
+msgstr "Ajouter"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:757
+#, elixir-autogen, elixir-format
+msgid "Add step"
+msgstr "Ajouter une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:737
+#, elixir-autogen, elixir-format
+msgid "Add website team"
+msgstr "Ajouter l’équipe Web"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:399
+#, elixir-autogen, elixir-format
+msgid "Added a collaborator"
+msgstr "A ajouté une personne"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:407
+#, elixir-autogen, elixir-format
+msgid "Added a note"
+msgstr "A ajouté une note"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:402
+#, elixir-autogen, elixir-format
+msgid "Added a step"
+msgstr "A ajouté une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:723
+#, elixir-autogen, elixir-format
+msgid "All tasks"
+msgstr "Toutes les tâches"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:754
+#, elixir-autogen, elixir-format
+msgid "Approve help"
+msgstr "Approuver"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:409
+#, elixir-autogen, elixir-format
+msgid "Approved agent help"
+msgstr "A approuvé la demande d’aide"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:753
+#, elixir-autogen, elixir-format
+msgid "Approved by owner. No agent has started."
+msgstr "Demande approuvée. Aucun agent n’a commencé."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:746
+#, elixir-autogen, elixir-format
+msgid "Assign"
+msgstr "Attribuer"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:249
+#, elixir-autogen, elixir-format
+msgid "Assign the team's open steps before removing the team."
+msgstr "Attribuez les étapes en cours avant de retirer l’équipe."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:728
+#, elixir-autogen, elixir-format
+msgid "Board"
+msgstr "Tableau"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:755
+#, elixir-autogen, elixir-format
+msgid "Cancel request"
+msgstr "Annuler la demande"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:410
+#, elixir-autogen, elixir-format
+msgid "Cancelled the request"
+msgstr "A annulé la demande"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:401
+#, elixir-autogen, elixir-format
+msgid "Changed the team"
+msgstr "A modifié l’équipe"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:742
+#, elixir-autogen, elixir-format
+msgid "Claim"
+msgstr "Je m’en charge"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:403
+#, elixir-autogen, elixir-format
+msgid "Claimed a step"
+msgstr "A pris en charge une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:404
+#, elixir-autogen, elixir-format
+msgid "Completed a step"
+msgstr "A terminé une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:252
+#, elixir-autogen, elixir-format
+msgid "Enter a step or a comment before saving."
+msgstr "Saisissez une étape ou une note avant d’enregistrer."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:431
+#, elixir-autogen, elixir-format
+msgid "Finish all open steps before marking this task done."
+msgstr "Terminez toutes les étapes avant de marquer la tâche comme terminée."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:732
+#, elixir-autogen, elixir-format
+msgid "Helping"
+msgstr "En renfort"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:724
+#, elixir-autogen, elixir-format
+msgid "My tasks"
+msgstr "Mes tâches"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:756
+#, elixir-autogen, elixir-format
+msgid "Next step"
+msgstr "Prochaine étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:730
+#, elixir-autogen, elixir-format
+msgid "No matching tasks. Try a different search or filter."
+msgstr "Aucune tâche trouvée. Modifiez la recherche ou le filtre."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:762
+#, elixir-autogen, elixir-format
+msgid "No team"
+msgstr "Aucune équipe"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:758
+#, elixir-autogen, elixir-format
+msgid "Note for group managers"
+msgstr "Note pour les responsables du groupe"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:745
+#, elixir-autogen, elixir-format
+msgid "Reassign or request help"
+msgstr "Réattribuer ou demander de l’aide"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:406
+#, elixir-autogen, elixir-format
+msgid "Reassigned a step"
+msgstr "A réattribué une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:720
+#, elixir-autogen, elixir-format
+msgid "Remove %{name}"
+msgstr "Retirer %{name}"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:736
+#, elixir-autogen, elixir-format
+msgid "Remove team"
+msgstr "Retirer l’équipe"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:400
+#, elixir-autogen, elixir-format
+msgid "Removed a collaborator"
+msgstr "A retiré une personne"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:743
+#, elixir-autogen, elixir-format
+msgid "Reopen"
+msgstr "Rouvrir"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:405
+#, elixir-autogen, elixir-format
+msgid "Reopened a step"
+msgstr "A rouvert une étape"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:751
+#, elixir-autogen, elixir-format
+msgid "Request agent help"
+msgstr "Demander l’aide d’un agent"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:408
+#, elixir-autogen, elixir-format
+msgid "Requested agent help"
+msgstr "A demandé l’aide d’un agent"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:721
+#, elixir-autogen, elixir-format
+msgid "Search tasks"
+msgstr "Rechercher une tâche"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:722
+#, elixir-autogen, elixir-format
+msgid "Show"
+msgstr "Afficher"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:734
+#, elixir-autogen, elixir-format
+msgid "Steps"
+msgstr "Étapes"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:749
+#, elixir-autogen, elixir-format
+msgid "The task owner reviews requests here. Nothing is sent to an agent."
+msgstr "La personne responsable examine les demandes ici. Rien n’est transmis à un agent."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:251
+#, elixir-autogen, elixir-format
+msgid "This person is already helping."
+msgstr "Cette personne participe déjà."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:255
+#, elixir-autogen, elixir-format
+msgid "This step is unavailable. Reload the task to check its status."
+msgstr "Cette étape est indisponible. Rechargez la tâche pour vérifier son état."
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:726
+#, elixir-autogen, elixir-format
+msgid "View"
+msgstr "Vue"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:752
+#, elixir-autogen, elixir-format
+msgid "Waiting for owner review"
+msgstr "En attente d’approbation"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:725
+#, elixir-autogen, elixir-format
+msgid "Website team"
+msgstr "Équipe Web"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:739
+#, elixir-autogen, elixir-format
+msgid "Who else can help?"
+msgstr "Qui peut aider?"
+
+#: lib/pauseai_ca_web/live/tasks_live.ex:735
+#, elixir-autogen, elixir-format
+msgid "Working together"
+msgstr "Équipe"

@@ -15,6 +15,7 @@ defmodule PauseAiCa.Tasks.Task do
     field :status, :string, default: "open"
     field :source, :string, default: "manual"
     field :due_date, :date
+    field :work, :map, default: %{}
     field :revision, :integer, default: 1
     field :prerequisite_ids, {:array, :binary_id}, virtual: true, default: []
     timestamps(type: :utc_datetime_usec)
