@@ -183,7 +183,8 @@ if System.get_env("ATDD") == "true" do
 
       b =
         b
-        |> evaluate("document.querySelector('#newsletter-delivery-limits').open = true")
+        |> click("#newsletter-delivery-limits > summary")
+        |> assert_has("#newsletter-delivery-limits[open]")
         |> fill_in("Per authorizing admin / hour", with: "1000")
         |> fill_in("Across the application / hour", with: "1000")
         |> click_button("Save hourly limits")
@@ -207,7 +208,8 @@ if System.get_env("ATDD") == "true" do
       b
       |> visit(path)
       |> assert_has("[data-phx-main].phx-connected")
-      |> evaluate("document.querySelector('#newsletter-delivery-limits').open = true")
+      |> click("#newsletter-delivery-limits > summary")
+      |> assert_has("#newsletter-delivery-limits[open]")
       |> assert_has("input[name='limits[personal]'][value='1000']")
 
       assert Repo.aggregate(

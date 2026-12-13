@@ -155,6 +155,10 @@ if System.get_env("ATDD") == "true" do
           %{"assistant_summary" => @assistant_summary}
         )
         |> verify_paste(scenario, locale)
+        # Finish on the saved record so the exit screenshot shows the outcome
+        # and does not render the 10 MB boundary fixture again.
+        |> visit("/admin/contacts/#{recipient.id}?locale=#{locale}")
+        |> assert_has("#crm-conversations", text: "March rehearsal")
 
         message =
           Repo.get_by!(PhoenixCRM.Message, rfc_message_id: "<march-rehearsal@example.org>")
@@ -228,6 +232,8 @@ if System.get_env("ATDD") == "true" do
         )
         |> click_button("Preview import")
         |> assert_has("#email-import-preview", text: "Contact matches")
+      else
+        paste_browser
       end
     end
 
