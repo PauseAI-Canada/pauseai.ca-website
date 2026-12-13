@@ -27,7 +27,7 @@ defmodule PauseAiCaWeb.TasksLive do
          editing: false,
          view: "tasks",
          filter: "all",
-         task_layout: "list",
+         task_layout: "board",
          q: "",
          work_command: Ecto.UUID.generate(),
          work_error: nil,
@@ -309,7 +309,8 @@ defmodule PauseAiCaWeb.TasksLive do
         {:noreply, socket}
 
       [group | _] ->
-        {:noreply, push_patch(socket, to: list_path(group.id, socket.assigns.locale))}
+        {:noreply,
+         push_patch(socket, to: list_path(group.id, socket.assigns.locale, socket.assigns.view))}
     end
   end
 
@@ -479,43 +480,45 @@ defmodule PauseAiCaWeb.TasksLive do
       current_scope={@current_scope}
       locale={@locale}
       active_tab="tasks"
-      translated_path={list_path(@group_id, if(@locale == "fr", do: "en", else: "fr"))}
+      translated_path={list_path(@group_id, if(@locale == "fr", do: "en", else: "fr"), @view)}
     >
-      <section class="mx-auto max-w-6xl px-5 py-6" id="tasks-workspace">
-        <div class="rounded-xl border border-base-300 bg-base-200 p-4 space-y-3">
-          <div class="flex flex-wrap justify-between items-center gap-3">
-            <h1 class="text-2xl font-bold">{gettext("Tasks")}</h1>
-            <.link
-              :if={@group_id}
-              patch={~p"/manage/tasks/new?#{%{group: @group_id, locale: @locale}}"}
-              class="btn btn-primary"
-            >{gettext("Add task")}</.link>
-          </div>
-          <p :if={@admin_nonmember} id="task-superadmin-access-note" class="text-sm text-stone-600">
-            {gettext("You have full access as a superadmin. You are not a member of this group.")}
-          </p>
-          <form :if={@group_id} phx-change="group" phx-submit="group" id="task-group-form">
-            <.input
-              type="select"
-              name="group"
-              label={gettext("Group")}
-              value={@group_id}
-              options={Enum.map(@groups, &{&1.name, &1.id})}
-            />
+      <section class="mx-auto max-w-6xl px-5 py-4" id="tasks-workspace">
+        <header class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <h1 class="text-2xl font-bold">{gettext("Tasks")}</h1>
+          <form
+            :if={@group_id}
+            phx-change="group"
+            phx-submit="group"
+            id="task-group-form"
+            class="order-last flex items-center gap-2 w-full sm:order-none sm:w-auto"
+          >
+            <label class="text-sm" for="task-group">{gettext("Group")}</label>
+            <select id="task-group" name="group" class="select flex-1 min-w-0 sm:w-52">
+              {Phoenix.HTML.Form.options_for_select(Enum.map(@groups, &{&1.name, &1.id}), @group_id)}
+            </select>
           </form>
-          <nav :if={@group_id} class="flex gap-4" aria-label={gettext("Task views")}>
-            <.link
-              patch={list_path(@group_id, @locale)}
-              aria-current={if @view == "tasks", do: "page"}
-              class="underline"
-            >{gettext("Tasks")}</.link>
-            <.link
-              patch={list_path(@group_id, @locale, "activity")}
-              aria-current={if @view == "activity", do: "page"}
-              class="underline"
-            >{gettext("Activity")}</.link>
-          </nav>
-        </div>
+          <.link
+            :if={@group_id}
+            patch={~p"/manage/tasks/new?#{%{group: @group_id, locale: @locale}}"}
+            class="btn btn-primary ml-auto"
+          >{gettext("Add task")}</.link>
+        </header>
+        <p :if={@admin_nonmember} id="task-superadmin-access-note" class="mt-2 text-sm text-stone-600">
+          {gettext("You have full access as a superadmin. You are not a member of this group.")}
+        </p>
+        <nav
+          :if={@group_id}
+          id="task-tabs"
+          class="mt-3 flex gap-1 border-b border-base-300"
+          aria-label={gettext("Task views")}
+        >
+          <.link
+            :for={{view, label} <- [{"tasks", gettext("Tasks")}, {"activity", gettext("Activity")}]}
+            patch={list_path(@group_id, @locale, view)}
+            aria-current={if @view == view, do: "page"}
+            class="inline-flex items-center justify-center min-h-11 rounded-t-lg px-5 text-sm font-semibold bg-base-200 hover:bg-base-300 aria-[current=page]:bg-base-content aria-[current=page]:text-base-100"
+          >{label}</.link>
+        </nav>
         <div :if={is_nil(@group_id)} id="tasks-no-groups" class="mt-6 space-y-3">
           <h2 class="text-xl font-semibold">{gettext("No organizer groups yet")}</h2>
           <p>
@@ -688,7 +691,7 @@ defmodule PauseAiCaWeb.TasksLive do
         </div>
         <div
           :if={not is_nil(@group_id) and !@editing and @view == "tasks"}
-          class="mt-6 space-y-3"
+          class="mt-3 space-y-3"
           id="task-list"
         >
           <TaskUI.board
@@ -702,7 +705,7 @@ defmodule PauseAiCaWeb.TasksLive do
             task_layout={@task_layout}
           />
         </div>
-        <div :if={!@editing and @view == "activity"} class="mt-6" id="group-task-activity">
+        <div :if={!@editing and @view == "activity"} class="mt-3" id="group-task-activity">
           <TaskUI.activity
             ui={__MODULE__}
             events={@events}

@@ -4,7 +4,7 @@ defmodule PauseAiCa.MixProject do
   def project do
     [
       app: :pauseai_ca,
-      version: "0.8.63",
+      version: "0.8.64",
       elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -209,7 +209,7 @@ defmodule PauseAiCa.MixProject do
       nil ->
         {:phoenix_tasks,
          git: "https://github.com/ogourment/phoenix_tasks-compiled.git",
-         ref: "71dbc9c7eda9e5ea56d7d7252835a4e41b874c6e"}
+         ref: "d79f53c1785b46da7ca063ab685caaaebf473eb3"}
 
       path ->
         {:phoenix_tasks, path: path}

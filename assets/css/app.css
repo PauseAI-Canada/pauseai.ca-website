@@ -9,6 +9,7 @@
 @import "phoenix-colocated/pauseai_ca/colocated.css";
 /* The compiled task components use these utilities. */
 @source inline("bg-base-100 bg-base-200 border border-base-300 border-t border-warning break-all break-words btn btn-outline btn-sm cursor-pointer divide-base-300 divide-y flex flex-wrap font-medium font-semibold gap-2 gap-3 grid grow inline input items-center items-end lg:grid-cols-4 md:grid-cols-2 min-w-0 ml-1 mt-2 mt-3 mt-6 my-2 my-3 p-2 p-3 p-4 pt-5 py-3 rounded rounded-xl select space-y-2 space-y-3 space-y-5 text-lg text-sm text-xs textarea underline w-full whitespace-pre-wrap");
+@source inline("sr-only gap-1 px-3 h-10 peer-checked:bg-base-content peer-checked:text-base-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2");
 @source "../css";
 @source "../js";
 @source "../../lib/pauseai_ca_web";
@@ -698,4 +699,43 @@ body:has(#site-assistant-launcher) #site-footer {
   border-color: var(--pcms-focus);
   outline: 3px solid var(--pcms-focus);
   outline-offset: 2px;
+}
+
+/* Keep the task filters together when the board switches to a single column. */
+#task-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  font-size: 0.875rem;
+}
+
+#task-filters :is(.input, .select) {
+  height: 2.5rem;
+}
+
+#task-filters .task-layout {
+  min-width: 0;
+  border-radius: var(--radius-field);
+  box-shadow: inset 0 0 0 1px var(--color-base-300);
+}
+
+.task-layout label:first-of-type span { border-radius: var(--radius-field) 0 0 var(--radius-field); }
+.task-layout label:last-of-type span { border-radius: 0 var(--radius-field) var(--radius-field) 0; }
+.task-layout input:focus-visible + span { outline-color: var(--color-base-content); }
+
+@media (width < 40rem) {
+  #task-filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  #task-filters > label:first-child { grid-column: 1 / -1; }
+  #task-filters .task-layout span { padding-inline: 0.5rem; }
+}
+
+#task-list article a { text-wrap: balance; }
+
+@media (width < 24rem) {
+  #task-filters { grid-template-columns: minmax(0, 1fr); }
+  #task-filters .task-layout label { flex: 1; }
+  #task-filters .task-layout span { justify-content: center; }
 }

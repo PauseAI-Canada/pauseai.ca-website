@@ -184,11 +184,19 @@ defmodule PauseAiCaWeb.TasksLiveTest do
     assert has_element?(view, "#task-steps", "Reopen")
     {:ok, list, _} = live(c.conn, "/manage/tasks?locale=en&group=#{c.group.id}")
 
-    list
-    |> form("#task-filters", filter: "mine", q: "Toronto", layout: "board")
-    |> render_change()
-
     assert has_element?(list, "#task-board", "Toronto website")
+    assert has_element?(list, "#task-layout-board[checked]")
+    assert has_element?(list, "#task-tabs [aria-current=page]", "Tasks")
+    list |> form("#task-filters", filter: "mine", q: "Toronto", layout: "list") |> render_change()
+    refute has_element?(list, "#task-board")
+    assert has_element?(list, "#task-list article", "Toronto website")
+    list |> element("#task-tabs a", "Activity") |> render_click()
+    assert has_element?(list, "#task-tabs [aria-current=page]", "Activity")
+    assert has_element?(list, "#group-task-activity")
+    list |> element("#task-tabs a", "Tasks") |> render_click()
+    assert has_element?(list, "#task-layout-list[checked]")
+    assert has_element?(list, "#task-filters [name=q][value=Toronto]")
+    assert has_element?(list, "#task-filters [value=mine][selected]")
     list |> form("#task-filters", filter: "team", q: "nothing", layout: "list") |> render_change()
     refute has_element?(list, "#task-list article")
   end
