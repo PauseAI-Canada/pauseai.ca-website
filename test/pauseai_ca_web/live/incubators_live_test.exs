@@ -209,10 +209,23 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     for {path, locale} <- [{"/en/groups", "en"}, {"/fr/groupes", "fr"}] do
       {:ok, directory, _} = live(build_conn(), path)
 
+      refute has_element?(directory, "#involvement-menu a[href^='/groups/']")
+      assert has_element?(directory, "#involvement-menu a[href='#{path}']")
+      assert has_element?(directory, "main a[href='/groups/toronto?locale=#{locale}']")
+
       assert has_element?(
                directory,
-               "#involvement-menu a[href='/groups/toronto?locale=#{locale}']"
+               "#involvement-menu a[href='https://pauseai-shop.fourthwall.com/']",
+               if(locale == "fr", do: "Boutique", else: "Shop")
              )
+
+      {:ok, chapter, _} = live(build_conn(), "/groups/toronto?locale=#{locale}")
+      entry = if locale == "fr", do: "/fr/participer", else: "/en/participate"
+      assert has_element?(chapter, "#chapter-trail a[href='#{entry}']")
+      assert has_element?(chapter, "#chapter-trail a[href='#{path}']")
+      assert has_element?(chapter, "#chapter-trail [aria-current=page]")
+      refute has_element?(chapter, "#chapter-page-navigation")
+      refute has_element?(chapter, "#involvement-menu a[href^='/groups/']")
 
       {:ok, interest, _} = live(build_conn(), path <> "?chapter=toronto")
 

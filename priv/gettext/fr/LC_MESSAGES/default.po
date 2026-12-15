@@ -15843,3 +15843,14 @@ msgstr "Pour préparer l’appel, ouvrez l’assistant, écrivez « Planifiez un
 
 msgid "Already took a request?"
 msgstr "Vous avez déjà pris en charge une demande ?"
+
+#: lib/pauseai_ca_web/components/layouts.ex:570
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr "Boutique"
+
+
+#: lib/pauseai_ca_web/live/chapter_live.ex:163
+#, elixir-autogen, elixir-format
+msgid "Local Groups"
+msgstr "Groupes locaux"

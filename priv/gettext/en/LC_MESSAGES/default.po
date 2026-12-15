@@ -15401,3 +15401,14 @@ msgstr "To plan the call, open Assistant, type â€œPlan a 15-minute welcome callâ
 
 msgid "Already took a request?"
 msgstr "Already took a request?"
+
+#: lib/pauseai_ca_web/components/layouts.ex:570
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr "Shop"
+
+
+#: lib/pauseai_ca_web/live/chapter_live.ex:163
+#, elixir-autogen, elixir-format
+msgid "Local Groups"
+msgstr "Local Groups"

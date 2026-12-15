@@ -264,9 +264,10 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
         locale={@locale}
         translated_path={public_path(@chapter, @page.slug, other_locale(@locale))}
       >
-        <section data-published-chapter-page class="mx-auto max-w-6xl space-y-5 px-4 py-8">
-          <.link href={IncubatorsLive.directory(@locale)} class="underline">{gettext("Local groups")}</.link>
-          <.navigation chapter={@chapter} locale={@locale} current={@page.slug} />
+        <:chapter_trail>
+          <ChapterLive.trail chapter={@chapter} locale={@locale} page={@page.title} />
+        </:chapter_trail>
+        <section data-published-chapter-page class="mx-auto max-w-6xl space-y-5 px-4 pb-8">
           <.website_page
             id="published-chapter-page"
             title={@page.title}
@@ -467,33 +468,40 @@ if Code.ensure_loaded?(PhoenixCMSWeb) do
     end
 
     def navigation(assigns) do
-      assigns = assign_new(assigns, :current, fn -> "home" end)
-      rows = public_rows(assigns.chapter, assigns.locale)
-      children = Website.navigation(rows, assigns.chapter.group_id, "home")
+      chapter = assigns.chapter
+      rows = public_rows(chapter, assigns.locale)
+      children = Website.navigation(rows, chapter.group_id, "home")
+
+      source =
+        Enum.find(
+          [chapter.content[assigns.locale], chapter.content[other_locale(assigns.locale)]],
+          "",
+          &(is_binary(&1) and String.trim(&1) != "")
+        )
+
+      linked =
+        for %MDEx.Link{url: "/" <> _ = url} <- MDEx.parse_document!(source),
+            into: MapSet.new(),
+            do: URI.parse(url).path
 
       links =
-        for page <- [hd(rows) | children] do
-          %{
-            title:
-              if(assigns.chapter.slug == "toronto" and page.slug == "donate",
-                do: gettext("Donate"),
-                else: page.title
-              ),
-            href: public_path(assigns.chapter, page.slug, assigns.locale),
-            current: page.slug == assigns.current
-          }
-        end
+        for page <- children,
+            not (chapter.slug == "toronto" and page.slug == "donate"),
+            href = public_path(chapter, page.slug, assigns.locale),
+            not MapSet.member?(linked, URI.parse(href).path),
+            do: %{title: page.title, href: href}
 
-      assigns = assign(assigns, links: links, show?: children != [])
+      assigns = assign(assigns, :links, links)
 
       ~H"""
-      <.website_navigation
-        :if={@show?}
+      <nav
+        :if={@links != []}
         id="chapter-page-navigation"
-        links={@links}
-        label={ChapterPageCopy.text(:chapter_pages)}
-        site_name={profile_name(@chapter, @locale)}
-      />
+        aria-label={ChapterPageCopy.text(:chapter_pages)}
+        class="mt-6 flex flex-wrap gap-5 border-t border-stone-200 py-4"
+      >
+        <.link :for={link <- @links} href={link.href} class="underline underline-offset-2">{link.title}</.link>
+      </nav>
       """
     end
 

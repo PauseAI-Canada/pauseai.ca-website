@@ -44,6 +44,7 @@ defmodule PauseAiCaWeb.Layouts do
   attr :show_announcements, :boolean, default: true
   attr :show_menu_countdown, :boolean, default: true
 
+  slot :chapter_trail
   slot :management_navigation
   attr :breadcrumb_context, :map, default: %{}
   attr :breadcrumb_scope, :string, default: nil
@@ -64,13 +65,6 @@ defmodule PauseAiCaWeb.Layouts do
       |> assign(:navigation_items, items)
       |> assign(:locale, locale)
       |> assign(:learn_items, learn_items(locale))
-      |> assign(
-        :chapters,
-        if(Application.get_env(:pauseai_ca, :incubators_enabled, false),
-          do: PauseAiCa.Incubators.chapter_shortcuts(locale),
-          else: []
-        )
-      )
       |> assign(
         :campaign_countdown,
         PauseAiCa.Donations.Campaign.countdown(PauseAiCa.Donations.Pages.published())
@@ -97,7 +91,6 @@ defmodule PauseAiCaWeb.Layouts do
         translated_path={@translated_path}
         countdown={@menu_countdown}
         learn_items={@learn_items}
-        chapters={@chapters}
         items={@navigation_items}
         active_tab={@active_tab}
       />
@@ -193,7 +186,7 @@ defmodule PauseAiCaWeb.Layouts do
             <h2 class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500 md:hidden">
               {gettext("Get involved")}
             </h2>
-            <.participation_links chapters={@chapters} locale={@locale} prefix="act-" />
+            <.participation_links locale={@locale} prefix="act-" />
             <.link
               href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
               class="block border-t border-stone-100 px-4 py-3 font-semibold hover:bg-brand-wash lg:hidden"
@@ -327,11 +320,15 @@ defmodule PauseAiCaWeb.Layouts do
     </div>
 
     {render_slot(@management_navigation)}
-    <div class={[
-      "mx-auto max-w-6xl px-5 pt-3",
-      @active_tab && "workspace-trail",
-      !@show_current_breadcrumb && "breadcrumb-links-only"
-    ]}>
+    {render_slot(@chapter_trail)}
+    <div
+      :if={@chapter_trail == []}
+      class={[
+        "mx-auto max-w-6xl px-5 pt-3",
+        @active_tab && "workspace-trail",
+        !@show_current_breadcrumb && "breadcrumb-links-only"
+      ]}
+    >
       <span
         :if={
           @active_tab &&
@@ -525,15 +522,8 @@ defmodule PauseAiCaWeb.Layouts do
   attr :locale, :string, required: true
   attr :prefix, :string, required: true
 
-  attr :chapters, :list, required: true
-
   defp participation_links(assigns) do
     ~H"""
-    <.link
-      :for={{slug, name} <- @chapters}
-      href={"/groups/#{slug}?locale=#{@locale}"}
-      class="block px-4 py-3 font-semibold hover:bg-brand-wash"
-    >{String.replace(name, ~r/^Pause(?:AI|IA) +/, "")}</.link>
     <.link
       :if={Application.get_env(:pauseai_ca, :incubators_enabled, false)}
       id={@prefix <> "local-groups"}
@@ -574,6 +564,10 @@ defmodule PauseAiCaWeb.Layouts do
       rel="noopener noreferrer"
       class="block px-4 py-3 font-semibold hover:bg-brand-wash"
     >{gettext("Events")}</a>
+    <a
+      href="https://pauseai-shop.fourthwall.com/"
+      class="block px-4 py-3 font-semibold hover:bg-brand-wash"
+    >{gettext("Shop")}</a>
     """
   end
 
@@ -649,8 +643,6 @@ defmodule PauseAiCaWeb.Layouts do
 
   attr :items, :list, required: true
 
-  attr :chapters, :list, required: true
-
   defp signed_in_navigation(assigns) do
     assigns =
       assign(assigns,
@@ -698,7 +690,7 @@ defmodule PauseAiCaWeb.Layouts do
             class="section-public-link"
           >{gettext("Warning shot")}</.link>
           <p class="section-menu-heading">{gettext("Get involved")}</p>
-          <.participation_links chapters={@chapters} locale={@locale} prefix="act-" />
+          <.participation_links locale={@locale} prefix="act-" />
           <.link
             href={if @locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about"}
             class="section-public-link"
@@ -733,7 +725,7 @@ defmodule PauseAiCaWeb.Layouts do
           {gettext("Get involved")}
         </summary>
         <div class="section-menu-panel">
-          <.participation_links chapters={@chapters} locale={@locale} prefix="wide-act-" />
+          <.participation_links locale={@locale} prefix="wide-act-" />
         </div>
       </details>
       <.link

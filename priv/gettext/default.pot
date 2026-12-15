@@ -21,11 +21,11 @@ msgstr ""
 msgid "AI poses a genuine existential risk."
 msgstr ""
 
+#: lib/pauseai_ca_web/components/layouts.ex:193
 #: lib/pauseai_ca_web/components/layouts.ex:200
-#: lib/pauseai_ca_web/components/layouts.ex:207
-#: lib/pauseai_ca_web/components/layouts.ex:362
-#: lib/pauseai_ca_web/components/layouts.ex:705
-#: lib/pauseai_ca_web/components/layouts.ex:742
+#: lib/pauseai_ca_web/components/layouts.ex:359
+#: lib/pauseai_ca_web/components/layouts.ex:697
+#: lib/pauseai_ca_web/components/layouts.ex:734
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr ""
@@ -68,8 +68,8 @@ msgstr ""
 msgid "An AI escaped its lab and hacked a real company. I just wrote to my MP about it. It takes a minute:"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:466
-#: lib/pauseai_ca_web/components/layouts.ex:481
+#: lib/pauseai_ca_web/components/layouts.ex:463
+#: lib/pauseai_ca_web/components/layouts.ex:478
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr ""
@@ -179,8 +179,8 @@ msgstr ""
 msgid "Evaluate responses"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:576
-#: lib/pauseai_ca_web/live/chapter_live.ex:303
+#: lib/pauseai_ca_web/components/layouts.ex:566
+#: lib/pauseai_ca_web/live/chapter_live.ex:348
 #, elixir-autogen, elixir-format
 msgid "Events"
 msgstr ""
@@ -192,8 +192,8 @@ msgstr ""
 msgid "Find my MP"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:215
-#: lib/pauseai_ca_web/components/layouts.ex:778
+#: lib/pauseai_ca_web/components/layouts.ex:208
+#: lib/pauseai_ca_web/components/layouts.ex:770
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:16
 #, elixir-autogen, elixir-format
 msgid "Français"
@@ -209,11 +209,12 @@ msgstr ""
 msgid "Further reading"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:172
-#: lib/pauseai_ca_web/components/layouts.ex:194
-#: lib/pauseai_ca_web/components/layouts.ex:700
-#: lib/pauseai_ca_web/components/layouts.ex:733
-#: lib/pauseai_ca_web/live/chapter_live.ex:302
+#: lib/pauseai_ca_web/components/layouts.ex:165
+#: lib/pauseai_ca_web/components/layouts.ex:187
+#: lib/pauseai_ca_web/components/layouts.ex:692
+#: lib/pauseai_ca_web/components/layouts.ex:725
+#: lib/pauseai_ca_web/live/chapter_live.ex:126
+#: lib/pauseai_ca_web/live/chapter_live.ex:347
 #: lib/pauseai_ca_web/live/incubators_live.ex:430
 #: lib/pauseai_ca_web/live/participation_live.ex:16
 #, elixir-autogen, elixir-format
@@ -225,10 +226,10 @@ msgstr ""
 msgid "International coordination is politically achievable—countries can agree, comply, and enforce it."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:137
-#: lib/pauseai_ca_web/components/layouts.ex:178
-#: lib/pauseai_ca_web/components/layouts.ex:694
-#: lib/pauseai_ca_web/components/layouts.ex:709
+#: lib/pauseai_ca_web/components/layouts.ex:130
+#: lib/pauseai_ca_web/components/layouts.ex:171
+#: lib/pauseai_ca_web/components/layouts.ex:686
+#: lib/pauseai_ca_web/components/layouts.ex:701
 #, elixir-autogen, elixir-format
 msgid "Learn"
 msgstr ""
@@ -238,7 +239,7 @@ msgstr ""
 msgid "Letter language"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:779
+#: lib/pauseai_ca_web/components/layouts.ex:771
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr ""
@@ -356,7 +357,7 @@ msgstr ""
 msgid "Postal code"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:375
+#: lib/pauseai_ca_web/components/layouts.ex:372
 #: lib/pauseai_ca_web/live/donate_live.ex:606
 #, elixir-autogen, elixir-format
 msgid "Privacy"
@@ -549,15 +550,15 @@ msgstr ""
 msgid "Unknown resource."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:154
-#: lib/pauseai_ca_web/components/layouts.ex:192
-#: lib/pauseai_ca_web/components/layouts.ex:699
-#: lib/pauseai_ca_web/components/layouts.ex:717
+#: lib/pauseai_ca_web/components/layouts.ex:147
+#: lib/pauseai_ca_web/components/layouts.ex:185
+#: lib/pauseai_ca_web/components/layouts.ex:691
+#: lib/pauseai_ca_web/components/layouts.ex:709
 #, elixir-autogen, elixir-format
 msgid "Warning shot"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:458
+#: lib/pauseai_ca_web/components/layouts.ex:455
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr ""
@@ -883,7 +884,7 @@ msgstr ""
 msgid "Want to participate? Join PauseAI Canada."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:549
+#: lib/pauseai_ca_web/components/layouts.ex:539
 #: lib/pauseai_ca_web/live/participation_form.ex:754
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:58
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:750
@@ -1252,7 +1253,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_contact_import_live.ex:437
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:301
-#: lib/pauseai_ca_web/live/chapter_live.ex:218
+#: lib/pauseai_ca_web/live/chapter_live.ex:263
 #: lib/pauseai_ca_web/live/donation_page_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "Preview"
@@ -2256,8 +2257,8 @@ msgid "Save and exit"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:173
-#: lib/pauseai_ca_web/live/chapter_live.ex:190
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:391
+#: lib/pauseai_ca_web/live/chapter_live.ex:235
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:392
 #: lib/pauseai_ca_web/live/donation_page_live.ex:586
 #: lib/pauseai_ca_web/live/editorial_live.ex:408
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:638
@@ -2813,9 +2814,8 @@ msgstr ""
 msgid "Corporation number"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:693
-#: lib/pauseai_ca_web/components/layouts.ex:723
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:479
+#: lib/pauseai_ca_web/components/layouts.ex:685
+#: lib/pauseai_ca_web/components/layouts.ex:715
 #: lib/pauseai_ca_web/live/donate_live.ex:25
 #, elixir-autogen, elixir-format
 msgid "Donate"
@@ -2867,10 +2867,10 @@ msgstr ""
 #: lib/pauseai_ca/outreach_notifier.ex:29
 #: lib/pauseai_ca_web/components/auth_layout.ex:20
 #: lib/pauseai_ca_web/components/donation_page_content.ex:348
-#: lib/pauseai_ca_web/components/layouts.ex:131
-#: lib/pauseai_ca_web/components/layouts.ex:362
-#: lib/pauseai_ca_web/components/layouts.ex:668
-#: lib/pauseai_ca_web/components/layouts.ex:683
+#: lib/pauseai_ca_web/components/layouts.ex:124
+#: lib/pauseai_ca_web/components/layouts.ex:359
+#: lib/pauseai_ca_web/components/layouts.ex:660
+#: lib/pauseai_ca_web/components/layouts.ex:675
 #: lib/pauseai_ca_web/components/layouts/root.html.heex:13
 #: lib/pauseai_ca_web/components/layouts/root.html.heex:14
 #: lib/pauseai_ca_web/controllers/page_html/home.html.heex:22
@@ -3303,12 +3303,12 @@ msgstr ""
 msgid "Hosting"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:803
+#: lib/pauseai_ca_web/components/layouts.ex:795
 #, elixir-autogen, elixir-format
 msgid "Learn about the risks"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:799
+#: lib/pauseai_ca_web/components/layouts.ex:791
 #, elixir-autogen, elixir-format
 msgid "Take the test"
 msgstr ""
@@ -3496,7 +3496,7 @@ msgstr ""
 msgid "How to contribute"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:380
+#: lib/pauseai_ca_web/components/layouts.ex:377
 #, elixir-autogen, elixir-format
 msgid "Made in Canada"
 msgstr ""
@@ -3857,7 +3857,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:199
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:341
-#: lib/pauseai_ca_web/live/chapter_live.ex:220
+#: lib/pauseai_ca_web/live/chapter_live.ex:265
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:591
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:631
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:321
@@ -3869,7 +3869,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:202
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:344
-#: lib/pauseai_ca_web/live/chapter_live.ex:224
+#: lib/pauseai_ca_web/live/chapter_live.ex:269
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:594
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:634
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:325
@@ -3881,7 +3881,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:200
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:342
-#: lib/pauseai_ca_web/live/chapter_live.ex:221
+#: lib/pauseai_ca_web/live/chapter_live.ex:266
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:592
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:632
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:322
@@ -3893,7 +3893,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:203
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:345
-#: lib/pauseai_ca_web/live/chapter_live.ex:223
+#: lib/pauseai_ca_web/live/chapter_live.ex:268
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:595
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:635
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:327
@@ -3905,7 +3905,7 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:201
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:343
-#: lib/pauseai_ca_web/live/chapter_live.ex:222
+#: lib/pauseai_ca_web/live/chapter_live.ex:267
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:593
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:633
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:323
@@ -4043,7 +4043,7 @@ msgstr ""
 msgid "Later"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:805
+#: lib/pauseai_ca_web/components/layouts.ex:797
 #: lib/pauseai_ca_web/components/learning_journey.ex:132
 #, elixir-autogen, elixir-format
 msgid "My learning list"
@@ -4985,7 +4985,7 @@ msgstr ""
 msgid "Invite someone to try the game."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:801
+#: lib/pauseai_ca_web/components/layouts.ex:793
 #, elixir-autogen, elixir-format
 msgid "Play the Rogue Agent Popup Game"
 msgstr ""
@@ -5201,8 +5201,8 @@ msgid "Move to draft"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:311
-#: lib/pauseai_ca_web/live/chapter_live.ex:198
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:405
+#: lib/pauseai_ca_web/live/chapter_live.ex:243
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:406
 #: lib/pauseai_ca_web/live/donation_page_live.ex:602
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:394
 #, elixir-autogen, elixir-format
@@ -5503,8 +5503,8 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
+#: lib/pauseai_ca_web/components/layouts.ex:752
 #: lib/pauseai_ca_web/components/layouts.ex:760
-#: lib/pauseai_ca_web/components/layouts.ex:768
 #: lib/pauseai_ca_web/navigation.ex:375
 #, elixir-autogen, elixir-format
 msgid "My account"
@@ -6108,7 +6108,7 @@ msgstr ""
 msgid "I can help"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:570
+#: lib/pauseai_ca_web/components/layouts.ex:560
 #, elixir-autogen, elixir-format
 msgid "Join or help a local group"
 msgstr ""
@@ -6155,7 +6155,7 @@ msgstr ""
 msgid "PauseAI Canada newsletter"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:559
+#: lib/pauseai_ca_web/components/layouts.ex:549
 #: lib/pauseai_ca_web/live/participation_form.ex:519
 #, elixir-autogen, elixir-format
 msgid "Record my actions"
@@ -7019,13 +7019,14 @@ msgstr ""
 msgid "Back to editing"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:347
+#: lib/pauseai_ca_web/components/layouts.ex:344
+#: lib/pauseai_ca_web/live/chapter_live.ex:120
 #: lib/pauseai_ca_web/live/incubators_live.ex:329
 #, elixir-autogen, elixir-format
 msgid "Breadcrumbs"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:473
+#: lib/pauseai_ca_web/components/layouts.ex:470
 #, elixir-autogen, elixir-format
 msgid "Connection interrupted"
 msgstr ""
@@ -7035,7 +7036,7 @@ msgstr ""
 msgid "Content type"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:349
+#: lib/pauseai_ca_web/components/layouts.ex:346
 #, elixir-autogen, elixir-format
 msgid "Current page"
 msgstr ""
@@ -7118,8 +7119,8 @@ msgstr ""
 msgid "Enter a note of 1 to 10,000 characters."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:343
-#: lib/pauseai_ca_web/components/layouts.ex:746
+#: lib/pauseai_ca_web/components/layouts.ex:340
+#: lib/pauseai_ca_web/components/layouts.ex:738
 #: lib/pauseai_ca_web/live/manage_live.ex:29
 #: lib/pauseai_ca_web/live/manage_live.ex:44
 #, elixir-autogen, elixir-format
@@ -7717,9 +7718,9 @@ msgstr ""
 msgid "Group updated"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:686
+#: lib/pauseai_ca_web/components/layouts.ex:678
 #: lib/pauseai_ca_web/editorial_copy.ex:19
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:512
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:520
 #: lib/pauseai_ca_web/live/incubators_live.ex:330
 #, elixir-autogen
 msgid "Home"
@@ -7751,11 +7752,10 @@ msgstr ""
 msgid "Join request saved"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:371
-#: lib/pauseai_ca_web/components/layouts.ex:542
+#: lib/pauseai_ca_web/components/layouts.ex:368
+#: lib/pauseai_ca_web/components/layouts.ex:532
 #: lib/pauseai_ca_web/controllers/page_html/home.html.heex:49
-#: lib/pauseai_ca_web/live/chapter_live.ex:155
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:268
+#: lib/pauseai_ca_web/live/chapter_live.ex:206
 #: lib/pauseai_ca_web/live/incubators_live.ex:19
 #: lib/pauseai_ca_web/live/incubators_live.ex:331
 #: lib/pauseai_ca_web/live/incubators_live.ex:334
@@ -8993,7 +8993,7 @@ msgstr ""
 #: lib/pauseai_ca_web/controllers/page_html/strategy.html.heex:9
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:340
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:354
-#: lib/pauseai_ca_web/live/chapter_live.ex:219
+#: lib/pauseai_ca_web/live/chapter_live.ex:264
 #: lib/pauseai_ca_web/live/donation_page_live.ex:1000
 #, elixir-autogen, elixir-format
 msgid "Draft preview"
@@ -9704,7 +9704,7 @@ msgstr ""
 msgid "Articles will appear here when published."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:792
+#: lib/pauseai_ca_web/components/layouts.ex:784
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:16
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:235
 #: lib/pauseai_ca_web/live/blog_live.ex:35
@@ -9734,7 +9734,7 @@ msgstr ""
 msgid "Create article"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:268
+#: lib/pauseai_ca_web/components/layouts.ex:261
 #, elixir-autogen, elixir-format
 msgid "Help build the movement for an AI pause"
 msgstr ""
@@ -9759,7 +9759,7 @@ msgstr ""
 msgid "Show the campaign banner and countdown"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:271
+#: lib/pauseai_ca_web/components/layouts.ex:264
 #, elixir-autogen, elixir-format
 msgid "Support the campaign"
 msgstr ""
@@ -10495,12 +10495,12 @@ msgstr ""
 msgid "You no longer have access to this draft."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:664
+#: lib/pauseai_ca_web/components/layouts.ex:656
 #, elixir-autogen, elixir-format
 msgid "Main navigation"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:753
+#: lib/pauseai_ca_web/components/layouts.ex:745
 #: lib/pauseai_ca_web/navigation.ex:154
 #, elixir-autogen, elixir-format
 msgctxt "compact navigation"
@@ -12398,7 +12398,7 @@ msgstr ""
 msgid "The provider could not return a usable answer. Your message is retained."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:396
+#: lib/pauseai_ca_web/components/layouts.ex:393
 #, elixir-autogen, elixir-format
 msgid "%{platform} (opens in a new tab)"
 msgstr ""
@@ -12428,7 +12428,7 @@ msgstr ""
 msgid "Insufficient token allowance"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:382
+#: lib/pauseai_ca_web/components/layouts.ex:379
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada social accounts"
 msgstr ""
@@ -12864,13 +12864,13 @@ msgstr ""
 msgid "Confirm that you reviewed the displayed question and input review results."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:222
+#: lib/pauseai_ca_web/components/layouts.ex:215
 #, elixir-autogen, elixir-format
 msgctxt "header account entry"
 msgid "Sign in"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:161
+#: lib/pauseai_ca_web/components/layouts.ex:154
 #, elixir-autogen, elixir-format
 msgctxt "header donation link"
 msgid "Donate"
@@ -12962,7 +12962,7 @@ msgstr ""
 msgid "Montréal march press release — November 16, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:367
+#: lib/pauseai_ca_web/components/layouts.ex:364
 #: lib/pauseai_ca_web/live/actions_live.ex:8
 #: lib/pauseai_ca_web/live/actions_live.ex:24
 #: lib/pauseai_ca_web/live/actions_live.ex:32
@@ -13660,9 +13660,9 @@ msgstr ""
 msgid "Chapter homepage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:132
-#: lib/pauseai_ca_web/live/chapter_live.ex:162
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:312
+#: lib/pauseai_ca_web/live/chapter_live.ex:174
+#: lib/pauseai_ca_web/live/chapter_live.ex:207
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:313
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:663
 #, elixir-autogen
 msgid "Edit chapter homepage"
@@ -13683,22 +13683,22 @@ msgstr ""
 msgid "Check the chapter address and welcome text. Your changes have not been saved."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:296
+#: lib/pauseai_ca_web/live/chapter_live.ex:341
 #, elixir-autogen
 msgid "A local chapter of PauseAI Canada."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:171
+#: lib/pauseai_ca_web/live/chapter_live.ex:216
 #, elixir-autogen
 msgid "Chapter address under /groups/"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:216
+#: lib/pauseai_ca_web/live/chapter_live.ex:261
 #, elixir-autogen
 msgid "English welcome"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:216
+#: lib/pauseai_ca_web/live/chapter_live.ex:261
 #, elixir-autogen
 msgid "French welcome"
 msgstr ""
@@ -13708,29 +13708,29 @@ msgstr ""
 msgid "Publish saved draft"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:179
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:380
+#: lib/pauseai_ca_web/live/chapter_live.ex:224
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:381
 #, elixir-autogen
 msgid "Markdown guide"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:185
+#: lib/pauseai_ca_web/live/chapter_live.ex:230
 #, elixir-autogen
 msgid "French edition (optional)"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:234
+#: lib/pauseai_ca_web/live/chapter_live.ex:279
 #, elixir-autogen
 msgid "Image library"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:244
+#: lib/pauseai_ca_web/live/chapter_live.ex:289
 #, elixir-autogen
 msgid "Insert image"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:180
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:381
+#: lib/pauseai_ca_web/live/chapter_live.ex:225
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:382
 #, elixir-autogen
 msgid "## Next meetup\n\nJoin **local volunteers**.\n\n- Bring a friend\n- [Find an event](https://pauseai.ca/en/groups)"
 msgstr ""
@@ -14053,7 +14053,7 @@ msgid "Enter a postal code or its first three characters (FSA), for example H2X.
 msgstr ""
 
 #: lib/pauseai_ca_web/live/chapter_live.ex:24
-#: lib/pauseai_ca_web/live/chapter_live.ex:119
+#: lib/pauseai_ca_web/live/chapter_live.ex:161
 #: lib/pauseai_ca_web/navigation.ex:85
 #, elixir-autogen, elixir-format
 msgid "Group websites"
@@ -14069,12 +14069,12 @@ msgstr ""
 msgid "Local area"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:610
+#: lib/pauseai_ca_web/components/layouts.ex:604
 #, elixir-autogen, elixir-format
 msgid "Manage overview"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:121
+#: lib/pauseai_ca_web/live/chapter_live.ex:163
 #, elixir-autogen, elixir-format
 msgid "None of the groups you manage is published in the local directory."
 msgstr ""
@@ -14710,7 +14710,7 @@ msgstr ""
 msgid "Review a passage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:425
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:426
 #, elixir-autogen, elixir-format
 msgid "Review draft"
 msgstr ""
@@ -14866,8 +14866,8 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/chapter_history_live.ex:11
 #: lib/pauseai_ca_web/live/chapter_history_live.ex:96
-#: lib/pauseai_ca_web/live/chapter_live.ex:166
-#: lib/pauseai_ca_web/live/chapter_pages_live.ex:377
+#: lib/pauseai_ca_web/live/chapter_live.ex:211
+#: lib/pauseai_ca_web/live/chapter_pages_live.ex:378
 #: lib/pauseai_ca_web/live/editorial_live.ex:284
 #: lib/pauseai_ca_web/live/editorial_live.ex:383
 #, elixir-autogen, elixir-format
@@ -15425,4 +15425,14 @@ msgstr ""
 #: lib/pauseai_ca_web/live/local_interest_live.ex:183
 #, elixir-autogen, elixir-format
 msgid "View my groups’ requests"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/chapter_live.ex:130
+#, elixir-autogen, elixir-format
+msgid "Local Groups"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:570
+#, elixir-autogen, elixir-format
+msgid "Shop"
 msgstr ""

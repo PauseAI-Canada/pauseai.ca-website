@@ -106,6 +106,48 @@ defmodule PauseAiCaWeb.ChapterLive do
     {:noreply, put_flash(socket, :error, message)}
   end
 
+  attr :chapter, :map, required: true
+  attr :locale, :string, required: true
+  attr :page, :string, default: nil
+
+  def trail(assigns) do
+    city =
+      chapter_name(assigns.chapter, assigns.locale) |> String.replace(~r/^Pause(?:AI|IA) +/, "")
+
+    assigns = assign(assigns, :city, city)
+
+    ~H"""
+    <nav id="chapter-trail" aria-label={gettext("Breadcrumbs")} class="mx-auto max-w-6xl px-4 py-3">
+      <ol class="flex flex-wrap items-baseline gap-x-1.5 text-xs sm:gap-x-2 sm:text-sm">
+        <li>
+          <.link
+            href={if @locale == "fr", do: ~p"/fr/participer", else: ~p"/en/participate"}
+            class="underline underline-offset-2"
+          >{gettext("Get involved")}</.link>
+        </li>
+        <li aria-hidden="true" class="text-stone-500">/</li>
+        <li>
+          <.link href={IncubatorsLive.directory(@locale)} class="underline underline-offset-2">{gettext(
+            "Local Groups"
+          )}</.link>
+        </li>
+        <li aria-hidden="true" class="text-stone-500">/</li>
+        <li :if={is_nil(@page)} aria-current="page" class="font-semibold">{@city}</li>
+        <li :if={@page}>
+          <.link
+            href={~p"/groups/#{@chapter.slug}?#{[locale: @locale]}"}
+            class="underline underline-offset-2"
+          >{@city}</.link>
+        </li>
+        <li :if={@page} aria-hidden="true" class="text-stone-500">/</li>
+        <li :if={@page} aria-current="page" class="font-semibold [overflow-wrap:anywhere]">
+          {@page}
+        </li>
+      </ol>
+    </nav>
+    """
+  end
+
   @impl true
   def render(%{live_action: :index} = assigns) do
     ~H"""
@@ -148,17 +190,20 @@ defmodule PauseAiCaWeb.ChapterLive do
       active_tab={if @live_action == :edit, do: "group-websites"}
       translated_path={@path <> "?locale=" <> if(@locale == "fr", do: "en", else: "fr")}
     >
+      <:chapter_trail :if={@live_action == :show}>
+        <.trail chapter={@chapter} locale={@locale} />
+      </:chapter_trail>
       <section class={[
-        "mx-auto space-y-5 px-4 py-8",
-        if(@live_action == :show, do: "max-w-6xl", else: "max-w-4xl")
+        "mx-auto space-y-5 px-4",
+        if(@live_action == :show, do: "max-w-6xl pb-8", else: "max-w-4xl py-8")
       ]}>
-        <.link href={IncubatorsLive.directory(@locale)} class="underline">{gettext("Local groups")}</.link>
         <%= if @live_action == :show do %>
           <div data-published-chapter>
-            <ChapterPagesLive.navigation chapter={@chapter} locale={@locale} />
             <.chapter_content group={@chapter} content={@chapter.content} locale={@locale} />
+            <ChapterPagesLive.navigation chapter={@chapter} locale={@locale} />
           </div>
         <% else %>
+          <.link href={IncubatorsLive.directory(@locale)} class="underline">{gettext("Local groups")}</.link>
           <h1 class="text-3xl font-bold">{gettext("Edit chapter homepage")}</h1>
           <.link
             class="underline"
