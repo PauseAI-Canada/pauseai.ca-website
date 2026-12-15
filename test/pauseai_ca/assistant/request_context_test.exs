@@ -20,6 +20,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
             title: id,
             status: :available,
             entry_path: "/admin/contacts",
+            introduced_in: "0.1.0",
             build: "internal-build",
             app_version: "0.8.0",
             scenarios: ["INTERNAL-SCENARIO"]
@@ -33,6 +34,11 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
     assert Enum.map(RequestContext.catalogue(features, ["crm-guided"]), & &1.id) == ["crm-guided"]
     refute inspect(coaching) =~ "INTERNAL-SCENARIO"
     refute inspect(coaching) =~ "internal-build"
+    refute Enum.any?(coaching, &Map.has_key?(&1, :introduced_in))
+    unavailable = %{hd(features) | status: :disabled}
+
+    assert [%{introduced_in: "0.1.0", status: :disabled}] =
+             RequestContext.catalogue([unavailable])
   end
 
   @tag :tmp_dir
@@ -50,7 +56,8 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
     path = Path.join(dir, "catalogue.json")
 
     scenarios =
-      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
+      for key <-
+            ~w(GROUP-ADMIN-01 GROUP-LOOKUP-01 GROUP-SELF-01 HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
           locale <- ~w(en fr),
           do: %{"id" => "#{key}-#{locale}", "status" => "success"}
 
@@ -65,6 +72,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
         nil ->
           {report,
            %{
+             "GROUP-LOOKUP-01" => "Synthetic member lookup and self-enrollment coaching.",
              "HIST-EMAIL-01" => "Synthetic import coaching.",
              "TASK-MEMBER-01" => "Synthetic responsibility coaching.",
              "TASK-PAI-01" => "Synthetic task coaching.",
@@ -79,6 +87,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
       end
 
     expected = %{
+      "group-enrollment" => Map.fetch!(summaries, "GROUP-LOOKUP-01"),
       "historical-email-import" => summaries["HIST-EMAIL-01"],
       "group-responsibilities" => summaries["TASK-MEMBER-01"],
       "organizer-tasks" => summaries["TASK-PAI-01"],

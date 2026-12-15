@@ -13,6 +13,9 @@ defmodule PauseAiCa.Assistant.RequestContext do
       feature
       |> Map.take(@coaching_fields)
       |> Map.reject(fn
+        # Catalog.for_actor already resolved availability against this build.
+        # Preserve version boundaries for unavailable features and audit evidence.
+        {:introduced_in, _} -> feature.status == :available
         {:reason, :verified_available} -> feature.status == :available
         {_key, value} -> value in [nil, []]
       end)
