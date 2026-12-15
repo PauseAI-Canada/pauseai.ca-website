@@ -27,6 +27,8 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         roster: [],
         events: [],
         error: nil,
+        selected_account: nil,
+        account_matches: nil,
         add_member_error: nil,
         add_member_form: to_form(%{"email" => "", "role" => "member"}, as: "member"),
         form: to_form(%{}, as: "profile"),
@@ -48,6 +50,11 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
     group_id = params["group"] || (List.first(groups) && List.first(groups).id)
 
     same_group? = not is_nil(group_id) && group_id == socket.assigns.group_id
+
+    socket =
+      if same_group? && active_tab(params) == "members",
+        do: socket,
+        else: clear_enrollment(socket)
 
     {:noreply,
      reload(
@@ -176,36 +183,85 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
     end
   end
 
-  defp action("change-existing-member", %{"member" => attrs, "_group_ref" => ref}, socket) do
-    if ref == socket.assigns.group_id and Volunteers.superadmin?(socket.assigns.current_scope) do
-      {:noreply,
-       assign(socket, add_member_form: to_form(attrs, as: "member"), add_member_error: nil)}
+  defp action("add-myself", %{"group" => ref}, socket) do
+    if ref == socket.assigns.group_id and socket.assigns.tab == "members" do
+      case Incubators.join_as_member(socket.assigns.current_scope, ref) do
+        {:ok, _} ->
+          {:noreply,
+           socket |> reload(false) |> put_flash(:info, gettext("You joined the group."))}
+
+        {:error, :already_joined} ->
+          {:noreply, reload(socket, false)}
+
+        {:error, reason} ->
+          {:noreply, assign(socket, error: add_member_error(reason))}
+      end
     else
       {:noreply, denied(socket)}
     end
   end
 
+  defp action(
+         "change-existing-member",
+         %{"member" => %{"email" => term} = attrs, "_group_ref" => ref},
+         socket
+       ) do
+    with true <- ref == socket.assigns.group_id and socket.assigns.tab == "members",
+         {:ok, matches} <-
+           Incubators.membership_candidates(socket.assigns.current_scope, ref, term) do
+      selection =
+        case socket.assigns.selected_account do
+          {id, ^term} -> {id, term}
+          _ -> nil
+        end
+
+      results = if is_nil(selection) and String.length(String.trim(term)) >= 2, do: matches
+
+      {:noreply,
+       assign(socket,
+         selected_account: selection,
+         account_matches: results,
+         add_member_form: to_form(attrs, as: "member"),
+         add_member_error: nil
+       )}
+    else
+      _ -> {:noreply, denied(socket)}
+    end
+  end
+
+  defp action("pick-account", %{"group" => ref, "id" => id}, %{assigns: a} = socket) do
+    with true <- ref == a.group_id and a.tab == "members",
+         %{email: email} <- Enum.find(a.account_matches || [], &(&1.id == id)),
+         {:ok, matches} <- Incubators.membership_candidates(a.current_scope, ref, email),
+         true <- Enum.any?(matches, &(&1.id == id and &1.email == email)) do
+      attrs = Map.put(a.add_member_form.params, "email", email)
+
+      {:noreply,
+       assign(socket,
+         selected_account: {id, email},
+         account_matches: nil,
+         add_member_form: to_form(attrs, as: "member"),
+         add_member_error: nil
+       )}
+    else
+      _ -> {:noreply, clear_enrollment(socket)}
+    end
+  end
+
   defp action("add-existing-member", %{"member" => attrs, "_group_ref" => ref}, socket) do
     result =
-      if ref == socket.assigns.group_id and Volunteers.superadmin?(socket.assigns.current_scope),
-        do:
-          Incubators.add_existing_member(
-            socket.assigns.current_scope,
-            ref,
-            attrs["email"],
-            attrs["role"]
-          ),
-        else: {:error, :forbidden}
+      if ref == socket.assigns.group_id and socket.assigns.tab == "members" and
+           is_binary(attrs["email"]) and attrs["role"] in ["member", "manager"] and
+           Volunteers.superadmin?(socket.assigns.current_scope),
+         do: submit_member(socket.assigns, ref, attrs),
+         else: {:error, :forbidden}
 
     case result do
       {:ok, _} ->
-        {:noreply,
-         socket
-         |> reload(false)
-         |> assign(
-           add_member_error: nil,
-           add_member_form: to_form(%{"email" => "", "role" => "member"}, as: "member")
-         )}
+        {:noreply, socket |> reload(false) |> clear_enrollment()}
+
+      {:error, :forbidden} ->
+        {:noreply, denied(socket)}
 
       {:error, reason} ->
         {:noreply,
@@ -275,6 +331,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
     if enabled?() do
       scope = socket.assigns.current_scope
       groups = Incubators.managed_groups(scope)
+      socket = if Volunteers.superadmin?(scope), do: socket, else: clear_enrollment(socket)
       socket = assign(socket, groups: groups)
 
       new_selection? =
@@ -404,9 +461,30 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
     ~p"/manage/groups?#{params}"
   end
 
-  defp denied(socket),
+  defp submit_member(%{selected_account: {id, email}, current_scope: scope}, ref, %{
+         "email" => email,
+         "role" => role
+       }) do
+    Incubators.enroll_selection(scope, ref, id, email, role)
+  end
+
+  defp submit_member(%{current_scope: scope}, ref, attrs) do
+    Incubators.add_existing_member(scope, ref, attrs["email"], attrs["role"])
+  end
+
+  defp clear_enrollment(socket),
     do:
       assign(socket,
+        selected_account: nil,
+        account_matches: nil,
+        add_member_error: nil,
+        add_member_form: to_form(%{"email" => "", "role" => "member"}, as: "member")
+      )
+
+  defp denied(socket),
+    do:
+      assign(clear_enrollment(socket),
+        superadmin: false,
         profile: nil,
         roster: [],
         events: [],
@@ -503,6 +581,20 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
           <p :if={@groups == [] and !@superadmin}>{gettext("You do not manage any groups.")}</p>
           <p :if={@superadmin_nonmember} id="incubator-superadmin-nonmember" class="text-sm">
             {gettext("You have full access as a superadmin. You are not a member of this group.")}
+            <button
+              :if={@tab == "members"}
+              type="button"
+              id="add-myself"
+              class="ml-1 underline font-semibold"
+              phx-click="add-myself"
+              phx-value-group={@group_id}
+              data-confirm={
+                gettext("Add %{email} to %{group} as a member?",
+                  email: @current_scope.user.email,
+                  group: Enum.find(@groups, &(&1.id == @group_id)).name
+                )
+              }
+            >{gettext("Add myself")}</button>
           </p>
         </header>
         <p :if={@error} role="alert" class="rounded border border-warning p-4">{@error}</p>
@@ -679,32 +771,44 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
                   </p>
                 </div>
               </details>
-              <.input
-                field={@form[:whatsapp_enabled]}
-                type="checkbox"
-                label={gettext("Offer a manager-approved WhatsApp group")}
-              />
-              <.input
-                :if={@form[:whatsapp_enabled].value in [true, "true"]}
-                field={@form[:moderator_contact]}
-                label={gettext("Private WhatsApp verification contact")}
-                maxlength="200"
-              />
-              <.input
-                field={@form[:whatsapp_invite_url]}
-                type="url"
-                label={gettext("Private WhatsApp invitation link")}
-              />
-              <.input
-                field={@form[:whatsapp_approval_confirmed]}
-                type="checkbox"
-                label={gettext("I confirmed that managers approve new members in WhatsApp.")}
-              />
-              <p class="text-sm">
-                {gettext(
-                  "Website approval and WhatsApp admission are separate. Confirm admission manually after checking the external group."
-                )}
-              </p>
+              <details
+                id={"incubator-whatsapp-#{@group_id}"}
+                class="rounded-lg border border-base-300 p-4"
+                open={@form[:whatsapp_enabled].value in [true, "true"]}
+              >
+                <summary class="cursor-pointer font-semibold">
+                  {gettext("WhatsApp (optional)")}
+                </summary>
+                <div class="space-y-4 pt-4">
+                  <.input
+                    field={@form[:whatsapp_enabled]}
+                    type="checkbox"
+                    label={gettext("Offer a manager-approved WhatsApp group")}
+                  />
+                  <div :if={@form[:whatsapp_enabled].value in [true, "true"]} class="space-y-4">
+                    <.input
+                      field={@form[:moderator_contact]}
+                      label={gettext("Private WhatsApp verification contact")}
+                      maxlength="200"
+                    />
+                    <.input
+                      field={@form[:whatsapp_invite_url]}
+                      type="url"
+                      label={gettext("Private WhatsApp invitation link")}
+                    />
+                    <.input
+                      field={@form[:whatsapp_approval_confirmed]}
+                      type="checkbox"
+                      label={gettext("I confirmed that managers approve new members in WhatsApp.")}
+                    />
+                    <p class="text-sm">
+                      {gettext(
+                        "Website approval and WhatsApp admission are separate. Confirm admission manually after checking the external group."
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </details>
               <.input
                 :if={@superadmin}
                 field={@form[:published]}
@@ -741,8 +845,12 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
                 <.input
                   id="enrollment-email"
                   field={@add_member_form[:email]}
-                  type="email"
-                  label={gettext("Email")}
+                  type="text"
+                  autocomplete="off"
+                  maxlength="254"
+                  phx-debounce="250"
+                  aria-controls="account-matches"
+                  label={gettext("Name or email")}
                   required
                 />
                 <.input
@@ -755,6 +863,21 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
                 />
                 <button type="submit" class="btn btn-primary">{gettext("Add member")}</button>
               </fieldset>
+              <div id="account-matches" aria-live="polite">
+                <p :if={@account_matches == []} class="text-sm">
+                  {gettext("No confirmed account found.")}
+                </p>
+                <button
+                  :for={account <- @account_matches || []}
+                  type="button"
+                  class="block w-full text-left border-t border-base-300 p-3 hover:bg-base-200 focus-visible:outline-2 [overflow-wrap:anywhere]"
+                  phx-click="pick-account"
+                  phx-value-id={account.id}
+                  phx-value-group={@group_id}
+                >
+                  <strong :if={account.name}>{account.name} · </strong>{account.email}
+                </button>
+              </div>
               <p :if={@add_member_error} id="add-existing-member-error" role="alert">
                 {@add_member_error}
               </p>

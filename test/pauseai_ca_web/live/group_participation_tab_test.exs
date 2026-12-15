@@ -6,6 +6,53 @@ defmodule PauseAiCaWeb.GroupParticipationTabTest do
   alias PauseAiCa.Accounts.Scope
   alias PauseAiCa.Participation.Request
 
+  test "a shared queue link explains access, keeps contact private and shows how to continue a claim" do
+    admin =
+      user_fixture()
+      |> Ecto.Changeset.change(superadmin: true)
+      |> Repo.update!()
+      |> Scope.for_user()
+
+    manager = user_fixture()
+    outsider = user_fixture()
+    {:ok, group} = Volunteers.create_group(admin, %{name: "Toronto"})
+    {:ok, other} = Volunteers.create_group(admin, %{name: "Ottawa"})
+    {:ok, grant} = Volunteers.assign_manager(admin, group.id, manager.email)
+    target = request(group.id, 1)
+    foreign = request(other.id, 2)
+    path = "/manage/local-interest?locale=en&group=#{group.id}&followup=unclaimed"
+    {:ok, denied, html} = live(log_in_user(build_conn(), outsider), path)
+    assert has_element?(denied, "#queue-access", "group manager")
+    refute html =~ target.email
+    refute has_element?(denied, "#local-request-queue")
+    render_click(denied, "claim-local-interest", %{"id" => target.id})
+    refute Repo.reload!(target).followup_owner_id
+
+    {:ok, wrong, _} =
+      live(log_in_user(build_conn(), manager), String.replace(path, group.id, other.id))
+
+    assert has_element?(wrong, "#queue-access")
+    refute has_element?(wrong, "#local-request-queue")
+
+    {:ok, v, _} = live(log_in_user(build_conn(), manager), path)
+    assert has_element?(v, "#queue-help", "welcome call")
+    refute has_element?(v, "#local-request-#{foreign.id}")
+
+    v
+    |> element("#local-request-#{target.id} button[phx-click=claim-local-interest]")
+    |> render_click()
+
+    refute has_element?(v, "#local-request-#{target.id}")
+    assert Repo.reload!(target).followup_owner_id == manager.id
+    v |> element("#queue-mine") |> render_click()
+    assert has_element?(v, "#local-request-#{target.id} a[href^=mailto]", "Email the volunteer")
+    refute has_element?(v, "#local-request-#{foreign.id}")
+    :ok = Volunteers.revoke_manager(admin, grant.id)
+    send(v.pid, :refresh_queue)
+    assert has_element?(v, "#queue-access")
+    refute render(v) =~ target.email
+  end
+
   test "group tab counts ignore filters, track claims and refresh, and enforce selected group", %{
     conn: conn
   } do

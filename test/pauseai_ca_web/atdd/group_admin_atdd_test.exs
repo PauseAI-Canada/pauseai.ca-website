@@ -9,15 +9,21 @@ if System.get_env("ATDD") == "true" do
     alias PauseAiCa.Incubators.{Event, Membership}
     alias PauseAiCaWeb.{AtddEvidence, AtddNavigation}
 
+    @assistant_summary "In Manage > Groups > Requests and members, superadmins can choose Add myself to join as a member. To add someone else, search by name or email, check the confirmed address, choose Member or Manager and select Add member. The activity log records who added them."
     @moduletag :atdd
     @moduletag accept_dialogs: true
     @scenarios (for {locale, language, device} <- [
                       {"en", "English", "Desktop"},
                       {"fr", "French", "Phone"}
+                    ],
+                    {code, title} <- [
+                      {"GROUP-ADMIN-01", "Organizer adds existing group accounts"},
+                      {"GROUP-LOOKUP-01", "Superadmin finds a confirmed account by name"},
+                      {"GROUP-SELF-01", "Superadmin joins the group as a member"}
                     ] do
                   %{
-                    id: "GROUP-ADMIN-01-#{locale}",
-                    title: "Organizer adds existing group accounts · #{language}",
+                    id: "#{code}-#{locale}",
+                    title: "#{title} · #{language}",
                     tags: ["incubators", "membership", "administration"],
                     roles: ["Superadmin", "Existing member", "Existing manager"],
                     language: language,
@@ -42,6 +48,101 @@ if System.get_env("ATDD") == "true" do
       test "GROUP-ADMIN-01 organizer adds a member and manager #{locale}", c do
         journey(c, unquote(locale))
       end
+
+      @tag screenshot: true
+      @tag browser_context_opts: [viewport: %{width: width, height: height}]
+      test "GROUP-LOOKUP-01 and GROUP-SELF-01 are distinct actions #{locale}", c do
+        choose_account(c, unquote(locale))
+      end
+    end
+
+    defp choose_account(c, locale) do
+      Ecto.Adapters.SQL.Sandbox.mode(Repo, {:shared, self()})
+
+      admin =
+        user_fixture()
+        |> Ecto.Changeset.change(superadmin: true, name: "Review organizer")
+        |> Repo.update!()
+
+      chosen = named_user("Taylor Example")
+      other = named_user("Taylor Sample")
+      scope = Accounts.Scope.for_user(admin)
+      {:ok, group} = Volunteers.create_group(scope, %{name: "National"})
+
+      {:ok, _} =
+        Incubators.configure(scope, group.id, %{
+          "name_en" => "National",
+          "name_fr" => "National",
+          "area_served" => "internal",
+          "whatsapp_enabled" => false
+        })
+
+      path = "/manage/groups?group=#{group.id}&locale=#{locale}&tab=members"
+      lookup = "GROUP-LOOKUP-01-#{locale}"
+      join = "GROUP-SELF-01-#{locale}"
+      browser = c.conn |> login(admin) |> visit(path) |> connected()
+      discard_fixture_emails()
+      baseline = protected_state()
+
+      browser =
+        browser
+        |> fill_in("#enrollment-email", tr(locale, "Name or email"), with: "tayl")
+        |> assert_has("#account-matches", text: chosen.name)
+        |> assert_has("#account-matches", text: other.name)
+        |> capture(
+          lookup,
+          "Two similar names, each with a confirmed address",
+          path,
+          tr(locale, "Name or email")
+        )
+        |> PhoenixTest.Playwright.click("#account-matches button[phx-value-id='#{chosen.id}']")
+        |> assert_has("#enrollment-email", value: chosen.email)
+        |> click_button("#incubator-add-member button[type=submit]", tr(locale, "Add member"))
+        |> assert_has("#incubator-roster", text: chosen.name)
+        |> visit(path)
+        |> connected()
+        |> assert_has("#incubator-roster", text: chosen.name)
+        |> refute_has("#incubator-roster", text: other.name)
+        |> capture(
+          lookup,
+          "Only the selected account joined the group",
+          path,
+          tr(locale, "Add member")
+        )
+
+      assert Repo.get_by!(Membership, group_id: group.id, user_id: chosen.id).role == "member"
+      refute Repo.get_by(Membership, group_id: group.id, user_id: other.id)
+      AtddEvidence.mark_scenario_success!(Enum.find(@scenarios, &(&1.id == lookup)))
+
+      browser =
+        browser
+        |> assert_has("#add-myself[data-confirm]")
+        |> capture(
+          join,
+          "The signed-in organizer is not a member yet",
+          path,
+          tr(locale, "Add myself")
+        )
+        |> click_button("#add-myself", tr(locale, "Add myself"))
+        |> assert_has("#incubator-roster", text: admin.name)
+        |> visit(path)
+        |> connected()
+        |> refute_has("#add-myself")
+        |> assert_has("#incubator-roster", text: admin.name)
+        |> capture(join, "The organizer joined as a member", path, tr(locale, "Add myself"))
+
+      record = Repo.get_by!(Membership, group_id: group.id, user_id: admin.id)
+      assert record.role == "member" and record.status == "approved"
+      refute record.conduct_at
+      refute Repo.get_by(Volunteers.Manager, group_id: group.id, user_id: admin.id)
+
+      assert Repo.get_by!(Event, membership_id: record.id, action: "member_added").actor_id ==
+               admin.id
+
+      assert protected_state() == baseline
+      refute_received {:email, _}
+      AtddEvidence.mark_scenario_success!(Enum.find(@scenarios, &(&1.id == join)))
+      browser
     end
 
     defp journey(c, locale) do
@@ -189,7 +290,7 @@ if System.get_env("ATDD") == "true" do
 
     defp add_account(browser, locale, user, role) do
       browser
-      |> fill_in("#incubator-add-member [name='member[email]']", tr(locale, "Email"),
+      |> fill_in("#incubator-add-member [name='member[email]']", tr(locale, "Name or email"),
         with: user.email
       )
       |> select("#incubator-add-member [name='member[role]']", tr(locale, "Role"),
@@ -269,6 +370,14 @@ if System.get_env("ATDD") == "true" do
       url = AtddEvidence.safe_url(Process.get(:group_admin_capture_url))
       IO.puts("Capture URL: #{url}")
 
+      guidance =
+        if String.starts_with?(id, "GROUP-LOOKUP-01-") and
+             title == "Only the selected account joined the group" do
+          %{"assistant_summary" => @assistant_summary}
+        else
+          %{}
+        end
+
       metadata = %{
         "scenario_id" => id,
         "step" => step,
@@ -281,6 +390,7 @@ if System.get_env("ATDD") == "true" do
       outcome =
         "Group roles persist with organizer attribution and no invented conduct acknowledgement."
 
+      metadata = Map.merge(metadata, guidance)
       AcceptanceHarness.Evidence.record_pending_step(filename, title, outcome, metadata)
       browser = AtddEvidence.capture_full_page(browser, filename)
 

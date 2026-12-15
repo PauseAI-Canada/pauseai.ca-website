@@ -868,6 +868,25 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     assert {:ok, %{summary_en: ""}} = Incubators.configuration(c.admin, c.group.id)
   end
 
+  test "WhatsApp settings follow the group and can be turned off without losing the invitation",
+       c do
+    path = "/manage/groups?group=#{c.group.id}&tab=settings&locale=en"
+    section = "#incubator-whatsapp-#{c.group.id}"
+    conn = log_in_user(build_conn(), c.admin.user)
+    {:ok, view, _} = live(conn, path)
+    assert has_element?(view, section <> "[open] input[name='profile[whatsapp_invite_url]']")
+    view |> form("#incubator-config", profile: %{whatsapp_enabled: false}) |> render_change()
+    refute has_element?(view, section <> "[open]")
+    refute has_element?(view, section <> " input[name='profile[whatsapp_invite_url]']")
+    view |> form("#incubator-config") |> render_submit()
+    assert {:ok, profile} = Incubators.configuration(c.admin, c.group.id)
+    refute profile.whatsapp_enabled
+    assert profile.whatsapp_invite_url == c.profile.whatsapp_invite_url
+    {:ok, again, _} = live(conn, path)
+    assert has_element?(again, section <> " summary", "WhatsApp (optional)")
+    refute has_element?(again, section <> "[open]")
+  end
+
   test "groups without external admission do not offer an unusable reference matcher", c do
     {:ok, _} =
       Incubators.configure(
@@ -888,5 +907,99 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
 
     refute has_element?(view, "#match-#{member.id}")
     assert has_element?(view, "#decision-#{member.id} button[value=approve]")
+  end
+
+  test "standalone chat invites have short labels and preserve authored links and prose" do
+    source = """
+    https://chat.whatsapp.com/Example
+
+    https://discord.gg/Example
+
+    [Student chat](https://discord.gg/Original)
+
+    https://discord.gg.example.org/other
+    """
+
+    content = Incubators.ChapterMarkdown.render(source, "ottawa").intro
+    assert content =~ ~s(href="https://chat.whatsapp.com/Example">WhatsApp</a>)
+    assert content =~ ~s(href="https://discord.gg/Example">Discord</a>)
+    assert content =~ ~s(href="https://discord.gg/Original">Student chat</a>)
+    refute content =~ ~s(href="https://discord.gg.example.org)
+  end
+
+  test "GROUP-SELF-01 self enrollment uses the actor, persists once and enables assignment", c do
+    {:ok, _} =
+      Incubators.configure(c.admin, c.group.id, %{whatsapp_enabled: false}, c.profile.revision)
+
+    path = "/manage/groups?group=#{c.group.id}&locale=en"
+    conn = log_in_user(build_conn(), c.admin.user)
+    {:ok, v, _} = live(conn, path)
+    assert has_element?(v, "#add-myself[data-confirm]", "Add myself")
+    v |> element("#add-myself") |> render_click()
+    member = Repo.get_by!(Incubators.Membership, user_id: c.admin.user.id, group_id: c.group.id)
+    assert member.role == "member" and member.status == "approved"
+    refute member.conduct_at
+    {:ok, people} = PauseAiCa.Tasks.members(c.admin, c.group.id)
+    assert Enum.any?(people, &(&1.id == c.admin.user.id))
+    count = Repo.aggregate(Incubators.Event, :count)
+
+    render_click(v, "add-myself", %{
+      "group" => c.group.id,
+      "role" => "manager",
+      "email" => c.member.email
+    })
+
+    assert count == Repo.aggregate(Incubators.Event, :count)
+    {:ok, again, _} = live(conn, path)
+    refute has_element?(again, "#add-myself")
+    assert has_element?(again, "#membership-#{member.id}")
+  end
+
+  test "GROUP-LOOKUP-01 confirmed matches only, selection and group switch", c do
+    {:ok, _} =
+      Incubators.configure(c.admin, c.group.id, %{whatsapp_enabled: false}, c.profile.revision)
+
+    conn = log_in_user(build_conn(), c.admin.user)
+    {:ok, v, _} = live(conn, "/manage/groups?group=#{c.group.id}&locale=en")
+    unconfirmed_user_fixture() |> Ecto.Changeset.change(name: "Review member") |> Repo.update!()
+    v |> form("#incubator-add-member", member: %{email: "view mem"}) |> render_change()
+    assert has_element?(v, "#account-matches button", "Review member")
+
+    assert Enum.count(
+             LazyHTML.query(LazyHTML.from_fragment(render(v)), "#account-matches button")
+           ) ==
+             1
+
+    v |> element("#account-matches button") |> render_click()
+    assert has_element?(v, "#enrollment-email[value='#{c.member.email}']")
+    v |> form("#incubator-add-member") |> render_submit()
+
+    assert Repo.get_by!(Incubators.Membership, user_id: c.member.id, group_id: c.group.id).role ==
+             "member"
+
+    {:ok, other} = Volunteers.create_group(c.admin, %{name: "Other group"})
+    v |> form("#incubator-add-member", member: %{email: c.manager.email}) |> render_change()
+    render_patch(v, "/manage/groups?group=#{other.id}&locale=en")
+    assert has_element?(v, "#enrollment-email[value='']")
+    refute has_element?(v, "#account-matches button")
+  end
+
+  test "GROUP-LOOKUP-01 revoked superadmin cannot lookup or enroll", c do
+    {:ok, v, _} =
+      live(
+        log_in_user(build_conn(), c.admin.user),
+        "/manage/groups?group=#{c.group.id}&locale=en"
+      )
+
+    Repo.update!(Ecto.Changeset.change(c.admin.user, superadmin: false))
+
+    render_change(v, "change-existing-member", %{
+      "_group_ref" => c.group.id,
+      "member" => %{"email" => "Review"}
+    })
+
+    refute has_element?(v, "#account-matches button")
+    render_click(v, "add-myself", %{"group" => c.group.id})
+    refute Repo.get_by(Incubators.Membership, user_id: c.admin.user.id, group_id: c.group.id)
   end
 end

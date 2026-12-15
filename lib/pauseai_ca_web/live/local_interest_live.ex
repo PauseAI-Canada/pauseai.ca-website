@@ -22,18 +22,29 @@ defmodule PauseAiCaWeb.LocalInterestLive do
   defp reload(socket, filters, page) do
     scope = socket.assigns.current_scope
 
-    case PauseAiCa.Participation.local_requests(scope, page, filters) do
-      {:ok, result} ->
+    groups = PauseAiCa.Volunteers.groups(scope)
+    group = filters["group"]
+
+    with true <- is_nil(group) or Enum.any?(groups, &(&1.id == group)),
+         {:ok, result} <- Participation.local_requests(scope, page, filters) do
+      {:noreply,
+       assign(socket,
+         filters: filters,
+         groups: groups,
+         requests: result.entries,
+         pagination: result,
+         access_required: false
+       )}
+    else
+      _ ->
         {:noreply,
          assign(socket,
            filters: filters,
-           groups: PauseAiCa.Volunteers.groups(scope),
-           requests: result.entries,
-           pagination: result
+           groups: groups,
+           requests: [],
+           pagination: %{page: 1},
+           access_required: true
          )}
-
-      _ ->
-        {:noreply, push_navigate(socket, to: ~p"/dashboard")}
     end
   end
 
@@ -50,7 +61,11 @@ defmodule PauseAiCaWeb.LocalInterestLive do
 
   def handle_event(event, params, socket)
       when event in ["claim-local-interest", "advance-local-interest"] do
-    socket = update_request(socket, nil, event, params)
+    socket =
+      if socket.assigns.access_required,
+        do: socket,
+        else: update_request(socket, socket.assigns.filters["group"], event, params)
+
     reload(socket, socket.assigns.filters, socket.assigns.pagination.page)
   end
 
@@ -153,10 +168,24 @@ defmodule PauseAiCaWeb.LocalInterestLive do
       active_tab="local-interest"
     >
       <h1 class="font-heading text-3xl">{gettext("Local participation")}</h1>
-      <p class="mt-3 text-stone-600">
-        {gettext("Requests to join a local group and offers of help. Choose a request to follow up.")}
-      </p>
+      <section :if={@access_required} id="queue-access" class="mt-4 max-w-prose space-y-3">
+        <h2 class="text-xl font-semibold">{gettext("Group access required")}</h2>
+        <p>
+          {gettext(
+            "Only a group manager for this group or a website superadmin can see these requests."
+          )}
+        </p>
+        <p>
+          {gettext(
+            "Check which account you used to sign in. Ask a website superadmin to check your group role."
+          )}
+        </p>
+        <.link :if={@groups != []} patch={queue_path(@locale, %{}, 1)} class="link">{gettext(
+          "View my groups’ requests"
+        )}</.link>
+      </section>
       <.queue
+        :if={!@access_required}
         locale={@locale}
         current_scope={@current_scope}
         requests={@requests}
@@ -187,6 +216,21 @@ defmodule PauseAiCaWeb.LocalInterestLive do
     assigns = assign(assigns, :filtered?, filtered?)
 
     ~H"""
+    <details id="queue-help" class="mt-3 max-w-prose">
+      <summary class="cursor-pointer font-semibold underline">
+        {gettext("How to arrange a welcome call")}
+      </summary>
+      <p class="mt-2">
+        {gettext(
+          "Choose I’ll follow up, then Email the volunteer. Include a time and a meeting link. After the call, mark the request as met and complete onboarding."
+        )}
+      </p>
+      <p class="mt-2">
+        {gettext(
+          "To plan the call, open Assistant, type “Plan a 15-minute welcome call” and choose Send. Leave out names and contact details."
+        )}
+      </p>
+    </details>
     <form
       id="local-interest-filters"
       phx-change="filter-local-interest"
@@ -223,6 +267,14 @@ defmodule PauseAiCaWeb.LocalInterestLive do
         class="link"
       >{gettext("Clear filters")}</.link>
     </form>
+    <p :if={@filters["followup"] == "unclaimed"} class="mt-4 text-sm">
+      {gettext("Already took a request?")}
+      <.link
+        id="queue-mine"
+        patch={@path.(Map.put(@filters, "followup", "mine"), 1)}
+        class="link font-semibold"
+      >{gettext("Your follow-up")}</.link>
+    </p>
     <p :if={@requests == []} class="mt-6">
       {if !@filtered?,
         do: gettext("No confirmed local requests yet."),

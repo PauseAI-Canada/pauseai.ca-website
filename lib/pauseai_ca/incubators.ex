@@ -573,23 +573,83 @@ defmodule PauseAiCa.Incubators do
     end
   end
 
+  def membership_candidates(scope, group_id, query) when is_binary(query) do
+    term = String.trim(query)
+
+    cond do
+      not Volunteers.superadmin?(scope) or not uuid?(group_id) ->
+        {:error, :forbidden}
+
+      byte_size(term) > 254 or String.length(term) < 2 ->
+        {:ok, []}
+
+      true ->
+        users =
+          Repo.all(
+            from u in User,
+              where: not is_nil(u.confirmed_at),
+              where:
+                fragment("strpos(lower(coalesce(?, '')), lower(?::text)) > 0", u.name, ^term) or
+                  fragment("strpos(lower(?::text), lower(?::text)) > 0", u.email, ^term),
+              order_by: [
+                desc: fragment("lower(?::text) = lower(?::text)", u.email, ^term),
+                asc: u.name,
+                asc: u.email
+              ],
+              select: %{id: u.id, name: u.name, email: u.email},
+              limit: 6
+          )
+
+        {:ok, users}
+    end
+  end
+
+  def membership_candidates(_, _, _), do: {:error, :forbidden}
+
+  def join_as_member(%Scope{user: %User{}} = scope, group_id),
+    do: enroll_account(scope, group_id, :self, "member")
+
   @doc "Superadmin enrollment of an existing confirmed account, without recording a conduct acknowledgement."
-  def add_existing_member(%Scope{user: %{id: actor_id}} = scope, group_id, email, role)
-      when is_binary(email) and role in ~w(member manager) do
+  def add_existing_member(%Scope{user: %User{}} = scope, group_id, email, role)
+      when is_binary(email) and role in ~w(member manager),
+      do: enroll_account(scope, group_id, email, role)
+
+  def add_existing_member(_, _, _, _), do: {:error, :forbidden}
+
+  def enroll_selection(scope, group_id, id, email, role)
+      when is_binary(id) and is_binary(email) and role in ~w(member manager) do
+    enroll_account(scope, group_id, {id, email}, role)
+  end
+
+  defp enroll_account(%Scope{user: %{id: actor_id}} = scope, group_id, target, role) do
     with true <- Volunteers.superadmin?(scope), true <- uuid?(group_id) do
       transaction(fn ->
         lock_group!(scope, group_id)
         actor = Repo.one(from u in User, where: u.id == ^actor_id, lock: "FOR SHARE")
         unless actor && actor.superadmin && actor.confirmed_at, do: Repo.rollback(:forbidden)
         Repo.one(from p in Profile, where: p.group_id == ^group_id, lock: "FOR UPDATE")
-        address = String.downcase(String.trim(email))
 
         user =
-          Repo.one(
-            from u in User,
-              where: u.email == ^address and not is_nil(u.confirmed_at),
-              lock: "FOR SHARE"
-          )
+          case target do
+            :self ->
+              actor
+
+            {id, email} ->
+              Repo.one(
+                from u in User,
+                  where: u.id == ^id and u.email == ^email and not is_nil(u.confirmed_at),
+                  lock: "FOR SHARE"
+              )
+
+            address ->
+              address = String.downcase(String.trim(address))
+
+              Repo.one(
+                from u in User,
+                  where: u.email == ^address and not is_nil(u.confirmed_at),
+                  lock: "FOR SHARE"
+              )
+          end
 
         unless user, do: Repo.rollback(:confirmed_account_required)
         current = Repo.get_by(Membership, group_id: group_id, user_id: user.id)
@@ -603,6 +663,12 @@ defmodule PauseAiCa.Incubators do
           Repo.exists?(
             from m in Manager, where: m.group_id == ^group_id and m.user_id == ^user.id
           )
+
+        # A stale click must never demote a manager or change an existing membership.
+        if target == :self and
+             (manager_registered or (current && current.status in ~w(approved admitted))) do
+          Repo.rollback(:already_joined)
+        end
 
         registry_matches =
           if role == "manager", do: manager_registered, else: not manager_registered
@@ -651,8 +717,6 @@ defmodule PauseAiCa.Incubators do
       _ -> {:error, :forbidden}
     end
   end
-
-  def add_existing_member(_, _, _, _), do: {:error, :forbidden}
 
   @doc false
   def enroll_local_participant(scope, group_id, %User{confirmed_at: confirmed_at} = user)

@@ -12312,11 +12312,6 @@ msgstr "Assistant temporairement indisponible"
 msgid "Checks run automatically. New requests can resume when all checks pass."
 msgstr "Les vérifications sont automatiques. Les nouvelles demandes pourront reprendre une fois toutes les vérifications réussies."
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:157
-#, elixir-autogen, elixir-format
-msgid "Requests to join a local group and offers of help. Choose a request to follow up."
-msgstr "Demandes pour rejoindre un groupe local et offres d’aide. Choisissez une demande pour en assurer le suivi."
-
 #: lib/pauseai_ca_web/live/assistant_settings_live.ex:344
 #, elixir-autogen, elixir-format
 msgid "The independent security receiver verifies the integrity of the assistant’s activity log."
@@ -15806,3 +15801,45 @@ msgstr "Équipe"
 
 msgid "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
 msgstr "Après confirmation de votre adresse courriel, une personne du groupe pourra vous proposer un appel de bienvenue ou une première tâche. Vous choisissez comment aider. Rencontrer votre député est facultatif."
+
+msgid "WhatsApp (optional)"
+msgstr "WhatsApp (facultatif)"
+
+msgid "You joined the group."
+msgstr "Vous avez rejoint le groupe."
+
+msgid "Add %{email} to %{group} as a member?"
+msgstr "Ajouter %{email} au groupe %{group} comme membre ?"
+
+msgid "Add myself"
+msgstr "M’ajouter"
+
+msgid "Name or email"
+msgstr "Nom ou courriel"
+
+msgid "No confirmed account found."
+msgstr "Aucun compte confirmé trouvé."
+
+msgid "Group access required"
+msgstr "Accès au groupe requis"
+
+msgid "Only a group manager for this group or a website superadmin can see these requests."
+msgstr "Seuls les responsables de ce groupe et les superadministrateurs du site peuvent voir ces demandes."
+
+msgid "Check which account you used to sign in. Ask a website superadmin to check your group role."
+msgstr "Vérifiez le compte utilisé pour vous connecter. Demandez à un superadministrateur du site de vérifier votre rôle dans le groupe."
+
+msgid "View my groups’ requests"
+msgstr "Voir les demandes de mes groupes"
+
+msgid "How to arrange a welcome call"
+msgstr "Comment organiser un appel de bienvenue"
+
+msgid "Choose I’ll follow up, then Email the volunteer. Include a time and a meeting link. After the call, mark the request as met and complete onboarding."
+msgstr "Prenez en charge la demande, puis écrivez au bénévole. Proposez une heure et joignez le lien de la réunion. Après l’appel, indiquez que la rencontre a eu lieu et terminez l’accueil."
+
+msgid "To plan the call, open Assistant, type “Plan a 15-minute welcome call” and choose Send. Leave out names and contact details."
+msgstr "Pour préparer l’appel, ouvrez l’assistant, écrivez « Planifiez un appel de bienvenue de 15 minutes » et cliquez sur Envoyer. Omettez les noms et les coordonnées."
+
+msgid "Already took a request?"
+msgstr "Vous avez déjà pris en charge une demande ?"

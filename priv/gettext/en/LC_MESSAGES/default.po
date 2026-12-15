@@ -11873,11 +11873,6 @@ msgstr "Assistant temporarily unavailable"
 msgid "Checks run automatically. New requests can resume when all checks pass."
 msgstr "Checks run automatically. New requests can resume when all checks pass."
 
-#: lib/pauseai_ca_web/live/local_interest_live.ex:157
-#, elixir-autogen, elixir-format
-msgid "Requests to join a local group and offers of help. Choose a request to follow up."
-msgstr "Requests to join a local group and offers of help. Choose a request to follow up."
-
 #: lib/pauseai_ca_web/live/assistant_settings_live.ex:344
 #, elixir-autogen, elixir-format
 msgid "The independent security receiver verifies the integrity of the assistant’s activity log."
@@ -15364,3 +15359,45 @@ msgstr "Working together"
 
 msgid "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
 msgstr "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
+
+msgid "WhatsApp (optional)"
+msgstr "WhatsApp (optional)"
+
+msgid "You joined the group."
+msgstr "You joined the group."
+
+msgid "Add %{email} to %{group} as a member?"
+msgstr "Add %{email} to %{group} as a member?"
+
+msgid "Add myself"
+msgstr "Add myself"
+
+msgid "Name or email"
+msgstr "Name or email"
+
+msgid "No confirmed account found."
+msgstr "No confirmed account found."
+
+msgid "Group access required"
+msgstr "Group access required"
+
+msgid "Only a group manager for this group or a website superadmin can see these requests."
+msgstr "Only a group manager for this group or a website superadmin can see these requests."
+
+msgid "Check which account you used to sign in. Ask a website superadmin to check your group role."
+msgstr "Check which account you used to sign in. Ask a website superadmin to check your group role."
+
+msgid "View my groups’ requests"
+msgstr "View my groups’ requests"
+
+msgid "How to arrange a welcome call"
+msgstr "How to arrange a welcome call"
+
+msgid "Choose I’ll follow up, then Email the volunteer. Include a time and a meeting link. After the call, mark the request as met and complete onboarding."
+msgstr "Choose I’ll follow up, then Email the volunteer. Include a time and a meeting link. After the call, mark the request as met and complete onboarding."
+
+msgid "To plan the call, open Assistant, type “Plan a 15-minute welcome call” and choose Send. Leave out names and contact details."
+msgstr "To plan the call, open Assistant, type “Plan a 15-minute welcome call” and choose Send. Leave out names and contact details."
+
+msgid "Already took a request?"
+msgstr "Already took a request?"
