@@ -16,12 +16,14 @@ defmodule PauseAiCaWeb.TorontoLanding do
       <header class="toronto-hero">
         <div class="toronto-hero-copy">
           <h1>{@name}</h1>
-          {Phoenix.HTML.raw(PauseAiCaWeb.TorontoPresentation.national_donations(@intro.html, @locale))}
+          {Phoenix.HTML.raw(PauseAiCaWeb.TorontoPresentation.introduction(@intro.html, @locale))}
         </div>
         <figure lang="en">
           <img
-            src="/images/protest-2026-11-14/toronto-crossing.jpg"
-            alt="Marchers crossing a downtown Toronto street with signs calling for an AI treaty."
+            src="/images/toronto-site/w-square.jpg"
+            width="1019"
+            height="680"
+            alt="Toronto marchers calling for an international AI treaty in Nathan Phillips Square."
             fetchpriority="high"
           />
           <figcaption>Toronto AI Treaty March · PauseAI Toronto</figcaption>

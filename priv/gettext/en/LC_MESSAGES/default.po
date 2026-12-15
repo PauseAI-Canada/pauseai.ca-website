@@ -15361,3 +15361,6 @@ msgstr "Who else can help?"
 #, elixir-autogen, elixir-format
 msgid "Working together"
 msgstr "Working together"
+
+msgid "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
+msgstr "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."

@@ -24,17 +24,18 @@ defmodule PauseAiCaWeb.TorontoPresentation do
     end)
   end
 
-  def governance(source) do
-    source
-    |> ChapterMarkdown.render_page("toronto")
-    |> then(fn html ->
-      # Group only the authored portrait/name/title sequence. Heading IDs and
-      # all following content are preserved, including non-board paragraphs.
-      Regex.replace(
-        ~r{(<p><img [^>]+></p>)\s*(<h3[^>]*>.*?</h3>)\s*(<p>.*?</p>)}s,
-        html,
-        ~s(<section class="toronto-board-member">\\1<div>\\2\\3</div></section>)
-      )
-    end)
+  # Only the membership call to action goes to intake. An explicit chat link
+  # in the body stays a chat link.
+  def introduction(html, locale) do
+    destination =
+      PauseAiCaWeb.IncubatorsLive.directory(locale) <> "?chapter=toronto#group-participation"
+
+    Regex.replace(
+      ~r{href="https://chat\.whatsapp\.com/[^"]+">(Join us|Rejoignez-nous)</a>},
+      national_donations(html, locale),
+      fn _, label -> ~s(href="#{destination}">#{label}</a>) end
+    )
   end
+
+  def governance(source), do: ChapterMarkdown.toronto_profiles(source)
 end

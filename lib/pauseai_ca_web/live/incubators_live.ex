@@ -62,7 +62,10 @@ defmodule PauseAiCaWeb.IncubatorsLive do
            |> redirect(to: directory(socket.assigns.locale))}
       end
     else
-      {:noreply, assign(socket, groups: directory_groups(), group: nil)}
+      groups = directory_groups()
+      requested = params["chapter"]
+      initial = if is_binary(requested), do: Enum.find(groups, &(&1.chapter_slug == requested))
+      {:noreply, assign(socket, groups: groups, group: nil, initial_interest: initial)}
     end
   end
 
@@ -468,7 +471,8 @@ defmodule PauseAiCaWeb.IncubatorsLive do
               current_scope={@current_scope}
               context={@participation_context}
               intent="help"
-              city=""
+              city={if @initial_interest, do: title(@initial_interest, @locale), else: ""}
+              initial_interest={@initial_interest}
               registration={false}
               show_ctas={false}
               group_focused={true}

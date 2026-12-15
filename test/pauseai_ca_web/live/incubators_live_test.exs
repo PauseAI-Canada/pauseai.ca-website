@@ -206,6 +206,25 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
     {:ok, _, public} = live(build_conn(), "/groups/toronto")
     assert public =~ "First welcome"
 
+    for {path, locale} <- [{"/en/groups", "en"}, {"/fr/groupes", "fr"}] do
+      {:ok, directory, _} = live(build_conn(), path)
+
+      assert has_element?(
+               directory,
+               "#involvement-menu a[href='/groups/toronto?locale=#{locale}']"
+             )
+
+      {:ok, interest, _} = live(build_conn(), path <> "?chapter=toronto")
+
+      assert has_element?(
+               interest,
+               "#group-next-step",
+               if(locale == "fr", do: "facultatif", else: "optional")
+             )
+
+      assert has_element?(interest, "#participation-form[data-interest-group='#{c.group.id}']")
+    end
+
     for {route, locale, text} <- [
           {"/toronto", "en", "First welcome"},
           {"/toronto?locale=fr", "fr", "Bienvenue"}

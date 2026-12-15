@@ -329,7 +329,7 @@ defmodule PauseAiCaWeb.ChapterLive do
     <div
       :if={@html != ""}
       lang={@lang}
-      class="max-w-prose space-y-3 leading-relaxed [&_h1]:text-2xl [&_h2]:text-2xl [&_h3]:text-xl [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_img]:rounded-xl"
+      class="min-w-0 max-w-prose [overflow-wrap:anywhere] space-y-3 leading-relaxed [&_h1]:text-2xl [&_h2]:text-2xl [&_h3]:text-xl [&_a]:underline [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_img]:rounded-xl"
     >
       {raw(@html)}
     </div>

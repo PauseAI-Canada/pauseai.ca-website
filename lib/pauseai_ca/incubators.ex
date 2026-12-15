@@ -37,6 +37,20 @@ defmodule PauseAiCa.Incubators do
     |> Enum.sort_by(fn p -> {fsa not in p.fsas, p.name_en} end)
   end
 
+  def chapter_shortcuts(locale) do
+    name = if locale == "fr", do: :name_fr, else: :name_en
+
+    Repo.all(
+      from p in Profile,
+        where:
+          p.published and p.area_served == "local" and not is_nil(p.chapter_slug) and
+            not is_nil(p.chapter_content),
+        order_by: field(p, ^name),
+        select: {p.chapter_slug, field(p, ^name)},
+        limit: 8
+    )
+  end
+
   def public_group(id) do
     if uuid?(id) do
       case Repo.get_by(Profile, group_id: id, published: true) do

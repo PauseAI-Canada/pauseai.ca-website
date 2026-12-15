@@ -15803,3 +15803,6 @@ msgstr "Qui peut aider?"
 #, elixir-autogen, elixir-format
 msgid "Working together"
 msgstr "Équipe"
+
+msgid "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
+msgstr "Après confirmation de votre adresse courriel, une personne du groupe pourra vous proposer un appel de bienvenue ou une première tâche. Vous choisissez comment aider. Rencontrer votre député est facultatif."

@@ -26,6 +26,7 @@ defmodule PauseAiCaWeb.ParticipationForm do
       form_as = if Map.get(assigns, :registration, false), do: "user", else: "participation"
       user = if assigns.current_scope, do: assigns.current_scope.user
       local = intent in ~w(waitlist help)
+      initial = if socket.assigns.group_focused, do: assigns[:initial_interest]
 
       params = %{
         "email" => if(user, do: user.email, else: ""),
@@ -45,6 +46,8 @@ defmodule PauseAiCaWeb.ParticipationForm do
       {:ok,
        socket
        |> assign(
+         selected_group_id: initial && initial.group_id,
+         selected_group: initial && assigns.city,
          form_as: form_as,
          params: params,
          form: to_form(params, as: form_as),
@@ -634,7 +637,6 @@ defmodule PauseAiCaWeb.ParticipationForm do
               field={@form[:city]}
               label={gettext("Where would you like to get involved?")}
               autocomplete="address-level2"
-              placeholder="Toronto"
               list={if @group_focused, do: "participation-group-cities"}
             />
             <datalist :if={@group_focused} id="participation-group-cities">
@@ -655,6 +657,11 @@ defmodule PauseAiCaWeb.ParticipationForm do
               label={gettext("How would you like to help?")}
               maxlength="2000"
             />
+            <p :if={@group_focused} id="group-next-step" class="mt-2 text-sm">
+              {gettext(
+                "After you confirm your email, an organizer can contact you about a welcome call or a first task. You choose how to help. Meeting your MP is optional."
+              )}
+            </p>
             <p class="mt-2 text-sm text-stone-600">
               {gettext("We will email you about your request. You can withdraw it at any time.")}
             </p>

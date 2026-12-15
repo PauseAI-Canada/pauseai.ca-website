@@ -32,9 +32,14 @@
 @media(max-width:700px){.toronto-hero{grid-template-columns:1fr;}.toronto-hero figure{min-height:12rem;}.toronto-hero-copy{padding:1.35rem;}.toronto-hero h1{margin-bottom:.85rem;}.toronto-hero-copy p{margin-top:1rem;}}
 
 /* Keep each authored board portrait beside its name and role at every width. */
-.toronto-board-member {display:grid;grid-template-columns:clamp(5rem,18vw,9rem) minmax(0,1fr);gap:1.25rem;align-items:center;margin-block:1.5rem;}
+.toronto-board-member {display:grid;grid-template-columns:clamp(4.25rem,18vw,7rem) minmax(0,1fr);gap:clamp(.75rem,3vw,1.5rem);align-items:start;margin-block:1.5rem;overflow-wrap:anywhere;}
 .toronto-board-member > p {margin:0;}
 .toronto-board-member img {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.5rem;}
 .toronto-board-member h3 {margin-top:0;}
 .toronto-board-member div p {margin-bottom:0;}
 [data-chapter-donation-bookmark] {scroll-margin-top:calc(max(var(--header-bottom, 0px), 12rem) + .75rem);}
+.toronto-story .toronto-board-member + .toronto-board-member {border-top:1px solid #dbceba;padding-top:1.5rem;}
+.toronto-story .toronto-board-member div > p:first-of-type {font-weight:650;margin-top:.15rem;}
+.toronto-story .toronto-board-member h3 {line-height:1.2;text-wrap:balance;}
+.toronto-story, [data-published-chapter] {overflow-wrap:anywhere;}
+.toronto-story .toronto-board-member img {aspect-ratio:1;object-fit:cover;}

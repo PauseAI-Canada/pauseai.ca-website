@@ -85,8 +85,51 @@ defmodule PauseAiCa.Incubators.ChapterMarkdown do
     for nodes <- Enum.reverse([Enum.reverse(current) | sections]), nodes != [] do
       anchor = Map.get(aliases, heading_text(hd(nodes)))
       anchor = if anchor && !MapSet.member?(existing, anchor), do: anchor
-      %{alias: anchor, html: html(doc, nodes, "toronto")}
+      %{alias: anchor, html: profiles(doc, nodes)}
     end
+  end
+
+  def toronto_profiles(source) do
+    doc = parse(source, "toronto")
+    profiles(doc, doc.nodes)
+  end
+
+  # A portrait followed by a name and one or more paragraphs is a profile.
+  # Keep image galleries, shop links and subsequent sections outside the row.
+  defp profiles(doc, nodes) do
+    nodes
+    |> Enum.chunk_while(
+      [],
+      fn
+        %MDEx.Paragraph{nodes: [%MDEx.Image{}]} = image, [_ | _] = acc ->
+          {:cont, Enum.reverse(acc), [image]}
+
+        %MDEx.Heading{level: 2} = heading, [_ | _] = acc ->
+          {:cont, Enum.reverse(acc), [heading]}
+
+        node, acc ->
+          {:cont, [node | acc]}
+      end,
+      fn acc -> {:cont, Enum.reverse(acc), []} end
+    )
+    |> Enum.map_join(fn
+      [
+        %MDEx.Paragraph{nodes: [%MDEx.Image{}]} = portrait,
+        %MDEx.Heading{level: 3} = name,
+        %MDEx.Paragraph{} | _
+      ] = block ->
+        {bio, rest} = Enum.split_while(Enum.drop(block, 2), &match?(%MDEx.Paragraph{}, &1))
+
+        ~s(<section class="toronto-board-member">) <>
+          html(doc, [portrait], "toronto") <>
+          "<div>" <>
+          html(doc, [name | bio], "toronto") <>
+          "</div></section>" <>
+          html(doc, rest, "toronto")
+
+      block ->
+        html(doc, block, "toronto")
+    end)
   end
 
   defp heading_text(%MDEx.Heading{nodes: [%MDEx.Text{literal: text}]}), do: text
@@ -102,6 +145,7 @@ defmodule PauseAiCa.Incubators.ChapterMarkdown do
 
   defp prepare(doc, chapter_slug) do
     doc
+    |> MDEx.Document.update_nodes(MDEx.Paragraph, &label_invite/1)
     |> MDEx.Document.update_nodes(MDEx.Image, fn image ->
       if allowed_image?(image.url, chapter_slug), do: image, else: %MDEx.Text{literal: ""}
     end)
@@ -110,6 +154,22 @@ defmodule PauseAiCa.Incubators.ChapterMarkdown do
       heading -> heading
     end)
   end
+
+  # Leave authored labels, code and prose alone. Only link a standalone invitation.
+  defp label_invite(%MDEx.Paragraph{nodes: [%MDEx.Text{literal: url}]} = paragraph) do
+    label =
+      cond do
+        Regex.match?(~r{\Ahttps://chat\.whatsapp\.com/[a-zA-Z0-9_-]+\z}, url) -> "WhatsApp"
+        Regex.match?(~r{\Ahttps://discord\.gg/[a-zA-Z0-9_-]+\z}, url) -> "Discord"
+        true -> nil
+      end
+
+    if label,
+      do: hd(MDEx.parse_document!("[#{label}](#{url})").nodes),
+      else: paragraph
+  end
+
+  defp label_invite(paragraph), do: paragraph
 
   defp render_options(nil) do
     [render: [escape: true], sanitize: [url_schemes: ["https", "http", "mailto"]]]

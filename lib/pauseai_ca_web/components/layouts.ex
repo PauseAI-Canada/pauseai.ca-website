@@ -65,6 +65,13 @@ defmodule PauseAiCaWeb.Layouts do
       |> assign(:locale, locale)
       |> assign(:learn_items, learn_items(locale))
       |> assign(
+        :chapters,
+        if(Application.get_env(:pauseai_ca, :incubators_enabled, false),
+          do: PauseAiCa.Incubators.chapter_shortcuts(locale),
+          else: []
+        )
+      )
+      |> assign(
         :campaign_countdown,
         PauseAiCa.Donations.Campaign.countdown(PauseAiCa.Donations.Pages.published())
       )
@@ -90,6 +97,7 @@ defmodule PauseAiCaWeb.Layouts do
         translated_path={@translated_path}
         countdown={@menu_countdown}
         learn_items={@learn_items}
+        chapters={@chapters}
         items={@navigation_items}
         active_tab={@active_tab}
       />
@@ -166,9 +174,9 @@ defmodule PauseAiCaWeb.Layouts do
           </summary>
           <div class="absolute left-3 right-3 top-full z-50 max-h-[75vh] overflow-y-auto rounded-xl border border-stone-200 bg-white shadow-lg md:left-auto md:right-0 md:top-auto md:mt-2 md:w-64">
             <div class="border-b border-stone-100 md:hidden">
-              <p class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500">
+              <h2 class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500">
                 {gettext("Learn")}
-              </p>
+              </h2>
               <.link
                 :for={{id, label, href} <- @learn_items}
                 id={"mobile-learn-#{id}"}
@@ -182,7 +190,14 @@ defmodule PauseAiCaWeb.Layouts do
               navigate={if(@locale == "fr", do: ~p"/fr/signal-d-alarme", else: ~p"/en/warning-shot")}
               class="block px-4 py-3 font-semibold hover:bg-brand-wash lg:hidden"
             >{gettext("Warning shot")}</.link>
-            <.participation_links locale={@locale} prefix="act-" />
+            <h2 class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500 md:hidden">
+              {gettext("Get involved")}
+            </h2>
+            <.participation_links chapters={@chapters} locale={@locale} prefix="act-" />
+            <.link
+              href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
+              class="block border-t border-stone-100 px-4 py-3 font-semibold hover:bg-brand-wash lg:hidden"
+            >{gettext("About")}</.link>
           </div>
         </details>
 
@@ -510,8 +525,15 @@ defmodule PauseAiCaWeb.Layouts do
   attr :locale, :string, required: true
   attr :prefix, :string, required: true
 
+  attr :chapters, :list, required: true
+
   defp participation_links(assigns) do
     ~H"""
+    <.link
+      :for={{slug, name} <- @chapters}
+      href={"/groups/#{slug}?locale=#{@locale}"}
+      class="block px-4 py-3 font-semibold hover:bg-brand-wash"
+    >{String.replace(name, ~r/^Pause(?:AI|IA) +/, "")}</.link>
     <.link
       :if={Application.get_env(:pauseai_ca, :incubators_enabled, false)}
       id={@prefix <> "local-groups"}
@@ -627,6 +649,8 @@ defmodule PauseAiCaWeb.Layouts do
 
   attr :items, :list, required: true
 
+  attr :chapters, :list, required: true
+
   defp signed_in_navigation(assigns) do
     assigns =
       assign(assigns,
@@ -674,7 +698,7 @@ defmodule PauseAiCaWeb.Layouts do
             class="section-public-link"
           >{gettext("Warning shot")}</.link>
           <p class="section-menu-heading">{gettext("Get involved")}</p>
-          <.participation_links locale={@locale} prefix="act-" />
+          <.participation_links chapters={@chapters} locale={@locale} prefix="act-" />
           <.link
             href={if @locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about"}
             class="section-public-link"
@@ -709,7 +733,7 @@ defmodule PauseAiCaWeb.Layouts do
           {gettext("Get involved")}
         </summary>
         <div class="section-menu-panel">
-          <.participation_links locale={@locale} prefix="wide-act-" />
+          <.participation_links chapters={@chapters} locale={@locale} prefix="wide-act-" />
         </div>
       </details>
       <.link

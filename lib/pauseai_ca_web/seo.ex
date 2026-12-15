@@ -212,7 +212,7 @@ defmodule PauseAiCaWeb.SEO do
       description: description,
       locale: language,
       kind: :website,
-      image: if(chapter.slug == "toronto", do: "/images/protest-2026-11-14/toronto-crossing.jpg")
+      image: if(chapter.slug == "toronto", do: "/images/toronto-site/w-square.jpg")
     }
   end
 

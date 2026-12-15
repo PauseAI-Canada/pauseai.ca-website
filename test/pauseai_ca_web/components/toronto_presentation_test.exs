@@ -50,4 +50,46 @@ defmodule PauseAiCaWeb.TorontoPresentationTest do
     assert html =~ "Keep this authored paragraph."
     assert html =~ ~s(src="/images/toronto-site/joseph.jpg")
   end
+
+  test "team keeps each portrait beside its own biography and links" do
+    [_, team, other] =
+      PauseAiCa.Incubators.ChapterMarkdown.toronto_landing_sections("""
+      # Toronto
+
+      ## Team
+
+      ![First](/images/toronto-site/muhammad.jpg)
+
+      ### First
+
+      Organizer
+
+      A volunteer.
+
+      [Profile](https://example.org)
+
+      ![Second](/images/toronto-site/daniel.jpg)
+
+      ### Second
+
+      Director
+
+      ## Next event
+
+      More here.
+      """)
+
+    cards =
+      team.html
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query(".toronto-board-member")
+      |> Enum.to_list()
+
+    assert [one, two] = cards
+    assert LazyHTML.text(one) =~ "A volunteer."
+    assert LazyHTML.text(one) =~ "Profile"
+    refute LazyHTML.text(one) =~ "Director"
+    assert LazyHTML.text(two) =~ "Director"
+    refute other.html =~ "toronto-board-member"
+  end
 end
