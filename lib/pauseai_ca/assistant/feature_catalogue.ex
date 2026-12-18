@@ -48,6 +48,10 @@ defmodule PauseAiCa.Assistant.FeatureCatalogue do
     {"local-followup", "Local-interest follow-up",
      "Joiners open Get involved → Local groups, select their group, send their interests, and confirm by email. Organizers use Manage → Local participation to claim follow-up, contact the volunteer, or check onboarding calls.",
      "/manage/local-interest", ["LOCAL-FOLLOWUP-01", "GROUP-PART-01"], nil, "0.7.0"},
+    {"group-contacts", "Group contacts", {:journey, "CRM-GROUP-MANAGER-01"},
+     "/manage/groups?tab=contacts", ["CRM-GROUP-MANAGER-01"], :incubators_enabled, "0.8.68"},
+    {"nationwide-onboarding", "Nationwide onboarding", {:journey, "CRM-GROUP-INTAKE-01"},
+     "/manage/local-interest", ["CRM-GROUP-INTAKE-01"], nil, "0.8.68"},
     {"volunteer-onboarding", "Volunteer onboarding", {:journey, "VOL-ONBOARD-01"},
      "/manage/local-interest", ["VOL-ONBOARD-01"], nil, "0.8.54"},
     {"group-responsibilities", "Ongoing group responsibilities", {:journey, "TASK-MEMBER-01"},
@@ -65,6 +69,20 @@ defmodule PauseAiCa.Assistant.FeatureCatalogue do
     {"newsletter-rich-paste", "Rich newsletter paste", "Save editable rich clipboard content.",
      "/manage/mail", ["PA-NEWS-PASTE-01"], nil, "0.5.14"}
   ]
+
+  @static_ids for {id, _, summary, _, _, _, _} <- @specs, is_binary(summary), do: id
+
+  # On smaller turns retain every journey's exact coaching and all feature
+  # titles, availability and controls. Static descriptions are optional.
+  def compact(%{"id" => id} = feature) when id in @static_ids do
+    feature = Map.delete(feature, "summary")
+
+    if feature["status"] in ["available", "new"],
+      do: feature,
+      else: Map.drop(feature, ["entry_path", "introduced_in"])
+  end
+
+  def compact(feature), do: feature
 
   def load(identity, opts \\ []) do
     with true <- valid_identity?(identity),

@@ -267,11 +267,11 @@ if System.get_env("ATDD") == "true" do
       |> visit("/admin/accounts")
       |> click_link(member.email)
       |> click("#account-access summary")
-      |> click_button("Remove role")
+      |> click("#account-superadmin")
       |> assert_has("#flash-info", text: "Superadmin role removed")
       |> visit("/manage/accounts/#{member.id}")
       |> click("#account-access summary")
-      |> assert_has("#account-superadmin", text: "Make superadmin")
+      |> assert_has("#account-superadmin", text: "Grant")
       |> tap(fn _browser ->
         refute PauseAiCa.Accounts.get_user!(member.id).superadmin
         assert PauseAiCa.Accounts.get_user!(newcomer.id).superadmin
@@ -310,9 +310,9 @@ if System.get_env("ATDD") == "true" do
 
     defp grant_superadmin(browser) do
       browser
-      |> click_button("Make superadmin")
+      |> click("#account-superadmin")
       |> assert_has("#role-confirmation", text: "send the account an email notification")
-      |> click_button("Grant access and notify")
+      |> click("#role-confirmation button")
     end
 
     defp capture(conn, filename, scenario, description, opts \\ []) do

@@ -658,6 +658,89 @@ defmodule PauseAiCa.ParticipationTest do
     refute_receive {:email, %{to: [{"", ^recipient}]}}
   end
 
+  test "nationwide access complements local grants and is limited to open intake" do
+    alias PauseAiCa.Accounts.AccessGrant
+
+    %{admin: admin, scope: manager, group: group, other_group: other_group} = onboarding_group()
+    pending = PauseAiCa.AccountsFixtures.unconfirmed_user_fixture()
+
+    assert {:error, :unauthorized} =
+             AccessGrant.set(admin, pending.id, :volunteer_follow_up, :organization, true)
+
+    assert {:error, :unauthorized} =
+             AccessGrant.set(manager, manager.user.id, :volunteer_follow_up, :organization, true)
+
+    local = onboarding_request(group, "local@example.org")
+    remote = onboarding_request(other_group, "remote@example.org")
+    assert {:ok, %{entries: [%{id: id}]}} = Participation.local_requests(manager)
+    assert id == local.id
+    assert {:error, :unauthorized} = Participation.claim(manager, remote.id)
+
+    assert {:ok, true} =
+             AccessGrant.set(admin, manager.user.id, :volunteer_follow_up, :organization, true)
+
+    assert {:ok, true} =
+             AccessGrant.set(admin, manager.user.id, :volunteer_follow_up, :organization, true)
+
+    assert Repo.aggregate(AccessGrant, :count) == 1
+    assert {:ok, %{entries: both}} = Participation.local_requests(manager)
+    assert Enum.find(both, &(&1.id == local.id)).email == local.email
+    assert %{email: nil, intake_only: true} = Enum.find(both, &(&1.id == remote.id))
+
+    assert {:ok, _} = Participation.claim(manager, remote.id)
+    assert {:ok, _} = Participation.transition(manager, remote.id, other_group.id, :met)
+
+    assert {:error, :unauthorized} =
+             Participation.transition(manager, remote.id, other_group.id, :onboard, invite: true)
+
+    assert {:ok, _} = Participation.transition(manager, remote.id, other_group.id, :onboard)
+    assert {:ok, %{entries: [%{id: ^id}]}} = Participation.local_requests(manager)
+    assert {:ok, _} = Participation.transition(admin, remote.id, other_group.id, :reopen)
+
+    assert {:ok, false} =
+             AccessGrant.set(admin, manager.user.id, :volunteer_follow_up, :organization, false)
+
+    assert {:ok, %{entries: [%{id: ^id}]}} = Participation.local_requests(manager)
+    assert {:error, :unauthorized} = Participation.claim(manager, remote.id)
+
+    assert {:ok, true} =
+             AccessGrant.set(admin, manager.user.id, :volunteer_follow_up, :organization, true)
+
+    assert Repo.aggregate(AccessGrant, :count) == 2
+  end
+
+  test "an explicit grant is limited to its permission and resource and requires current authority" do
+    alias PauseAiCa.Accounts.AccessGrant
+    %{admin: admin, scope: manager, group: group} = onboarding_group()
+    admin_id = admin.user.id
+    id = manager.user.id
+
+    refute AccessGrant.granted?(manager, :volunteer_follow_up, :organization)
+    assert {:error, :unauthorized} = AccessGrant.set(admin, id, :manage, :organization, true)
+
+    assert {:error, :unauthorized} =
+             AccessGrant.set(admin, id, :volunteer_follow_up, group.id, true)
+
+    assert {:error, :unauthorized} =
+             AccessGrant.set(admin, admin_id, :volunteer_follow_up, :organization, true)
+
+    assert {:ok, true} = AccessGrant.set(admin, id, :volunteer_follow_up, :organization, true)
+    assert AccessGrant.granted?(manager, :volunteer_follow_up, :organization)
+    refute AccessGrant.granted?(manager, :manage, :organization)
+    refute AccessGrant.granted?(manager, :volunteer_follow_up, group.id)
+    refute AccessGrant.granted?(manager, "volunteer_follow_up", "organization")
+    assert Repo.get_by!(AccessGrant, user_id: id).granted_by_id == admin_id
+
+    admin.user |> Ecto.Changeset.change(superadmin: false) |> Repo.update!()
+
+    assert {:error, :unauthorized} =
+             AccessGrant.set(admin, id, :volunteer_follow_up, :organization, false)
+
+    assert AccessGrant.granted?(manager, :volunteer_follow_up, :organization)
+    manager.user |> Ecto.Changeset.change(confirmed_at: nil) |> Repo.update!()
+    refute AccessGrant.granted?(manager, :volunteer_follow_up, :organization)
+  end
+
   defp onboarding_group do
     admin =
       PauseAiCa.AccountsFixtures.user_fixture()

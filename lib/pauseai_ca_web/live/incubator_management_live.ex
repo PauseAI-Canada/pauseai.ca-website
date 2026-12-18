@@ -3,6 +3,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
   alias PauseAiCa.{Incubators, Participation, Volunteers}
   alias PauseAiCaWeb.IncubatorsLive, as: UI
   alias PauseAiCaWeb.LocalInterestLive
+  alias PauseAiCa.CRM.GroupContacts
 
   @impl true
   def mount(params, _, socket) do
@@ -21,6 +22,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         followup_filter: "",
         queue_counts: %{waiting: 0, total: 0},
         participation_queue: nil,
+        contacts: nil,
         more_activity: false,
         next_event_open: false,
         profile: nil,
@@ -62,6 +64,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
          groups: groups,
          group_id: group_id,
          tab: active_tab(params),
+         contacts: nil,
          followup_filter: LocalInterestLive.followup_filter(params["followup"]),
          activity_page: activity_page(params["page"]),
          requested_group: params["group"] != nil,
@@ -74,7 +77,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
   defp active_tab(%{"section" => "next-event"}), do: "settings"
 
   defp active_tab(%{"tab" => tab})
-       when tab in ~w(settings responsibilities activity local-participation), do: tab
+       when tab in ~w(settings responsibilities activity local-participation contacts), do: tab
 
   defp active_tab(_), do: "members"
 
@@ -98,6 +101,59 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
       do: action(event, params, socket),
       else: {:noreply, redirect(socket, to: "/dashboard")}
   end
+
+  defp action("group", %{"group" => group}, %{assigns: %{tab: "contacts"}} = socket),
+    do:
+      {:noreply,
+       push_patch(socket, to: management_path(group, socket.assigns.locale) <> "&tab=contacts")}
+
+  defp action(
+         "contact-search",
+         %{"contact_search" => term},
+         %{assigns: %{tab: "contacts"}} = socket
+       )
+       when is_binary(term),
+       do: {:noreply, load_contacts(socket, term, 1)}
+
+  defp action("contact-clear", _, %{assigns: %{tab: "contacts"}} = socket),
+    do: {:noreply, load_contacts(socket, "", 1)}
+
+  defp action(
+         "contact-page",
+         %{"page" => page},
+         %{assigns: %{tab: "contacts", contacts: %{term: term}}} = socket
+       ),
+       do: {:noreply, load_contacts(socket, term, activity_page(page))}
+
+  defp action(
+         "contact-claim",
+         %{"id" => id, "group" => group},
+         %{assigns: %{tab: "contacts", group_id: group}} = socket
+       ) do
+    {:noreply,
+     LocalInterestLive.update_request(socket, group, "claim-local-interest", %{"id" => id})
+     |> load_participation()}
+  end
+
+  defp action(
+         "contact-note",
+         %{"group" => group, "subject" => id, "group_note" => note},
+         %{assigns: %{tab: "contacts", group_id: group}} = socket
+       ) do
+    case GroupContacts.add_note(socket.assigns.current_scope, group, id, note) do
+      {:ok, _} ->
+        {:noreply, load_participation(socket) |> put_flash(:info, gettext("Note saved."))}
+
+      {:error, :invalid_note} ->
+        {:noreply, put_flash(socket, :error, gettext("Enter a note of up to 2,000 characters."))}
+
+      _ ->
+        {:noreply,
+         load_participation(socket) |> put_flash(:error, gettext("Contact unavailable."))}
+    end
+  end
+
+  defp action("contact-" <> _, _, socket), do: {:noreply, reload(socket, false)}
 
   defp action("group", %{"group" => group}, %{assigns: %{tab: "local-participation"}} = socket),
     do:
@@ -441,6 +497,14 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
     %{current_scope: scope, group_id: id} = a = socket.assigns
     socket = assign(socket, :queue_counts, Participation.queue_counts(scope, id))
 
+    socket =
+      if a.tab == "contacts" do
+        current = a.contacts || %{term: "", page: 1}
+        load_contacts(socket, current.term, current.page)
+      else
+        assign(socket, :contacts, nil)
+      end
+
     if a.tab == "local-participation" do
       filters = %{"group" => id, "followup" => a.followup_filter}
 
@@ -450,6 +514,13 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
       end
     else
       assign(socket, :participation_queue, nil)
+    end
+  end
+
+  defp load_contacts(socket, term, page) do
+    case GroupContacts.page(socket.assigns.current_scope, socket.assigns.group_id, term, page) do
+      {:ok, contacts} -> assign(socket, :contacts, contacts)
+      _ -> denied(socket)
     end
   end
 
@@ -490,6 +561,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
         events: [],
         queue_counts: %{waiting: 0, total: 0},
         participation_queue: nil,
+        contacts: nil,
         group_id: nil,
         superadmin_nonmember: false,
         error: gettext("This group is unavailable or your access has changed.")
@@ -612,6 +684,7 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
                   {"local-participation",
                    gettext("Local participation") <>
                      " (#{@queue_counts.waiting}/#{@queue_counts.total})"},
+                  {"contacts", gettext("Contacts")},
                   {"responsibilities", gettext("Responsibilities")},
                   {"settings", gettext("Group configuration")},
                   {"activity", gettext("Activity")}
@@ -637,6 +710,13 @@ defmodule PauseAiCaWeb.IncubatorManagementLive do
               ]}
             >{label}</.link>
           </nav>
+          <PauseAiCaWeb.GroupContacts.panel
+            :if={@tab == "contacts" && @contacts}
+            contacts={@contacts}
+            group_id={@group_id}
+            actor_id={@current_scope.user.id}
+            locale={@locale}
+          />
           <section
             :if={@tab == "local-participation" && @participation_queue}
             role="tabpanel"

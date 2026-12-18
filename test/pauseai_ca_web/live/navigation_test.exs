@@ -107,6 +107,47 @@ defmodule PauseAiCaWeb.NavigationTest do
              live(log_in_user(conn, manager), "/manage/accounts?locale=en")
   end
 
+  test "nationwide onboarding exposes only the intake management destination", %{conn: conn} do
+    alias PauseAiCa.Accounts.AccessGrant
+
+    admin = user_fixture() |> Ecto.Changeset.change(superadmin: true) |> Repo.update!()
+    coordinator = user_fixture()
+    scope = Scope.for_user(coordinator)
+
+    assert {:ok, true} =
+             AccessGrant.set(
+               Scope.for_user(admin),
+               coordinator.id,
+               :volunteer_follow_up,
+               :organization,
+               true
+             )
+
+    management = Navigation.assemble(scope, "en") |> Enum.filter(&(&1.area == :manage))
+    assert [%{id: "pauseai.local-interest"}] = management
+
+    {:ok, view, _} = live(log_in_user(conn, coordinator), "/manage/local-interest?locale=en")
+    assert has_element?(view, "[data-navigation-item='pauseai.local-interest']")
+    refute has_element?(view, "#queue-access")
+    refute has_element?(view, "#admin-menu [data-area=admin]")
+
+    assert get(log_in_user(conn, coordinator), "/admin/contacts?locale=en").status == 403
+
+    assert {:error, {:redirect, _}} =
+             live(log_in_user(conn, coordinator), "/manage/accounts?locale=en")
+
+    assert {:ok, false} =
+             AccessGrant.set(
+               Scope.for_user(admin),
+               coordinator.id,
+               :volunteer_follow_up,
+               :organization,
+               false
+             )
+
+    assert Enum.all?(Navigation.assemble(scope, "en"), &(&1.area == :account))
+  end
+
   test "fresh revoked superadmin authority overrides stale session flags" do
     user = user_fixture() |> Ecto.Changeset.change(superadmin: true) |> Repo.update!()
     stale = Scope.for_user(user)

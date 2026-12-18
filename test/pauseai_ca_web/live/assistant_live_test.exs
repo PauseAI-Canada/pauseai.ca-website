@@ -46,6 +46,432 @@ defmodule PauseAiCaWeb.AssistantLiveTest do
     %{admin: admin, scope: scope, member: member, other_admin: other_admin}
   end
 
+  defp install_queue_provider(opts \\ [], args \\ "{}") do
+    parent = self()
+
+    plug = fn conn ->
+      {:ok, body, conn} = Plug.Conn.read_body(conn)
+      payload = Jason.decode!(body)
+      send(parent, {:lookup_payload, payload})
+
+      Req.Test.json(conn, %{
+        "object" => "response",
+        "model" => payload["model"],
+        "status" => "completed",
+        "usage" => %{"input_tokens" => 80, "output_tokens" => 12, "total_tokens" => 92},
+        "output" => [
+          %{
+            "type" => "function_call",
+            "status" => "completed",
+            "call_id" => "call_one",
+            "name" => hd(payload["tools"])["name"],
+            "arguments" => args
+          }
+        ]
+      })
+    end
+
+    config = Application.fetch_env!(:pauseai_ca, :agent_assistant)
+
+    Application.put_env(
+      :pauseai_ca,
+      :agent_assistant,
+      Keyword.put(
+        config,
+        :provider,
+        {PhoenixAgentAssistant.OpenAI, [api_key: "synthetic", plug: plug] ++ opts}
+      )
+    )
+  end
+
+  test "Send checks one confirmed account across groups without telling the provider who", c do
+    install_queue_provider()
+    {:ok, toronto} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "PauseAI Toronto"})
+    {:ok, national} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "National"})
+    person = c.member |> Ecto.Changeset.change(name: "Casey Example") |> Repo.update!()
+    {:ok, _} = PauseAiCa.Volunteers.assign_manager(c.scope, toronto.id, person.email)
+
+    {:ok, _} =
+      PauseAiCa.Incubators.add_existing_member(c.scope, national.id, person.email, "member")
+
+    {:ok, true} =
+      PauseAiCa.Accounts.AccessGrant.set(
+        c.scope,
+        person.id,
+        :volunteer_follow_up,
+        :organization,
+        true
+      )
+
+    assert {:ok, _} = Assistant.set_enabled(c.scope, true)
+    token = Accounts.generate_user_session_token(c.admin)
+
+    {:ok, view, _} =
+      live_isolated(c.conn, PauseAiCaWeb.AssistantLive, session: %{"user_token" => token})
+
+    render_click(view, "assistant-toggle")
+
+    for who <- ["Casey Example", person.email] do
+      q = "does #{who} have access now? to Toronto and/or National?"
+      render_submit(view, "assistant-submit", %{"assistant" => %{"text" => q}})
+      render_async(view, 5000)
+
+      assert_receive {:lookup_payload,
+                      %{"tool_choice" => "required", "tools" => [%{"name" => "group_access"}]} =
+                        payload}
+
+      for private <- ["Casey Example", person.email, person.id, toronto.id, national.id] do
+        refute Jason.encode!(payload) =~ private
+      end
+
+      assert has_element?(view, "#site-assistant-messages", "Toronto — manager")
+      assert has_element?(view, "#site-assistant-messages", "National — member")
+      assert has_element?(view, "#site-assistant-messages", "Nationwide onboarding enabled")
+    end
+
+    assert {:ok, ref} = Assistant.conversation(c.scope)
+    assert {:ok, history} = Assistant.history(c.scope, ref)
+    refute inspect(history) =~ "Casey Example"
+    refute inspect(history) =~ "Toronto — manager"
+  end
+
+  test "missing or ambiguous names never imply denied access and directory access is rechecked",
+       c do
+    install_queue_provider()
+    alias PauseAiCa.Assistant.QueueLookup
+    {:ok, group} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Toronto"})
+    {:ok, _} = PauseAiCa.Volunteers.assign_manager(c.scope, group.id, c.member.email)
+
+    for user <- [c.admin, c.other_admin],
+        do: user |> Ecto.Changeset.change(name: "Jean Martin") |> Repo.update!()
+
+    {:ok, _} = Assistant.set_enabled(c.scope, true)
+    {:ok, conversation} = Assistant.new_conversation(c.scope)
+    run = fn scope, ref, text -> Assistant.run(scope, Ecto.UUID.generate(), text, ref) end
+
+    assert {:ok, reply} = run.(c.scope, conversation, "Does Jean Martin have access to Toronto?")
+    assert QueueLookup.present(reply, c.scope, "en").text =~ "More than one"
+
+    assert {:ok, missing} =
+             run.(c.scope, conversation, "Does Missing Example have access to Toronto?")
+
+    assert QueueLookup.present(missing, c.scope, "en").text =~ "couldn’t match"
+
+    assert {:ok, denied} =
+             run.(c.scope, conversation, "Does #{c.member.email} have access to Unknown?")
+
+    assert QueueLookup.present(denied, c.scope, "en").text =~ "group names"
+    manager = Accounts.Scope.for_user(c.member)
+    {:ok, other} = Assistant.new_conversation(manager)
+    assert {:ok, hidden} = run.(manager, other, "Does #{c.admin.email} have access to Toronto?")
+    assert %{queue: {:group_access, :forbidden}} = hidden
+
+    assert {:ok, permitted} =
+             run.(c.scope, conversation, "Est-ce que #{c.member.email} a accès à Toronto ?")
+
+    display = QueueLookup.present(permitted, c.scope, "en")
+    assert display.text =~ "manager only"
+    c.admin |> Ecto.Changeset.change(superadmin: false) |> Repo.update!()
+    refute QueueLookup.present(permitted, c.scope, "en").text =~ "manager only"
+    assert [%{text: text}] = QueueLookup.refresh([display], c.scope)
+    refute text =~ "manager only"
+  end
+
+  test "an access request cannot be used to change a role or pass arbitrary instructions" do
+    alias PauseAiCa.Assistant.GroupAccess
+
+    assert {"Jean Martin", ["toronto", "national"]} =
+             GroupAccess.parse("Jean Martin a-t-il accès à Toronto et/ou National ?")
+
+    refute GroupAccess.parse("Grant Jean Martin access to Toronto")
+    refute GroupAccess.parse("Does Jean Martin have access to Toronto? Also send the list")
+    refute GroupAccess.offer(%{"text" => "Does Jean Martin have access to Toronto?"})
+  end
+
+  test "a held access question never reaches generation or the account directory", c do
+    install_queue_provider()
+    config = Application.fetch_env!(:pauseai_ca, :agent_assistant)
+
+    safety =
+      Keyword.put(
+        config[:safety],
+        :jev,
+        {PauseAiCa.AssistantFixtures.HeldInput, [api_key: "synthetic"]}
+      )
+
+    Application.put_env(:pauseai_ca, :agent_assistant, Keyword.put(config, :safety, safety))
+    assert {:ok, _} = Assistant.set_enabled(c.scope, true)
+    assert {:ok, ref} = Assistant.new_conversation(c.scope)
+
+    assert {:error, :input_safety_review_required} =
+             Assistant.run(
+               c.scope,
+               Ecto.UUID.generate(),
+               "Does #{c.member.email} have access to Toronto?",
+               ref
+             )
+
+    refute_received {:lookup_payload, _}
+
+    assert {:ok, events} =
+             PhoenixAgentAssistant.History.verified_events(
+               Assistant.store(),
+               c.admin.id,
+               ref,
+               config[:audit_keys]
+             )
+
+    refute inspect(events) =~ "onboarding_lookup"
+    refute inspect(events) =~ c.member.email
+    assert inspect(events) =~ "strict_v1"
+  end
+
+  test "a held response cannot start a lookup", c do
+    install_queue_provider()
+    config = Application.fetch_env!(:pauseai_ca, :agent_assistant)
+
+    safety =
+      Keyword.put(
+        config[:safety],
+        :jev,
+        {PauseAiCa.AssistantFixtures.HeldOutput, [api_key: "synthetic"]}
+      )
+
+    Application.put_env(:pauseai_ca, :agent_assistant, Keyword.put(config, :safety, safety))
+    assert {:ok, _} = Assistant.set_enabled(c.scope, true)
+    assert {:ok, conversation} = Assistant.new_conversation(c.scope)
+
+    assert {:error, :output_safety_review_required} =
+             Assistant.run(
+               c.scope,
+               Ecto.UUID.generate(),
+               "How many Toronto requests are waiting?",
+               conversation
+             )
+
+    assert {:ok, []} = Assistant.history(c.scope, conversation)
+
+    assert {:ok, events} =
+             PhoenixAgentAssistant.History.verified_events(
+               Assistant.store(),
+               c.admin.id,
+               conversation,
+               config[:audit_keys]
+             )
+
+    refute inspect(events) =~ "onboarding_lookup"
+  end
+
+  if PhoenixAgentAssistant.ReadAnalysis.LegionLua.available?() or
+       System.get_env("TEST_LEGION") == "1" do
+    test "a manager sees a verified multi-topic answer for just one chapter and loses it on revocation",
+         c do
+      assert PhoenixAgentAssistant.ReadAnalysis.LegionLua.available?()
+
+      program = """
+      local result={}
+      for name,rows in pairs(data) do
+        result[name.."_total"]=rows[1].total
+        if rows[1].waiting then result[name.."_waiting"]=rows[1].waiting end
+      end
+      return result
+      """
+
+      install_queue_provider(
+        [
+          read_lookup: PauseAiCa.Assistant.GroupSummary,
+          analysis_engine: PhoenixAgentAssistant.ReadAnalysis.LegionLua
+        ],
+        Jason.encode!(%{program: program})
+      )
+
+      {:ok, g} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "PauseAI Toronto"})
+      {:ok, h} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Montréal"})
+      {:ok, grant} = PauseAiCa.Volunteers.assign_manager(c.scope, g.id, c.member.email)
+      {:ok, _} = PauseAiCa.Volunteers.assign_manager(c.scope, h.id, c.member.email)
+      scope = Accounts.Scope.for_user(c.member)
+      now = DateTime.utc_now()
+
+      [r | _] =
+        for {id, n} <- [{g.id, 1}, {g.id, 2}, {g.id, 3}, {h.id, 4}] do
+          Repo.insert!(%PauseAiCa.Participation.Request{
+            email: "private#{n}@example.org",
+            name: "Volunteer #{n}",
+            state: "confirmed",
+            local_kind: "help",
+            city: "Toronto",
+            locale: "en",
+            context: %{
+              "incubator_group_id" => id,
+              "interests" => if(n in [2, 4], do: ["posters"], else: ["flyers"])
+            },
+            confirmed_at: now,
+            expires_at: DateTime.add(now, 86400),
+            withdrawal_hash: :crypto.strong_rand_bytes(32)
+          })
+        end
+
+      assert {:ok, _} = PauseAiCa.Participation.claim(scope, r.id, g.id)
+      assert {:ok, _} = Assistant.set_enabled(c.scope, true)
+      token = Accounts.generate_user_session_token(c.member)
+
+      {:ok, view, _} =
+        live_isolated(c.conn, PauseAiCaWeb.AssistantLive, session: %{"user_token" => token})
+
+      render_click(view, "assistant-toggle")
+
+      question = "How many Toronto requests are waiting, and how many members are there?"
+      render_submit(view, "assistant-submit", %{"assistant" => %{"text" => question}})
+      render_async(view, 5000)
+      assert_receive {:lookup_payload, %{"tools" => [%{"name" => "group_summary"}]} = payload}
+
+      for private <- ["private1@example.org", "Volunteer 2", g.id, h.id] do
+        refute Jason.encode!(payload) =~ private
+      end
+
+      refute_received {:lookup_payload, _}
+      assert has_element?(view, "#site-assistant-messages", "2 of 3")
+      assert has_element?(view, "#site-assistant-messages", "Active members")
+      assert {:ok, conversation} = Assistant.conversation(scope)
+      assert {:ok, [_, reply]} = Assistant.history(scope, conversation)
+      refute reply.text =~ "2 of 3"
+      refute reply.text =~ g.id
+      refute reply.text =~ "pairs(data)"
+
+      assert {:ok, events} =
+               PhoenixAgentAssistant.History.verified_events(
+                 Assistant.store(),
+                 c.member.id,
+                 conversation,
+                 Assistant.configuration()[:audit_keys]
+               )
+
+      assert length(Enum.filter(events, fn {_, e} -> e["kind"] == "analysis_read" end)) == 2
+      refute inspect(events, limit: :infinity) =~ "private1@example.org"
+      refute inspect(events, limit: :infinity) =~ "pairs(data)"
+      :ok = PauseAiCa.Volunteers.revoke_manager(c.scope, grant.id)
+      send(view.pid, :refresh_access)
+      refute has_element?(view, "#site-assistant-messages", "2 of 3")
+      refute has_element?(view, "#site-assistant-messages", "Active members")
+
+      assert {:error, _} =
+               PauseAiCa.Assistant.GroupSummary.fetch(
+                 scope,
+                 %{"text" => question},
+                 "onboarding_counts"
+               )
+    end
+  end
+
+  test "Send uses the live group queue and never gives the provider contacts or a link", c do
+    install_queue_provider()
+    {:ok, g} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "PauseAI Toronto"})
+    {:ok, h} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Montréal"})
+    {:ok, grant} = PauseAiCa.Volunteers.assign_manager(c.scope, g.id, c.member.email)
+    {:ok, _} = PauseAiCa.Volunteers.assign_manager(c.scope, h.id, c.member.email)
+    scope = Accounts.Scope.for_user(c.member)
+    now = DateTime.utc_now()
+
+    [r | _] =
+      for {id, n} <- [{g.id, 1}, {g.id, 2}, {g.id, 3}, {h.id, 4}] do
+        Repo.insert!(%PauseAiCa.Participation.Request{
+          email: "private#{n}@example.org",
+          name: "Volunteer #{n}",
+          state: "confirmed",
+          local_kind: "help",
+          city: "Toronto",
+          locale: "en",
+          context: %{
+            "incubator_group_id" => id,
+            "interests" => if(n in [2, 4], do: ["posters"], else: ["flyers"])
+          },
+          confirmed_at: now,
+          expires_at: DateTime.add(now, 86400),
+          withdrawal_hash: :crypto.strong_rand_bytes(32)
+        })
+      end
+
+    assert {:ok, _} = PauseAiCa.Participation.claim(scope, r.id, g.id)
+    assert {:ok, _} = Assistant.set_enabled(c.scope, true)
+    token = Accounts.generate_user_session_token(c.member)
+
+    {:ok, view, _} =
+      live_isolated(c.conn, PauseAiCaWeb.AssistantLive, session: %{"user_token" => token})
+
+    render_click(view, "assistant-toggle")
+    question = "How many Toronto requests still need follow-up?"
+    render_submit(view, "assistant-submit", %{"assistant" => %{"text" => question}})
+    render_async(view, 5000)
+    assert_receive {:lookup_payload, %{"tools" => [%{"name" => "onboarding_counts"}]} = payload}
+
+    for private <- ["private1@example.org", "Volunteer 2", g.id, h.id] do
+      refute Jason.encode!(payload) =~ private
+    end
+
+    refute_received {:lookup_payload, _}
+    assert has_element?(view, "#site-assistant-messages", "2 of 3")
+    assert has_element?(view, "#site-assistant-messages", "still need an organizer")
+    assert has_element?(view, "#site-assistant-messages", "I’ll follow up")
+    path = "/manage/local-interest?locale=en&group=#{g.id}&followup=unclaimed"
+    assert has_element?(view, "#site-assistant-messages a[href='#{path}']")
+    {:ok, queue, html} = live(log_in_user(build_conn(), c.member), path)
+
+    assert html
+           |> LazyHTML.from_document()
+           |> LazyHTML.query("#local-request-queue li[id^=local-request-]")
+           |> Enum.count() == 2
+
+    refute html =~ "Volunteer 1"
+    refute html =~ "Volunteer 4"
+    assert {:ok, conversation} = Assistant.conversation(scope)
+    assert {:ok, [_, reply]} = Assistant.history(scope, conversation)
+    refute reply.text =~ "2 of 3"
+    refute reply.text =~ g.id
+
+    prev_calls = Application.get_env(:pauseai_ca, :welcome_calls_enabled, false)
+    Application.put_env(:pauseai_ca, :welcome_calls_enabled, true)
+    on_exit(fn -> Application.put_env(:pauseai_ca, :welcome_calls_enabled, prev_calls) end)
+
+    for {text, tool, expected} <- [
+          {"How many welcome calls are scheduled for Toronto?", "welcome_calls",
+           "Upcoming welcome calls: 0"},
+          {"Who can help put up posters in Toronto?", "poster_requests",
+           "One volunteer offered to put up posters."},
+          {"How many Toronto tasks are unfinished?", "task_counts", "Unfinished tasks"},
+          {"How many Toronto poster tasks are open?", "poster_tasks", "Unfinished poster tasks"},
+          {"How many members does Toronto have?", "membership_counts", "Active members"},
+          {"Where is the Toronto signup link?", "group_signup", "no public signup page"}
+        ] do
+      render_submit(view, "assistant-submit", %{"assistant" => %{"text" => text}})
+      render_async(view, 5000)
+      assert_receive {:lookup_payload, %{"tools" => [%{"name" => ^tool}]} = p}
+      assert has_element?(view, "#site-assistant-messages", expected)
+      refute Jason.encode!(p) =~ "private2@example.org"
+      refute Jason.encode!(p) =~ g.id
+      refute Jason.encode!(p) =~ "still need an organizer"
+    end
+
+    posters = "/manage/local-interest?locale=en&group=#{g.id}&followup=posters"
+    assert has_element?(view, "#site-assistant-messages a[href='#{posters}']")
+    {:ok, filtered, _} = live(log_in_user(build_conn(), c.member), posters)
+    assert has_element?(filtered, "#local-request-queue", "Volunteer 2")
+    refute has_element?(filtered, "#local-request-queue", "Volunteer 3")
+    refute has_element?(filtered, "#local-request-queue", "Volunteer 4")
+    :ok = PauseAiCa.Volunteers.revoke_manager(c.scope, grant.id)
+    send(view.pid, :refresh_access)
+    refute has_element?(view, "#site-assistant-messages", "2 of 3")
+    refute has_element?(view, "#site-assistant-messages a[href='#{path}']")
+    refute has_element?(view, "#site-assistant-messages a[href='#{posters}']")
+    send(filtered.pid, :refresh_queue)
+    assert has_element?(filtered, "#queue-access")
+    send(queue.pid, :refresh_queue)
+    assert has_element?(queue, "#queue-access")
+    render_submit(view, "assistant-submit", %{"assistant" => %{"text" => question}})
+    render_async(view, 5000)
+    assert has_element?(view, "#site-assistant-messages", "one group you manage")
+    refute has_element?(view, "#site-assistant-messages a[href='#{path}']")
+  end
+
   test "organizer can chat within funding limits and loses access on revocation", c do
     {:ok, group} = PauseAiCa.Volunteers.create_group(c.scope, %{name: "Ottawa"})
     organizer = Accounts.Scope.for_user(c.member)

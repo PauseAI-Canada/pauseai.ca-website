@@ -274,7 +274,7 @@ defmodule PauseAiCa.Assistant.RequestReview do
              get_in(request, ["context", "history"]),
          true <-
            get_in(review.input_review, ["decision", "policy"]) ==
-             to_string(config[:safety_policy] || :strict_v1),
+             to_string(PhoenixAgentAssistant.ReadLookup.review_policy(config, request)),
          true <-
            get_in(review.runtime_policy || %{}, ["instructions"]) ==
              json(config[:instruction_binding]),

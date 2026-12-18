@@ -138,6 +138,18 @@ defmodule PauseAiCa.Volunteers do
       else: []
   end
 
+  def managers_for(scope, user_id) do
+    if superadmin?(scope),
+      do:
+        Repo.all(
+          from m in Manager,
+            where: m.user_id == ^user_id,
+            preload: [:group],
+            order_by: m.inserted_at
+        ),
+      else: []
+  end
+
   def assign_manager(scope, group_id, email) do
     with true <- superadmin?(scope),
          {:ok, _} <- Ecto.UUID.cast(group_id) do

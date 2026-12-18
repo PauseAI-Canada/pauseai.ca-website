@@ -2,6 +2,7 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
   use PauseAiCaWeb, :live_view
   alias PauseAiCa.{AccountManagement, AccountEmailHistory, Volunteers}
   alias PauseAiCa.Accounts.UserNotifier
+  alias PauseAiCa.Accounts.AccessGrant
   alias PauseAiCaWeb.VolunteerForms
   alias PhoenixAppShell.Selection
 
@@ -23,6 +24,7 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
          count: 0,
          pages: 1,
          confirm_role: false,
+         access_updated: false,
          admin?: Volunteers.superadmin?(socket.assigns.current_scope),
          groups: Volunteers.groups(socket.assigns.current_scope),
          managers: [],
@@ -61,6 +63,7 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
                 assign(socket,
                   form: to_form(values, as: "account"),
                   confirm_role: false,
+                  access_updated: false,
                   errors: %{},
                   mail_results: %{},
                   mail_error: nil,
@@ -81,11 +84,11 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
           {:noreply,
            assign(socket,
              record: record,
+             grants: AccessGrant.for_account(socket.assigns.current_scope, id),
              mail_filters: filters,
              admin?: Volunteers.superadmin?(socket.assigns.current_scope),
              groups: Volunteers.groups(socket.assigns.current_scope),
-             managers:
-               Enum.filter(Volunteers.managers(socket.assigns.current_scope), &(&1.user_id == id))
+             managers: Volunteers.managers_for(socket.assigns.current_scope, id)
            )}
 
         _ ->
@@ -311,7 +314,11 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
                 else: gettext("Superadmin role removed.")
           end
 
-        socket = socket |> put_flash(:info, message) |> assign(:confirm_role, false)
+        socket =
+          socket
+          |> put_flash(:info, message)
+          |> assign(:confirm_role, false)
+          |> assign(:access_updated, true)
 
         socket =
           if changed? and user.superadmin and match?({:ok, _}, notification),
@@ -351,6 +358,30 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
         {:noreply, put_flash(socket, :error, message)}
     end
   end
+
+  def handle_event(
+        "set-grant",
+        %{"account" => id, "id" => key, "enabled" => enabled},
+        %{assigns: %{record: %{user: %{id: id}}}} = socket
+      )
+      when enabled in ["true", "false"] do
+    with {permission, resource} <-
+           Enum.find(AccessGrant.delegable(), fn {p, r} -> "#{p}:#{r}" == key end),
+         {:ok, _} <-
+           AccessGrant.set(
+             socket.assigns.current_scope,
+             id,
+             permission,
+             resource,
+             enabled == "true"
+           ) do
+      {:noreply, reload_access(socket)}
+    else
+      _ -> {:noreply, put_flash(reload_access(socket), :error, gettext("Account unavailable."))}
+    end
+  end
+
+  def handle_event("set-grant", _, socket), do: {:noreply, socket}
 
   def handle_event("assign-manager", %{"manager" => %{"group_id" => group}}, socket) do
     case Volunteers.assign_manager(
@@ -493,16 +524,166 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
       "group_id" => record.user.organizing_group_id
     }
 
-  defp reload_access(socket),
+  defp reload_access(socket) do
+    scope = socket.assigns.current_scope
+    id = socket.assigns.record.user.id
+
+    assign(socket,
+      managers: Volunteers.managers_for(scope, id),
+      grants: AccessGrant.for_account(scope, id),
+      access_updated: true,
+      admin?: Volunteers.superadmin?(scope)
+    )
+  end
+
+  defp access_rows(user, managers, grants) do
+    managed =
+      Enum.map(managers, fn manager ->
+        %{
+          id: "manager-#{manager.id}",
+          title: gettext("Group manager"),
+          scope: manager.group.name,
+          active: true,
+          event: "revoke-manager",
+          grant: manager.id
+        }
+      end)
+
+    delegated =
+      for {permission, resource} <- AccessGrant.delegable(),
+          active <- [{permission, resource} in grants],
+          active || (user.confirmed_at != nil and !user.superadmin) do
+        {title, scope} = access_label(permission, resource)
+
+        %{
+          id: "role-#{permission}-#{resource}",
+          title: title,
+          scope: scope,
+          active: active,
+          event: "set-grant",
+          grant: "#{permission}:#{resource}"
+        }
+      end
+
+    managed ++
+      delegated ++
+      [
+        %{
+          id: "account-superadmin",
+          title: gettext("Superadmin"),
+          scope: gettext("Entire website"),
+          active: user.superadmin,
+          event: if(user.superadmin, do: "set-superadmin", else: "confirm-role"),
+          grant: nil
+        }
+      ]
+  end
+
+  defp access_label(:volunteer_follow_up, :organization),
+    do: {gettext("Volunteer onboarding"), gettext("All open requests in Canada")}
+
+  defp action(true), do: pgettext("role", "Revoke")
+  defp action(false), do: pgettext("role", "Grant")
+
+  defp confirm_access(%{event: "set-grant"} = row),
     do:
-      assign(
-        socket,
-        :managers,
-        Enum.filter(
-          Volunteers.managers(socket.assigns.current_scope),
-          &(&1.user_id == socket.assigns.record.user.id)
-        )
+      gettext("%{action} %{role} · %{scope}?",
+        action: action(row.active),
+        role: row.title,
+        scope: row.scope
       )
+
+  defp confirm_access(_), do: nil
+
+  defp access_panel(assigns) do
+    rows = access_rows(assigns.user, assigns.managers, assigns.grants)
+
+    assigns =
+      assign(assigns,
+        rows: rows,
+        available:
+          Enum.reject(assigns.groups, fn g ->
+            Enum.any?(assigns.managers, &(&1.group_id == g.id))
+          end)
+      )
+
+    ~H"""
+    <details
+      open={@confirm_role || @access_updated}
+      id="account-access"
+      class="rounded-xl border bg-white p-4 sm:p-6"
+    >
+      <summary>{gettext("Access")}</summary>
+      <div :for={
+        {active, heading} <- [{true, gettext("Current roles")}, {false, gettext("Available roles")}]
+      }>
+        <h3 :if={active || @available != [] || Enum.any?(@rows, &(!&1.active))} class="mt-4 font-bold">
+          {heading}
+        </h3>
+        <p :if={active && !Enum.any?(@rows, & &1.active)}>{gettext("No roles assigned.")}</p>
+        <ul id={if active, do: "account-roles", else: "account-available-roles"}>
+          <li :for={row <- @rows} :if={row.active == active}>
+            <div class="account-role-row">
+              <div>
+                <strong id={"#{row.id}-title"}>{row.title}</strong>
+                <span id={"#{row.id}-scope"}>{row.scope}</span>
+              </div>
+              <button
+                type="button"
+                id={row.id}
+                aria-labelledby={"#{row.id} #{row.id}-title #{row.id}-scope"}
+                phx-click={row.event}
+                phx-value-id={row.grant}
+                phx-value-account={@user.id}
+                phx-value-enabled={to_string(!active)}
+                disabled={!active and is_nil(@user.confirmed_at)}
+                data-confirm={confirm_access(row)}
+              >{action(active)}</button>
+            </div>
+            <div
+              :if={row.event == "confirm-role" && @confirm_role}
+              id="role-confirmation"
+              class="rounded border p-3"
+            >
+              <p>{gettext("Grant superadmin access and send the account an email notification?")}</p>
+              <button
+                type="button"
+                phx-click="set-superadmin"
+                phx-value-enabled="true"
+                phx-value-account={@user.id}
+              >{gettext("Confirm")}</button>
+            </div>
+          </li>
+        </ul>
+        <p :if={!active && is_nil(@user.confirmed_at)}>
+          {gettext("Confirm the email address before granting access.")}
+        </p>
+        <.form
+          :if={!active && @user.confirmed_at && @available != []}
+          for={to_form(%{}, as: "manager")}
+          phx-submit="assign-manager"
+          id="account-manager-form"
+          class="account-role-row"
+        >
+          <div>
+            <label for="account-manager-group" class="font-bold">{gettext("Group manager")}</label>
+            <select id="account-manager-group" name="manager[group_id]" required>
+              <option value="">{gettext("Choose a group")}</option>
+              <option :for={group <- @available} value={group.id}>{group.name}</option>
+            </select>
+          </div>
+          <button type="submit" aria-label={gettext("Grant group manager access")}>{action(false)}</button>
+        </.form>
+      </div>
+      <p class="mt-3 text-sm">
+        {gettext("Onboarding alone gives no access to member lists or group notes.")}
+      </p>
+      <p :if={@user.superadmin} class="mt-2 text-sm">
+        {gettext("The last superadmin must retain access.")}
+      </p>
+    </details>
+    """
+  end
 
   @impl true
   def render(assigns) do
@@ -575,69 +756,17 @@ defmodule PauseAiCaWeb.ManagedAccountsLive do
               label={gettext("Private organizer notes")}
               errors={field_errors(@errors, "notes")}
             />
-            <.button>{gettext("Save account")}</.button>
+            <.button>{gettext("Save")}</.button>
           </.form>
-          <details
+          <.access_panel
             :if={@admin?}
-            open={@confirm_role}
-            id="account-access"
-            class="rounded-xl border bg-white p-6"
-          >
-            <summary>
-              {gettext("Access")} · {if @record.user.superadmin,
-                do: gettext("Superadmin"),
-                else: gettext("Account")}
-            </summary>
-            <button
-              id="account-superadmin"
-              phx-click={if @record.user.superadmin, do: "set-superadmin", else: "confirm-role"}
-              phx-value-enabled={to_string(!@record.user.superadmin)}
-              disabled={!@record.user.superadmin and is_nil(@record.user.confirmed_at)}
-              class="mt-4 rounded-lg border px-4 py-2 disabled:opacity-40"
-            >
-              {if @record.user.superadmin,
-                do: gettext("Remove role"),
-                else: gettext("Make superadmin")}
-            </button>
-            <div
-              :if={@confirm_role and !@record.user.superadmin}
-              id="role-confirmation"
-              class="mt-4 rounded border border-brand p-4"
-            >
-              <p>{gettext("Grant superadmin access and send the account an email notification?")}</p>
-              <button
-                type="button"
-                phx-click="set-superadmin"
-                phx-value-enabled="true"
-                class="mt-3 rounded bg-brand px-4 py-2 font-bold"
-              >{gettext("Grant access and notify")}</button>
-            </div>
-            <p>
-              {gettext(
-                "Only confirmed accounts can become superadmins. The last superadmin must retain access."
-              )}
-            </p>
-            <h3 class="mt-4 font-bold">{gettext("Managed groups")}</h3>
-            <p :for={manager <- @managers}>
-              {manager.group.name}
-              <button phx-click="revoke-manager" phx-value-id={manager.id}>{gettext("Remove")}</button>
-            </p>
-            <.form
-              for={to_form(%{}, as: "manager")}
-              phx-submit="assign-manager"
-              id="account-manager-form"
-            >
-              <.input
-                id="account-manager-group"
-                name="manager[group_id]"
-                value=""
-                type="select"
-                label={gettext("Group to manage")}
-                options={Enum.map(@groups, &{&1.name, &1.id})}
-              />
-              <.button>{gettext("Assign manager")}</.button>
-            </.form>
-          </details>
+            user={@record.user}
+            managers={@managers}
+            groups={@groups}
+            grants={@grants}
+            confirm_role={@confirm_role}
+            access_updated={@access_updated}
+          />
           <section id="account-email-history" class="space-y-3 rounded-xl border bg-white p-6">
             <h2 class="text-xl font-bold">{gettext("Email history")}</h2>
             <p>

@@ -25,7 +25,7 @@
     id: "incubator_admission",
     title: "Local groups and admission",
     tables:
-      ~w(incubator_profiles incubator_memberships incubator_membership_events group_responsibilities chapter_edits chapter_pages chapter_page_edits)
+      ~w(incubator_profiles incubator_memberships incubator_membership_events group_contact_notes group_responsibilities chapter_edits chapter_pages chapter_page_edits)
   },
   %{id: "identity", title: "Identity", tables: ["users", "users_tokens"]},
   %{
@@ -60,7 +60,7 @@
   %{
     id: "participation",
     title: "Signup choices and local interest",
-    tables: ["participation_requests"]
+    tables: ["participation_requests", "access_grants"]
   },
   %{
     id: "outreach",

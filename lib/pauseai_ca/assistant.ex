@@ -5,7 +5,7 @@ defmodule PauseAiCa.Assistant do
   alias PhoenixAgentAssistant.{Catalog, History, Modes, Runner, Store}
   alias PauseAiCa.{Repo, Volunteers}
   alias PauseAiCa.Accounts.Scope
-  alias PauseAiCa.Assistant.{Instruction, RequestContext}
+  alias PauseAiCa.Assistant.{GroupAccess, Instruction, RequestContext}
 
   def store, do: Store.new(Repo, "pauseai-canada")
 
@@ -29,6 +29,7 @@ defmodule PauseAiCa.Assistant do
       {module, options} when is_list(options) ->
         options =
           options
+          |> with_lookup(module)
           |> Keyword.put(:instructions, instructions.source)
           |> Keyword.put_new(:max_instruction_bytes, Instruction.max_source_bytes())
 
@@ -38,6 +39,12 @@ defmodule PauseAiCa.Assistant do
         config
     end
   end
+
+  defp with_lookup(options, module)
+       when module in [PhoenixAgentAssistant.OpenAI, PhoenixAgentAssistant.OpenRouter],
+       do: Keyword.put_new(options, :read_lookup, PauseAiCa.Assistant.QueueLookup)
+
+  defp with_lookup(options, _module), do: options
 
   defp instruction_snapshot do
     case PauseAiCa.Assistant.Instructions.effective() do
@@ -632,10 +639,18 @@ defmodule PauseAiCa.Assistant do
       messages =
         Enum.map(previous, fn message -> %{"role" => message.role, "text" => message.text} end)
 
+      {request, messages, access} = GroupAccess.prepare(request, messages, guided)
+
       with {:ok, request} <- guided_request(scope, request, locale, guided),
            {:ok, request} <-
              PauseAiCa.Assistant.RequestContext.prepare(request, messages, config, mode) do
-        Runner.run(scope, request_id, request, __MODULE__, config)
+        reply = Runner.run(scope, request_id, request, __MODULE__, config)
+
+        if access do
+          GroupAccess.released(reply, scope, request, config, access)
+        else
+          PauseAiCa.Assistant.QueueLookup.released(reply, scope, request, config)
+        end
       else
         {:error, reason} when reason in [:request_too_large, :token_limit_unavailable] ->
           {:error, reason}
@@ -656,11 +671,23 @@ defmodule PauseAiCa.Assistant do
     identity = AcceptanceHarness.Health.payload()
 
     if locale in ["en", "fr"] do
+      # A held request may have been packed for a smaller turn. Refresh all
+      # permissions and evidence first, then restore its compact representation.
+      features = reviewed_catalogue(scope, config, identity, guided)
+
+      features =
+        if Enum.any?(saved["context"]["features"] || [], fn
+             %{"id" => _} = feature -> not Map.has_key?(feature, "summary")
+             _ -> false
+           end),
+           do: Enum.map(features, &PauseAiCa.Assistant.FeatureCatalogue.compact/1),
+           else: features
+
       context =
         saved["context"]
         |> Map.put("app_version", identity.version)
         |> Map.put("build", identity.release_id)
-        |> Map.put("features", reviewed_catalogue(scope, config, identity, guided))
+        |> Map.put("features", features)
 
       guided_request(scope, Map.put(saved, "context", context), locale, guided)
     else
@@ -678,9 +705,14 @@ defmodule PauseAiCa.Assistant do
     organizer = chat_allowed?(scope)
 
     organizer_features =
-      ~w(group-admission group-public-events local-followup volunteer-onboarding task-member-assignment organizer-tasks)
+      ~w(group-contacts group-admission group-public-events local-followup volunteer-onboarding task-member-assignment organizer-tasks)
 
     authorized? = fn
+      %{id: "nationwide-onboarding"} ->
+        admin or
+          (organizer and
+             PauseAiCa.Accounts.AccessGrant.granted?(scope, :volunteer_follow_up, :organization))
+
       %{id: "historical-email-import"} ->
         admin
 
@@ -833,6 +865,7 @@ defmodule PauseAiCa.Assistant do
       {module, options} when is_atom(module) and is_list(options) ->
         {module,
          options
+         |> with_lookup(module)
          |> Keyword.put_new_lazy(:instructions, fn -> instruction_snapshot().source end)
          |> Keyword.put_new(:max_instruction_bytes, Instruction.max_source_bytes())
          |> Map.new()}

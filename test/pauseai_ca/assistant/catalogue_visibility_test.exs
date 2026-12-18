@@ -11,7 +11,14 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
   @responsibilities_id "group-responsibilities"
   @tasks_id "organizer-tasks"
   @onboarding_id "volunteer-onboarding"
-  @ids [@import_id, @responsibilities_id, @tasks_id, @onboarding_id]
+  @ids [
+    @import_id,
+    @responsibilities_id,
+    @tasks_id,
+    @onboarding_id,
+    "group-contacts",
+    "nationwide-onboarding"
+  ]
 
   @tag :tmp_dir
   test "review refresh projects verified coaching and rechecks current group authority", %{
@@ -33,23 +40,46 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
       "HIST-EMAIL-01" => "Review the imported message.",
       "TASK-MEMBER-01" => "Save the ongoing responsibility.",
       "TASK-PAI-01" => "Save the completed task.",
+      "CRM-GROUP-MANAGER-01" => "Find a contact.",
+      "CRM-GROUP-INTAKE-01" => "Claim an open request.",
       "VOL-ONBOARD-01" => "Record the meeting."
     }
 
     config = projected_config(dir, summaries)
 
     assert coaching(admin, config) == %{
+             "nationwide-onboarding" => {"available", summaries["CRM-GROUP-INTAKE-01"]},
              @import_id => {"available", summaries["HIST-EMAIL-01"]},
              @responsibilities_id => {"available", summaries["TASK-MEMBER-01"]},
              @tasks_id => {"available", summaries["TASK-PAI-01"]},
+             "group-contacts" => {"available", summaries["CRM-GROUP-MANAGER-01"]},
              @onboarding_id => {"available", summaries["VOL-ONBOARD-01"]}
            }
 
     assert coaching(manager_scope, config) == %{
              @responsibilities_id => {"available", summaries["TASK-MEMBER-01"]},
              @tasks_id => {"available", summaries["TASK-PAI-01"]},
+             "group-contacts" => {"available", summaries["CRM-GROUP-MANAGER-01"]},
              @onboarding_id => {"available", summaries["VOL-ONBOARD-01"]}
            }
+
+    alias PauseAiCa.Accounts.AccessGrant
+
+    assert {:ok, true} =
+             AccessGrant.set(admin, manager.id, :volunteer_follow_up, :organization, true)
+
+    assert coaching(manager_scope, config)["nationwide-onboarding"] ==
+             {"available", summaries["CRM-GROUP-INTAKE-01"]}
+
+    assert {:ok, false} =
+             AccessGrant.set(admin, manager.id, :volunteer_follow_up, :organization, false)
+
+    refute coaching(manager_scope, config)["nationwide-onboarding"]
+
+    assert {:ok, true} =
+             AccessGrant.set(admin, unrelated.user.id, :volunteer_follow_up, :organization, true)
+
+    refute Assistant.chat_allowed?(unrelated)
 
     without_summary = projected_config(dir, Map.delete(summaries, "TASK-MEMBER-01"))
     without_journey = projected_config(dir, summaries, "TASK-MEMBER-01-fr")
@@ -85,7 +115,8 @@ defmodule PauseAiCa.Assistant.CatalogueVisibilityTest do
     }
 
     scenarios =
-      for key <- ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
+      for key <-
+            ~w(HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01 CRM-GROUP-MANAGER-01 CRM-GROUP-INTAKE-01),
           locale <- ~w(en fr),
           id = "#{key}-#{locale}",
           id != missing_scenario,

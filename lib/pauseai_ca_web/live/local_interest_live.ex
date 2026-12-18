@@ -22,7 +22,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
   defp reload(socket, filters, page) do
     scope = socket.assigns.current_scope
 
-    groups = PauseAiCa.Volunteers.groups(scope)
+    groups = Participation.intake_groups(scope)
     group = filters["group"]
 
     with true <- is_nil(group) or Enum.any?(groups, &(&1.id == group)),
@@ -145,7 +145,9 @@ defmodule PauseAiCaWeb.LocalInterestLive do
 
   defp success_message(_, _), do: gettext("Onboarding completed.")
 
-  def followup_filter(value) when value in ~w(open unclaimed mine claimed completed), do: value
+  def followup_filter(value) when value in ~w(open unclaimed mine claimed completed posters),
+    do: value
+
   def followup_filter(_), do: ""
 
   def filters(params) do
@@ -172,7 +174,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
         <h2 class="text-xl font-semibold">{gettext("Group access required")}</h2>
         <p>
           {gettext(
-            "Only a group manager for this group or a website superadmin can see these requests."
+            "Ask a group manager or website superadmin about access. Nationwide coordinators can also see open requests."
           )}
         </p>
         <p>
@@ -256,6 +258,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
           {gettext("All requests"), ""},
           {gettext("Open requests"), "open"},
           {gettext("Waiting for follow-up"), "unclaimed"},
+          {gettext("Open requests to put up posters"), "posters"},
           {gettext("Your follow-up"), "mine"},
           {gettext("Assigned requests"), "claimed"},
           {gettext("Completed and closed requests"), "completed"}
@@ -282,8 +285,16 @@ defmodule PauseAiCaWeb.LocalInterestLive do
     </p>
     <ul id="local-request-queue" class="mt-6 divide-y divide-stone-200">
       <li :for={request <- @requests} id={"local-request-#{request.id}"} class="py-5">
-        <h2 class="font-heading text-2xl">{request.name || request.email}</h2>
-        <p>{request.email} · {request.city} {request.fsa}</p>
+        <h2 class="font-heading text-2xl">{request.name || request.email || gettext("Volunteer")}</h2>
+        <p>
+          {Enum.reject([request.email, request.city, request.fsa], &is_nil/1) |> Enum.join(" · ")}
+        </p>
+        <p :if={request.intake_only}>
+          {Enum.find_value(@groups, gettext("No group assigned"), fn group ->
+            if group.id == request.context["incubator_group_id"], do: group.name
+          end)}
+        </p>
+        <p :if={request.contact_blocked}>{gettext("Email is blocked for this contact.")}</p>
         <p class="mt-2 font-semibold">
           {if request.local_kind == "help",
             do: gettext("I can help"),
@@ -302,7 +313,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
               {followup_owner_label(request)}
             </dd>
           </div>
-          <div :if={request.context["incubator_group_id"]}>
+          <div :if={!request.intake_only && request.context["incubator_group_id"]}>
             <dt>{gettext("Group membership")}</dt>
             <dd class="font-semibold" data-onboarding-membership={membership_status(request)}>
               {membership_label(membership_status(request))}
@@ -324,12 +335,13 @@ defmodule PauseAiCaWeb.LocalInterestLive do
           class="mt-3 flex flex-wrap gap-4"
         >
           <a
+            :if={!request.contact_blocked && request.email}
             href={"mailto:" <> URI.encode(request.email, &URI.char_unreserved?/1)}
             class="underline"
           >{gettext("Email the volunteer")}</a>
           <.link
             :if={
-              request.context["incubator_group_id"] &&
+              !request.intake_only && request.context["incubator_group_id"] &&
                 Application.get_env(:pauseai_ca, :welcome_calls_enabled, false)
             }
             href={
@@ -346,7 +358,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
         </p>
         <p
           :if={
-            request.followup_owner_id == @current_scope.user.id &&
+            !request.intake_only && request.followup_owner_id == @current_scope.user.id &&
               request.context["incubator_group_id"]
           }
           class="mt-2 text-sm"
@@ -398,7 +410,7 @@ defmodule PauseAiCaWeb.LocalInterestLive do
     assigns =
       assign(assigns,
         can_claim: open? && !request.onboarding_owner_active,
-        can_close: open? && (owner? || unassigned?),
+        can_close: open? && (owner? || (unassigned? && !request.intake_only)),
         can_reopen: !open? && (owner? || !request.onboarding_owner_active),
         can_meet: owner? && request.onboarding_status == "in_followup",
         can_complete: owner? && request.onboarding_status == "met",
@@ -476,7 +488,8 @@ defmodule PauseAiCaWeb.LocalInterestLive do
   defp completion_options(request) do
     optional =
       cond do
-        !is_binary(request.context["incubator_group_id"]) || request.onboarding_membership ->
+        request.intake_only || !is_binary(request.context["incubator_group_id"]) ||
+            request.onboarding_membership ->
           []
 
         request.onboarding_account ->

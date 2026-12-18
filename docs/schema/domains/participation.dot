@@ -17,6 +17,13 @@ digraph participation {
     </TABLE>
   >];
 
+  "access_grants" [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#2563eb">
+      <TR><TD BGCOLOR="#dbeafe" COLSPAN="2"><B>public.access_grants</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id PK</TD><TD ALIGN="LEFT">uuid NOT NULL</TD></TR><TR><TD ALIGN="LEFT">permission</TD><TD ALIGN="LEFT">character varying NOT NULL</TD></TR><TR><TD ALIGN="LEFT">resource</TD><TD ALIGN="LEFT">character varying NOT NULL</TD></TR><TR><TD ALIGN="LEFT">user_id</TD><TD ALIGN="LEFT">uuid NOT NULL</TD></TR><TR><TD ALIGN="LEFT">granted_by_id</TD><TD ALIGN="LEFT">uuid NULL</TD></TR><TR><TD ALIGN="LEFT">revoked_by_id</TD><TD ALIGN="LEFT">uuid NULL</TD></TR><TR><TD ALIGN="LEFT">revoked_at</TD><TD ALIGN="LEFT">timestamp without time zone NULL</TD></TR><TR><TD ALIGN="LEFT">inserted_at</TD><TD ALIGN="LEFT">timestamp without time zone NOT NULL</TD></TR><TR><TD ALIGN="LEFT">updated_at</TD><TD ALIGN="LEFT">timestamp without time zone NOT NULL</TD></TR>
+    </TABLE>
+  >];
+
   }
 
   subgraph cluster_external {
@@ -33,6 +40,9 @@ digraph participation {
 
   }
 
+  "access_grants" -> "users" [label="granted_by_id -> id", color="#d97706", style="dashed", penwidth=1.5];
+  "access_grants" -> "users" [label="revoked_by_id -> id", color="#d97706", style="dashed", penwidth=1.5];
+  "access_grants" -> "users" [label="user_id -> id", color="#d97706", style="dashed", penwidth=1.5];
   "participation_requests" -> "users" [label="followup_owner_id -> id", color="#d97706", style="dashed", penwidth=1.5];
   "participation_requests" -> "users" [label="user_id -> id", color="#d97706", style="dashed", penwidth=1.5];
 }

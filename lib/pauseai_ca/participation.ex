@@ -6,6 +6,7 @@ defmodule PauseAiCa.Participation do
   alias PauseAiCa.Incubators.Membership
   alias PauseAiCa.Volunteers.{Group, Invitation, Manager}
   alias PauseAiCa.Participation.{Request, Notifier}
+  alias PauseAiCa.Accounts.AccessGrant
   @account_offer_salt "participation account offer v1"
   def change(attrs), do: Request.changeset(%Request{}, attrs)
 
@@ -476,7 +477,35 @@ defmodule PauseAiCa.Participation do
             select_merge: %{onboarding_owner_active: exists(subquery(owner))}
         )
 
-      {:ok, %{entries: onboarding_details(entries), page: page, pages: pages, total: total}}
+      entries = onboarding_details(entries)
+      blocked = PauseAiCa.Mail.suppressed_emails(Enum.map(entries, & &1.email))
+      managed = Enum.map(PauseAiCa.Volunteers.groups(scope), & &1.id)
+      admin = PauseAiCa.Volunteers.superadmin?(scope)
+
+      entries =
+        Enum.map(entries, fn r ->
+          limited = !admin && local_group_key(r.context) not in managed
+          denied = MapSet.member?(blocked, r.email)
+          r = %{r | intake_only: limited, contact_blocked: denied}
+
+          if limited do
+            %{
+              r
+              | phone: nil,
+                fsa: nil,
+                user_id: nil,
+                onboarding_account: false,
+                onboarding_membership: false,
+                onboarding_invitation_status: nil,
+                account_invited_at: nil,
+                email: if(!denied && r.followup_owner_id == scope.user.id, do: r.email)
+            }
+          else
+            r
+          end
+        end)
+
+      {:ok, %{entries: entries, page: page, pages: pages, total: total}}
     end
   end
 
@@ -484,6 +513,9 @@ defmodule PauseAiCa.Participation do
     scoped = for_group(query, filters["group"])
 
     case filters["followup"] do
+      "posters" ->
+        poster_requests(scoped)
+
       "unclaimed" ->
         owner = active_owner_query()
         where(open_requests(scoped), not exists(subquery(owner)))
@@ -573,9 +605,13 @@ defmodule PauseAiCa.Participation do
         m.user_id == u.id and
           fragment("?::text", m.group_id) ==
             fragment("?->>'incubator_group_id'", parent_as(:local_request).context),
+      left_join: c in subquery(AccessGrant.active(:volunteer_follow_up, :organization)),
+      on: c.user_id == u.id,
       where:
         u.id == parent_as(:local_request).followup_owner_id and
-          not is_nil(u.confirmed_at) and (u.superadmin or not is_nil(m.id)),
+          not is_nil(u.confirmed_at) and
+          (u.superadmin or not is_nil(m.id) or
+             (not is_nil(c.id) and parent_as(:local_request).onboarding_status in ^@open_statuses)),
       select: 1
   end
 
@@ -589,6 +625,29 @@ defmodule PauseAiCa.Participation do
         as: :local_request,
         where: r.id == ^id and exists(subquery(owner))
     )
+  end
+
+  defp poster_requests(query) do
+    where(
+      open_requests(query),
+      [r],
+      fragment("? @> ?::jsonb", r.context, ^%{"interests" => ["posters"]})
+    )
+  end
+
+  def poster_counts(scope, group_id) do
+    with {:ok, group} <- Ecto.UUID.cast(group_id),
+         {:ok, query} <- followup_queue(scope) do
+      owner = active_owner_query()
+
+      query
+      |> for_group(group)
+      |> poster_requests()
+      |> select(%{waiting: filter(count(), not exists(subquery(owner))), total: count()})
+      |> Repo.one!()
+    else
+      _ -> :unavailable
+    end
   end
 
   def queue_counts(scope, group_id) do
@@ -606,6 +665,35 @@ defmodule PauseAiCa.Participation do
     end
   end
 
+  def intake_groups(scope) do
+    if AccessGrant.granted?(scope, :volunteer_follow_up, :organization),
+      do: Repo.all(from g in Group, order_by: g.name),
+      else: PauseAiCa.Volunteers.groups(scope)
+  end
+
+  @doc false
+  def open_group_requests(scope, group) do
+    if is_binary(group) && Enum.any?(PauseAiCa.Volunteers.groups(scope), &(&1.id == group)) do
+      {:ok, query} = followup_queue(scope)
+      query |> for_group(group) |> open_requests()
+    else
+      from r in Request, as: :local_request, where: false
+    end
+  end
+
+  def group_owners(scope, group, ids) do
+    owner = active_owner_query()
+
+    Repo.all(
+      from r in open_group_requests(scope, group),
+        join: u in User,
+        on: u.id == r.followup_owner_id,
+        where: r.id in ^ids and exists(subquery(owner)),
+        select: {r.id, u.name}
+    )
+    |> Map.new(fn {id, name} -> {id, name || ""} end)
+  end
+
   defp followup_queue(scope) do
     confirmed =
       from r in Request,
@@ -619,11 +707,22 @@ defmodule PauseAiCa.Participation do
       true ->
         ids = Enum.map(PauseAiCa.Volunteers.groups(scope), & &1.id)
 
-        if ids == [],
-          do: {:error, :unauthorized},
-          else:
+        cond do
+          AccessGrant.granted?(scope, :volunteer_follow_up, :organization) ->
+            {:ok,
+             from(r in confirmed,
+               where:
+                 r.onboarding_status in ^@open_statuses or
+                   fragment("?->>'incubator_group_id'", r.context) in ^ids
+             )}
+
+          ids == [] ->
+            {:error, :unauthorized}
+
+          true ->
             {:ok,
              from(r in confirmed, where: fragment("?->>'incubator_group_id'", r.context) in ^ids)}
+        end
     end
   end
 
@@ -662,6 +761,17 @@ defmodule PauseAiCa.Participation do
   def transition(scope, id, group_id, action, opts \\ []) do
     with {:ok, group} <- optional_group(group_id) do
       update_onboarding(scope, id, group, fn request ->
+        managed? =
+          PauseAiCa.Volunteers.superadmin?(scope) ||
+            Enum.any?(
+              PauseAiCa.Volunteers.groups(scope),
+              &(&1.id == local_group_key(request.context))
+            )
+
+        if !managed? &&
+             (opts != [] || action == :reopen || request.followup_owner_id != scope.user.id),
+           do: Repo.rollback(:unauthorized)
+
         owner? = request.followup_owner_id == scope.user.id
         unassigned? = is_nil(request.followup_owner_id)
         status = request.onboarding_status
@@ -714,6 +824,14 @@ defmodule PauseAiCa.Participation do
         end
 
         lock(original.email)
+        # Serialize nationwide actions with withdrawal of their grant. Local
+        # manager changes already serialize on the group locked above.
+        Repo.one(
+          from c in AccessGrant.active(:volunteer_follow_up, :organization),
+            where: c.user_id == ^scope.user.id,
+            lock: "FOR SHARE"
+        )
+
         authorized = authorized_queue!(scope)
 
         request =
@@ -752,7 +870,16 @@ defmodule PauseAiCa.Participation do
            Repo.one(from u in User, where: u.email == ^request.email, lock: "FOR SHARE"),
          true <- request.user_id in [nil, user.id] do
       case Incubators.enroll_local_participant(scope, group_id, user) do
-        {:ok, _} ->
+        {:ok, membership} ->
+          # Only transfer notes as part of this explicit admission. Never infer
+          # continuity from an email match or a different group's membership.
+          Repo.update_all(
+            from(n in PauseAiCa.CRM.GroupNote,
+              where: n.group_id == ^group_id and n.request_id == ^request.id
+            ),
+            set: [request_id: nil, membership_id: membership.id]
+          )
+
           save_onboarding(request, onboarding_status: "onboarded", user_id: user.id)
 
         {:error, reason} ->

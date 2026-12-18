@@ -31,6 +31,13 @@ digraph incubator_admission {
     </TABLE>
   >];
 
+  "group_contact_notes" [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#2563eb">
+      <TR><TD BGCOLOR="#dbeafe" COLSPAN="2"><B>public.group_contact_notes</B></TD></TR>
+      <TR><TD ALIGN="LEFT">id PK</TD><TD ALIGN="LEFT">uuid NOT NULL</TD></TR><TR><TD ALIGN="LEFT">group_id</TD><TD ALIGN="LEFT">uuid NOT NULL</TD></TR><TR><TD ALIGN="LEFT">author_id</TD><TD ALIGN="LEFT">uuid NULL</TD></TR><TR><TD ALIGN="LEFT">membership_id</TD><TD ALIGN="LEFT">uuid NULL</TD></TR><TR><TD ALIGN="LEFT">request_id</TD><TD ALIGN="LEFT">uuid NULL</TD></TR><TR><TD ALIGN="LEFT">body</TD><TD ALIGN="LEFT">text NOT NULL</TD></TR><TR><TD ALIGN="LEFT">inserted_at</TD><TD ALIGN="LEFT">timestamp without time zone NOT NULL</TD></TR>
+    </TABLE>
+  >];
+
   "group_responsibilities" [label=<
     <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#2563eb">
       <TR><TD BGCOLOR="#dbeafe" COLSPAN="2"><B>public.group_responsibilities</B></TD></TR>
@@ -66,6 +73,13 @@ digraph incubator_admission {
     color="#cbd5e1";
     penwidth=1;
     style="rounded";
+  "participation_requests" [label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d97706">
+      <TR><TD BGCOLOR="#fef3c7"><B>external: participation_requests</B></TD></TR>
+      <TR><TD><FONT POINT-SIZE="10">other fields and relationships omitted</FONT></TD></TR>
+    </TABLE>
+  >];
+
   "users" [label=<
     <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" COLOR="#d97706">
       <TR><TD BGCOLOR="#fef3c7"><B>external: users</B></TD></TR>
@@ -87,6 +101,10 @@ digraph incubator_admission {
   "chapter_page_edits" -> "users" [label="actor_id -> id", color="#d97706", style="dashed", penwidth=1.5];
   "chapter_page_edits" -> "chapter_pages" [label="page_id -> id", color="#64748b"];
   "chapter_pages" -> "volunteer_groups" [label="group_id -> id", color="#d97706", style="dashed", penwidth=1.5];
+  "group_contact_notes" -> "users" [label="author_id -> id", color="#d97706", style="dashed", penwidth=1.5];
+  "group_contact_notes" -> "volunteer_groups" [label="group_id -> id", color="#d97706", style="dashed", penwidth=1.5];
+  "group_contact_notes" -> "incubator_memberships" [label="membership_id -> id", color="#64748b"];
+  "group_contact_notes" -> "participation_requests" [label="request_id -> id", color="#d97706", style="dashed", penwidth=1.5];
   "group_responsibilities" -> "incubator_memberships" [label="membership_id -> id", color="#64748b"];
   "incubator_membership_events" -> "users" [label="actor_id -> id", color="#d97706", style="dashed", penwidth=1.5];
   "incubator_membership_events" -> "volunteer_groups" [label="group_id -> id", color="#d97706", style="dashed", penwidth=1.5];

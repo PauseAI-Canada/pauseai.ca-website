@@ -57,7 +57,7 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
 
     scenarios =
       for key <-
-            ~w(GROUP-ADMIN-01 GROUP-LOOKUP-01 GROUP-SELF-01 HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01),
+            ~w(GROUP-ADMIN-01 GROUP-LOOKUP-01 GROUP-SELF-01 HIST-EMAIL-01 TASK-MEMBER-01 TASK-PAI-01 TASK-PAI-01-authority VOL-ONBOARD-01 CRM-GROUP-MANAGER-01 CRM-GROUP-INTAKE-01),
           locale <- ~w(en fr),
           do: %{"id" => "#{key}-#{locale}", "status" => "success"}
 
@@ -76,6 +76,8 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
              "HIST-EMAIL-01" => "Synthetic import coaching.",
              "TASK-MEMBER-01" => "Synthetic responsibility coaching.",
              "TASK-PAI-01" => "Synthetic task coaching.",
+             "CRM-GROUP-MANAGER-01" => "Find a contact.",
+             "CRM-GROUP-INTAKE-01" => "Claim an open request.",
              "VOL-ONBOARD-01" => "Synthetic onboarding coaching."
            }}
 
@@ -91,6 +93,8 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
       "historical-email-import" => summaries["HIST-EMAIL-01"],
       "group-responsibilities" => summaries["TASK-MEMBER-01"],
       "organizer-tasks" => summaries["TASK-PAI-01"],
+      "group-contacts" => summaries["CRM-GROUP-MANAGER-01"],
+      "nationwide-onboarding" => summaries["CRM-GROUP-INTAKE-01"],
       "volunteer-onboarding" => summaries["VOL-ONBOARD-01"]
     }
 
@@ -139,6 +143,26 @@ defmodule PauseAiCa.Assistant.RequestContextTest do
           max_turn_tokens: ceiling,
           provider: {OpenAI, options}
         )
+
+      lookup = %{request | "text" => "How many Toronto requests still need follow-up?"}
+      lookup_options = Keyword.put(options, :read_lookup, PauseAiCa.Assistant.QueueLookup)
+      lookup_config = Keyword.put(config, :provider, {OpenAI, lookup_options})
+      assert {:ok, tool_request} = RequestContext.prepare(lookup, [], lookup_config, "normal")
+      assert {:ok, tool_bound} = OpenAI.input_token_bound(tool_request, %{}, lookup_options)
+      assert tool_bound + 4096 <= ceiling
+      assert tool_request["text"] == lookup["text"]
+
+      assert Enum.map(
+               tool_request["context"]["features"],
+               &Map.take(&1, ~w(id title status controls))
+             ) ==
+               Enum.map(projected, &Map.take(&1, ~w(id title status controls)))
+
+      if coverage? do
+        for f <- tool_request["context"]["features"], Map.has_key?(expected, f["id"]) do
+          assert f["summary"] == expected[f["id"]]
+        end
+      end
 
       assert {:ok, bounded} = RequestContext.prepare(request, [], config, "normal")
 

@@ -150,6 +150,8 @@ import_config "#{config_env()}.exs"
 
 # Organizer sheets and personal drafts must not appear in parameter logs.
 config :phoenix, :filter_parameters, [
+  "group_note",
+  "contact_search",
   "review",
   "withdrawal",
   "original_source",

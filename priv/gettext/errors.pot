@@ -120,12 +120,12 @@ msgstr ""
 msgid "must be the first three characters of a Canadian postal code"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:110
+#: lib/pauseai_ca/participation/request.ex:112
 #, elixir-autogen, elixir-format
 msgid "choose at least one option"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:103
+#: lib/pauseai_ca/participation/request.ex:105
 #, elixir-autogen, elixir-format
 msgid "enter a city or postal area for local follow-up"
 msgstr ""
@@ -135,7 +135,7 @@ msgstr ""
 msgid "enter a phone number with 7 to 20 digits"
 msgstr ""
 
-#: lib/pauseai_ca/participation/request.ex:92
+#: lib/pauseai_ca/participation/request.ex:94
 #, elixir-autogen, elixir-format
 msgid "enter the first three characters of your postal code"
 msgstr ""

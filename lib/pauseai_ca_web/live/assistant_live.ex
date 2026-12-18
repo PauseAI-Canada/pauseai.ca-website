@@ -4,6 +4,7 @@ defmodule PauseAiCaWeb.AssistantLive do
   alias PauseAiCa.{Accounts, Assistant}
   alias PauseAiCa.Accounts.Scope
   alias PauseAiCa.Assistant.GuidedMode, as: Guide
+  alias PauseAiCa.Assistant.QueueLookup
 
   def mount(_, session, socket) do
     {user, _} =
@@ -240,13 +241,20 @@ defmodule PauseAiCaWeb.AssistantLive do
 
   def handle_async(:assistant_reply, {:ok, {:ok, reply}}, socket) do
     if Assistant.launcher_visible?(socket.assigns.current_scope) do
-      {socket, response_text} = reviewed_guide(socket, reply.text)
+      {socket, response} =
+        if Map.has_key?(reply, :queue) do
+          {socket,
+           QueueLookup.present(reply, socket.assigns.current_scope, socket.assigns.locale)}
+        else
+          {socket, response_text} = reviewed_guide(socket, reply.text)
+          {socket, %{role: "assistant", text: response_text}}
+        end
 
       messages =
         socket.assigns.messages ++
           [
             %{role: "user", text: socket.assigns.pending_text},
-            %{role: "assistant", text: response_text}
+            response
           ]
 
       usage = load_usage(socket.assigns.current_scope)
@@ -534,7 +542,7 @@ defmodule PauseAiCaWeb.AssistantLive do
 
       {reference, messages} =
         if socket.assigns.conversation,
-          do: {socket.assigns.conversation, socket.assigns.messages},
+          do: {socket.assigns.conversation, QueueLookup.refresh(socket.assigns.messages, scope)},
           else: load_conversation(scope)
 
       usage = load_usage(scope)

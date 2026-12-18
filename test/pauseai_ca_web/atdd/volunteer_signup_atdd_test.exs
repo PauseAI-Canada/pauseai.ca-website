@@ -848,7 +848,7 @@ if System.get_env("ATDD") == "true" do
         |> assert_has("#account-email-history")
         |> refute_has("#account-access")
         |> fill_in("Name", with: "Updated Exemple")
-        |> click_button("Save account")
+        |> click_button("Save")
         |> assert_has("body", text: "Account saved")
         |> assert_has("input[value='Updated Exemple']")
         |> capture(
@@ -959,7 +959,7 @@ if System.get_env("ATDD") == "true" do
         open_accounts(c.conn, c.admin, id)
         |> click_link(target.email)
         |> select("Incubator / group", option: "Montréal")
-        |> click_button("Save account")
+        |> click_button("Save")
         |> assert_has("body", text: "Account saved")
         |> visit("/manage/accounts/#{target.id}?locale=fr")
         |> assert_has("select[name='account[group_id]']", selected: "Montréal")
@@ -975,7 +975,7 @@ if System.get_env("ATDD") == "true" do
         open_accounts(new_device(c), manager_user, id)
         |> click_link(target.email)
         |> select("Incubator / group", option: "Québec")
-        |> click_button("Save account")
+        |> click_button("Save")
         |> assert_has("body", text: "Account saved")
         |> capture(
           id,
@@ -991,7 +991,7 @@ if System.get_env("ATDD") == "true" do
       |> dismiss_info_flash()
       |> refute_has("#flash-info")
       |> select("Incubator / group", option: "Unassigned")
-      |> click_button("Save account")
+      |> click_button("Save")
       |> assert_has("body", text: "Account saved")
 
       # Establish the persisted revocation before exercising the manager's stale form.
@@ -1002,7 +1002,7 @@ if System.get_env("ATDD") == "true" do
 
       manager_browser
       |> fill_in("Name", with: "Preserve this correction")
-      |> click_button("Save account")
+      |> click_button("Save")
       |> assert_has("body", text: "Changes not saved")
       |> assert_has("input[value='Preserve this correction']")
       |> click_button("Refresh history")
@@ -1061,7 +1061,7 @@ if System.get_env("ATDD") == "true" do
       |> click_button("Refresh history")
       |> assert_has("#history-campaigns", text: "Brevo is limiting requests")
       |> assert_has("#history-campaigns", text: "September update")
-      |> click_button("Save account")
+      |> click_button("Save")
       |> assert_has("body", text: "Account saved")
       |> assert_has("#history-campaigns", text: "Brevo is limiting requests")
       |> assert_has("#history-campaigns", text: "September update")
@@ -1080,9 +1080,9 @@ if System.get_env("ATDD") == "true" do
 
     defp grant_superadmin(browser) do
       browser
-      |> click_button("Make superadmin")
+      |> click("#account-superadmin")
       |> assert_has("#role-confirmation", text: "send the account an email notification")
-      |> click_button("Grant access and notify")
+      |> click("#role-confirmation button")
     end
 
     defp flush_emails do

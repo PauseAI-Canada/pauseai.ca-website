@@ -87,6 +87,49 @@ defmodule PauseAiCaWeb.AdminAccountsLiveTest do
     assert has_element?(canonical, "#account-count", "0 accounts")
   end
 
+  test "National managers and nationwide onboarding are independent, including after revocation",
+       %{admin: admin, conn: conn} do
+    alias PauseAiCa.Accounts.AccessGrant
+    scope = Scope.for_user(admin)
+    {:ok, group} = Volunteers.create_group(scope, %{name: "National"})
+    target = user_fixture()
+    other = user_fixture()
+    {:ok, manager} = Volunteers.assign_manager(scope, group.id, target.email)
+    {:ok, view, _} = live(conn, "/manage/accounts/#{target.id}?locale=en")
+    key = "#role-volunteer_follow_up-organization"
+    assert has_element?(view, "#account-roles #manager-#{manager.id}", "Revoke")
+    assert has_element?(view, "#account-available-roles " <> key, "Grant")
+    refute AccessGrant.granted?(target.id, :volunteer_follow_up, :organization)
+
+    render_click(view, "set-grant", %{
+      "enabled" => "true",
+      "account" => other.id,
+      "id" => "volunteer_follow_up:organization"
+    })
+
+    render_click(view, "set-grant", %{
+      "enabled" => "true",
+      "account" => target.id,
+      "id" => "superadmin:organization"
+    })
+
+    refute Accounts.get_user!(target.id).superadmin
+    assert Repo.aggregate(AccessGrant, :count) == 0
+
+    view |> element(key) |> render_click()
+    assert AccessGrant.granted?(target.id, :volunteer_follow_up, :organization)
+    assert has_element?(view, "#account-roles " <> key, "Revoke")
+    view |> element("#manager-#{manager.id}") |> render_click()
+    refute Volunteers.allowed?(Scope.for_user(target))
+    assert AccessGrant.granted?(target.id, :volunteer_follow_up, :organization)
+    refute has_element?(view, "#account-roles #manager-#{manager.id}")
+    admin |> Ecto.Changeset.change(superadmin: false) |> Repo.update!()
+    view |> element(key) |> render_click()
+    assert AccessGrant.granted?(target.id, :volunteer_follow_up, :organization)
+    refute has_element?(view, "#account-access")
+    assert AccessGrant.for_account(scope, target.id) == []
+  end
+
   test "confirmed role grant sends once, and unconfirmed and last-admin guards remain", %{
     conn: conn,
     admin: admin

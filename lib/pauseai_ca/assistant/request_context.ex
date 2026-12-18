@@ -34,16 +34,35 @@ defmodule PauseAiCa.Assistant.RequestContext do
          {provider, options} <- config[:provider],
          {:ok, bound} when is_integer(bound) and bound > 0 <-
            provider.input_token_bound(request, provider_mode, options) do
-      Context.with_history(request, messages, 40_000, fn candidate ->
+      accepts? = fn candidate ->
         case provider.input_token_bound(candidate, provider_mode, options) do
           {:ok, input} when is_integer(input) and input > 0 -> input + output <= ceiling
           _ -> false
         end
-      end)
+      end
+
+      request
+      |> fit_catalogue(accepts?)
+      |> Context.with_history(messages, 40_000, accepts?)
     else
       _ -> {:error, :token_limit_unavailable}
     end
   rescue
     _ -> {:error, :token_limit_unavailable}
   end
+
+  defp fit_catalogue(%{"context" => %{"features" => features}} = request, accepts?)
+       when is_list(features) do
+    if accepts?.(put_in(request, ["context", "history_truncated"], false)) do
+      request
+    else
+      put_in(
+        request,
+        ["context", "features"],
+        Enum.map(features, &PauseAiCa.Assistant.FeatureCatalogue.compact/1)
+      )
+    end
+  end
+
+  defp fit_catalogue(request, _), do: request
 end

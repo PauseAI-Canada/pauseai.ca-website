@@ -26,6 +26,8 @@ defmodule PauseAiCa.Participation.Request do
     field :confirmed_at, :utc_datetime_usec
     field :onboarding_status, :string, default: "new"
     field :account_invited_at, :utc_datetime_usec
+    field :intake_only, :boolean, virtual: true, default: false
+    field :contact_blocked, :boolean, virtual: true, default: false
     field :onboarding_account, :boolean, virtual: true, default: false
     field :onboarding_invitation_status, :string, virtual: true
     field :onboarding_owner_active, :boolean, virtual: true, default: false

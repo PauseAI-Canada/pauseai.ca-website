@@ -119,12 +119,12 @@ msgstr "must have at most two decimal places"
 msgid "must be the first three characters of a Canadian postal code"
 msgstr "must be the first three characters of a Canadian postal code"
 
-#: lib/pauseai_ca/participation/request.ex:110
+#: lib/pauseai_ca/participation/request.ex:112
 #, elixir-autogen, elixir-format
 msgid "choose at least one option"
 msgstr "choose at least one option"
 
-#: lib/pauseai_ca/participation/request.ex:103
+#: lib/pauseai_ca/participation/request.ex:105
 #, elixir-autogen, elixir-format
 msgid "enter a city or postal area for local follow-up"
 msgstr "enter a city or postal area for local follow-up"
@@ -135,12 +135,12 @@ msgid "enter a phone number with 7 to 20 digits"
 msgstr "enter a phone number with 7 to 20 digits"
 
 # From Ecto.Changeset.validate_format/3 (local context)
-#: lib/pauseai_ca/participation/request.ex:92
+#: lib/pauseai_ca/participation/request.ex:94
 #, elixir-autogen, elixir-format
 msgid "enter the first three characters of your postal code"
 msgstr "enter the first three characters of your postal code"
 
-#: lib/pauseai_ca_web/live/participation_form.ex:384
+#: lib/pauseai_ca_web/live/participation_form.ex:387
 #, elixir-autogen, elixir-format
 msgid "enter a full Canadian postal code"
 msgstr "enter a full Canadian postal code"
@@ -159,17 +159,17 @@ msgstr "choose an active group or incubator"
 msgid "use a valid local date, time and time zone"
 msgstr "use a valid local date, time and time zone"
 
-#: lib/pauseai_ca/incubators.ex:1197
+#: lib/pauseai_ca/incubators.ex:1261
 #, elixir-autogen, elixir-format
 msgid "use a valid time zone"
 msgstr "use a valid time zone"
 
-#: lib/pauseai_ca/incubators.ex:1142
+#: lib/pauseai_ca/incubators.ex:1206
 #, elixir-autogen, elixir-format
 msgid "Enter at least one service-area FSA before publishing."
 msgstr "Enter at least one service-area FSA before publishing."
 
-#: lib/pauseai_ca/incubators.ex:1135
+#: lib/pauseai_ca/incubators.ex:1199
 #, elixir-autogen, elixir-format
 msgid "Only a local group can be published in the directory."
 msgstr "Only a local group can be published in the directory."

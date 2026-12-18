@@ -14,7 +14,7 @@ defmodule PauseAiCaWeb.Navigation do
         gettext_noop("Local participation"),
         :manage,
         :local_interest,
-        :organizer,
+        :intake,
         65
       ),
       item("pauseai.assistant", gettext_noop("Assistant"), :admin, :assistant, :admin, 64),
@@ -180,6 +180,7 @@ defmodule PauseAiCaWeb.Navigation do
       locale: locale,
       admin: Volunteers.superadmin?(fresh),
       organizer: Volunteers.allowed?(fresh),
+      intake: PauseAiCa.Accounts.AccessGrant.granted?(fresh, :volunteer_follow_up, :organization),
       mail: PauseAiCa.Mail.capabilities(fresh)
     }
 
@@ -210,6 +211,9 @@ defmodule PauseAiCaWeb.Navigation do
       do: not is_nil(at) and Application.get_env(:pauseai_ca, :welcome_calls_enabled, false)
 
   def authorize(%{required_capability: :mail}, context), do: context.mail.any?
+
+  def authorize(%{required_capability: :intake}, context),
+    do: context.organizer || Map.get(context, :intake, false)
 
   def authorize(%{required_capability: :organizer}, context), do: context.organizer
 
