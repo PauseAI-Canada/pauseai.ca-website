@@ -176,9 +176,14 @@ defmodule PauseAiCa.Participation do
   end
 
   def capability(token, kind) when kind in [:confirm, :withdraw] do
+    capability(token, kind, false)
+  end
+
+  defp capability(token, kind, lock?) do
     hash = digest(token)
     field = if kind == :confirm, do: :confirmation_hash, else: :withdrawal_hash
-    request = Repo.one(from r in Request, where: field(r, ^field) == ^hash)
+    query = from r in Request, where: field(r, ^field) == ^hash
+    request = Repo.one(if lock?, do: lock(query, "FOR UPDATE"), else: query)
 
     cond do
       is_nil(request) ->
@@ -196,7 +201,7 @@ defmodule PauseAiCa.Participation do
 
   def confirm(token) do
     Repo.transaction(fn ->
-      case capability(token, :confirm) do
+      case capability(token, :confirm, true) do
         {:ok, request} -> apply_choices(request, nil)
         _ -> Repo.rollback(:invalid_token)
       end

@@ -37,6 +37,15 @@ defmodule PauseAiCaWeb.PageController do
   def strategy_fr(conn, _params), do: render_editorial(conn, :strategy, "fr", "Notre stratégie")
   def about_en(conn, _params), do: render_editorial(conn, :about, "en", "Who we are")
   def about_fr(conn, _params), do: render_editorial(conn, :about, "fr", "Qui sommes-nous?")
+  def help_en(conn, params), do: help(conn, params, "en")
+  def help_fr(conn, params), do: help(conn, params, "fr")
+
+  defp help(conn, params, locale) do
+    Gettext.put_locale(PauseAiCaWeb.Gettext, locale)
+    guide = if params["guide"] in ~w(ottawa montreal), do: params["guide"], else: "volunteer"
+    render(conn, :help, locale: locale, guide: guide, page_title: gettext("Help"))
+  end
+
   def privacy_en(conn, _params), do: render_editorial(conn, :privacy, "en", "Privacy policy")
 
   def privacy_fr(conn, _params),

@@ -137,18 +137,11 @@ if System.get_env("ATDD") == "true" do
             b =
               b
               |> visit(String.replace(url, "&amp;", "&"))
-              |> assert_has("#participation-confirm")
-
-            assert Repo.get!(Participation.Request, request.id).state == "pending"
-
-            b =
-              b
-              |> click("#participation-confirm")
               |> assert_has("#participation-result")
               |> capture(
                 locale,
                 "#{kind}: confirmed local request",
-                "Email confirmation records this purpose only"
+                "The email link confirms only this local request without another click"
               )
 
             assert Repo.get!(Participation.Request, request.id).state == "confirmed"

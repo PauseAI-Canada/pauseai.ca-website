@@ -1,0 +1,109 @@
+<Layouts.app
+  show_current_breadcrumb={false}
+  flash={@flash}
+  current_scope={@current_scope}
+  locale={@locale}
+  translated_path={
+    if @locale == "fr", do: ~p"/en/help?guide=#{@guide}", else: ~p"/fr/aide?guide=#{@guide}"
+  }
+>
+  <link rel="stylesheet" href={~p"/scripts/help.css"} />
+  <script type="module" src={~p"/scripts/help.js"}>
+  </script>
+  <% path = if @locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help" %>
+  <% topics = [
+    {"volunteer", gettext("Volunteer with a local group")},
+    {"ottawa", gettext("Welcome a volunteer")},
+    {"montreal", gettext("Find help putting up posters")}
+  ] %>
+  <% title = elem(List.keyfind(topics, @guide, 0), 1) %>
+  <% language = if @guide == "volunteer", do: @locale, else: "en" %>
+  <% name = if @guide == "volunteer", do: "volunteer-" <> @locale, else: @guide %>
+  <% file = "/documents/help/" <> name %>
+  <section id="help-guides">
+    <h1 class="font-heading">{gettext("Help")}</h1>
+    <div class="guide-layout">
+      <nav aria-label={gettext("Video guides")}>
+        <%= for {slug,label} <- topics do %>
+          <h2 :if={slug == "volunteer"}>{gettext("Volunteers")}</h2>
+          <h2 :if={slug == "ottawa"}>{gettext("Group managers")}</h2>
+          <a href={path<>"?guide="<>slug<>"#watch"} aria-current={if slug == @guide, do: "page"}>{label}</a>
+        <% end %>
+      </nav>
+      <article id="watch">
+        <h2 class="font-heading">{title}</h2>
+        <p class="guide-meta">
+          {gettext("Filmed on a test site with fictional people.")}
+          <span :if={language != @locale}>{gettext("Video in English.")}</span>
+        </p>
+        <div data-review-player data-buffer data-labels={Jason.encode!(help_controls())}>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster={file<>".webp"}
+            src={file<>".mp4"}
+            aria-label={title}
+          >
+            <track default kind="captions" srclang={language} src={file<>".vtt"} />
+          </video>
+          <button type="button" hidden class="guide-play" aria-label={gettext("Play video")}>
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><path
+              fill="currentColor"
+              d="M8 4L28 16L8 28Z"
+            /></svg>
+          </button>
+          <select data-chapter aria-label={gettext("Jump to a step")}>
+            <option value="">{gettext("Jump to a step")}</option>
+            <option :for={{time, step} <- help_chapters(name)} value={time}>{step}</option>
+          </select>
+        </div>
+        <div class="guide-download">
+          <a href={file<>".mp4"} download>{gettext("Download video")}</a><a
+            href={file<>".vtt"}
+            download
+          >{gettext("Captions")}</a>
+        </div>
+        <%= case @guide do %>
+          <% "volunteer" -> %>
+            <ol>
+              <li>
+                {gettext(
+                  "Open Get involved, then Local groups. Choose Get involved on your group’s card."
+                )}
+              </li>
+              <li>
+                {gettext(
+                  "For posters, open Talk to the public and check Put up posters. You can add where and when you’re free."
+                )}
+              </li>
+              <li>
+                {gettext("Choose Send my interest. In your email, select Confirm and continue.")}
+              </li>
+            </ol>
+            <p>
+              {gettext(
+                "We recommend creating an account so you can update your volunteer profile. Once you join the group, organizers can assign you tasks."
+              )}
+            </p>
+            <a
+              class="guide-next"
+              href={if @locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups"}
+            >{gettext("Find a local group")}</a>
+          <% "ottawa" -> %>
+            <p>
+              {gettext(
+                "Open the requests without an organizer. Choose I’ll follow up before emailing the volunteer to arrange a welcome call."
+              )}
+            </p>
+          <% "montreal" -> %>
+            <p>
+              {gettext(
+                "Find volunteers who offered to put up posters. Agree on an area and a date. Once the volunteer is a member, open Tasks and assign the work."
+              )}
+            </p>
+        <% end %>
+      </article>
+    </div>
+  </section>
+</Layouts.app>

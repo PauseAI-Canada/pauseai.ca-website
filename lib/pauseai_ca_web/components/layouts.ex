@@ -368,6 +368,10 @@ defmodule PauseAiCaWeb.Layouts do
         >{gettext("Local groups")}</.link>
         <.link
           class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
+          href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")}
+        >{gettext("Help")}</.link>
+        <.link
+          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
           href={if(@locale == "fr", do: ~p"/fr/confidentialite", else: ~p"/en/privacy")}
         >{gettext("Privacy")}</.link>
         <.link
@@ -530,6 +534,11 @@ defmodule PauseAiCaWeb.Layouts do
       href={if(@locale == "fr", do: "/fr/groupes", else: "/en/groups")}
       class="block px-4 py-3 font-semibold hover:bg-brand-wash"
     >{gettext("Local groups")}</.link>
+    <.link
+      id={@prefix <> "help"}
+      href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")}
+      class="block px-4 py-3 font-semibold hover:bg-brand-wash"
+    >{gettext("Help")}</.link>
     <.link
       id={@prefix <> "contact-mp"}
       navigate={

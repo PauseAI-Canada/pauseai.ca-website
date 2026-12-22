@@ -101,5 +101,46 @@ defmodule PauseAiCaWeb.PageHTML do
       {"5", gettext("Strongly agree")}
     ]
 
+  defp help_chapters("volunteer-" <> _) do
+    {group, activity, confirm} = {9, 23, 46}
+
+    [
+      {group, gettext("Choose a group")},
+      {activity, gettext("Put up posters")},
+      {confirm, gettext("Confirm by email")}
+    ]
+  end
+
+  defp help_chapters("ottawa"),
+    do: [
+      {0, gettext("Ask the Assistant")},
+      {13, gettext("Check the queue")},
+      {24, gettext("Take a request")}
+    ]
+
+  defp help_chapters("montreal"),
+    do: [
+      {0, gettext("Find volunteers")},
+      {24, gettext("Take a request")},
+      {38, gettext("Assign a task")}
+    ]
+
+  defp help_controls do
+    %{
+      play: gettext("Play"),
+      pause: gettext("Pause"),
+      back: gettext("Rewind 5 seconds"),
+      forward: gettext("Forward 5 seconds"),
+      full: gettext("Full screen"),
+      exit: gettext("Exit full screen"),
+      sound: gettext("Mute"),
+      mute: gettext("Unmute"),
+      captions: gettext("Captions"),
+      seek: gettext("Seek"),
+      retry: gettext("Playback could not start. Try Play again."),
+      error: gettext("This video could not be played. Download the video instead.")
+    }
+  end
+
   embed_templates "page_html/*"
 end

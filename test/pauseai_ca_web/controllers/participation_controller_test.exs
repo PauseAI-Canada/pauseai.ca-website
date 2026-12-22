@@ -20,11 +20,62 @@ defmodule PauseAiCaWeb.ParticipationControllerTest do
     token
   end
 
+  defp email_link(conn) do
+    conn
+    |> put_req_header("sec-fetch-user", "?1")
+    |> put_req_header("sec-fetch-mode", "navigate")
+    |> put_req_header("sec-fetch-dest", "document")
+  end
+
+  test "only a deliberate visit to a local offer triggers the browser submission", %{conn: conn} do
+    {:ok, _} =
+      Participation.request(
+        %{
+          "email" => "jamie@example.org",
+          "name" => "Jamie",
+          "location" => "H2X",
+          "city" => "Montréal",
+          "local_kind" => "help"
+        },
+        %{},
+        fn action, token -> "https://example.org/#{action}?token=#{token}" end
+      )
+
+    assert_receive {:email, mail}
+    [_, token] = Regex.run(~r/confirm\?token=([^\s]+)/, mail.text_body)
+
+    for preview <- [
+          conn,
+          put_req_header(email_link(conn), "sec-purpose", "prefetch"),
+          put_req_header(email_link(conn), "sec-fetch-dest", "iframe")
+        ] do
+      html = get(preview, "/participation/confirm", token: token) |> html_response(200)
+      refute html =~ "confirm-volunteer.js"
+      assert html =~ "participation-confirm"
+    end
+
+    assert get(email_link(conn), "/participation/confirm", token: token) |> html_response(200) =~
+             "confirm-volunteer.js"
+
+    assert Repo.one!(Participation.Request).state == "pending"
+
+    assert post(conn, "/participation/confirm", token: token) |> html_response(200) =~
+             "update your volunteer profile"
+
+    assert post(conn, "/participation/confirm", token: token) |> html_response(200) =~
+             "participation-invalid"
+
+    assert Repo.one!(Participation.Request).state == "confirmed"
+    refute Repo.exists?(PauseAiCa.Newsletters.Subscription)
+    refute Accounts.get_user_by_email("jamie@example.org")
+  end
+
   test "confirmation lists included and excluded choices; account offer creates and signs in only on POST",
        %{conn: conn} do
     token = signup()
-    ready = get(conn, "/participation/confirm", token: token)
+    ready = get(email_link(conn), "/participation/confirm", token: token)
     html = html_response(ready, 200)
+    refute html =~ "confirm-volunteer.js"
     assert html =~ "participation-choice-summary"
     assert html =~ "Included"
     assert html =~ "Not selected"

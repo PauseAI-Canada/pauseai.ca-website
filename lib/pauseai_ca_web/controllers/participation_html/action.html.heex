@@ -1,5 +1,5 @@
 <section class="mx-auto max-w-2xl px-5 py-12" id="participation-confirmation">
-  <h1 class="font-heading text-3xl">
+  <h1 :if={@state != :done or @action == :withdraw} class="font-heading text-3xl">
     {if @action == :withdraw,
       do: gettext("Withdraw my local request"),
       else: gettext("Confirm your choices")}
@@ -31,15 +31,16 @@
         do: gettext("Withdraw request"),
         else: gettext("Confirm and continue")}</button>
     </.form>
+    <script :if={@email_click} src={~p"/scripts/confirm-volunteer.js"}>
+    </script>
   </div>
-  <p
+  <h1
     :if={@state == :done && @action == :confirm}
-    role="status"
     id="participation-result"
-    class="mt-5"
+    class="mt-5 font-heading text-3xl"
   >
     {gettext("Your choices are confirmed.")}
-  </p>
+  </h1>
   <div :if={@state == :done && @action == :confirm}>
     <.summary request={@request} />
     <section
@@ -49,9 +50,15 @@
     >
       <h2 class="font-heading text-2xl">{gettext("Would you like to create an account?")}</h2>
       <p class="mt-2">
-        {gettext(
-          "Save and track your actions, and access your reading list across devices. Your details are already filled in."
-        )}
+        <%= if @request.local_kind do %>
+          {gettext(
+            "We recommend creating an account so you can update your volunteer profile. Once you join the group, organizers can assign you tasks."
+          )}
+        <% else %>
+          {gettext(
+            "Save and track your actions, and access your reading list across devices. Your details are already filled in."
+          )}
+        <% end %>
       </p>
       <.form for={%{}} method="post" action={~p"/participation/account"} class="mt-4">
         <input type="hidden" name="account_offer" value={@account_offer} />

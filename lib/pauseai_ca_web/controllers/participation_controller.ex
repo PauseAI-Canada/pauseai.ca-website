@@ -147,6 +147,23 @@ defmodule PauseAiCaWeb.ParticipationController do
     end
   end
 
+  # Only a user-activated navigation for local interest alone can submit
+  # automatically. Link previews and GETs never consume a token.
+  defp email_click?(conn, :confirm, :ready, %{
+         local_kind: kind,
+         newsletter: false,
+         account: false,
+         context: context
+       })
+       when kind in ["help", "waitlist"] do
+    is_nil(context["edited_request_id"]) and get_req_header(conn, "sec-fetch-user") == ["?1"] and
+      get_req_header(conn, "sec-fetch-mode") == ["navigate"] and
+      get_req_header(conn, "sec-fetch-dest") == ["document"] and
+      Enum.all?(["purpose", "sec-purpose", "x-purpose"], &(get_req_header(conn, &1) == []))
+  end
+
+  defp email_click?(_, _, _, _), do: false
+
   defp page(conn, token, request, action, state) do
     locale =
       if request,
@@ -160,6 +177,7 @@ defmodule PauseAiCaWeb.ParticipationController do
     |> put_resp_header("referrer-policy", "no-referrer")
     |> assign(:locale, locale)
     |> render(:action,
+      email_click: email_click?(conn, action, state, request),
       token: token,
       request: request,
       account_offer:

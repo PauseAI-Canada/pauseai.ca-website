@@ -341,7 +341,12 @@ defmodule PauseAiCaWeb.IncubatorsLive do
           class="btn btn-outline"
         >{gettext("Reload request")}</button>
         <div :if={!@group} class="space-y-4">
-          <p>{gettext("Find a local group, see its activities and request to join.")}</p>
+          <p>
+            {gettext("Find a local group, see its activities and request to join.")}
+            <.link href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")} class="underline">{gettext(
+              "Watch the signup video"
+            )}</.link>
+          </p>
           <p :if={@groups == []}>
             {gettext("Join a local waitlist below or offer to help start an incubator in your area.")}
           </p>
