@@ -3,7 +3,7 @@ defmodule Mix.Tasks.I18n.Check do
   use Mix.Task
 
   @locales ~w(en fr)
-  @domains ~w(default errors)
+  @domains ~w(default errors plans)
 
   @impl Mix.Task
   def run(_args) do

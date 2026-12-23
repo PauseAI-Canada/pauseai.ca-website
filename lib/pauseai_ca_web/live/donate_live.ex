@@ -29,9 +29,6 @@ defmodule PauseAiCaWeb.DonateLive do
        interac_submission_key: key,
        interac_submission_token: submission_token,
        funding_observation: public_observation(page),
-       gift_minor: 0,
-       gift_value: "0",
-       gift_error: nil,
        campaign_mode: Application.get_env(:pauseai_ca, :manifund_donations_enabled, false),
        campaign: PauseAiCa.Donations.Campaign.current(),
        saved: false,
@@ -98,26 +95,6 @@ defmodule PauseAiCaWeb.DonateLive do
   end
 
   @impl true
-  def handle_event(
-        "preview_gift",
-        %{"gift" => %{"amount" => value}},
-        %{assigns: %{donation_page: page}} = socket
-      )
-      when is_map(page) do
-    case PauseAiCaWeb.DonationPageContent.gift_amount_minor(value) do
-      {:ok, minor} ->
-        {:noreply, assign(socket, gift_minor: minor, gift_value: value, gift_error: nil)}
-
-      :error ->
-        {:noreply,
-         assign(socket,
-           gift_minor: 0,
-           gift_value: value,
-           gift_error: get_in(page, ["editions", socket.assigns.locale, "gift_invalid"])
-         )}
-    end
-  end
-
   def handle_event(_, _, %{assigns: %{donation_page: page}} = socket) when is_map(page),
     do: {:noreply, socket}
 
@@ -215,9 +192,6 @@ defmodule PauseAiCaWeb.DonateLive do
           interac_submission_token={@interac_submission_token}
           interac_saved={@interac_saved}
           linked_account={not is_nil(@current_scope)}
-          gift_minor={@gift_minor}
-          gift_value={@gift_value}
-          input_error={@gift_error}
           observation={@funding_observation}
           campaign_active={@campaign_mode}
         >

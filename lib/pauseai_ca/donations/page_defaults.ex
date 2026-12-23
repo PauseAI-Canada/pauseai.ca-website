@@ -16,8 +16,7 @@ defmodule PauseAiCa.Donations.PageDefaults do
           "campaign_body" =>
             "Support local groups in Toronto and across Canada, public meetings and outreach materials, and research and briefings for conversations with MPs.",
           "cta_label" => "Donate on Manifund",
-          "account_requirement" =>
-            "A Manifund account is required to donate. You can read the full proposal without an account.",
+          "account_requirement" => "A Manifund account is required to donate.",
           "proposal_label" => "Read the full proposal",
           "unavailable_note" =>
             "The Manifund campaign link is unavailable here. You can still donate by Interac below.",
@@ -53,8 +52,7 @@ defmodule PauseAiCa.Donations.PageDefaults do
           "campaign_body" =>
             "Soutenez les groupes locaux à Toronto et ailleurs au Canada, les rencontres publiques et les outils de sensibilisation, ainsi que la recherche et les documents préparatoires aux échanges avec les député·es.",
           "cta_label" => "Faire un don sur Manifund",
-          "account_requirement" =>
-            "Un compte Manifund est nécessaire pour faire un don. Vous pouvez consulter la proposition complète sans compte.",
+          "account_requirement" => "Un compte Manifund est nécessaire pour faire un don.",
           "proposal_label" => "Consulter la proposition complète",
           "unavailable_note" =>
             "Le lien vers la campagne Manifund est indisponible ici. Vous pouvez toujours faire un don par Interac ci-dessous.",

@@ -24,6 +24,34 @@ defmodule PauseAiCa.Donations.Campaign do
     end
   end
 
+  @doc "Manifund campaign progress in USD, independent of the annual operating plans."
+  def raised_progress(%{
+        project_id: id,
+        measure: :raised,
+        source_currency: "USD",
+        raised_minor: amount,
+        fetched_at: %DateTime{} = observed
+      })
+      when is_integer(amount) and amount >= 0 do
+    config = Application.get_env(:pauseai_ca, :manifund_campaign, [])
+
+    with {:ok, %{project_id: ^id}} <- current(),
+         goal when is_integer(goal) and goal > 0 <- value(config, :goal_usd_minor) do
+      percent = div(100 * amount + div(goal, 2), goal)
+
+      %{
+        amount: amount,
+        goal: goal,
+        date: DateTime.to_date(observed),
+        percent: if(amount < goal, do: min(99, percent), else: percent)
+      }
+    else
+      _ -> nil
+    end
+  end
+
+  def raised_progress(_), do: nil
+
   @doc "Progress from observed USD pledges toward this campaign’s configured USD minimum."
   def minimum_progress(%{
         project_id: project_id,
