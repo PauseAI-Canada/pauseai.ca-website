@@ -2766,7 +2766,7 @@ msgstr ""
 msgid "Browser visits — all time"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/live/donate_live.ex:335
 #: lib/pauseai_ca_web/live/donate_live.ex:585
 #, elixir-autogen, elixir-format
@@ -2783,7 +2783,7 @@ msgstr ""
 msgid "Contact permission recorded"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/live/donate_live.ex:335
 #: lib/pauseai_ca_web/live/donate_live.ex:585
 #, elixir-autogen, elixir-format
@@ -2842,7 +2842,7 @@ msgstr ""
 
 #: lib/pauseai_ca/outreach_notifier.ex:29
 #: lib/pauseai_ca_web/components/auth_layout.ex:20
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/components/layouts.ex:124
 #: lib/pauseai_ca_web/components/layouts.ex:359
 #: lib/pauseai_ca_web/components/layouts.ex:669
@@ -8785,8 +8785,8 @@ msgid "Help Canadians make the case for an international pause on the developmen
 msgstr ""
 
 #: lib/pauseai_ca_web/components/core_components.ex:208
-#: lib/pauseai_ca_web/components/donation_page_content.ex:143
-#: lib/pauseai_ca_web/components/donation_page_content.ex:220
+#: lib/pauseai_ca_web/components/donation_page_content.ex:141
+#: lib/pauseai_ca_web/components/donation_page_content.ex:218
 #: lib/pauseai_ca_web/controllers/page_html.ex:75
 #: lib/pauseai_ca_web/editorial_copy.ex:173
 #: lib/pauseai_ca_web/live/donate_live.ex:285
@@ -9249,7 +9249,7 @@ msgstr ""
 msgid "Your edits remain in the form. Reloading replaces them with the latest saved draft."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:111
+#: lib/pauseai_ca_web/components/donation_page_content.ex:109
 #, elixir-autogen, elixir-format
 msgid "Pending Manifund offers: %{amount}. These offers have not been received. USD converted at %{rate} CAD on %{date} (Bank of Canada)."
 msgstr ""
@@ -10093,7 +10093,7 @@ msgstr ""
 msgid "This sending address is not activated. Save the draft and finish mailbox setup before sending."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:284
+#: lib/pauseai_ca_web/components/donation_page_content.ex:285
 #, elixir-autogen, elixir-format
 msgid "A Manifund account is required to donate"
 msgstr ""
@@ -11597,27 +11597,27 @@ msgstr ""
 msgid "Your sent letter is recorded in your account. This confirms the website outcome, not that your MP has read it."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:311
+#: lib/pauseai_ca_web/components/donation_page_content.ex:312
 #, elixir-autogen, elixir-format
 msgid "%{percent}% of the minimum"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:123
+#: lib/pauseai_ca_web/components/donation_page_content.ex:121
 #, elixir-autogen, elixir-format
 msgid "Funds become available after the minimum is reached, Manifund approves the project and the grant agreement is signed."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:320
+#: lib/pauseai_ca_web/components/donation_page_content.ex:321
 #, elixir-autogen, elixir-format
 msgid "Minimum funding target"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:344
+#: lib/pauseai_ca_web/components/donation_page_content.ex:345
 #, elixir-autogen, elixir-format
 msgid "Minimum reached"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:326
+#: lib/pauseai_ca_web/components/donation_page_content.ex:327
 #, elixir-autogen, elixir-format
 msgid "%{amount} / %{minimum} pledged"
 msgstr ""
@@ -15036,7 +15036,7 @@ msgstr ""
 msgid "The original message exceeds the %{size} MB limit."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:208
+#: lib/pauseai_ca_web/components/donation_page_content.ex:206
 #, elixir-autogen
 msgid "Read our 2027 outlook (PDF, English)"
 msgstr ""

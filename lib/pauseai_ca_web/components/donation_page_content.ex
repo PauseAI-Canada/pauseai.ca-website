@@ -46,36 +46,34 @@ defmodule PauseAiCaWeb.DonationPageContent do
       <div class="giving-options">
         <div>
           <h1 class="font-heading text-4xl text-stone-950 sm:text-5xl">{text(@copy, "title")}</h1>
-          <div class="mt-5 grid items-start gap-5">
-            <aside
-              :if={@countdown}
-              id={"#{@prefix}-countdown-panel"}
-              class="w-full max-w-sm rounded-lg border border-brand bg-brand-wash p-3 justify-self-center md:order-2 md:max-w-none md:justify-self-stretch md:p-4"
+          <div id={"#{@prefix}-campaign-copy"} class="mt-5">
+            <p
+              :if={present?(@copy, "lead")}
+              class="text-lg leading-7 text-stone-700"
             >
-              <PauseAiCaWeb.CampaignCountdown.timer id={"#{@prefix}-countdown"} state={@countdown} />
-            </aside>
-            <div id={"#{@prefix}-campaign-copy"} class="min-w-0 md:order-1">
+              {text(@copy, "lead")}
+            </p>
+            <section id={"#{@prefix}-campaign"} class="mt-5 space-y-3">
+              <h2 :if={present?(@copy, "campaign_heading")} class="font-heading text-2xl">
+                {text(@copy, "campaign_heading")}
+              </h2>
               <p
-                :if={present?(@copy, "lead")}
-                class="text-lg leading-7 text-stone-700"
+                :if={present?(@copy, "campaign_body")}
+                class="leading-7 text-stone-700"
               >
-                {text(@copy, "lead")}
+                {text(@copy, "campaign_body")}
               </p>
-              <section id={"#{@prefix}-campaign"} class="mt-5 space-y-3">
-                <h2 :if={present?(@copy, "campaign_heading")} class="font-heading text-2xl">
-                  {text(@copy, "campaign_heading")}
-                </h2>
-                <p
-                  :if={present?(@copy, "campaign_body")}
-                  class="leading-7 text-stone-700"
-                >
-                  {text(@copy, "campaign_body")}
-                </p>
-              </section>
-            </div>
+            </section>
           </div>
         </div>
         <section id={"#{@prefix}-allocation"} class="fund-card">
+          <aside
+            :if={@countdown}
+            id={"#{@prefix}-countdown-panel"}
+            class="campaign-timer mb-4 rounded-lg border border-brand bg-brand-wash p-3"
+          >
+            <PauseAiCaWeb.CampaignCountdown.timer id={"#{@prefix}-countdown"} state={@countdown} />
+          </aside>
           <div id={"#{@prefix}-allocation-header"}>
             <div :if={@raised} id={"#{@prefix}-funding-raised"}>
               <div class="goal-line">
@@ -255,6 +253,9 @@ defmodule PauseAiCaWeb.DonationPageContent do
         @container (max-width: 51rem) {
           .giving-options,.annual-plans article {grid-template-columns:minmax(0,1fr);gap:1.1rem}
           .plan-options label {flex-direction:column;align-items:start;font-size:.9rem}
+        }
+        @container (min-width: 43rem) and (max-width: 51rem) {
+          .giving-options:has(.campaign-timer) {grid-template-columns:minmax(0,1fr) 22rem}
         }
         @container (max-width: 33rem) {
           .fund-card {padding:1rem}

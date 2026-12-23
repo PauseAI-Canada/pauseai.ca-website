@@ -2892,7 +2892,7 @@ msgstr "Montant que vous souhaitez donner (CAD, facultatif)"
 msgid "Browser visits — all time"
 msgstr "Visites de navigateurs — total cumulé"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/live/donate_live.ex:335
 #: lib/pauseai_ca_web/live/donate_live.ex:585
 #, elixir-autogen, elixir-format
@@ -2911,7 +2911,7 @@ msgstr ""
 msgid "Contact permission recorded"
 msgstr "Autorisation de contact enregistrée"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/live/donate_live.ex:335
 #: lib/pauseai_ca_web/live/donate_live.ex:585
 #, elixir-autogen, elixir-format
@@ -2973,7 +2973,7 @@ msgstr "Pagination"
 
 #: lib/pauseai_ca/outreach_notifier.ex:29
 #: lib/pauseai_ca_web/components/auth_layout.ex:20
-#: lib/pauseai_ca_web/components/donation_page_content.ex:223
+#: lib/pauseai_ca_web/components/donation_page_content.ex:221
 #: lib/pauseai_ca_web/components/layouts.ex:124
 #: lib/pauseai_ca_web/components/layouts.ex:359
 #: lib/pauseai_ca_web/components/layouts.ex:669
@@ -9222,8 +9222,8 @@ msgid "Help Canadians make the case for an international pause on the developmen
 msgstr "Aidez les Canadiennes et les Canadiens à défendre une pause internationale dans le développement des systèmes d’IA les plus puissants. Votre don aide à organiser des activités locales, à expliquer les risques et à présenter des demandes concrètes aux personnes élues."
 
 #: lib/pauseai_ca_web/components/core_components.ex:208
-#: lib/pauseai_ca_web/components/donation_page_content.ex:143
-#: lib/pauseai_ca_web/components/donation_page_content.ex:220
+#: lib/pauseai_ca_web/components/donation_page_content.ex:141
+#: lib/pauseai_ca_web/components/donation_page_content.ex:218
 #: lib/pauseai_ca_web/controllers/page_html.ex:75
 #: lib/pauseai_ca_web/editorial_copy.ex:173
 #: lib/pauseai_ca_web/live/donate_live.ex:285
@@ -9686,7 +9686,7 @@ msgstr "Libellé du budget total"
 msgid "Your edits remain in the form. Reloading replaces them with the latest saved draft."
 msgstr "Vos modifications restent dans le formulaire. Le rechargement les remplace par le dernier brouillon enregistré."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:111
+#: lib/pauseai_ca_web/components/donation_page_content.ex:109
 #, elixir-autogen, elixir-format
 msgid "Pending Manifund offers: %{amount}. These offers have not been received. USD converted at %{rate} CAD on %{date} (Bank of Canada)."
 msgstr "Offres Manifund en attente : %{amount}. Ces fonds n’ont pas été reçus. Conversion des dollars américains au taux de %{rate} CAD le %{date} (Banque du Canada)."
@@ -10530,7 +10530,7 @@ msgstr "Voir la conversation"
 msgid "This sending address is not activated. Save the draft and finish mailbox setup before sending."
 msgstr "Cette adresse d’expédition n’est pas activée. Enregistrez le brouillon et terminez la configuration de la boîte avant l’envoi."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:284
+#: lib/pauseai_ca_web/components/donation_page_content.ex:285
 #, elixir-autogen, elixir-format
 msgid "A Manifund account is required to donate"
 msgstr "Un compte Manifund est nécessaire pour faire un don"
@@ -12034,27 +12034,27 @@ msgstr "Votre compte ou votre adresse d’envoi a changé. Reconnectez-vous avan
 msgid "Your sent letter is recorded in your account. This confirms the website outcome, not that your MP has read it."
 msgstr "Votre lettre envoyée est inscrite dans votre compte. Cela confirme l’envoi par le site, sans confirmer sa lecture par votre député·e."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:311
+#: lib/pauseai_ca_web/components/donation_page_content.ex:312
 #, elixir-autogen, elixir-format
 msgid "%{percent}% of the minimum"
 msgstr "%{percent} % du minimum"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:123
+#: lib/pauseai_ca_web/components/donation_page_content.ex:121
 #, elixir-autogen, elixir-format
 msgid "Funds become available after the minimum is reached, Manifund approves the project and the grant agreement is signed."
 msgstr "Les fonds deviennent disponibles une fois le minimum atteint, le projet approuvé par Manifund et la convention de subvention signée."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:320
+#: lib/pauseai_ca_web/components/donation_page_content.ex:321
 #, elixir-autogen, elixir-format
 msgid "Minimum funding target"
 msgstr "Objectif minimum de financement"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:344
+#: lib/pauseai_ca_web/components/donation_page_content.ex:345
 #, elixir-autogen, elixir-format
 msgid "Minimum reached"
 msgstr "Minimum atteint"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:326
+#: lib/pauseai_ca_web/components/donation_page_content.ex:327
 #, elixir-autogen, elixir-format
 msgid "%{amount} / %{minimum} pledged"
 msgstr "%{amount} / %{minimum} en promesses de don"
@@ -15483,7 +15483,7 @@ msgstr "Fournissez la source originale complète du message, de %{size} Mo au ma
 msgid "The original message exceeds the %{size} MB limit."
 msgstr "Le message original dépasse la limite de %{size} Mo."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:208
+#: lib/pauseai_ca_web/components/donation_page_content.ex:206
 #, elixir-autogen
 msgid "Read our 2027 outlook (PDF, English)"
 msgstr "Lire nos perspectives pour 2027 (PDF en anglais)"
