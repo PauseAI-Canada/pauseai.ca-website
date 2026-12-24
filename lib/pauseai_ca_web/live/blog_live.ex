@@ -52,7 +52,7 @@ defmodule PauseAiCaWeb.BlogLive do
       locale={@locale}
       translated_path={@translated_path}
     >
-      <div class="mx-auto max-w-3xl px-5 py-12">
+      <div class="pa-wrap  py-12">
         <nav :if={@article} class="mb-7">
           <.link navigate={path(@locale)} class="underline">{gettext("All articles")}</.link>
         </nav>
@@ -70,7 +70,7 @@ defmodule PauseAiCaWeb.BlogLive do
           <p :if={@articles == []} class="mt-8">
             {gettext("Articles will appear here when published.")}
           </p>
-          <article :for={article <- @articles} class="mt-8 space-y-3 border-t border-stone-300 pt-6">
+          <article :for={article <- @articles} class="mt-8 space-y-3 border-t border-black pt-6">
             <h2 class="text-2xl font-semibold">
               <.link navigate={path(@locale) <> "/" <> article.slug} class="underline">{Markdown.document(
                 article.payload[@locale]

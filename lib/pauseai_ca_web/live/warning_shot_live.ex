@@ -669,26 +669,26 @@ defmodule PauseAiCaWeb.WarningShotLive do
         <p
           :if={!@contact_page}
           id="warning-shot-page-badge"
-          class="sticky top-[var(--header-height)] z-30 bg-brand px-5 py-3 text-center font-heading text-sm font-bold uppercase tracking-[0.16em] text-stone-950"
+          class="pa-wrap pt-10"
         >
           {@copy.badge}
         </p>
 
-        <section :if={!@contact_page} class="mx-auto max-w-5xl px-5 pt-14 pb-10">
-          <h1 class="max-w-3xl font-heading text-5xl leading-[1.02] tracking-tight text-stone-950 sm:text-6xl">
+        <section :if={!@contact_page} class="pa-wrap  pt-14 pb-10">
+          <h1 class="max-w-3xl font-heading text-5xl leading-[1.02] text-stone-950 sm:text-6xl">
             {@copy.title}
           </h1>
           <p class="mt-7 max-w-3xl text-xl leading-9 text-stone-700">{@copy.lede}</p>
           <a
             id="jump-to-developments"
             href="#developments"
-            class="mt-5 inline-flex font-semibold text-stone-900 underline decoration-brand decoration-2 underline-offset-4"
+            class="mt-5 inline-flex font-semibold text-stone-900 underline underline-offset-[.3em]"
           >
             {@copy.updates_heading}
           </a>
 
-          <div class="mt-10 border-l-4 border-brand bg-brand-wash p-7">
-            <h2 class="font-heading text-2xl uppercase tracking-wide text-stone-950">
+          <div class="mt-10 bg-brand-wash p-6 sm:p-10">
+            <h2 class="font-heading text-2xl text-stone-950">
               {@copy.why_heading}
             </h2>
             <ul class="mt-4 space-y-3">
@@ -700,33 +700,33 @@ defmodule PauseAiCaWeb.WarningShotLive do
           </div>
         </section>
 
-        <section :if={!@contact_page} id="act" class="border-y border-stone-200 bg-white">
-          <div class="mx-auto max-w-5xl px-5 py-16">
-            <h2 class="font-heading text-3xl uppercase tracking-wide text-stone-950">
+        <section :if={!@contact_page} id="act" class="border-y border-black">
+          <div class="pa-wrap  py-16">
+            <h2 class="font-heading text-3xl text-stone-950">
               {@copy.act_heading}
             </h2>
 
             <div class="mt-8 grid gap-6 md:grid-cols-2">
-              <div class="flex flex-col gap-3 rounded-2xl border border-stone-200 p-6 transition hover:shadow-md">
+              <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
                 <h3 class="font-heading text-2xl text-stone-950">{@copy.act_letter}</h3>
                 <p class="leading-7 text-stone-600">{@copy.act_letter_note}</p>
                 <a
                   id="jump-to-letter"
                   href={contact_path(@locale)}
-                  class="mt-auto inline-flex w-fit rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:-translate-y-0.5 hover:bg-brand-strong"
+                  class="pa-btn pa-btn-orange mt-auto self-start"
                 >
                   {@copy.act_letter}
                 </a>
               </div>
 
-              <div class="flex flex-col gap-3 rounded-2xl border border-stone-200 p-6 transition hover:shadow-md">
+              <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
                 <h3 class="font-heading text-2xl text-stone-950">{@copy.act_join}</h3>
                 <p class="leading-7 text-stone-600">{@copy.act_join_note}</p>
                 <a
                   id="join-pauseai"
                   href={join_url(@campaign, @locale)}
                   rel="noreferrer"
-                  class="mt-auto inline-flex w-fit rounded-full border-2 border-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:-translate-y-0.5 hover:bg-brand-wash"
+                  class="pa-btn pa-btn-line mt-auto self-start"
                 >
                   {@copy.act_join}
                 </a>
@@ -738,7 +738,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 id="read-analysis"
                 href={@campaign.links.analysis}
                 rel="noreferrer"
-                class="font-semibold text-stone-900 underline decoration-brand decoration-2 underline-offset-4"
+                class="font-semibold text-stone-900 underline underline-offset-[.3em]"
               >
                 {@copy.act_read}
               </a>
@@ -746,7 +746,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
           </div>
         </section>
 
-        <section :if={@contact_page} class="mx-auto max-w-5xl px-5 pt-12">
+        <section :if={@contact_page} class="pa-wrap  pt-12">
           <h1 class="font-heading text-4xl text-stone-950">{gettext("Email your MP")}</h1>
           <p class="mt-4 max-w-2xl text-lg text-stone-700">
             {gettext("Find your MP, edit your letter and choose how to send it.")}
@@ -754,7 +754,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
           <aside
             :if={@mp_template}
             id="mp-selected-template"
-            class="mt-5 rounded-xl border border-brand bg-brand-wash p-5"
+            class="mt-5 rounded border border-brand bg-brand-wash p-5"
           >
             <h2 class="font-heading text-xl">{@mp_template.title}</h2>
             <p class="mt-2 whitespace-pre-wrap">{@mp_template.purpose}</p>
@@ -773,7 +773,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
             :if={@mp_template_error}
             id="mp-template-error"
             role="alert"
-            class="mt-4 rounded-xl border border-red-300 p-4"
+            class="mt-4 rounded border border-red-300 p-4"
           >
             {gettext("This template could not be opened. Your current letter has been kept.")}
             <.link href={contact_path(@locale)} class="underline">{gettext(
@@ -793,7 +793,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
               ~p"/users/log-in?#{%{locale: @locale, return_to: mp_return_path(assigns, true)}}"
             }
           />
-          <div class="mt-6 rounded-2xl border border-stone-200 bg-brand-wash p-5">
+          <div class="mt-6 rounded border border-stone-200 bg-brand-wash p-5">
             <.live_component
               :if={!@mp_template_error}
               module={PauseAiCaWeb.ParticipationForm}
@@ -813,10 +813,10 @@ defmodule PauseAiCaWeb.WarningShotLive do
             />
           </div>
         </section>
-        <section id="letter" class="mx-auto max-w-5xl scroll-mt-32 px-5 py-16">
+        <section id="letter" class="pa-wrap scroll-mt-32  py-16">
           <h2
             :if={!@contact_page || @letter}
-            class="font-heading text-3xl uppercase tracking-wide text-stone-950"
+            class="font-heading text-3xl text-stone-950"
           >
             {@copy.act_letter}
           </h2>
@@ -848,7 +848,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 type="submit"
                 id="find-mp"
                 phx-disable-with={looking_up_label(@locale)}
-                class="mt-2 rounded-full bg-stone-900 px-6 py-3 font-heading text-lg font-bold text-white transition hover:bg-stone-700"
+                class="pa-btn pa-btn-ink mt-2"
               >
                 {find_mp_label(@locale)}
               </button>
@@ -869,7 +869,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
             <ul class="mt-4 grid gap-3">
               <li
                 :for={representative <- @representatives}
-                class="rounded-2xl border border-stone-200 bg-white p-5 leading-7"
+                class="rounded border border-stone-200 bg-white p-5 leading-7"
               >
                 <p class="font-semibold text-stone-950">{representative.name}</p>
                 <p class="text-stone-600">{representative.district}</p>
@@ -905,7 +905,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
               <div class="flex flex-wrap gap-2">
                 <label
                   :for={{label, value} <- language_options}
-                  class="flex cursor-pointer items-center gap-2 rounded-full border-2 border-stone-300 px-4 py-2.5 text-stone-800 transition has-[:checked]:border-brand has-[:checked]:bg-brand-wash"
+                  class="flex cursor-pointer items-center gap-2 rounded-full border-2 border-stone-300 px-4 py-2.5 text-stone-800 has-[:checked]:border-brand has-[:checked]:bg-brand-wash"
                 >
                   <input
                     type="radio"
@@ -930,7 +930,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
               <div class="flex flex-wrap gap-2">
                 <label
                   :for={{label, value} <- gender_options()}
-                  class="flex cursor-pointer items-center gap-2 rounded-full border-2 border-stone-300 px-4 py-2.5 text-stone-800 transition has-[:checked]:border-brand has-[:checked]:bg-brand-wash"
+                  class="flex cursor-pointer items-center gap-2 rounded-full border-2 border-stone-300 px-4 py-2.5 text-stone-800 has-[:checked]:border-brand has-[:checked]:bg-brand-wash"
                 >
                   <input
                     type="radio"
@@ -1063,17 +1063,17 @@ defmodule PauseAiCaWeb.WarningShotLive do
                   type="submit"
                   id="send-letter"
                   phx-disable-with={sending_label(@locale)}
-                  class="mt-5 rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:-translate-y-0.5 hover:bg-brand-strong"
+                  class="pa-btn pa-btn-orange mt-5"
                 >
                   {send_for_me_cta(@locale)}
                 </button>
               </.form>
 
               <div :if={@send_state == :sent} id="send-success" role="status" class="mt-5">
-                <p class="font-semibold text-green-800">{sent_message(@locale)}</p>
+                <p class="font-semibold text-black">{sent_message(@locale)}</p>
                 <.dev_mailbox_link />
 
-                <div class="mt-4 rounded-2xl border border-stone-200 bg-white p-5">
+                <div class="mt-4 rounded border border-stone-200 bg-white p-5">
                   <p class="font-heading text-xl text-stone-950">{share_heading(@locale)}</p>
                   <p class="mt-2 leading-7 text-stone-600">{share_note(@locale)}</p>
                   <div class="mt-4 flex flex-wrap gap-3">
@@ -1081,14 +1081,14 @@ defmodule PauseAiCaWeb.WarningShotLive do
                       id="share-bluesky"
                       href={share_url(:bluesky, @locale, @mp_template)}
                       rel="noreferrer"
-                      class="rounded-full border-2 border-brand px-5 py-2.5 font-heading font-bold text-stone-950 transition hover:bg-brand-wash"
+                      class="pa-btn pa-btn-line"
                     >
                       Bluesky
                     </a>
                     <a
                       id="share-email"
                       href={share_url(:email, @locale, @mp_template)}
-                      class="rounded-full border-2 border-stone-300 px-5 py-2.5 font-heading font-bold text-stone-800 transition hover:border-brand"
+                      class="pa-btn pa-btn-line"
                     >
                       {share_email_label(@locale)}
                     </a>
@@ -1099,7 +1099,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 :if={@send_state == :awaiting_confirmation}
                 id="awaiting-confirmation"
                 role="status"
-                class="mt-5 rounded-2xl border-2 border-brand bg-brand-wash p-5"
+                class="mt-5 rounded border-2 border-brand bg-brand-wash p-5"
               >
                 <p class="font-heading text-xl text-stone-950">{check_inbox_heading(@locale)}</p>
                 <p class="mt-2 leading-7 text-stone-800">{check_inbox_note(@locale)}</p>
@@ -1124,13 +1124,13 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 :if={@send_state == :handed_over and @current_scope}
                 id="diy-handed-over"
                 role="status"
-                class="mt-4 rounded-2xl border border-stone-200 bg-white p-4 leading-7 text-stone-700"
+                class="mt-4 rounded border border-stone-200 bg-white p-4 leading-7 text-stone-700"
               >
                 {diy_recorded_note(@locale)}
                 <.link
                   id="diy-dashboard-link"
                   navigate={dashboard_path(@locale)}
-                  class="font-semibold text-stone-900 underline decoration-brand decoration-2 underline-offset-4"
+                  class="font-semibold text-stone-900 underline underline-offset-[.3em]"
                 >
                   {dashboard_link_label(@locale)}
                 </.link>
@@ -1140,7 +1140,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                   id="open-mail-app"
                   href={Letter.mailto(@letter)}
                   phx-click="opened-mail-app"
-                  class="rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:-translate-y-0.5 hover:bg-brand-strong"
+                  class="pa-btn pa-btn-orange"
                 >
                   {open_mail_label(@locale)}
                 </a>
@@ -1150,7 +1150,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                   phx-hook=".CopyLetter"
                   data-target="#letter-form textarea"
                   data-copied={copied_label(@locale)}
-                  class="rounded-full border-2 border-stone-300 px-6 py-3 font-heading text-lg font-bold text-stone-800 transition hover:border-brand"
+                  class="pa-btn pa-btn-line"
                 >
                   {copy_letter_label(@locale)}
                 </button>
@@ -1164,8 +1164,8 @@ defmodule PauseAiCaWeb.WarningShotLive do
           id="developments"
           class="scroll-mt-[calc(var(--header-height)+6rem)] border-t border-stone-200 bg-white"
         >
-          <div class="mx-auto max-w-5xl px-5 py-16">
-            <h2 class="font-heading text-3xl uppercase tracking-wide text-stone-950">
+          <div class="pa-wrap  py-16">
+            <h2 class="font-heading text-3xl text-stone-950">
               {@copy.updates_heading}
             </h2>
             <p class="mt-3 text-sm text-stone-500">
@@ -1187,7 +1187,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 ></span>
                 <time
                   datetime={Date.to_iso8601(update.date)}
-                  class="font-heading text-sm font-bold tracking-[0.1em] text-brand-ink"
+                  class="font-heading text-sm font-bold text-brand-ink"
                 >
                   {Date.to_iso8601(update.date)}
                 </time>
@@ -1198,7 +1198,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                   <a
                     href={update.url}
                     rel="noreferrer"
-                    class="underline decoration-brand decoration-2 underline-offset-4"
+                    class="underline underline-offset-[.3em]"
                   >
                     {Update.copy(update, @locale).title}
                   </a>
@@ -1207,7 +1207,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 <p class="mt-2 text-sm text-stone-500">
                   {@copy.source_label}: {publisher_name(update.publisher)}<span
                     :if={Update.foreign_language?(update, @locale)}
-                    class="ml-2 rounded border border-stone-300 px-1.5 py-0.5 text-xs uppercase"
+                    class="ml-2 rounded border border-stone-300 px-1.5 py-0.5 text-xs"
                   >{update.language}</span>
                 </p>
               </li>

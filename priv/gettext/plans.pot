@@ -117,27 +117,27 @@ msgstr ""
 msgid "The team could support about 187 events and expand the university pilot to 30 more campuses. Five volunteers would receive stipends for up to ten hours a week."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:80
+#: lib/pauseai_ca_web/components/donation_page_content.ex:90
 #, elixir-autogen
 msgid "raised"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:81
+#: lib/pauseai_ca_web/components/donation_page_content.ex:91
 #, elixir-autogen
 msgid "Goal"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:86
+#: lib/pauseai_ca_web/components/donation_page_content.ex:96
 #, elixir-autogen
 msgid "Manifund campaign progress"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:89
+#: lib/pauseai_ca_web/components/donation_page_content.ex:99
 #, elixir-autogen
 msgid "%{percent}% of our Manifund goal"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:102
+#: lib/pauseai_ca_web/components/donation_page_content.ex:112
 #, elixir-autogen
 msgid "The current campaign total is unavailable."
 msgstr ""

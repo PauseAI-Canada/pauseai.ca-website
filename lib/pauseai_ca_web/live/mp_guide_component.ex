@@ -181,7 +181,7 @@ defmodule PauseAiCaWeb.MPGuideComponent do
       <section
         :if={@active and is_nil(@state)}
         id="mp-guide-sign-in"
-        class="mt-4 rounded-xl border border-brand bg-brand-wash p-5"
+        class="mt-4 rounded border border-brand bg-brand-wash p-5"
       >
         <h2 class="font-heading text-xl">{gettext("Write to your MP in three steps")}</h2>
         <ol

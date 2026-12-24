@@ -8,101 +8,91 @@
   <p :if={assigns[:editorial_preview]} role="status" class="mx-auto max-w-4xl px-5 pt-6">
     {gettext("Draft preview")}
   </p>
-  <article id="about" class="mx-auto max-w-4xl px-5 py-16 sm:py-24">
-    <p class="eyebrow">{@editorial["eyebrow"]}</p>
-    <h1 class="mt-3 font-heading text-4xl text-stone-950 sm:text-5xl">
-      {@editorial["title"]}
-    </h1>
-    <p class="mt-7 text-xl leading-9 text-stone-700">
-      {@editorial["introduction"]}
-    </p>
-    <div class="mt-10 space-y-8 leading-8 text-stone-600">
+  <article id="about">
+    <.masthead
+      title={@editorial["title"]}
+      lead={@editorial["introduction"]}
+      photo="montreal-talk"
+      focus="40% 40%"
+    />
+    <div class="pa-wrap pa-rows py-8">
       <section>
-        <h2 class="font-heading text-3xl text-stone-950">
-          {@editorial["role_heading"]}
-        </h2><p class="mt-3">
-          {@editorial["role"]}
-        </p>
+        <h2 class="font-heading">{@editorial["role_heading"]}</h2>
+        <div>
+          <p>{@editorial["role"]}</p>
+        </div>
       </section>
       <section>
-        <h2 class="font-heading text-3xl text-stone-950">
-          {@editorial["actions_heading"]}
-        </h2>
-        <p class="mt-3">
-          {@editorial["actions"]}
-        </p>
-        <.link
-          id="about-protest-link"
-          class="mt-3 inline-block font-semibold underline decoration-brand decoration-2 underline-offset-4"
-          navigate={
-            if @locale == "fr",
-              do: ~p"/fr/nos-actions",
-              else: ~p"/en/our-actions"
-          }
-        >{@editorial["actions_link"]}</.link>
-      </section>
-      <section>
-        <h2 class="font-heading text-3xl text-stone-950">
-          {@editorial["movement_heading"]}
-        </h2><p class="mt-3">
-          {@editorial["movement"]}
-          <a
-            class="font-semibold underline decoration-brand underline-offset-4"
-            href="https://pauseai.info/"
-          >{@editorial["movement_link"]}</a>
-        </p>
-      </section>
-      <section>
-        <h2 class="font-heading text-3xl text-stone-950">
-          {@editorial["contact_heading"]}
-        </h2><p class="mt-3">
-          {@editorial["contact"]}
-        </p><.link
-          class="mt-4 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-stone-950"
-          navigate={
-            if(@locale == "fr", do: ~p"/fr/comprendre#updates", else: ~p"/en/learn#updates")
-          }
-        >{@editorial["join_link"]}</.link>
-      </section>
-      <section id="technical" class="scroll-mt-64 sm:scroll-mt-40 border-t border-stone-200 pt-8">
-        <h2 class="font-heading text-3xl text-stone-950">
-          {@editorial["website_heading"]}
-        </h2>
-        <p class="mt-3">
-          {@editorial["hosting"]}
-        </p>
-        <p class="mt-3">
-          {@editorial["contributing"]}
-        </p>
-        <ul class="mt-3 list-disc space-y-2 pl-5">
-          <li>
-            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website">{@editorial[
-              "source_link"
-            ]}</a>
-          </li>
-          <li>
-            <a
-              class="underline"
-              href="https://github.com/ogourment/pauseai.ca-website/blob/main/CONTRIBUTING.md"
-            >{@editorial["contribute_link"]}</a>
-          </li>
-          <li>
-            <a class="underline" href="https://github.com/ogourment/pauseai.ca-website/issues">{@editorial[
-              "issue_link"
-            ]}</a>
-          </li>
-        </ul>
-        <p class="mt-3">
+        <h2 class="font-heading">{@editorial["actions_heading"]}</h2>
+        <div>
+          <p>{@editorial["actions"]}</p>
           <.link
-            class="underline"
-            href={
-              if(@locale == "fr",
-                do: ~p"/fr/confidentialite#hosting",
-                else: ~p"/en/privacy#hosting"
-              )
+            id="about-protest-link"
+            class="pa-link mt-4 inline-block"
+            navigate={if @locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions"}
+          >{@editorial["actions_link"]}</.link>
+        </div>
+      </section>
+      <section>
+        <h2 class="font-heading">{@editorial["movement_heading"]}</h2>
+        <div>
+          <p>
+            {@editorial["movement"]}
+            <a class="pa-link" href="https://pauseai.info/">{@editorial["movement_link"]}</a>
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2 class="font-heading">{@editorial["contact_heading"]}</h2>
+        <div>
+          <p>{@editorial["contact"]}</p>
+          <.link
+            class="pa-btn pa-btn-ink mt-5"
+            navigate={
+              if(@locale == "fr", do: ~p"/fr/comprendre#updates", else: ~p"/en/learn#updates")
             }
-          >{@editorial["privacy_link"]}</.link>
-        </p>
+          >{@editorial["join_link"]}</.link>
+        </div>
+      </section>
+      <section id="technical" class="scroll-mt-64 sm:scroll-mt-40">
+        <h2 class="font-heading">{@editorial["website_heading"]}</h2>
+        <div>
+          <p class="mt-3">
+            {@editorial["hosting"]}
+          </p>
+          <p class="mt-3">
+            {@editorial["contributing"]}
+          </p>
+          <ul class="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <a class="underline" href="https://github.com/ogourment/pauseai.ca-website">{@editorial[
+                "source_link"
+              ]}</a>
+            </li>
+            <li>
+              <a
+                class="underline"
+                href="https://github.com/ogourment/pauseai.ca-website/blob/main/CONTRIBUTING.md"
+              >{@editorial["contribute_link"]}</a>
+            </li>
+            <li>
+              <a class="underline" href="https://github.com/ogourment/pauseai.ca-website/issues">{@editorial[
+                "issue_link"
+              ]}</a>
+            </li>
+          </ul>
+          <p class="mt-3">
+            <.link
+              class="underline"
+              href={
+                if(@locale == "fr",
+                  do: ~p"/fr/confidentialite#hosting",
+                  else: ~p"/en/privacy#hosting"
+                )
+              }
+            >{@editorial["privacy_link"]}</.link>
+          </p>
+        </div>
       </section>
     </div>
   </article>

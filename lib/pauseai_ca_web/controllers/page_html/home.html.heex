@@ -8,126 +8,123 @@
   <p :if={assigns[:editorial_preview]} role="status" class="mx-auto max-w-4xl px-5 pt-6">
     {gettext("Draft preview")}
   </p>
-  <section id="home-introduction" class="home-opening bg-stone-800 text-white">
-    <div class="home-opening-layout mx-auto max-w-6xl px-3 sm:px-5">
-      <div class="home-opening-copy">
-        <h1 class="flex items-center gap-2.5 font-heading text-4xl leading-tight sm:text-5xl">
-          <img
-            src={~p"/images/pauseai-canada-logo.png"}
-            width="44"
-            height="44"
-            alt=""
-            class="h-auto w-[clamp(2rem,4vw,2.75rem)] shrink-0"
-          />
-          <span>{gettext("PauseAI Canada")}</span>
-        </h1>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed">
-          {@editorial["introduction"]}
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <.link
-            id="home-take-action"
-            href={
-              if @locale == "fr",
-                do: ~p"/fr/participer?intent=action",
-                else: ~p"/en/participate?intent=action"
-            }
-            class="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-brand px-3 py-2 font-semibold sm:px-5 text-stone-950 hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >{gettext("Take action")}</.link>
-          <.link
-            id="home-local-groups"
-            href={
-              if Application.get_env(:pauseai_ca, :incubators_enabled, false) do
-                if @locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups"
-              else
+  <section id="home-introduction" class="pa-hero">
+    <div class="pa-wrap pa-hero-grid">
+      <div class="pa-hero-copy">
+        <h1>{gettext("Press pause if you think AI is moving too fast")}</h1>
+        <div>
+          <p class="pa-lead">{@editorial["introduction"]}</p>
+          <div class="pa-hero-actions">
+            <.link
+              id="home-take-action"
+              href={
                 if @locale == "fr",
-                  do: ~p"/fr/participer?intent=waitlist",
-                  else: ~p"/en/participate?intent=waitlist"
-              end
-            }
-            class="inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-white px-3 py-2 font-semibold sm:px-5 text-white hover:bg-white hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >{gettext("Local groups")}</.link>
+                  do: ~p"/fr/participer?intent=action",
+                  else: ~p"/en/participate?intent=action"
+              }
+              class="pa-btn pa-btn-ink"
+            >{gettext("Take action")}</.link>
+            <.link
+              id="home-local-groups"
+              href={
+                if Application.get_env(:pauseai_ca, :incubators_enabled, false) do
+                  if @locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups"
+                else
+                  if @locale == "fr",
+                    do: ~p"/fr/participer?intent=waitlist",
+                    else: ~p"/en/participate?intent=waitlist"
+                end
+              }
+              class="pa-btn pa-btn-line"
+            >{gettext("Local groups")}</.link>
+          </div>
         </div>
       </div>
-    </div>
-    <figure id="home-photo-wall">
-      <div class="home-photo-grid">
-        <picture class="block lg:row-span-2">
-          <source
-            type="image/webp"
-            srcset={"#{~p"/images/protest-2026-09-26/clara-lacasse-3-small.webp"} 640w, #{~p"/images/protest-2026-09-26/clara-lacasse-3.webp"} 1200w"}
-            sizes="(min-width: 1024px) 75vw, 100vw"
-          />
-          <img
-            src={~p"/images/protest-2026-09-26/clara-lacasse-3.jpg"}
-            width="1200"
-            height="960"
-            fetchpriority="high"
-            alt={gettext("Demonstrators holding a PauseAI banner and signs at Phillips Square")}
-            class="block h-auto w-full"
-          />
-        </picture>
-        <img
-          src={~p"/images/protest-2026-09-26/clara-lacasse-7-small.webp"}
-          width="640"
-          height="512"
-          loading="lazy"
-          decoding="async"
-          alt={gettext("Demonstrators holding signs calling for a worldwide pause on AI")}
-          class="hidden h-0 min-h-full w-full object-cover lg:block"
-        />
-        <img
-          src={~p"/images/protest-2026-02-28-london/emily-whitty-pauseai-signs.jpg"}
-          width="750"
-          height="500"
-          loading="lazy"
-          decoding="async"
-          alt={gettext("Two London marchers holding a PauseAI sign and a handwritten placard")}
-          class="hidden h-0 min-h-full w-full object-cover object-[50%_35%] lg:block"
-        />
+      <div id="home-photo-wall" class="pa-bars">
+        <figure>
+          <.street_photo name="bar-montreal" sizes="(min-width: 800px) 21vw, 44vw" eager />
+          <figcaption class="pa-credit">
+            <.link href={
+              if @locale == "fr",
+                do: ~p"/fr/manifestation-montreal-2026-09-26",
+                else: ~p"/en/montreal-protest-2026-09-26"
+            }><.photo_credit name="bar-montreal" /></.link>
+          </figcaption>
+        </figure>
+        <figure>
+          <.street_photo name="bar-toronto" sizes="(min-width: 800px) 21vw, 44vw" eager />
+          <figcaption class="pa-credit">
+            <a href={
+              if(@locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions") <>
+                "#toronto-2026-11-14"
+            }><.photo_credit name="bar-toronto" /></a>
+          </figcaption>
+        </figure>
       </div>
-      <figcaption class="mt-2 text-sm">
-        <.link
-          href={
-            if @locale == "fr",
-              do: ~p"/fr/manifestation-montreal-2026-09-26",
-              else: ~p"/en/montreal-protest-2026-09-26"
-          }
-          class="underline underline-offset-4 hover:text-white/80"
-        >{gettext("Montréal, September 26. Photo: Clara Lacasse.")}</.link>
-        <span class="mt-1 hidden lg:block">
-          <a
-            href="https://www.aiforculture.com/news-and-updates/photos-from-pull-the-plug-march-london-on-feb-28-2026"
-            class="underline underline-offset-4 hover:text-white/80"
-          >{gettext("London, February 28. Photo: Emily Whitty.")}</a>
-          ·
-          <a
-            href="https://creativecommons.org/licenses/by/4.0/"
-            class="underline underline-offset-4 hover:text-white/80"
-          >CC BY 4.0</a>
-        </span>
-      </figcaption>
-    </figure>
+    </div>
   </section>
 
-  <section id="questions" class="mx-auto max-w-6xl px-3 py-12 sm:px-5 sm:py-16">
-    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+  <section id="home-asks" class="pa-wrap pa-band">
+    <h2 class="font-heading">{gettext("What we ask of Canada")}</h2>
+    <div class="pa-cols mt-10">
       <div>
-        <p class="eyebrow">
-          {@editorial["starting_label"]}
+        <p class="pa-ask">
+          {gettext(
+            "Recognize the development of artificial superintelligence as a national security threat."
+          )}
         </p>
-        <h2 class="mt-3 font-serif text-4xl leading-tight text-stone-950 [overflow-wrap:anywhere]">
+      </div>
+      <div>
+        <p class="pa-ask">
+          {gettext(
+            "Support an international treaty banning the development of superintelligent AI."
+          )}
+        </p>
+      </div>
+      <div>
+        <p class="pa-ask">
+          {gettext(
+            "Coordinate a global pause so society has time to ensure that advanced AI remains safe and under democratic control."
+          )}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="home-write" class="pa-spread">
+    <figure><.street_photo name="toronto-deal" sizes="(min-width: 900px) 66vw, 100vw" /></figure>
+    <div class="pa-spread-copy pa-wash">
+      <h2 class="font-heading">{gettext("Ask your MP to support a treaty")}</h2>
+      <p class="pa-lead">
+        {gettext("Find your MP, edit your letter and choose how to send it.")}
+      </p>
+      <div>
+        <.link
+          navigate={
+            if @locale == "fr", do: ~p"/fr/contacter-votre-depute", else: ~p"/en/contact-your-mp"
+          }
+          class="pa-btn pa-btn-ink"
+        >{gettext("Email your MP")}</.link>
+        <p class="pa-credit mt-8"><.photo_credit name="toronto-deal" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions" class="pa-band">
+    <div class="pa-wrap grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+      <div>
+        <p class="eyebrow">{@editorial["starting_label"]}</p>
+        <h2 class="mt-2 font-heading [overflow-wrap:anywhere]">
           {@editorial["starting_heading"]}
         </h2>
       </div>
-
       <div
         id="belief-check"
         data-locale={@locale}
         data-account-answers={
           if @current_scope, do: Jason.encode!(@current_scope.user.belief_answers), else: ""
         }
-        class="space-y-6"
+        class=""
       >
         <.belief_question
           id="risk"
@@ -155,22 +152,22 @@
           <button
             id="show-path"
             type="button"
-            class="whitespace-nowrap rounded-full bg-brand px-2 py-3 font-semibold text-stone-950 hover:bg-brand-strong sm:px-6"
+            class="pa-btn pa-btn-orange"
           >
             {gettext("Show my path")}
           </button>
           <button
             id="reset-beliefs"
             type="button"
-            class="whitespace-nowrap text-sm font-semibold text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline"
+            class="whitespace-nowrap text-sm font-semibold text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline"
           >
             {gettext("Clear my answers")}
           </button>
-          <p id="local-status" class="text-sm text-stone-500" aria-live="polite"></p>
+          <p id="local-status" class="text-sm text-stone-600" aria-live="polite"></p>
         </div>
         <div
           id="save-progress-invitation"
-          class="hidden rounded-3xl border border-brand/40 bg-brand-wash p-6"
+          class="hidden bg-brand-wash p-6"
           aria-live="polite"
         >
           <p class="font-serif text-2xl text-stone-950">
@@ -180,7 +177,7 @@
             <.link
               id="save-question-progress"
               href={~p"/users/register?#{%{from: "questions", locale: @locale}}"}
-              class="rounded-full bg-stone-900 px-5 py-3 font-semibold text-white hover:bg-stone-700"
+              class="pa-btn pa-btn-ink"
             >
               {gettext("Create an account to save your progress")}
             </.link>
@@ -196,16 +193,14 @@
     </div>
   </section>
 
-  <section id="reading-path" class="border-y border-stone-200 bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-20">
-      <div class="max-w-2xl">
-        <h2 class="font-serif text-4xl text-stone-950">
-          {@editorial["reading_heading"]}
-        </h2>
-        <p id="path-explanation" class="mt-5 text-lg leading-8 text-stone-600"></p>
+  <section id="reading-path" class="pa-wrap">
+    <div class="pa-rule pa-band">
+      <div class="max-w-3xl">
+        <h2 class="font-heading">{@editorial["reading_heading"]}</h2>
+        <p id="path-explanation" class="pa-lead mt-4 text-stone-700"></p>
       </div>
 
-      <div id="resource-grid" class="mt-10 grid gap-5 md:grid-cols-2">
+      <div id="resource-grid" class="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
         <.resource_card
           :for={n <- @home_resources}
           id={"resource-#{n["id"]}"}
@@ -224,15 +219,57 @@
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-20">
-    <div
-      id="home-updates"
-      class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-[2rem] bg-[#292524] p-6 text-white sm:p-8"
-    >
-      <h2 class="font-heading text-2xl leading-tight">
-        {@editorial["updates_heading"] |> String.replace(~r/ (?=[^ ]+$)/u, "\u00A0")}
-      </h2>
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-6">
+  <section id="home-parliament" class="pa-wrap">
+    <div class="pa-rule pa-band">
+      <div class="grid gap-x-16 gap-y-5 lg:grid-cols-2">
+        <h2 class="font-heading">{gettext("Parliamentarians have already signed")}</h2>
+        <p class="max-w-xl leading-7">
+          {gettext(
+            "Current and former Canadian parliamentarians from several parties have signed a statement calling for an international agreement to prohibit superintelligent AI. Read the statement and see who has signed."
+          )}
+          <a
+            href={if(@locale == "fr", do: ~p"/fr/comprendre", else: ~p"/en/learn") <> "#parliament"}
+            class="pa-link"
+          >{gettext("See who has signed")}</a>
+        </p>
+      </div>
+      <p class="pa-names mt-12">
+        <% names = Enum.map(PauseAiCa.Library.signatories(), & &1.name) %>
+        <%= for {name, index} <- Enum.with_index(names, 1) do %>
+          <span>{name}<i :if={index < length(names)} aria-hidden="true">/</i></span>
+        <% end %>
+      </p>
+    </div>
+  </section>
+
+  <section id="home-actions" class="pa-over pa-rule">
+    <.street_photo name="toronto-square" />
+    <div class="pa-over-panel">
+      <h2 class="font-heading">{gettext("In the street, in both languages")}</h2>
+      <ul class="mt-6">
+        <li :for={
+          {label, anchor} <- [
+            {gettext("Montréal · Nov. 14"), "montreal-2026-11-14"},
+            {gettext("Toronto · Nov. 14"), "toronto-2026-11-14"},
+            {gettext("Montréal · Sept. 26"), "montreal-2026-09-26"}
+          ]
+        }>
+          <a href={
+            if(@locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions") <> "#" <> anchor
+          }>
+            <span>{label |> String.split(" · ") |> hd()}</span>
+            <span>{label |> String.split(" · ") |> List.last()}</span>
+          </a>
+        </li>
+      </ul>
+      <p class="pa-credit mt-4"><.photo_credit name="toronto-square" /></p>
+    </div>
+  </section>
+
+  <section id="home-updates" class="pa-spread pa-orange !min-h-0 md:!grid-cols-2">
+    <div class="pa-spread-copy">
+      <h2 class="font-heading">{@editorial["updates_heading"]}</h2>
+      <div class="flex flex-wrap gap-3">
         <a
           href={
             if(@locale == "fr",
@@ -240,7 +277,7 @@
               else: ~p"/en/participate?intent=newsletter&from=home_footer"
             )
           }
-          class="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-white px-4 py-3 font-semibold text-stone-900 hover:bg-stone-100 sm:px-5"
+          class="pa-btn pa-btn-ink"
         >{pgettext("homepage CTA", "Get updates")}</a>
         <a
           href={
@@ -249,8 +286,17 @@
               else: ~p"/en/participate?intent=action&from=home_footer"
             )
           }
-          class="inline-flex min-h-11 items-center whitespace-nowrap py-3 font-semibold text-white underline underline-offset-4"
+          class="pa-btn pa-btn-line"
         >{gettext("Take action")}</a>
+      </div>
+    </div>
+    <div class="pa-spread-copy border-black max-md:border-t md:border-l">
+      <h2 class="font-heading">{gettext("Fund the work in Canada")}</h2>
+      <div>
+        <.link
+          navigate={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}
+          class="pa-btn pa-btn-ink"
+        >{pgettext("header donation link", "Donate")}</.link>
       </div>
     </div>
   </section>

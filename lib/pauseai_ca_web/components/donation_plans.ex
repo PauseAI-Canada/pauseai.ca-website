@@ -26,7 +26,7 @@ defmodule PauseAiCaWeb.DonationPlans do
 
     ~H"""
     <section id={"#{@prefix}-plans"} class="annual-plans" aria-labelledby={"#{@prefix}-plans-title"}>
-      <h2 id={"#{@prefix}-plans-title"} class="font-heading text-2xl">{@copy.title}</h2>
+      <h2 id={"#{@prefix}-plans-title"} class="font-heading">{@copy.title}</h2>
       <p>{@copy.intro}</p>
       <fieldset class="plan-options">
         <legend class="sr-only">{@copy.title}</legend>
@@ -50,7 +50,7 @@ defmodule PauseAiCaWeb.DonationPlans do
         aria-labelledby={"#{@prefix}-story-#{plan.id}"}
       >
         <div>
-          <h3 class="font-heading text-xl" id={"#{@prefix}-story-#{plan.id}"}>{plan.heading}</h3>
+          <h3 class="font-heading" id={"#{@prefix}-story-#{plan.id}"}>{plan.heading}</h3>
           <p>{plan.story}</p>
           <a
             href={if !@preview_mode, do: plan.href}

@@ -78,11 +78,12 @@ defmodule PauseAiCaWeb.Layouts do
       )
 
     ~H"""
+    <a href="#main-content" class="pa-skip">{gettext("Skip to content")}</a>
     <PauseAiCaWeb.NovemberMarchesBanner.banner :if={@show_announcements} />
     <header
       id="site-header"
       phx-hook=".HeaderHeight"
-      class="sticky top-0 z-40 border-b border-stone-200/80 bg-[#f8f5ed]/95 backdrop-blur"
+      class="sticky top-0 z-40"
     >
       <.signed_in_navigation
         :if={@current_scope}
@@ -97,110 +98,93 @@ defmodule PauseAiCaWeb.Layouts do
       <nav
         :if={!@current_scope}
         data-journey-start
-        class="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-2 py-4 sm:gap-2 sm:px-5 lg:gap-5"
+        class="pa-nav"
         aria-label="Main navigation"
       >
         <a
           href={if(@locale == "fr", do: ~p"/fr", else: ~p"/en")}
           aria-label={if @locale == "fr", do: "PauseIA Canada", else: "PauseAI Canada"}
-          class="mr-auto flex shrink-0 items-center gap-3"
+          class="pa-brand"
         >
-          <span class="relative inline-flex">
+          <span class="relative inline-flex shrink-0">
             <img
               src={~p"/images/pauseai-canada-logo.png"}
               alt=""
-              width="36"
-              height="36"
-              class="size-9"
+              width="40"
+              height="40"
+              class="size-10"
             />
             <span
               :if={PauseAiCa.Environment.badged?()}
-              class="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] rounded-[3px] px-1.5 py-0.5 text-[10px] font-black uppercase leading-none tracking-wide text-white shadow-sm"
+              class="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 rotate-[-12deg] rounded-[3px] px-1.5 py-0.5 text-[10px] font-black uppercase leading-none tracking-wide text-white"
               style={"background: #{env_badge_colour()}"}
             >
               {PauseAiCa.Environment.label()}
             </span>
           </span>
-          <span class="hidden font-semibold tracking-tight text-stone-900 xl:inline">{gettext(
-            "PauseAI Canada"
-          )}</span>
+          <span class="pa-brand-name">{gettext("PauseAI Canada")}</span>
         </a>
-        <details id="learn-menu" class="act-menu relative hidden md:block">
-          <summary class="cursor-pointer list-none whitespace-nowrap text-base font-medium text-stone-700 hover:text-stone-950">
-            {gettext("Learn")}
-          </summary>
-          <div class="absolute left-0 z-50 mt-2 w-64 overflow-hidden rounded-xl border border-stone-200 bg-white shadow-lg">
+        <details id="learn-menu" class="act-menu pa-wide-only relative">
+          <summary>{gettext("Learn")}</summary>
+          <div class="pa-panel">
             <.link
               :for={{id, label, href} <- @learn_items}
               id={"learn-#{id}"}
               href={if(id == "rogue-game", do: href)}
               navigate={if(id != "rogue-game", do: href)}
               data-rogue-launch={if(id == "rogue-game", do: "true")}
-              class="block px-4 py-3 font-semibold hover:bg-brand-wash"
             >{label}</.link>
           </div>
         </details>
-        <.link
-          class="hidden whitespace-nowrap text-base font-medium text-brand-ink hover:text-stone-950 lg:inline"
-          navigate={if(@locale == "fr", do: ~p"/fr/signal-d-alarme", else: ~p"/en/warning-shot")}
-        >
-          {gettext("Warning shot")}
-        </.link>
-        <.link
-          id="donate-link"
-          navigate={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}
-          class="inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-brand px-2 py-1 text-sm font-bold text-stone-950 hover:bg-brand-strong sm:px-4"
-        >
-          <span class="leading-4">{pgettext("header donation link", "Donate")}</span>
-        </.link>
-        <PauseAiCaWeb.CampaignCountdown.timer
-          :if={@menu_countdown}
-          id="menu-countdown"
-          state={@menu_countdown}
-          compact
-        />
         <%!-- The menu is CSS-only, so it still works before JavaScript loads. --%>
-        <details id="involvement-menu" class="act-menu static md:relative">
-          <summary class="cursor-pointer list-none whitespace-nowrap text-base font-medium text-stone-700 hover:text-stone-950">
-            <span class="sr-only sm:not-sr-only">{gettext("Get involved")}</span>
-            <.icon name="hero-bars-3" class="size-6 sm:hidden" />
+        <details id="involvement-menu" class="act-menu relative">
+          <summary>
+            <span class="pa-wide-only">{gettext("Get involved")}</span>
+            <span class="sr-only pa-narrow-only">{gettext("Menu")}</span>
+            <.icon name="hero-bars-3" class="pa-menu-icon size-8" />
           </summary>
-          <div class="absolute left-3 right-3 top-full z-50 max-h-[75vh] overflow-y-auto rounded-xl border border-stone-200 bg-white shadow-lg md:left-auto md:right-0 md:top-auto md:mt-2 md:w-64">
-            <div class="border-b border-stone-100 md:hidden">
-              <h2 class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500">
-                {gettext("Learn")}
-              </h2>
+          <div class="pa-panel">
+            <h2 class="pa-narrow-only">{gettext("Get involved")}</h2>
+            <.participation_links locale={@locale} prefix="act-" />
+            <.link
+              navigate={if(@locale == "fr", do: ~p"/fr/signal-d-alarme", else: ~p"/en/warning-shot")}
+              class="pa-narrow-only"
+            >{gettext("Warning shot")}</.link>
+            <div class="pa-narrow-only">
+              <h2>{gettext("Learn")}</h2>
               <.link
                 :for={{id, label, href} <- @learn_items}
                 id={"mobile-learn-#{id}"}
                 href={if(id == "rogue-game", do: href)}
                 navigate={if(id != "rogue-game", do: href)}
                 data-rogue-launch={if(id == "rogue-game", do: "true")}
-                class="block px-4 py-3 font-semibold hover:bg-brand-wash"
               >{label}</.link>
+              <h2>{gettext("PauseAI Canada")}</h2>
+              <.link href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}>{gettext(
+                "About"
+              )}</.link>
+              <.link href={if @locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions"}>{gettext(
+                "Our actions"
+              )}</.link>
+              <.link href={~p"/users/log-in?#{%{from: "header", locale: @locale}}"}>{pgettext(
+                "header account entry",
+                "Sign in"
+              )}</.link>
             </div>
-            <.link
-              navigate={if(@locale == "fr", do: ~p"/fr/signal-d-alarme", else: ~p"/en/warning-shot")}
-              class="block px-4 py-3 font-semibold hover:bg-brand-wash lg:hidden"
-            >{gettext("Warning shot")}</.link>
-            <h2 class="px-4 pt-3 text-xs font-semibold uppercase text-stone-500 md:hidden">
-              {gettext("Get involved")}
-            </h2>
-            <.participation_links locale={@locale} prefix="act-" />
-            <.link
-              href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
-              class="block border-t border-stone-100 px-4 py-3 font-semibold hover:bg-brand-wash lg:hidden"
-            >{gettext("About")}</.link>
           </div>
         </details>
-
         <.link
-          class="hidden whitespace-nowrap text-base font-medium text-stone-700 hover:text-stone-950 lg:inline"
+          class="pa-nav-link pa-wide-only"
+          navigate={if(@locale == "fr", do: ~p"/fr/signal-d-alarme", else: ~p"/en/warning-shot")}
+        >
+          {gettext("Warning shot")}
+        </.link>
+        <.link
+          class="pa-nav-link pa-wide-only"
           href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
         >{gettext("About")}</.link>
-
         <a
-          class="text-base font-medium text-stone-600 hover:text-stone-950"
+          class="pa-nav-link"
           href={@translated_path || if(@locale == "fr", do: ~p"/en", else: ~p"/fr")}
           lang={if @locale == "fr", do: "en", else: "fr"}
           hreflang={if @locale == "fr", do: "en", else: "fr"}
@@ -209,11 +193,22 @@ defmodule PauseAiCaWeb.Layouts do
         </a>
         <.link
           id="account-entry"
-          class="whitespace-nowrap rounded-full bg-stone-900 px-2 py-2 text-sm font-semibold text-white hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand sm:px-4 sm:text-base"
+          class="pa-nav-link pa-signin"
           href={~p"/users/log-in?#{%{from: "header", locale: @locale}}"}
         >
           {pgettext("header account entry", "Sign in")}
         </.link>
+        <PauseAiCaWeb.CampaignCountdown.timer
+          :if={@menu_countdown}
+          id="menu-countdown"
+          state={@menu_countdown}
+          compact
+        />
+        <.link
+          id="donate-link"
+          navigate={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}
+          class="pa-donate"
+        >{pgettext("header donation link", "Donate")}</.link>
       </nav>
       <script :type={Phoenix.LiveView.ColocatedHook} name=".HeaderHeight">
         export default {
@@ -256,12 +251,12 @@ defmodule PauseAiCaWeb.Layouts do
         data-campaign-promotion
         data-campaign-closes-at={DateTime.to_iso8601(@campaign_countdown.closes_at)}
         href={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}
-        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-stone-950 px-4 py-2.5 text-center text-white hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
+        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black px-4 py-2.5 text-center text-white hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white"
       >
         <span class="text-pretty font-semibold">{gettext("Help build the movement for an AI pause")}</span>
         <span class="text-sm">{PauseAiCaWeb.CampaignCountdown.deadline(@campaign_countdown)}</span>
         <span class="whitespace-nowrap text-sm font-semibold underline underline-offset-4">
-          {gettext("Support the campaign")} <span aria-hidden="true">→</span>
+          {gettext("Support the campaign")}
         </span>
       </a>
 
@@ -347,59 +342,84 @@ defmodule PauseAiCaWeb.Layouts do
         context_json={Jason.encode!(@breadcrumb_context)}
       />
     </div>
-    <main>
+    <main id="main-content" tabindex="-1">
       {render_slot(@inner_block)}
     </main>
 
-    <footer id="site-footer" class="border-t border-stone-200">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-start gap-x-4 px-4 py-2 text-sm text-stone-600 sm:gap-x-5 sm:px-5">
-        <.link
-          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900 sm:mr-auto"
-          href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
-        >{gettext("PauseAI Canada")} – {gettext("About")}</.link>
-        <.link
-          id="footer-our-actions"
-          href={if @locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions"}
-          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
-        >{gettext("Our actions")}</.link>
-        <.link
-          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
-          href={if(@locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups")}
-        >{gettext("Local groups")}</.link>
-        <.link
-          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
-          href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")}
-        >{gettext("Help")}</.link>
-        <.link
-          class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
-          href={if(@locale == "fr", do: ~p"/fr/confidentialite", else: ~p"/en/privacy")}
-        >{gettext("Privacy")}</.link>
-        <.link
-          id="hosting-location"
-          href={if(@locale == "fr", do: ~p"/fr/a-propos#technical", else: ~p"/en/about#technical")}
-          class="inline-flex min-h-8 items-center gap-1 whitespace-nowrap hover:text-stone-900"
-        >{gettext("Made in Canada")} <span aria-hidden="true">🇨🇦</span></.link>
-        <nav
-          aria-label={gettext("PauseAI Canada social accounts")}
-          class="flex flex-wrap items-center gap-x-4"
-        >
+    <footer id="site-footer">
+      <div class="pa-wrap pa-foot">
+        <div class="pa-foot-top">
+          <div>
+            <p class="pa-foot-brand">
+              {gettext("Hear about meetings, marches and AI policy in Canada")}
+            </p>
+            <.link
+              href={
+                if @locale == "fr",
+                  do: ~p"/fr/participer?intent=newsletter&from=home_footer",
+                  else: ~p"/en/participate?intent=newsletter&from=home_footer"
+              }
+              class="pa-btn pa-btn-line mt-6"
+            >{pgettext("homepage CTA", "Get updates")}</.link>
+          </div>
+          <div class="pa-foot-cols">
+            <div>
+              <h2>{gettext("Take action")}</h2>
+              <.link href={
+                if @locale == "fr", do: ~p"/fr/contacter-votre-depute", else: ~p"/en/contact-your-mp"
+              }>{gettext("Email your MP")}</.link>
+              <.link href={if(@locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups")}>{gettext(
+                "Local groups"
+              )}</.link>
+              <.link href={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}>{gettext(
+                "Donate"
+              )}</.link>
+              <.link href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")}>{gettext("Help")}</.link>
+            </div>
+            <div>
+              <h2>{gettext("PauseAI Canada")}</h2>
+              <.link href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}>{gettext(
+                "About"
+              )}</.link>
+              <.link
+                id="footer-our-actions"
+                href={if @locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions"}
+              >{gettext("Our actions")}</.link>
+              <.link href={if(@locale == "fr", do: ~p"/fr/strategie", else: ~p"/en/strategy")}>{gettext(
+                "Our strategy"
+              )}</.link>
+              <.link href={if(@locale == "fr", do: ~p"/fr/confidentialite", else: ~p"/en/privacy")}>{gettext(
+                "Privacy"
+              )}</.link>
+            </div>
+            <nav aria-label={gettext("PauseAI Canada social accounts")}>
+              <h2>{gettext("Follow us")}</h2>
+              <.link
+                :for={
+                  {platform, url} <- [
+                    {"Instagram", "https://www.instagram.com/pauseaicanada/"},
+                    {"Bluesky", "https://bsky.app/profile/pauseaicanada.bsky.social"},
+                    {"X", "https://x.com/pauseaicanada"}
+                  ]
+                }
+                href={url}
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label={gettext("%{platform} (opens in a new tab)", platform: platform)}
+              >
+                {platform}
+              </.link>
+            </nav>
+          </div>
+        </div>
+        <div class="pa-foot-legal">
+          <span>{gettext("PauseAI Canada is a federally incorporated not-for-profit.")}</span>
+          <span>{gettext("Corporation number")} 1819452-1</span>
           <.link
-            :for={
-              {platform, url} <- [
-                {"Instagram", "https://www.instagram.com/pauseaicanada/"},
-                {"Bluesky", "https://bsky.app/profile/pauseaicanada.bsky.social"},
-                {"X", "https://x.com/pauseaicanada"}
-              ]
-            }
-            href={url}
-            target="_blank"
-            rel="me noopener noreferrer"
-            aria-label={gettext("%{platform} (opens in a new tab)", platform: platform)}
-            class="inline-flex min-h-8 items-center whitespace-nowrap hover:text-stone-900"
-          >
-            {platform}
-          </.link>
-        </nav>
+            id="hosting-location"
+            href={if(@locale == "fr", do: ~p"/fr/a-propos#technical", else: ~p"/en/about#technical")}
+          >{gettext("Made in Canada")} <span aria-hidden="true">🇨🇦</span></.link>
+        </div>
       </div>
     </footer>
 
@@ -720,7 +740,7 @@ defmodule PauseAiCaWeb.Layouts do
         <.link
           id="donate-link"
           navigate={if @locale == "fr", do: ~p"/fr/faire-un-don", else: ~p"/en/donate"}
-          class="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-brand px-3 py-1 text-sm font-bold text-stone-950"
+          class="pa-donate"
         >{gettext("Donate")}</.link>
         <PauseAiCaWeb.CampaignCountdown.timer
           :if={@countdown}

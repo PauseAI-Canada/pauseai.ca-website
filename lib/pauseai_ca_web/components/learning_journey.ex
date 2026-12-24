@@ -15,7 +15,7 @@ defmodule PauseAiCaWeb.LearningJourney do
     ~H"""
     <section
       id={if(@quiz, do: "questions", else: "knowledge")}
-      class="learning-journey mx-auto max-w-5xl px-5 py-14"
+      class="learning-journey pa-wrap pa-band"
       phx-update="ignore"
       data-learning-root
       data-learning-catalog={Jason.encode!(Enum.map(@catalogue, &Map.take(&1, ["id", "title"])))}
@@ -41,7 +41,7 @@ defmodule PauseAiCaWeb.LearningJourney do
       <nav aria-label={gettext("Topics")} class="learning-topics mt-6 flex flex-wrap gap-2">
         <span :for={{topic, label} <- topics()} class={"learning-topic topic-#{topic}"}>{label}</span>
       </nav>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
         <article
           :for={n <- @nuggets}
           id={"nugget-#{n["id"]}"}
@@ -126,7 +126,7 @@ defmodule PauseAiCaWeb.LearningJourney do
       </div>
       <section
         id="my-learning-list"
-        class="mt-10 rounded-2xl border border-stone-300 bg-white p-6"
+        class="pa-sheet mt-14"
         aria-labelledby="learning-list-title"
       >
         <h3 id="learning-list-title" class="font-heading text-3xl">{gettext("My learning list")}</h3>
@@ -140,7 +140,7 @@ defmodule PauseAiCaWeb.LearningJourney do
           class="mt-4 inline-block font-semibold underline"
         >{gettext("Explore the library")}</a>
       </section>
-      <section class="mt-8 rounded-2xl bg-stone-100 p-6" aria-labelledby="learning-next-title">
+      <section class="mt-14 bg-brand-wash p-6 sm:p-10" aria-labelledby="learning-next-title">
         <h3 id="learning-next-title" class="font-heading text-2xl">{gettext("Stay informed")}</h3>
         <p class="mt-3">
           {gettext(
@@ -149,7 +149,7 @@ defmodule PauseAiCaWeb.LearningJourney do
         </p>
         <a
           href={if(@locale == "fr", do: "/fr/comprendre#updates", else: "/en/learn#updates")}
-          class="mt-4 inline-block rounded-full bg-brand px-5 py-3 font-bold"
+          class="pa-btn pa-btn-orange mt-4"
         >{gettext("Subscribe")}</a>
         <div data-return-invitation class="mt-6 hidden">
           <h4 class="font-semibold">{gettext("Welcome back")}</h4>

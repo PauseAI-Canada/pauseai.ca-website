@@ -7,7 +7,12 @@ defmodule PauseAiCaWeb.UserLive.Confirmation do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope} locale={@locale}>
+    <Layouts.app
+      show_current_breadcrumb={false}
+      flash={@flash}
+      current_scope={@current_scope}
+      locale={@locale}
+    >
       <div class="mx-auto max-w-sm">
         <div class="text-center">
           <.header>
@@ -32,7 +37,7 @@ defmodule PauseAiCaWeb.UserLive.Confirmation do
             <button
               type="submit"
               phx-disable-with={gettext("Confirming…")}
-              class="w-full rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold"
+              class="pa-btn pa-btn-orange w-full"
             >{gettext("Confirm and continue")}</button>
           </.form>
         </div>

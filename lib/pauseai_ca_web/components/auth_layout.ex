@@ -14,28 +14,24 @@ defmodule PauseAiCaWeb.AuthLayout do
 
   def panel(assigns) do
     ~H"""
-    <div class="mx-auto max-w-md px-5 py-12 sm:py-16">
-      <div class="overflow-hidden rounded-2xl border border-stone-200 bg-white">
-        <p class="bg-brand px-5 py-3 text-center font-heading text-xs font-bold uppercase tracking-[0.16em] text-stone-950">
-          {gettext("PauseAI Canada")}
-        </p>
-
-        <div class="p-7 sm:p-8">
-          <h1 class="font-heading text-3xl leading-tight text-stone-950">{@title_en}</h1>
-          <p
-            :if={@title_fr != @title_en}
-            class="mt-1 font-heading text-xl leading-tight text-stone-500"
-          >
-            {@title_fr}
-          </p>
-
-          <div :if={@subtitle != []} class="mt-4 leading-7 text-stone-600">
-            {render_slot(@subtitle)}
-          </div>
-
-          <div class="mt-6">{render_slot(@inner_block)}</div>
+    <div class="pa-auth">
+      <div class="pa-auth-form">
+        <div>
+          <h1 class="font-heading">{@title_en}</h1>
+          <p :if={@title_fr != @title_en} class="pa-lead mt-2" lang="fr">{@title_fr}</p>
+          <div :if={@subtitle != []} class="mt-5 leading-7">{render_slot(@subtitle)}</div>
+          <div class="mt-7">{render_slot(@inner_block)}</div>
         </div>
       </div>
+      <figure class="pa-auth-photo">
+        <PauseAiCaWeb.Street.street_photo
+          name="toronto-treaty-now"
+          sizes="(min-width: 900px) 52vw, 1px"
+        />
+        <figcaption class="pa-credit">
+          <PauseAiCaWeb.Street.photo_credit name="toronto-treaty-now" />
+        </figcaption>
+      </figure>
     </div>
     """
   end

@@ -58,7 +58,7 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
 
       assert has_element?(
                view,
-               "#manifund-account-requirement mark.bg-yellow-200",
+               "#manifund-account-requirement mark",
                expected_phrase
              )
 

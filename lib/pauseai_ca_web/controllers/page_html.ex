@@ -14,13 +14,12 @@ defmodule PauseAiCaWeb.PageHTML do
   def belief_question(assigns) do
     ~H"""
     <fieldset
-      class="belief-question min-w-0 rounded-3xl border border-stone-200 bg-white p-3 shadow-sm sm:p-6"
+      class="belief-question min-w-0"
       data-question={@id}
     >
       <legend class="sr-only">{@question}</legend>
-      <div class="flex gap-2 sm:gap-4">
-        <span class="font-mono text-sm font-bold text-brand">{@number}</span>
-        <p class="text-lg font-semibold leading-7 text-stone-900 [overflow-wrap:anywhere]">
+      <div>
+        <p class="[overflow-wrap:anywhere]">
           {@question}
         </p>
       </div>
@@ -56,13 +55,13 @@ defmodule PauseAiCaWeb.PageHTML do
     <article
       id={@id}
       data-path-stage={@path_stage}
-      class="resource-card group relative rounded-3xl border border-stone-200 bg-[#f8f5ed] p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+      class="resource-card relative"
     >
-      <span class="recommendation-badge hidden rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wider text-stone-950">{gettext(
+      <span class="recommendation-badge hidden bg-brand px-2.5 py-1 text-sm font-bold text-stone-950">{gettext(
         "Suggested first"
       )}</span>
-      <p class="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-ink">{@stage}</p>
-      <h3 class="mt-3 font-serif text-3xl leading-tight text-stone-950">{@title}</h3>
+      <p class="text-stone-600">{@stage}</p>
+      <h3 class="mt-1 font-heading text-stone-950">{@title}</h3>
       <div class="mt-4 leading-7 text-stone-600 [&_a]:underline">
         {raw(PauseAiCa.Mail.Render.html(@body))}
       </div>
@@ -70,11 +69,11 @@ defmodule PauseAiCaWeb.PageHTML do
         href={@href}
         target="_blank"
         rel="noreferrer"
-        class="mt-6 inline-flex font-semibold text-stone-900 underline decoration-brand decoration-2 underline-offset-4"
+        class="pa-link mt-5 inline-flex"
       >
         {@cta} <span class="sr-only">{gettext("Opens in a new tab")}</span>
       </a>
-      <p class="mt-5 text-xs text-stone-400">Source: {@source}</p>
+      <p class="mt-5 text-sm text-stone-600">Source: {@source}</p>
       <.resource_bookmark
         title={@title}
         current_scope={@current_scope}
