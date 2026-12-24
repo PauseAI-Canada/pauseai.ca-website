@@ -70,7 +70,7 @@ defmodule PauseAiCaWeb.BlogLive do
           <p :if={@articles == []} class="mt-8">
             {gettext("Articles will appear here when published.")}
           </p>
-          <article :for={article <- @articles} class="mt-8 space-y-3 border-t border-black pt-6">
+          <article :for={article <- @articles} class="mt-8 space-y-3 pt-6">
             <h2 class="text-2xl font-semibold">
               <.link navigate={path(@locale) <> "/" <> article.slug} class="underline">{Markdown.document(
                 article.payload[@locale]

@@ -418,7 +418,7 @@ defmodule PauseAiCaWeb.ProfileLive do
               </div>
             </details>
 
-            <section class="border-t border-black pt-4 pb-6">
+            <section class="pt-4 pb-6">
               <h2 class="text-balance font-heading text-3xl text-stone-950">
                 {gettext("My learning path")}
               </h2>

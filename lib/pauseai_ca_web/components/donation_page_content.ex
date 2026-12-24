@@ -239,17 +239,17 @@ defmodule PauseAiCaWeb.DonationPageContent do
         .giving-options p {text-wrap:pretty}
         .giving-options > div {min-width:0}
         .giving-options {display:grid;grid-template-columns:1fr 1.15fr;gap:5%;align-items:start}
-        .fund-card {min-width:0;border-top:2px solid #000;padding-top:1.25rem}
+        .fund-card {min-width:0;}
         .fund-card progress {display:block;width:100%;height:12px;margin:.75rem 0;accent-color:#000}
         .fund-card .goal-line {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem;flex-wrap:wrap}
         .goal-line strong {font:300 2.4rem/1.1 var(--font-heading);letter-spacing:-.03em}
-        .annual-plans {margin-top:clamp(3rem,6vw,5rem);padding-top:2.5rem;border-top:1px solid #cacaca}
+        .annual-plans {margin-top:clamp(3rem,6vw,5rem);}
         .annual-plans p {margin:.5rem 0 1rem}
         .plan-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.625rem;min-width:0}
         .plan-options label {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem;padding:.85rem;position:relative;cursor:pointer;background:white;border:1px solid #767676;border-radius:0;font-weight:550}
         .plan-options input {position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
         .plan-options label:hover {background:#ffe7cc}
-        .plan-options label:has(:checked) {background:#ff9416;border-color:#000;box-shadow:inset 0 0 0 1px #000}
+        .plan-options label:has(:checked) {background:#ff9416}
         .plan-options label:has(:focus-visible) {outline:3px solid #225f9c;outline-offset:2px}
         .plan-options b {white-space:nowrap}
         .annual-plans article {display:none;grid-template-columns:1fr 1.65fr;gap:5%;margin:1.5rem 0}

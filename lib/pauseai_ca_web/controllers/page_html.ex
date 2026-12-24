@@ -60,24 +60,19 @@ defmodule PauseAiCaWeb.PageHTML do
       <span class="recommendation-badge hidden bg-brand px-2.5 py-1 text-sm font-bold text-stone-950">{gettext(
         "Suggested first"
       )}</span>
-      <p class="text-stone-600">{@stage}</p>
-      <h3 class="mt-1 font-heading text-stone-950">{@title}</h3>
-      <div class="mt-4 leading-7 text-stone-600 [&_a]:underline">
-        {raw(PauseAiCa.Mail.Render.html(@body))}
+      <p class="resource-stage">{@stage}</p>
+      <h3 class="font-heading">
+        <a href={@href} target="_blank" rel="noreferrer">
+          {@title}<span class="sr-only">. {@cta}. {gettext("Opens in a new tab")}</span>
+        </a>
+      </h3>
+      <div class="resource-body">
+        <div class="leading-7 [&_a]:underline">{raw(PauseAiCa.Mail.Render.html(@body))}</div>
+        <p class="mt-2 text-sm text-stone-600">{gettext("Source: %{source}", source: @source)}</p>
       </div>
-      <a
-        href={@href}
-        target="_blank"
-        rel="noreferrer"
-        class="pa-link mt-5 inline-flex"
-      >
-        {@cta} <span class="sr-only">{gettext("Opens in a new tab")}</span>
-      </a>
-      <p class="mt-5 text-sm text-stone-600">Source: {@source}</p>
       <.resource_bookmark
         title={@title}
         current_scope={@current_scope}
-        compact={false}
         selected={!!@current_scope && @bookmark in @current_scope.user.saved_resources}
         href={
           if @current_scope,

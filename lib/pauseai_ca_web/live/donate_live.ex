@@ -258,7 +258,7 @@ defmodule PauseAiCaWeb.DonateLive do
           </div>
           <PauseAiCaWeb.ZeffyGiving.panel />
         </div>
-        <figure class="pa-over pa-rule">
+        <figure class="pa-over">
           <.street_photo name="montreal-futur" />
           <figcaption class="pa-credit pa-wrap py-2">
             <.photo_credit name="montreal-futur" />
@@ -378,7 +378,7 @@ defmodule PauseAiCaWeb.DonateLive do
           </div>
           <PauseAiCaWeb.ZeffyGiving.panel />
         </div>
-        <figure class="pa-over pa-rule">
+        <figure class="pa-over">
           <.street_photo name="montreal-futur" />
           <figcaption class="pa-credit pa-wrap py-2">
             <.photo_credit name="montreal-futur" />

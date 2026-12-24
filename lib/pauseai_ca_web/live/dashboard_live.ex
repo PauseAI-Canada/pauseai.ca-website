@@ -295,7 +295,7 @@ defmodule PauseAiCaWeb.DashboardLive do
           <div
             :if={@representative}
             id="dashboard-mp"
-            class="mt-8 border-t border-black pt-4 pb-6"
+            class="mt-8 pt-4 pb-6"
           >
             <h2 class="font-heading text-2xl text-stone-950">
               {gettext("My MP")}
@@ -322,7 +322,7 @@ defmodule PauseAiCaWeb.DashboardLive do
 
           <div
             id="saved-resources"
-            class="mt-8 border-t border-black pt-4 pb-6"
+            class="mt-8 pt-4 pb-6"
           >
             <h2 class="font-heading text-2xl text-stone-950">
               {gettext("Saved for later")}
@@ -358,7 +358,7 @@ defmodule PauseAiCaWeb.DashboardLive do
             </.link>
           </div>
 
-          <div class="mt-8 border-t border-black pt-4 pb-6">
+          <div class="mt-8 pt-4 pb-6">
             <p class="text-sm text-stone-600">
               {@action_count} {gettext("actions recorded")}
             </p>
@@ -377,7 +377,7 @@ defmodule PauseAiCaWeb.DashboardLive do
 
           <section
             id="engagement-ladder"
-            class="mt-8 border-t border-black pt-4"
+            class="mt-8 pt-4"
           >
             <h2 class="font-heading text-2xl">
               {gettext("Other ways to act")}
@@ -390,12 +390,12 @@ defmodule PauseAiCaWeb.DashboardLive do
                 :for={{step, i} <- Enum.with_index(Ladder.steps(@locale), 1)}
                 id={"ladder-step-#{i}"}
                 data-current={i == @ladder_position}
-                class="relative border-x border-black pb-5"
+                class="relative pb-5"
               >
                 <div class={[
                   "relative px-4 pt-3",
                   i == @ladder_position && "border-t-[6px] border-brand",
-                  i != @ladder_position && "border-t border-black"
+                  i != @ladder_position && ""
                 ]}>
                   <span
                     :if={i == @ladder_position or (@ladder_position == 0 and i == 1)}
@@ -544,7 +544,7 @@ defmodule PauseAiCaWeb.DashboardLive do
             <article
               :for={{id, action} <- @streams.actions}
               id={id}
-              class="border-t border-black pt-4 pb-6"
+              class="pt-4 pb-6"
             >
               <div class="flex items-start justify-between gap-5">
                 <div>

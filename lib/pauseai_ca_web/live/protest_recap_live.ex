@@ -102,7 +102,7 @@ defmodule PauseAiCaWeb.ProtestRecapLive do
             </ul>
           </div>
         </section>
-        <section class="border-y border-black">
+        <section>
           <div class="pa-wrap  py-14">
             <h2 class="font-heading text-3xl text-stone-950">
               {gettext("Canada can help lead an international response")}
@@ -188,7 +188,7 @@ defmodule PauseAiCaWeb.ProtestRecapLive do
             {gettext("Take part")}
           </h2>
           <div class="mt-8 grid gap-6 md:grid-cols-2">
-            <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
+            <div class="flex flex-col gap-3 pt-4 pb-6">
               <h3 class="font-heading text-2xl">{gettext("Write to your MP")}</h3>
               <p class="leading-7 text-stone-600">
                 {gettext("Ask your MP to support an international agreement on advanced AI.")}
@@ -203,7 +203,7 @@ defmodule PauseAiCaWeb.ProtestRecapLive do
                 class="pa-btn pa-btn-orange mt-auto self-start"
               >{gettext("Prepare your letter")}</.link>
             </div>
-            <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
+            <div class="flex flex-col gap-3 pt-4 pb-6">
               <h3 class="font-heading text-2xl">{gettext("Meet the Montréal community")}</h3>
               <p class="leading-7 text-stone-600">
                 {gettext("Find upcoming gatherings and ways to take part with PauseAI Montréal.")}

@@ -22,7 +22,7 @@ defmodule PauseAiCaWeb.UserLive.Settings do
         <.form
           for={@email_form}
           id="email_form"
-          class="mt-10 border-t border-black pt-4 pb-6 sm:p-8"
+          class="mt-10 pt-4 pb-6 sm:p-8"
           phx-submit="update_email"
           phx-change="validate_email"
         >
@@ -43,7 +43,7 @@ defmodule PauseAiCaWeb.UserLive.Settings do
         <.form
           for={@password_form}
           id="password_form"
-          class="mt-8 scroll-mt-24 border-t border-black pt-4 pb-6 sm:p-8"
+          class="mt-8 scroll-mt-24 pt-4 pb-6 sm:p-8"
           action={~p"/users/update-password"}
           method="post"
           phx-change="validate_password"

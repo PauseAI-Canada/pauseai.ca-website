@@ -176,7 +176,7 @@ defmodule PauseAiCaWeb.MPGuideComponent do
         id="mp-guide-start"
         phx-click="mp-guide-start"
         phx-target={@myself}
-        class="mt-5 whitespace-nowrap rounded-full border-2 border-brand px-5 py-3 font-semibold"
+        class="pa-btn pa-btn-line mt-5 whitespace-nowrap"
       >{gettext("Guide")}</button>
       <section
         :if={@active and is_nil(@state)}

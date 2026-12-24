@@ -83,7 +83,7 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
             {gettext("Jeremy Eliosoff, Founder and National Leader, PauseAI Canada")}
           </footer>
         </blockquote>
-        <section class="mt-10 border-t border-black pt-7">
+        <section class="mt-10 pt-7">
           <h2 class="font-heading text-2xl">{gettext("About PauseAI Canada")}</h2>
           <p class="mt-4 leading-8 text-stone-700">
             {gettext(

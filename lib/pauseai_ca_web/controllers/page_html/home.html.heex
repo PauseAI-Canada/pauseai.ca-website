@@ -91,9 +91,9 @@
     </div>
   </section>
 
-  <section id="home-write" class="pa-spread">
+  <section id="home-write" class="pa-wrap pa-pair">
     <figure><.street_photo name="toronto-deal" sizes="(min-width: 900px) 66vw, 100vw" /></figure>
-    <div class="pa-spread-copy pa-wash">
+    <div class="pa-pair-copy">
       <h2 class="font-heading">{gettext("Ask your MP to support a treaty")}</h2>
       <p class="pa-lead">
         {gettext("Find your MP, edit your letter and choose how to send it.")}
@@ -124,7 +124,6 @@
         data-account-answers={
           if @current_scope, do: Jason.encode!(@current_scope.user.belief_answers), else: ""
         }
-        class=""
       >
         <.belief_question
           id="risk"
@@ -194,13 +193,13 @@
   </section>
 
   <section id="reading-path" class="pa-wrap">
-    <div class="pa-rule pa-band">
+    <div class=" pa-band">
       <div class="max-w-3xl">
         <h2 class="font-heading">{@editorial["reading_heading"]}</h2>
         <p id="path-explanation" class="pa-lead mt-4 text-stone-700"></p>
       </div>
 
-      <div id="resource-grid" class="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-4">
+      <div id="resource-grid" class="pa-questions">
         <.resource_card
           :for={n <- @home_resources}
           id={"resource-#{n["id"]}"}
@@ -219,51 +218,47 @@
     </div>
   </section>
 
-  <section id="home-parliament" class="pa-wrap">
-    <div class="pa-rule pa-band">
+  <section id="home-parliament" class="pa-wash pa-band">
+    <div class="pa-wrap">
       <div class="grid gap-x-16 gap-y-5 lg:grid-cols-2">
         <h2 class="font-heading">{gettext("Parliamentarians have already signed")}</h2>
         <p class="max-w-xl leading-7">
           {gettext(
             "Current and former Canadian parliamentarians from several parties have signed a statement calling for an international agreement to prohibit superintelligent AI. Read the statement and see who has signed."
           )}
-          <a
-            href={if(@locale == "fr", do: ~p"/fr/comprendre", else: ~p"/en/learn") <> "#parliament"}
-            class="pa-link"
-          >{gettext("See who has signed")}</a>
         </p>
       </div>
-      <p class="pa-names mt-12">
-        <% names = Enum.map(PauseAiCa.Library.signatories(), & &1.name) %>
-        <%= for {name, index} <- Enum.with_index(names, 1) do %>
-          <span>{name}<i :if={index < length(names)} aria-hidden="true">/</i></span>
-        <% end %>
+      <PauseAiCaWeb.Street.signatories locale={@locale} />
+      <p class="mt-12">
+        <a
+          href={PauseAiCa.Library.statement_url(@locale)}
+          rel="noreferrer"
+          class="pa-btn pa-btn-ink"
+        >{gettext("The statement and the full list of supporters")}</a>
       </p>
     </div>
   </section>
 
-  <section id="home-actions" class="pa-over pa-rule">
-    <.street_photo name="toronto-square" />
-    <div class="pa-over-panel">
-      <h2 class="font-heading">{gettext("In the street, in both languages")}</h2>
-      <ul class="mt-6">
-        <li :for={
-          {label, anchor} <- [
-            {gettext("Montréal · Nov. 14"), "montreal-2026-11-14"},
-            {gettext("Toronto · Nov. 14"), "toronto-2026-11-14"},
-            {gettext("Montréal · Sept. 26"), "montreal-2026-09-26"}
-          ]
+  <section id="home-actions" class="pa-wrap pa-band">
+    <h2 class="font-heading">{gettext("On the streets of Montréal and Toronto")}</h2>
+    <ul class="pa-marches">
+      <li :for={
+        {photo, city, date, anchor} <- [
+          {"toronto-square", gettext("Toronto"), gettext("November 14"), "toronto-2026-11-14"},
+          {"montreal-march", gettext("Montréal"), gettext("November 14"), "montreal-2026-11-14"},
+          {"montreal-banner", gettext("Montréal"), gettext("September 26"), "montreal-2026-09-26"}
+        ]
+      }>
+        <a href={
+          if(@locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions") <> "#" <> anchor
         }>
-          <a href={
-            if(@locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions") <> "#" <> anchor
-          }>
-            <span>{label |> String.split(" · ") |> hd()}</span>
-            <span>{label |> String.split(" · ") |> List.last()}</span>
-          </a>
-        </li>
-      </ul>
-      <p class="pa-credit mt-4"><.photo_credit name="toronto-square" /></p>
-    </div>
+          <figure><.street_photo name={photo} sizes="(min-width: 900px) 60vw, 100vw" /></figure>
+          <span class="pa-march-city">{city}</span>
+          <span class="pa-march-date">{date}</span>
+        </a>
+      </li>
+    </ul>
+    <p class="pa-credit mt-6">{gettext("Photos: Clara Lacasse and PauseAI Toronto.")}</p>
   </section>
 
   <section id="home-updates" class="pa-spread pa-orange !min-h-0 md:!grid-cols-2">
@@ -290,7 +285,7 @@
         >{gettext("Take action")}</a>
       </div>
     </div>
-    <div class="pa-spread-copy border-black max-md:border-t md:border-l">
+    <div class="pa-spread-copy">
       <h2 class="font-heading">{gettext("Fund the work in Canada")}</h2>
       <div>
         <.link

@@ -36,7 +36,7 @@
       </section>
     </div>
 
-    <section id="engagement-ladder" class="pa-wash pa-band pa-rule">
+    <section id="engagement-ladder" class="pa-wash pa-band">
       <div class="pa-wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
         <div>
           <h2 class="font-heading">{@editorial["ladder_heading"]}</h2>
@@ -49,15 +49,13 @@
             class="pa-btn pa-btn-ink mt-8"
           >{@editorial["join_link"]}</.link>
         </div>
-        <ol class="flex flex-col-reverse">
+        <ol class="pa-stairs">
           <li
             :for={{step, i} <- Enum.with_index(PauseAiCa.Engagement.Ladder.steps(@locale), 1)}
-            class="border-x border-black pb-6"
+            style={"--step: #{i - 1}"}
           >
-            <div class="border-t border-black px-5 pt-3">
-              <strong class="block font-heading text-xl font-medium leading-tight">{i}. {step.title}</strong>
-              <span class="mt-1 block ">{step.examples}</span>
-            </div>
+            <strong>{i}. {step.title}</strong>
+            <span>{step.examples}</span>
           </li>
         </ol>
       </div>

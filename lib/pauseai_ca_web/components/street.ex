@@ -16,6 +16,7 @@ defmodule PauseAiCaWeb.Street do
     "montreal-chorus" => {[800, 1600], 1600, 1075, :montreal},
     "montreal-futur" => {[800, 1600], 1600, 1184, :montreal},
     "montreal-humain" => {[800, 1600], 1600, 1280, :montreal},
+    "montreal-march" => {[600, 1200], 1200, 960, :montreal_march},
     "montreal-square" => {[900, 1800], 1800, 1008, :montreal},
     "montreal-talk" => {[700, 1300], 1300, 1253, :montreal},
     "toronto-courthouse" => {[800, 1600], 1600, 961, :toronto},
@@ -70,6 +71,48 @@ defmodule PauseAiCaWeb.Street do
     """
   end
 
+  @doc "The parliamentarians who signed, by chamber, set large with their party beside them."
+  attr :locale, :string, required: true
+  attr :notes, :boolean, default: false
+
+  def signatories(assigns) do
+    assigns = assign(assigns, :people, PauseAiCa.Library.signatories())
+
+    ~H"""
+    <div class="pa-signed">
+      <div :for={
+        {chamber, label} <- [commons: gettext("House of Commons"), senate: gettext("Senate")]
+      }>
+        <h3>{label}</h3>
+        <ul>
+          <li :for={person <- Enum.filter(@people, &(&1.chamber == chamber))}>
+            <span class="pa-signed-name">{person.name}</span>
+            <span class="pa-signed-party">
+              {affiliation(person, @locale)}<span :if={
+                @notes && PauseAiCa.Library.Signatory.note(person, @locale)
+              }>. {PauseAiCa.Library.Signatory.note(person, @locale)}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    """
+  end
+
+  # Senate groups are known by initials the public rarely recognizes.
+  @senate_groups %{
+    "CSG" => {"Canadian Senators Group", "Groupe des sénateurs canadiens"},
+    "ISG" => {"Independent Senators Group", "Groupe des sénateurs indépendants"},
+    "PSG" => {"Progressive Senate Group", "Groupe progressiste du Sénat"}
+  }
+  defp affiliation(person, locale) do
+    case Map.get(@senate_groups, person.party["en"]) do
+      nil -> PauseAiCa.Library.Signatory.party(person, locale)
+      {_en, fr} when locale == "fr" -> fr
+      {en, _fr} -> en
+    end
+  end
+
   @doc "Opens an interior page. A photograph is optional; without one it is type only."
   attr :title, :string, required: true
   attr :lead, :string, default: nil
@@ -111,6 +154,7 @@ defmodule PauseAiCaWeb.Street do
   defp credit(name) do
     case elem(Map.fetch!(@photos, name), 3) do
       :montreal -> gettext("Montréal, September 26. Photo: Clara Lacasse.")
+      :montreal_march -> gettext("Montréal, November 14. Photo: Clara Lacasse.")
       :toronto -> gettext("Toronto, November 14. Photo: PauseAI Toronto.")
     end
   end
@@ -135,6 +179,12 @@ defmodule PauseAiCaWeb.Street do
 
   defp photo_alt("montreal-humain"),
     do: gettext("Hand-lettered French signs raised against the Montréal skyline.")
+
+  defp photo_alt("montreal-march"),
+    do:
+      gettext(
+        "Montréal marchers gathered behind the orange PauseAI banner with signs calling for an AI treaty on November 14."
+      )
 
   defp photo_alt("montreal-square"),
     do: gettext("Passersby stop to read the signs at Phillips Square in Montréal.")

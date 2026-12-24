@@ -700,14 +700,14 @@ defmodule PauseAiCaWeb.WarningShotLive do
           </div>
         </section>
 
-        <section :if={!@contact_page} id="act" class="border-y border-black">
+        <section :if={!@contact_page} id="act">
           <div class="pa-wrap  py-16">
             <h2 class="font-heading text-3xl text-stone-950">
               {@copy.act_heading}
             </h2>
 
             <div class="mt-8 grid gap-6 md:grid-cols-2">
-              <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
+              <div class="flex flex-col gap-3 pt-4 pb-6">
                 <h3 class="font-heading text-2xl text-stone-950">{@copy.act_letter}</h3>
                 <p class="leading-7 text-stone-600">{@copy.act_letter_note}</p>
                 <a
@@ -719,7 +719,7 @@ defmodule PauseAiCaWeb.WarningShotLive do
                 </a>
               </div>
 
-              <div class="flex flex-col gap-3 border-t border-black pt-4 pb-6">
+              <div class="flex flex-col gap-3 pt-4 pb-6">
                 <h3 class="font-heading text-2xl text-stone-950">{@copy.act_join}</h3>
                 <p class="leading-7 text-stone-600">{@copy.act_join_note}</p>
                 <a

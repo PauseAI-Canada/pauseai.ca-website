@@ -47,7 +47,7 @@ defmodule PauseAiCaWeb.ActionsLive do
           </:actions>
         </.masthead>
         <div class="pa-wrap pb-20">
-          <section id="montreal-2026-11-14" class="mt-12 scroll-mt-40 border-t border-black pt-10">
+          <section id="montreal-2026-11-14" class="mt-12 scroll-mt-40 pt-10">
             <h2 class="font-heading text-3xl text-stone-950">
               Montréal ·
               <time datetime="2026-11-14" class="inline-block max-w-full">{gettext(
@@ -148,7 +148,7 @@ defmodule PauseAiCaWeb.ActionsLive do
               </figure>
             </div>
           </section>
-          <section id="toronto-2026-11-14" class="mt-12 scroll-mt-40 border-t border-black pt-10">
+          <section id="toronto-2026-11-14" class="mt-12 scroll-mt-40 pt-10">
             <h2 class="font-heading text-3xl text-stone-950">
               Toronto ·
               <time datetime="2026-11-14" class="inline-block max-w-full">{gettext(
@@ -221,7 +221,7 @@ defmodule PauseAiCaWeb.ActionsLive do
               </figure>
             </div>
           </section>
-          <section id="montreal-2026-09-26" class="mt-12 scroll-mt-40 border-t border-black pt-10">
+          <section id="montreal-2026-09-26" class="mt-12 scroll-mt-40 pt-10">
             <h2 class="font-heading text-3xl text-stone-950">
               Montréal ·
               <time datetime="2026-09-26" class="inline-block max-w-full">{gettext(
@@ -343,7 +343,7 @@ defmodule PauseAiCaWeb.ActionsLive do
               </figure>
             </div>
           </section>
-          <div class="mt-12 border-t border-black pt-8">
+          <div class="mt-12 pt-8">
             <.link
               href={
                 if @locale == "fr",

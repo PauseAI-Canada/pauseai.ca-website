@@ -183,14 +183,7 @@ defmodule PauseAiCaWeb.Layouts do
           class="pa-nav-link pa-wide-only"
           href={if(@locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about")}
         >{gettext("About")}</.link>
-        <a
-          class="pa-nav-link"
-          href={@translated_path || if(@locale == "fr", do: ~p"/en", else: ~p"/fr")}
-          lang={if @locale == "fr", do: "en", else: "fr"}
-          hreflang={if @locale == "fr", do: "en", else: "fr"}
-        >
-          {gettext("Français")}
-        </a>
+        <.language_toggle id="language-toggle" locale={@locale} path={@translated_path} />
         <.link
           id="account-entry"
           class="pa-nav-link pa-signin"
@@ -663,6 +656,28 @@ defmodule PauseAiCaWeb.Layouts do
     """
   end
 
+  attr :locale, :string, required: true
+  attr :path, :string, default: nil
+  attr :id, :string, default: nil
+
+  # One control, two positions: the whole switch leads to the other edition.
+  defp language_toggle(assigns) do
+    ~H"""
+    <a
+      id={@id}
+      class="pa-lang"
+      data-locale={@locale}
+      href={@path || if(@locale == "fr", do: ~p"/en", else: ~p"/fr")}
+      lang={if @locale == "fr", do: "en", else: "fr"}
+      hreflang={if @locale == "fr", do: "en", else: "fr"}
+    >
+      <span aria-hidden="true" data-on={to_string(@locale != "fr")}>EN</span>
+      <span aria-hidden="true" data-on={to_string(@locale == "fr")}>FR</span>
+      <span class="sr-only">{gettext("Français")}</span>
+    </a>
+    """
+  end
+
   attr :current_scope, :map, required: true
   attr :locale, :string, required: true
   attr :translated_path, :string, default: nil
@@ -761,6 +776,7 @@ defmodule PauseAiCaWeb.Layouts do
         href={if @locale == "fr", do: ~p"/fr/a-propos", else: ~p"/en/about"}
         class="section-top-link section-wide-public"
       >{gettext("About")}</.link>
+      <.language_toggle id="language-toggle" locale={@locale} path={@translated_path} />
       <div class="section-private-menus">
         <.section_menu
           id="manage-menu"
