@@ -141,7 +141,7 @@ defmodule PauseAiCaWeb.LibraryLiveTest do
 
       assert has_element?(
                view,
-               "#involvement-menu a[href='https://luma.com/calendar/cal-tsYv79s4aTQC16Q'][target='_blank']",
+               "#involvement-menu a[href='/en/events'].pa-narrow-only",
                "Events"
              )
 
@@ -149,11 +149,17 @@ defmodule PauseAiCaWeb.LibraryLiveTest do
       refute has_element?(view, "#involvement-menu a[href='/en/strategy']")
     end
 
-    test "About follows the involvement menu and events are inside it", %{conn: conn} do
-      html = conn |> get(~p"/en") |> html_response(200)
+    test "the header runs Learn, Events, Get involved, About", %{conn: conn} do
+      doc = conn |> get(~p"/en") |> html_response(200) |> LazyHTML.from_document()
 
-      assert html =~ ~r/id="involvement-menu".*href="\/en\/about"/s
-      refute html =~ ~r/id="involvement-menu".*<\/details>.*href="https:\/\/luma.com\/calendar/s
+      labels =
+        doc
+        |> LazyHTML.query(
+          ".pa-nav > #learn-menu > summary, .pa-nav > #involvement-menu > summary > .pa-wide-only, .pa-nav > a.pa-wide-only"
+        )
+        |> Enum.map(&(&1 |> LazyHTML.text() |> String.trim()))
+
+      assert labels == ["Learn", "Events", "Get involved", "About"]
     end
 
     test "a signed-in visitor gets one account menu", %{conn: conn} do

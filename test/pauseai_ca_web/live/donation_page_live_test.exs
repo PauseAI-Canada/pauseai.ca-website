@@ -155,7 +155,6 @@ defmodule PauseAiCaWeb.DonationPageLiveTest do
     refute has_element?(view, "#donation-preview-funding-form")
     refute has_element?(view, "#donation-cms-preview-gift-form")
     assert has_element?(view, "#donation-cms-preview-plan-volunteer:checked")
-    assert has_element?(view, "#donation-cms-preview-funding-unknown")
     refute has_element?(view, "#donation-preview a[href]")
     {:ok, unchanged} = Pages.get_or_create(scope)
     assert unchanged.payload == original.payload

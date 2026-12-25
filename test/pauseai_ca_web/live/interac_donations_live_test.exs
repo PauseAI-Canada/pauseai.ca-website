@@ -6,6 +6,12 @@ defmodule PauseAiCaWeb.InteracDonationsLiveTest do
   alias PauseAiCa.Accounts.Scope
   alias PauseAiCa.Donations.{Interac, InteracDeclaration, Pages}
 
+  # The declaration form is off for the public by default.
+  setup do
+    Application.put_env(:pauseai_ca, :interac_declaration_enabled, true)
+    on_exit(fn -> Application.delete_env(:pauseai_ca, :interac_declaration_enabled) end)
+  end
+
   defp publish do
     admin = user_fixture() |> Ecto.Changeset.change(superadmin: true) |> Repo.update!()
     scope = Scope.for_user(admin)
@@ -18,7 +24,7 @@ defmodule PauseAiCaWeb.InteracDonationsLiveTest do
        %{conn: conn} do
     publish()
     {:ok, view, _} = live(conn, "/en/donate")
-    assert has_element?(view, "#donate-interac:not([open]) #interac-declaration-form")
+    assert has_element?(view, "#donate-interac[popover] #interac-declaration-form")
     assert has_element?(view, "#interac-declaration-anonymous option[selected][value=true]")
     assert has_element?(view, "#interac-declaration-name[required]")
 

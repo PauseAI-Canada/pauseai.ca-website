@@ -73,19 +73,11 @@ if System.get_env("ATDD") == "true" do
           |> assert_path(path)
           |> assert_has("[data-phx-main].phx-connected")
           |> assert_has("#manifund-donate", text: tr(locale, "Donate on Manifund"))
-          |> assert_has("#manifund-account-requirement",
-            text:
-              tr(
-                locale,
-                "A Manifund account is required to donate. You can read the full proposal without an account."
-              )
-          )
           |> assert_has(
             "#manifund-donate[href='#{@url}'][target='_blank'][data-donation='manifund']"
           )
           |> assert_has("#manifund-donate .sr-only", text: tr(locale, "Opens in a new tab"))
           |> refute_has("#manifund-donate", text: "↗")
-          |> assert_has("#manifund-proposal[href='#{@url}']")
           |> assert_has("details#donate-interac:not([open]) > summary")
           |> refute_has("#donation-email")
           |> capture(

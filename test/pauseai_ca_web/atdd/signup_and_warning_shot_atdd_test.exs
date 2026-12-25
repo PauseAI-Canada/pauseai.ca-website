@@ -856,9 +856,9 @@ if System.get_env("ATDD") == "true" do
       on_exit(fn -> Application.put_env(:pauseai_ca, :manifund_campaign, configured) end)
       url = "https://manifund.org/projects/pauseai-canada-national-expansion--core-operations"
 
-      for {locale, cta, disclosure} <- [
-            {"en", "Donate on Manifund", "A Manifund account is required"},
-            {"fr", "Faire un don sur Manifund", "Un compte Manifund est nécessaire"}
+      for {locale, cta} <- [
+            {"en", "Donate on Manifund"},
+            {"fr", "Faire un don sur Manifund"}
           ] do
         path = if locale == "fr", do: "/fr/faire-un-don", else: "/en/donate"
 
@@ -869,8 +869,6 @@ if System.get_env("ATDD") == "true" do
           |> click("#donate-link")
           |> assert_path(path)
           |> assert_has("#manifund-donate[href='#{url}']", text: cta)
-          |> assert_has("#manifund-account-requirement", text: disclosure, exact: false)
-          |> assert_has("#manifund-proposal[href='#{url}']")
           |> assert_has("details#donate-interac:not([open]) > summary")
           |> refute_has("#donation-email")
           |> capture(

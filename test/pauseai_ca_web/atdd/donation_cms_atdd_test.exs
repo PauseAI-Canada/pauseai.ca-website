@@ -119,7 +119,6 @@ if System.get_env("ATDD") == "true" do
           |> assert_has("[data-phx-main].phx-connected")
           |> assert_has("h1", text: title)
           |> assert_has("#manifund-donate")
-          |> assert_has("#donation-funding-unknown")
           |> assert_has("#donation-plan-volunteer:checked")
           |> refute_has("#donation-funding-source")
           |> refute_has("#donation-minimum-progress")
@@ -160,7 +159,6 @@ if System.get_env("ATDD") == "true" do
         browser =
           browser
           |> compare_budgets("donation", locale)
-          |> assert_has("#donation-funding-unknown")
           |> refute_has("#donation-funding-raised")
           |> screenshot("donation-planning-#{locale}.png", full_page: false)
 

@@ -33,7 +33,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
         ] do
       {:ok, view, _} = live(conn, path)
       assert has_element?(view, "h1", title)
-      assert has_element?(view, "#donation-funding-unknown")
       assert has_element?(view, "#donation-plan-volunteer:checked")
 
       assert has_element?(
@@ -51,16 +50,11 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
       assert has_element?(view, "#manifund-donate[data-donation='manifund'][target='_blank']")
       assert has_element?(view, "#donation-brochure[data-donation='brochure']")
 
-      expected_phrase =
-        if path == "/fr/faire-un-don",
-          do: "Un compte Manifund est nécessaire pour faire un don",
-          else: "A Manifund account is required to donate"
-
-      assert has_element?(
-               view,
-               "#manifund-account-requirement mark.bg-yellow-200",
-               expected_phrase
-             )
+      # The Manifund card keeps its description and button, nothing else.
+      refute has_element?(view, "#donation-allocation", "unavailable")
+      refute has_element?(view, "#manifund-account-requirement")
+      refute has_element?(view, "#manifund-proposal")
+      refute has_element?(view, "#donation-plans details")
 
       assert has_element?(view, "#donation-email", "pauseaicanada@proton.me")
     end
@@ -72,16 +66,20 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     refute render(view) =~ "Secret unfinished draft"
   end
 
-  test "Interac starts closed during the active campaign and open afterwards", %{conn: conn} do
-    previous = Application.get_env(:pauseai_ca, :manifund_donations_enabled)
-    on_exit(fn -> Application.put_env(:pauseai_ca, :manifund_donations_enabled, previous) end)
+  test "Interac opens in a dialog and does not ask donors to describe their transfer", %{
+    conn: conn
+  } do
     publish(payload())
 
-    for active <- [true, false] do
-      Application.put_env(:pauseai_ca, :manifund_donations_enabled, active)
-      {:ok, view, _} = live(conn, "/fr/faire-un-don")
-      assert has_element?(view, "details#donate-interac > summary")
-      assert has_element?(view, "details#donate-interac[open]") == not active
+    for {path, title} <- [
+          {"/en/donate", "Donate by Interac e-Transfer"},
+          {"/fr/faire-un-don", "Faire un don par virement Interac"}
+        ] do
+      {:ok, view, _} = live(conn, path)
+      assert has_element?(view, "button[popovertarget='donate-interac']")
+      assert has_element?(view, "#donate-interac[popover][role=dialog] h2", title)
+      assert has_element?(view, "#donate-interac #donation-email", "pauseaicanada@proton.me")
+      refute has_element?(view, "#interac-declaration-form")
     end
   end
 
@@ -89,12 +87,12 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     html = render_component(&DonationPageContent.content/1, page: payload(), locale: "en")
     doc = LazyHTML.from_fragment(html)
 
-    for {key, amount, tab, costs} <- [
-          {"volunteer", "US$99,957", 383_622_904,
+    for {key, amount, costs} <- [
+          {"volunteer", "US$99,957",
            [1_780_000, 1_150_000, 3_469_680, 1_950_000, 0, 1_170_000, 475_984]},
-          {"part-time", "US$269,119", 978_667_115,
+          {"part-time", "US$269,119",
            [1_930_000, 1_190_000, 3_555_000, 2_060_000, 15_155_400, 1_740_000, 1_281_520]},
-          {"full", "US$522,666", 1001,
+          {"full", "US$522,666",
            [3_840_000, 2_380_000, 7_110_000, 460_000, 34_247_680, 1_740_000, 2_488_884]}
         ] do
       panel = LazyHTML.query(doc, "#donation-budget-#{key}")
@@ -103,10 +101,7 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
              |> LazyHTML.attribute("data-cost")
              |> Enum.map(&String.to_integer/1) == costs
 
-      assert LazyHTML.query(panel, "a")
-             |> LazyHTML.attribute("href")
-             |> hd()
-             |> String.ends_with?("#gid=#{tab}")
+      assert panel |> LazyHTML.query("a") |> Enum.empty?()
 
       assert LazyHTML.query(doc, "label[for='donation-plan-#{key}'] b") |> LazyHTML.text() ==
                amount
@@ -190,7 +185,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     {:ok, mismatched, _} = live(conn, "/en/donate")
     refute has_element?(mismatched, "#donation-funding-source")
     refute has_element?(mismatched, "#donation-minimum-progress")
-    assert has_element?(mismatched, "#donation-funding-unknown")
     assert has_element?(mismatched, "#donation-plans")
     assert has_element?(mismatched, "#manifund-donate")
   end
@@ -247,7 +241,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
       assert response(pdf, 200) =~ "%PDF-"
       assert get_resp_header(pdf, "content-type") |> List.first() =~ "application/pdf"
       assert has_element?(view, "#donation-budget-volunteer [data-cost='1780000']")
-      refute has_element?(view, "#donation-funding-unknown")
       refute has_element?(view, "#donation-funding-source")
       refute has_element?(view, "#donation-minimum-progress")
     end
@@ -308,27 +301,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     Application.put_env(:pauseai_ca, :donation_funding_enabled, true)
     Application.put_env(:pauseai_ca, :manifund_donations_enabled, true)
     Application.put_env(:pauseai_ca, :donation_funding_cache, cache)
-  end
-
-  test "account emphasis preserves authored copy, escapes markup and leaves different wording unchanged" do
-    note =
-      "Custom preface. A Manifund account is required to donate. Authored qualification <em>stays text</em>."
-
-    html = render_component(&DonationPageContent.account_requirement/1, text: note, locale: "en")
-    document = LazyHTML.from_fragment(html)
-
-    assert LazyHTML.query(document, "mark") |> LazyHTML.text() ==
-             "A Manifund account is required to donate"
-
-    assert LazyHTML.query(document, "em") |> Enum.empty?()
-    assert LazyHTML.text(document) |> String.trim() == note
-    changed = "Use the account described in this authored note."
-
-    html =
-      render_component(&DonationPageContent.account_requirement/1, text: changed, locale: "en")
-
-    assert LazyHTML.from_fragment(html) |> LazyHTML.query("mark") |> Enum.empty?()
-    assert html =~ changed
   end
 
   defp admin_scope do
