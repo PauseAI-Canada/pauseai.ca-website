@@ -8,6 +8,14 @@ intake_token =
 
 config :pauseai_ca, :crm_intake_token, intake_token
 
+# Public Stripe Payment Links for PauseAI Canada's own account. No secret key is used.
+config :pauseai_ca, :stripe_donations,
+  once: System.get_env("PAUSEAI_STRIPE_ONCE_URL"),
+  monthly:
+    Enum.map([5, 10, 25, 50, 100, 250], fn cad ->
+      {cad, System.get_env("PAUSEAI_STRIPE_MONTHLY_#{cad}_URL")}
+    end)
+
 # Unknown release deployments fail closed. The canonical production hosts are
 # an explicit compatibility boundary; staging never inherits production mode.
 mail_environment =

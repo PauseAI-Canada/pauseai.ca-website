@@ -28,6 +28,13 @@ config :pauseai_ca, :manifund_campaign,
   urgent_window_days: 7,
   url: "https://manifund.org/projects/pauseai-canada-national-expansion--core-operations"
 
+# Public Zeffy form for the national fundraiser. The form offers one-time and
+# monthly gifts, presets and a custom amount; no donor data passes through us.
+# Zeffy serves it in the donor's browser language where a translation exists.
+config :pauseai_ca, :zeffy_campaign,
+  url: "https://www.zeffy.com/en-CA/donation-form/donate-to-change-lives-32430",
+  embed_url: "https://www.zeffy.com/embed/donation-form/donate-to-change-lives-32430"
+
 config :pauseai_ca, :welcome_calls_enabled, false
 
 config :pauseai_ca, :scopes,

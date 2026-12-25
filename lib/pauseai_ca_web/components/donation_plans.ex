@@ -5,7 +5,6 @@ defmodule PauseAiCaWeb.DonationPlans do
 
   # Budget PAIC 2027, Line Items tabs. One row per expense, in USD cents.
   # Each column is a complete annual plan. Never subtract raised funds from it.
-  @sheet "https://docs.google.com/spreadsheets/d/15dziOUP6NYwjr6e_9TXU_FGw31PxuKSSdSqTPd87NxQ/edit#gid="
   @costs [
     {dgettext_noop("plans", "Events and printing"), 1_780_000, 1_930_000, 3_840_000},
     {dgettext_noop("plans", "Campus organizing"), 1_150_000, 1_190_000, 2_380_000},
@@ -26,7 +25,7 @@ defmodule PauseAiCaWeb.DonationPlans do
 
     ~H"""
     <section id={"#{@prefix}-plans"} class="annual-plans" aria-labelledby={"#{@prefix}-plans-title"}>
-      <h2 id={"#{@prefix}-plans-title"} class="font-heading text-2xl">{@copy.title}</h2>
+      <h2 id={"#{@prefix}-plans-title"} class="font-heading">{@copy.title}</h2>
       <p>{@copy.intro}</p>
       <fieldset class="plan-options">
         <legend class="sr-only">{@copy.title}</legend>
@@ -50,13 +49,8 @@ defmodule PauseAiCaWeb.DonationPlans do
         aria-labelledby={"#{@prefix}-story-#{plan.id}"}
       >
         <div>
-          <h3 class="font-heading text-xl" id={"#{@prefix}-story-#{plan.id}"}>{plan.heading}</h3>
+          <h3 class="font-heading" id={"#{@prefix}-story-#{plan.id}"}>{plan.heading}</h3>
           <p>{plan.story}</p>
-          <a
-            href={if !@preview_mode, do: plan.href}
-            aria-disabled={if @preview_mode, do: "true"}
-            class="text-sm font-semibold underline"
-          >{@copy.source}</a>
         </div>
         <div>
           <dl>
@@ -72,11 +66,6 @@ defmodule PauseAiCaWeb.DonationPlans do
           <p class="text-sm">{@copy.rounding}</p>
         </div>
       </article>
-      <details class="border-t border-stone-300 pt-4">
-        <summary class="cursor-pointer font-semibold">{@copy.details}</summary>
-        <p>{@copy.scope}</p>
-        <p>{@copy.explanation}</p>
-      </details>
     </section>
     """
   end
@@ -89,24 +78,11 @@ defmodule PauseAiCaWeb.DonationPlans do
           "plans",
           "Compare three possible budgets for the year. All amounts are in US dollars."
         ),
-      source: dgettext("plans", "See the detailed budget"),
       rounding: dgettext("plans", "Amounts and percentages are rounded."),
-      details: dgettext("plans", "What each amount covers"),
-      scope:
-        dgettext(
-          "plans",
-          "The Manifund total tracks one campaign. These estimates cover a year of work across Canada, which we could fund through several sources."
-        ),
-      explanation:
-        dgettext(
-          "plans",
-          "Events include printing. Media covers production and promotion. Volunteer support includes meals, training and travel. Stipends appear with staff costs. Operations include software, insurance, banking, recruitment and rent. We set aside 5% of direct costs for unexpected expenses."
-        ),
       plans: [
         plan(
           1,
           "volunteer",
-          "383622904",
           dgettext("plans", "Volunteer-run"),
           dgettext("plans", "Local groups led by volunteers"),
           dgettext(
@@ -117,7 +93,6 @@ defmodule PauseAiCaWeb.DonationPlans do
         plan(
           2,
           "part-time",
-          "978667115",
           dgettext("plans", "Part-time team"),
           dgettext("plans", "Four part-time staff"),
           dgettext(
@@ -128,7 +103,6 @@ defmodule PauseAiCaWeb.DonationPlans do
         plan(
           3,
           "full",
-          "1001",
           dgettext("plans", "Full team"),
           dgettext("plans", "Four full-time staff and five volunteer stipends"),
           dgettext(
@@ -140,14 +114,13 @@ defmodule PauseAiCaWeb.DonationPlans do
     }
   end
 
-  defp plan(column, id, tab, name, heading, story) do
+  defp plan(column, id, name, heading, story) do
     rows =
       for row <- @costs,
           do: {Gettext.dgettext(PauseAiCaWeb.Gettext, "plans", elem(row, 0)), elem(row, column)}
 
     %{
       id: id,
-      href: @sheet <> tab,
       name: name,
       heading: heading,
       story: story,

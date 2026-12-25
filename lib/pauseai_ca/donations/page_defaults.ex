@@ -20,7 +20,7 @@ defmodule PauseAiCa.Donations.PageDefaults do
           "proposal_label" => "Read the full proposal",
           "unavailable_note" =>
             "The Manifund campaign link is unavailable here. You can still donate by Interac below.",
-          "interac_heading" => "Or donate by Interac e-Transfer",
+          "interac_heading" => "Donate by Interac e-Transfer",
           "interac_body" =>
             "Send your donation from your banking app to the address below. Autodeposit is enabled. Check that the recipient name is PauseAI Canada before confirming.",
           "recipient_label" => "Recipient",
@@ -56,7 +56,7 @@ defmodule PauseAiCa.Donations.PageDefaults do
           "proposal_label" => "Consulter la proposition complète",
           "unavailable_note" =>
             "Le lien vers la campagne Manifund est indisponible ici. Vous pouvez toujours faire un don par Interac ci-dessous.",
-          "interac_heading" => "Ou faire un don par Virement Interac",
+          "interac_heading" => "Faire un don par virement Interac",
           "interac_body" =>
             "Envoyez votre don depuis votre application bancaire à l’adresse ci-dessous. Le dépôt automatique est activé. Vérifiez que le nom du destinataire est PauseAI Canada avant de confirmer.",
           "recipient_label" => "Destinataire",

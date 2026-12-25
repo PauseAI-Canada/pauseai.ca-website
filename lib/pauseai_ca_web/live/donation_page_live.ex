@@ -9,8 +9,6 @@ defmodule PauseAiCaWeb.DonationPageLive do
     {"campaign_heading", gettext_noop("Campaign heading")},
     {"campaign_body", gettext_noop("Campaign description")},
     {"cta_label", gettext_noop("Donation button label")},
-    {"account_requirement", gettext_noop("Account requirement")},
-    {"proposal_label", gettext_noop("Proposal link label")},
     {"unavailable_note", gettext_noop("Campaign unavailable message")},
     {"interac_heading", gettext_noop("Interac heading")},
     {"interac_body", gettext_noop("Interac instructions")},
@@ -47,8 +45,7 @@ defmodule PauseAiCaWeb.DonationPageLive do
            edition: locale,
            fields: @fields,
            copy_groups: [
-             {gettext_noop("Campaign links and help"),
-              ~w(brochure_label account_requirement proposal_label unavailable_note)},
+             {gettext_noop("Campaign links and help"), ~w(brochure_label unavailable_note)},
              {gettext_noop("Budget and gift labels"),
               ~w(allocation_heading allocation_note remaining_heading remaining_note gift_label gift_note gift_invalid funding_unknown projection_note remaining_label covered_label toward_label after_gift_label complete_note budget_label)},
              {gettext_noop("Interac instructions"),
