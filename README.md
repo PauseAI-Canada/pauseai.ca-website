@@ -111,6 +111,11 @@ See the [privacy policy](https://pauseai.ca/en/privacy) for data handling,
 service providers, and choices. The website application and its database are
 hosted in Canada.
 
+## Design system
+
+Colours, type, layout and components are described in
+[`docs/design-system.md`](docs/design-system.md).
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for development and editorial guidance.
@@ -124,3 +129,31 @@ that finds the lock already held skips quietly; it does not fetch provider histo
 or change the saved synchronization result. Provider failures and unexpected
 reconciliation exceptions remain errors. This avoids false operations failure and
 recovery alerts when another pass succeeds at the same time.
+
+## Donation services
+
+The donation page offers Zeffy and, once configured, PauseAI Canada's own Stripe account.
+Stripe is used only through public Payment Links, so the site holds no secret key and never
+sees card data. Set the links at release time; the Stripe choice stays hidden until they exist:
+
+- `PAUSEAI_STRIPE_ONCE_URL`: a one-time link where the donor chooses the amount, in CAD
+- `PAUSEAI_STRIPE_MONTHLY_5_URL`, `_10_`, `_25_`, `_50_`, `_100_` and `_250_`: monthly links in CAD
+
+PauseAI Canada's links were created on December 24, 2026 and are switched off in Stripe. They stay
+off until PauseAI Canada decides to open card donations there. No real checkout has been tested.
+
+| Setting | Link |
+| --- | --- |
+| `PAUSEAI_STRIPE_ONCE_URL` | https://donate.stripe.com/14A14m7mN20Vcrw4nJdZ600 |
+| `PAUSEAI_STRIPE_MONTHLY_5_URL` | https://donate.stripe.com/fZu14m4aBgVP2QWcUfdZ601 |
+| `PAUSEAI_STRIPE_MONTHLY_10_URL` | https://donate.stripe.com/9B6eVc7mN20VezE5rNdZ602 |
+| `PAUSEAI_STRIPE_MONTHLY_25_URL` | https://donate.stripe.com/aFacN48qReNHezE4nJdZ603 |
+| `PAUSEAI_STRIPE_MONTHLY_50_URL` | https://donate.stripe.com/5kQ3cuePffRL0IO7zVdZ604 |
+| `PAUSEAI_STRIPE_MONTHLY_100_URL` | https://donate.stripe.com/cNieVcePfaxr77c7zVdZ605 |
+| `PAUSEAI_STRIPE_MONTHLY_250_URL` | https://donate.stripe.com/14A3cu7mNfRLdvA3jFdZ606 |
+
+Set `config :pauseai_ca, :zeffy_form_on_page, true` to show Zeffy's form on the page instead of a button.
+
+`/en/donate?gift=monthly-25` and `/fr/faire-un-don?gift=once` redirect straight to a configured link.
+The form asking donors to describe an Interac transfer is off unless
+`config :pauseai_ca, :interac_declaration_enabled, true` is set.
