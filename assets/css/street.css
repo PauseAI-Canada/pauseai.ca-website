@@ -743,3 +743,13 @@ main label:is(.border, .border-2):has(:checked) { background: var(--color-brand)
 .pa-hero h1:lang(fr) { --line: 9.65; }
 .pa-hero h1 span { display: block; white-space: nowrap; }
 @media (min-width: 800px) { .pa-hero-copy { justify-content: center; gap: 2.25rem; } }
+
+/* Organizer pages start on the same line as the header and breadcrumbs. */
+@media (min-width: 640px) {
+  .management-content { max-width: none; padding-inline: var(--edge); }
+  .management-content:has(> .mx-auto) { padding-inline: var(--edge); }
+  .management-content > .mx-auto { margin-inline: 0; padding-inline: 0; }
+}
+@media (max-width: 700px) { .paa-audit :is(td, time) { white-space: normal !important; } .paa-data-table tbody td > * { min-width: 0; } }
+/* A link inside a sentence keeps its underline, so colour is not the only cue. */
+.paa .paa-error a { text-decoration: underline; text-underline-offset: .2em; }

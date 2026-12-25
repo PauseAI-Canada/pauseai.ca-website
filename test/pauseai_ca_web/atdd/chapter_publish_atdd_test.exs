@@ -95,7 +95,7 @@ if System.get_env("ATDD") == "true" do
       |> assert_has("article img[src$='toronto-crossing.jpg']")
       |> assert_has("figure figcaption", text: "PauseAI Toronto")
       |> PhoenixTest.Playwright.evaluate(
-        "document.querySelector('article figure').getBoundingClientRect().left >= document.querySelector('article h1').getBoundingClientRect().right",
+        "document.querySelector('article figure').getBoundingClientRect().left >= document.querySelector('article h2').getBoundingClientRect().left && document.querySelector('article figure').getBoundingClientRect().left >= innerWidth / 2",
         &assert(&1)
       )
       |> refute_has("p", text: "Private changes")
