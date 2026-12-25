@@ -33,7 +33,10 @@ if System.get_env("ATDD") == "true" do
 
     for {locale, width, height} <- [{"en", 1280, 900}, {"fr", 390, 844}] do
       @tag screenshot: true
-      @tag browser_context_opts: [viewport: %{width: width, height: height}]
+      @tag browser_context_opts: [
+             viewport: %{width: width, height: height},
+             reduced_motion: "reduce"
+           ]
       test "DON-CMS-01 draft publication #{locale}", context do
         locale = unquote(locale)
         id = "DON-CMS-01-#{locale}"
@@ -101,49 +104,14 @@ if System.get_env("ATDD") == "true" do
           |> click_button(tr(locale, "Preview"))
           |> assert_has("#donation-preview", text: title)
           |> refute_has("#donation-cms-preview [data-chapter-donation-bookmark]")
-          |> PhoenixTest.Playwright.evaluate(
-            "(() => {const el=document.querySelector('#donation-cms-preview-gift-attention');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return el.getAnimations().length===0;if(!el.getClientRects().length)return true;const a=el.getAnimations()[0];return !!a && (a.effect.getComputedTiming().iterations===1 && a.effect.getKeyframes().some(k=>(k.transform||'').includes('1.045')))})()",
-            &assert(&1)
-          )
+          |> refute_has("#donation-cms-preview a[href]")
+          |> refute_has("#donation-cms-preview [data-donation]")
+          |> capture(id, "Inert draft preview", "Preview has no tracking or payment actions")
+          |> compare_budgets("donation-cms-preview", locale)
           |> capture(
             id,
-            "Inert draft preview",
-            "Preview shows the shared public renderer without tracking or payment actions"
-          )
-          |> fill_in("#donation-preview-funding", tr(locale, "Illustrative funding (CAD)"),
-            with: "8000"
-          )
-
-        browser =
-          if unquote(width) < 700 do
-            browser
-            |> click("#donation-cms-preview-mobile-open")
-            |> assert_has("#donation-cms-preview-mobile-dialog[open]")
-            |> fill_in(
-              "#donation-cms-preview-mobile-gift",
-              original.payload["editions"][locale]["gift_label"],
-              with: "25"
-            )
-            |> assert_has("#donation-cms-preview-mobile-gift[value='25']")
-            |> click("#donation-cms-preview-mobile-dialog [data-simulator-close]")
-            |> refute_has("#donation-cms-preview-mobile-dialog[open]")
-          else
-            fill_in(
-              browser,
-              "#donation-cms-preview-gift",
-              original.payload["editions"][locale]["gift_label"],
-              with: "25"
-            )
-          end
-
-        browser =
-          browser
-          |> assert_has("#donation-preview-funding[value='8000']")
-          |> assert_has("#donation-cms-preview [data-kind='bucket']", count: 3)
-          |> capture(
-            id,
-            "Illustrative remaining-budget preview",
-            "Enter synthetic funding above half the Toronto stage budget and a suggested gift; no provider observation is saved"
+            "2027 budget preview",
+            "All three annual plans return to the volunteer budget without saving a gift"
           )
           |> click_button(tr(locale, "Publish"))
           |> assert_has("#donation-save-status", text: tr(locale, "Published"))
@@ -151,8 +119,7 @@ if System.get_env("ATDD") == "true" do
           |> assert_has("[data-phx-main].phx-connected")
           |> assert_has("h1", text: title)
           |> assert_has("#manifund-donate")
-          |> assert_has("#donation-funding-unknown")
-          |> assert_has("#donation-buckets article[data-kind='bucket']")
+          |> assert_has("#donation-plan-volunteer:checked")
           |> refute_has("#donation-funding-source")
           |> refute_has("#donation-minimum-progress")
           |> capture(
@@ -189,23 +156,11 @@ if System.get_env("ATDD") == "true" do
             )
           end)
 
-        gift_label = original.payload["editions"][locale]["gift_label"]
-
         browser =
-          if locale == "fr" do
-            browser
-            |> click_button(tr(locale, "Try a donation"))
-            |> assert_has("#donation-mobile-dialog[open] #donation-mobile-funding-unknown")
-            |> fill_in("#donation-mobile-gift", gift_label, with: "25")
-            |> assert_has("#donation-mobile-buckets [role='progressbar']")
-            |> screenshot("donation-planning-fr.png", full_page: false)
-            |> click("#donation-mobile-close")
-          else
-            browser
-            |> fill_in("#donation-gift", gift_label, with: "25")
-            |> assert_has("#donation-buckets [role='progressbar']")
-            |> screenshot("donation-planning-en.png", full_page: false)
-          end
+          browser
+          |> compare_budgets("donation", locale)
+          |> refute_has("#donation-funding-raised")
+          |> screenshot("donation-planning-#{locale}.png", full_page: false)
 
         assert Pages.published()["editions"][locale]["title"] == title
 
@@ -249,6 +204,45 @@ if System.get_env("ATDD") == "true" do
         AtddEvidence.mark_scenario_success!(Enum.find(@scenarios, &(&1.id == id)))
         browser
       end
+    end
+
+    defp compare_budgets(browser, prefix, locale) do
+      browser
+      |> refute_has("##{prefix}-gift")
+      |> refute_has("##{prefix}-mobile-dialog")
+      |> refute_has("##{prefix}-buckets")
+      |> check_plan(prefix, "volunteer", locale, 9_995_664)
+      |> PhoenixTest.Playwright.press("##{prefix}-plan-volunteer", "ArrowRight")
+      |> check_plan(prefix, "part-time", locale, 26_911_920)
+      |> click("label[for='#{prefix}-plan-full']")
+      |> check_plan(prefix, "full", locale, 52_266_564)
+      |> click("label[for='#{prefix}-plan-volunteer']")
+      |> check_plan(prefix, "volunteer", locale, 9_995_664)
+    end
+
+    defp check_plan(browser, prefix, key, locale, cents) do
+      total = PauseAiCaWeb.DonationPageContent.money(div(cents + 50, 100) * 100, locale, "USD")
+
+      browser
+      |> assert_has("##{prefix}-plan-#{key}:checked")
+      |> assert_has("label[for='#{prefix}-plan-#{key}']", text: total)
+      |> assert_has("##{prefix}-budget-#{key} [data-cost]", count: 7)
+      |> PhoenixTest.Playwright.evaluate(
+        """
+        (() => {
+          const panels = Array.from(document.querySelectorAll('##{prefix}-plans [data-budget]'))
+            .filter(el => el.getClientRects().length);
+          if (panels.length !== 1 || panels[0].dataset.budget !== '#{key}') return false;
+          const sum = Array.from(panels[0].querySelectorAll('[data-cost]'))
+            .reduce((total, row) => total + Number(row.dataset.cost), 0);
+          const campaign = document.getElementById('#{prefix}-allocation');
+          window.originalCampaign ??= campaign.innerText;
+          return sum === #{cents} && campaign.innerText === window.originalCampaign &&
+            panels[0].getAnimations({subtree:true}).length === 0;
+        })()
+        """,
+        &assert(&1)
+      )
     end
 
     defp counts,

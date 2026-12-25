@@ -11,25 +11,27 @@
 msgid ""
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:141
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "A pause or treaty could materially reduce that risk."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:135
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:132
 #, elixir-autogen, elixir-format
 msgid "AI poses a genuine existential risk."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:193
-#: lib/pauseai_ca_web/components/layouts.ex:200
-#: lib/pauseai_ca_web/components/layouts.ex:359
-#: lib/pauseai_ca_web/components/layouts.ex:706
-#: lib/pauseai_ca_web/components/layouts.ex:743
+#: lib/pauseai_ca_web/components/layouts.ex:170
+#: lib/pauseai_ca_web/components/layouts.ex:192
+#: lib/pauseai_ca_web/components/layouts.ex:384
+#: lib/pauseai_ca_web/components/layouts.ex:750
+#: lib/pauseai_ca_web/components/layouts.ex:787
+#: lib/pauseai_ca_web/components/street.ex:74
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr ""
 
+#: lib/pauseai_ca_web/components/street.ex:83
 #: lib/pauseai_ca_web/live/november_press_release_live.ex:87
 #: lib/pauseai_ca_web/live/protest_press_release_live.ex:138
 #: lib/pauseai_ca_web/seo.ex:48
@@ -68,8 +70,8 @@ msgstr ""
 msgid "An AI escaped its lab and hacked a real company. I just wrote to my MP about it. It takes a minute:"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:467
-#: lib/pauseai_ca_web/components/layouts.ex:482
+#: lib/pauseai_ca_web/components/layouts.ex:495
+#: lib/pauseai_ca_web/components/layouts.ex:510
 #, elixir-autogen, elixir-format
 msgid "Attempting to reconnect"
 msgstr ""
@@ -80,18 +82,18 @@ msgid "Body"
 msgstr ""
 
 #: lib/pauseai_ca_web/components/core_components.ex:47
-#: lib/pauseai_ca_web/components/learning_journey.ex:199
+#: lib/pauseai_ca_web/components/learning_journey.ex:174
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:6
 #, elixir-autogen, elixir-format
 msgid "Bookmark"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:282
+#: lib/pauseai_ca_web/live/library_live.ex:261
 #, elixir-autogen, elixir-format
 msgid "Canada"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:253
+#: lib/pauseai_ca_web/live/library_live.ex:235
 #, elixir-autogen, elixir-format
 msgid "Canadian voices"
 msgstr ""
@@ -111,17 +113,18 @@ msgstr ""
 msgid "Choose an action"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:167
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:164
 #, elixir-autogen, elixir-format
 msgid "Clear my answers"
 msgstr ""
 
 #: lib/pauseai_ca_web/editorial_copy.ex:123
-#: lib/pauseai_ca_web/live/donate_live.ex:545
+#: lib/pauseai_ca_web/live/donate_live.ex:496
 #, elixir-autogen, elixir-format
 msgid "Contact us"
 msgstr ""
 
+#: lib/pauseai_ca_web/components/other_giving.ex:55
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:1422
 #, elixir-autogen, elixir-format
 msgid "Copied"
@@ -132,7 +135,7 @@ msgstr ""
 msgid "Copy the letter"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:185
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:182
 #, elixir-autogen, elixir-format
 msgid "Create an account to save your progress"
 msgstr ""
@@ -179,8 +182,15 @@ msgstr ""
 msgid "Evaluate responses"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:575
-#: lib/pauseai_ca_web/live/chapter_live.ex:348
+#: lib/pauseai_ca_web/components/layouts.ex:143
+#: lib/pauseai_ca_web/components/layouts.ex:165
+#: lib/pauseai_ca_web/components/layouts.ex:371
+#: lib/pauseai_ca_web/components/layouts.ex:744
+#: lib/pauseai_ca_web/components/layouts.ex:762
+#: lib/pauseai_ca_web/controllers/page_controller.ex:54
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:10
+#: lib/pauseai_ca_web/live/chapter_live.ex:346
+#: lib/pauseai_ca_web/seo.ex:52
 #, elixir-autogen, elixir-format
 msgid "Events"
 msgstr ""
@@ -192,8 +202,8 @@ msgstr ""
 msgid "Find my MP"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:208
-#: lib/pauseai_ca_web/components/layouts.ex:779
+#: lib/pauseai_ca_web/components/layouts.ex:685
+#: lib/pauseai_ca_web/components/layouts.ex:824
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:16
 #, elixir-autogen, elixir-format
 msgid "Français"
@@ -204,32 +214,33 @@ msgstr ""
 msgid "Full postal code"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:280
+#: lib/pauseai_ca_web/live/library_live.ex:259
 #, elixir-autogen, elixir-format
 msgid "Further reading"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:165
-#: lib/pauseai_ca_web/components/layouts.ex:187
-#: lib/pauseai_ca_web/components/layouts.ex:701
-#: lib/pauseai_ca_web/components/layouts.ex:734
+#: lib/pauseai_ca_web/components/layouts.ex:147
+#: lib/pauseai_ca_web/components/layouts.ex:166
+#: lib/pauseai_ca_web/components/layouts.ex:745
+#: lib/pauseai_ca_web/components/layouts.ex:778
 #: lib/pauseai_ca_web/live/chapter_live.ex:126
-#: lib/pauseai_ca_web/live/chapter_live.ex:347
-#: lib/pauseai_ca_web/live/incubators_live.ex:435
+#: lib/pauseai_ca_web/live/chapter_live.ex:345
+#: lib/pauseai_ca_web/live/incubators_live.ex:354
+#: lib/pauseai_ca_web/live/incubators_live.ex:421
 #: lib/pauseai_ca_web/live/participation_live.ex:16
 #, elixir-autogen, elixir-format
 msgid "Get involved"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:148
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:145
 #, elixir-autogen, elixir-format
 msgid "International coordination is politically achievable—countries can agree, comply, and enforce it."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:130
-#: lib/pauseai_ca_web/components/layouts.ex:171
-#: lib/pauseai_ca_web/components/layouts.ex:695
-#: lib/pauseai_ca_web/components/layouts.ex:710
+#: lib/pauseai_ca_web/components/layouts.ex:128
+#: lib/pauseai_ca_web/components/layouts.ex:153
+#: lib/pauseai_ca_web/components/layouts.ex:739
+#: lib/pauseai_ca_web/components/layouts.ex:754
 #, elixir-autogen, elixir-format
 msgid "Learn"
 msgstr ""
@@ -239,7 +250,7 @@ msgstr ""
 msgid "Letter language"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:780
+#: lib/pauseai_ca_web/components/layouts.ex:825
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr ""
@@ -326,13 +337,15 @@ msgstr ""
 msgid "Our role"
 msgstr ""
 
+#: lib/pauseai_ca_web/components/layouts.ex:394
 #: lib/pauseai_ca_web/editorial_copy.ex:144
-#: lib/pauseai_ca_web/seo.ex:52
+#: lib/pauseai_ca_web/seo.ex:64
 #, elixir-autogen, elixir-format
 msgid "Our strategy"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:261
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:225
+#: lib/pauseai_ca_web/live/library_live.ex:243
 #, elixir-autogen, elixir-format
 msgid "Parliamentarians have already signed"
 msgstr ""
@@ -357,15 +370,15 @@ msgstr ""
 msgid "Postal code"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:376
-#: lib/pauseai_ca_web/live/donate_live.ex:606
+#: lib/pauseai_ca_web/components/layouts.ex:397
+#: lib/pauseai_ca_web/live/donate_live.ex:557
 #, elixir-autogen, elixir-format
 msgid "Privacy"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:191
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:188
 #: lib/pauseai_ca_web/editorial_copy.ex:179
-#: lib/pauseai_ca_web/seo.ex:56
+#: lib/pauseai_ca_web/seo.ex:68
 #, elixir-autogen, elixir-format
 msgid "Privacy policy"
 msgstr ""
@@ -380,11 +393,6 @@ msgstr ""
 msgid "Questions: info@pauseai.ca"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:284
-#, elixir-autogen, elixir-format
-msgid "Read it"
-msgstr ""
-
 #: lib/pauseai_ca_web/live/dashboard_live.ex:468
 #, elixir-autogen, elixir-format
 msgid "Record an action"
@@ -395,7 +403,7 @@ msgstr ""
 msgid "Record privately"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:201
+#: lib/pauseai_ca_web/components/learning_journey.ex:176
 #: lib/pauseai_ca_web/live/administrators_live.ex:129
 #: lib/pauseai_ca_web/live/historical_email_import_live.ex:308
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:533
@@ -418,7 +426,7 @@ msgstr ""
 msgid "Save changes"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:177
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:174
 #, elixir-autogen, elixir-format
 msgid "Save your answers and continue your path on another device."
 msgstr ""
@@ -439,7 +447,7 @@ msgid "Send the letter"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/participation_form.ex:683
-#: lib/pauseai_ca_web/live/user_live/login.ex:56
+#: lib/pauseai_ca_web/live/user_live/login.ex:61
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:1304
 #, elixir-autogen, elixir-format
 msgid "Sending…"
@@ -455,14 +463,14 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:240
+#: lib/pauseai_ca_web/live/library_live.ex:222
 #, elixir-autogen, elixir-format
 msgid "Should we slow AI down?"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/mp_guide_component.ex:242
-#: lib/pauseai_ca_web/live/user_live/login.ex:100
-#: lib/pauseai_ca_web/live/user_live/login.ex:136
+#: lib/pauseai_ca_web/live/user_live/login.ex:105
+#: lib/pauseai_ca_web/live/user_live/login.ex:141
 #, elixir-autogen, elixir-format
 msgid "Sign in"
 msgstr ""
@@ -499,7 +507,7 @@ msgstr ""
 msgid "That link is no longer valid. Links expire after 24 hours and work only once."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:278
+#: lib/pauseai_ca_web/live/library_live.ex:257
 #, elixir-autogen, elixir-format
 msgid "The arguments"
 msgstr ""
@@ -509,7 +517,8 @@ msgstr ""
 msgid "The problem"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:276
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:238
+#: lib/pauseai_ca_web/live/library_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "The statement and the full list of supporters"
 msgstr ""
@@ -529,12 +538,12 @@ msgstr ""
 msgid "This summary adapts PauseAI's movement-building analysis to the Canadian context. Read the full argument for its evidence and caveats (about 42 minutes)."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:257
+#: lib/pauseai_ca_web/live/library_live.ex:239
 #, elixir-autogen, elixir-format
 msgid "Two of the three Turing Award winners for deep learning built their careers in Canada. Both now say the technology they created could escape human control."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_controller.ex:119
+#: lib/pauseai_ca_web/controllers/page_controller.ex:139
 #, elixir-autogen, elixir-format
 msgid "Understand and act"
 msgstr ""
@@ -549,15 +558,12 @@ msgstr ""
 msgid "Unknown resource."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:147
-#: lib/pauseai_ca_web/components/layouts.ex:185
-#: lib/pauseai_ca_web/components/layouts.ex:700
-#: lib/pauseai_ca_web/components/layouts.ex:718
+#: lib/pauseai_ca_web/components/layouts.ex:849
 #, elixir-autogen, elixir-format
 msgid "Warning shot"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:459
+#: lib/pauseai_ca_web/components/layouts.ex:487
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
 msgstr ""
@@ -684,7 +690,7 @@ msgstr ""
 msgid "en-CA"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:100
+#: lib/pauseai_ca_web/controllers/page_html.ex:94
 #, elixir-autogen, elixir-format
 msgid "Agree"
 msgstr ""
@@ -704,7 +710,7 @@ msgstr ""
 msgid "Contacted a representative"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:98
+#: lib/pauseai_ca_web/controllers/page_html.ex:92
 #, elixir-autogen, elixir-format
 msgid "Disagree"
 msgstr ""
@@ -729,7 +735,7 @@ msgstr ""
 msgid "Handed out flyers or put up posters"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:273
+#: lib/pauseai_ca_web/components/street.ex:161
 #, elixir-autogen, elixir-format
 msgid "House of Commons"
 msgstr ""
@@ -744,7 +750,7 @@ msgstr ""
 msgid "Met a representative"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:99
+#: lib/pauseai_ca_web/controllers/page_html.ex:93
 #, elixir-autogen, elixir-format
 msgid "Mixed"
 msgstr ""
@@ -779,7 +785,7 @@ msgstr ""
 msgid "Read or watched a resource"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:274
+#: lib/pauseai_ca_web/components/street.ex:161
 #, elixir-autogen, elixir-format
 msgid "Senate"
 msgstr ""
@@ -789,12 +795,12 @@ msgstr ""
 msgid "Signed the PauseAI statement"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:101
+#: lib/pauseai_ca_web/controllers/page_html.ex:95
 #, elixir-autogen, elixir-format
 msgid "Strongly agree"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:97
+#: lib/pauseai_ca_web/controllers/page_html.ex:91
 #, elixir-autogen, elixir-format
 msgid "Strongly disagree"
 msgstr ""
@@ -836,7 +842,7 @@ msgstr ""
 msgid "Understand existential risk"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:96
+#: lib/pauseai_ca_web/controllers/page_html.ex:90
 #, elixir-autogen, elixir-format
 msgid "Unsure"
 msgstr ""
@@ -883,7 +889,9 @@ msgstr ""
 msgid "Want to participate? Join PauseAI Canada."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:548
+#: lib/pauseai_ca_web/components/layouts.ex:370
+#: lib/pauseai_ca_web/components/layouts.ex:576
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:109
 #: lib/pauseai_ca_web/live/participation_form.ex:754
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:58
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:750
@@ -989,8 +997,8 @@ msgstr ""
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1476
 #: lib/pauseai_ca_web/live/contact_lists_live.ex:555
 #: lib/pauseai_ca_web/live/contact_lists_live.ex:615
-#: lib/pauseai_ca_web/live/donate_live.ex:555
-#: lib/pauseai_ca_web/live/incubators_live.ex:544
+#: lib/pauseai_ca_web/live/donate_live.ex:506
+#: lib/pauseai_ca_web/live/incubators_live.ex:531
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:724
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:968
 #: lib/pauseai_ca_web/live/participation_form.ex:556
@@ -1245,7 +1253,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/admin_contact_import_live.ex:437
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:301
 #: lib/pauseai_ca_web/live/chapter_live.ex:263
-#: lib/pauseai_ca_web/live/donation_page_live.ex:593
+#: lib/pauseai_ca_web/live/donation_page_live.ex:534
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr ""
@@ -1421,22 +1429,22 @@ msgstr ""
 msgid "Awaiting email confirmation"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:68
+#: lib/pauseai_ca_web/live/user_live/login.ex:73
 #, elixir-autogen, elixir-format
 msgid "Check your email for the next step. You can keep browsing while you wait, or request another link below."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:14
+#: lib/pauseai_ca_web/live/user_live/login.ex:19
 #, elixir-autogen, elixir-format
 msgid "Confirm it is you before changing your account."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:97
+#: lib/pauseai_ca_web/live/user_live/login.ex:102
 #, elixir-autogen, elixir-format
 msgid "Continue browsing"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:165
+#: lib/pauseai_ca_web/components/learning_journey.ex:140
 #: lib/pauseai_ca_web/live/participation_form.ex:417
 #: lib/pauseai_ca_web/live/participation_form.ex:504
 #, elixir-autogen, elixir-format
@@ -1470,14 +1478,14 @@ msgstr ""
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1054
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1129
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1152
-#: lib/pauseai_ca_web/live/donate_live.ex:558
+#: lib/pauseai_ca_web/live/donate_live.ex:509
 #: lib/pauseai_ca_web/live/email_preferences_live.ex:173
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:958
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:971
 #: lib/pauseai_ca_web/live/participation_form.ex:591
 #: lib/pauseai_ca_web/live/profile_live.ex:174
-#: lib/pauseai_ca_web/live/user_live/login.ex:45
-#: lib/pauseai_ca_web/live/user_live/login.ex:121
+#: lib/pauseai_ca_web/live/user_live/login.ex:50
+#: lib/pauseai_ca_web/live/user_live/login.ex:126
 #: lib/pauseai_ca_web/live/volunteer_signups_live.ex:927
 #: lib/pauseai_ca_web/live/volunteer_signups_live.ex:960
 #, elixir-autogen, elixir-format
@@ -1485,7 +1493,7 @@ msgid "Email"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/participation_form.ex:686
-#: lib/pauseai_ca_web/live/user_live/login.ex:59
+#: lib/pauseai_ca_web/live/user_live/login.ex:64
 #, elixir-autogen, elixir-format
 msgid "Email me a secure link"
 msgstr ""
@@ -1520,17 +1528,17 @@ msgstr ""
 msgid "Incident evidence"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:16
+#: lib/pauseai_ca_web/live/user_live/login.ex:21
 #, elixir-autogen, elixir-format
 msgid "Keep your answers, saved resources and progress when you return. We email you a secure link; no password is required."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:128
+#: lib/pauseai_ca_web/live/user_live/login.ex:133
 #, elixir-autogen, elixir-format
 msgid "Password"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:106
+#: lib/pauseai_ca_web/live/user_live/login.ex:111
 #, elixir-autogen, elixir-format
 msgid "Prefer a password?"
 msgstr ""
@@ -1550,7 +1558,7 @@ msgstr ""
 msgid "Resource bookmark"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:173
+#: lib/pauseai_ca_web/live/user_live/login.ex:178
 #, elixir-autogen, elixir-format
 msgid "Sign in / Sign up"
 msgstr ""
@@ -1570,47 +1578,47 @@ msgstr ""
 msgid "Unknown / historical"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:79
+#: lib/pauseai_ca_web/live/user_live/login.ex:84
 #, elixir-autogen, elixir-format
 msgid "We could not send your link. Your progress is still available. Please try again."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:60
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:65
 #, elixir-autogen, elixir-format
 msgid "Confirm and log in only this time"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:57
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:62
 #, elixir-autogen, elixir-format
 msgid "Confirm and stay logged in"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:86
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:91
 #, elixir-autogen, elixir-format
 msgid "Keep me logged in on this device"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:77
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:82
 #, elixir-autogen, elixir-format
 msgid "Log in"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:89
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:94
 #, elixir-autogen, elixir-format
 msgid "Log me in only this time"
 msgstr ""
 
 #: lib/pauseai_ca_web/components/core_components.ex:47
-#: lib/pauseai_ca_web/components/learning_journey.ex:200
+#: lib/pauseai_ca_web/components/learning_journey.ex:175
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:533
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:22
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:167
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:182
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:219
-#: lib/pauseai_ca_web/live/donation_page_live.ex:68
-#: lib/pauseai_ca_web/live/donation_page_live.ex:372
-#: lib/pauseai_ca_web/live/donation_page_live.ex:478
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1127
+#: lib/pauseai_ca_web/live/donation_page_live.ex:59
+#: lib/pauseai_ca_web/live/donation_page_live.ex:313
+#: lib/pauseai_ca_web/live/donation_page_live.ex:419
+#: lib/pauseai_ca_web/live/donation_page_live.ex:1030
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:204
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:280
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:313
@@ -1707,7 +1715,7 @@ msgstr ""
 msgid "Roughly how many people were there?"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:61
+#: lib/pauseai_ca_web/controllers/page_html.ex:60
 #, elixir-autogen, elixir-format
 msgid "Suggested first"
 msgstr ""
@@ -1819,7 +1827,7 @@ msgstr ""
 msgid "Batch result"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:108
+#: lib/pauseai_ca_web/controllers/page_html.ex:102
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:640
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:671
 #: lib/pauseai_ca_web/live/volunteer_signups_live.ex:900
@@ -2250,7 +2258,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:173
 #: lib/pauseai_ca_web/live/chapter_live.ex:235
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:392
-#: lib/pauseai_ca_web/live/donation_page_live.ex:586
+#: lib/pauseai_ca_web/live/donation_page_live.ex:527
 #: lib/pauseai_ca_web/live/editorial_live.ex:408
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:638
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:330
@@ -2624,7 +2632,7 @@ msgstr ""
 msgid "Meet the Montréal community"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/protest_recap_live.ex:36
+#: lib/pauseai_ca_web/live/protest_recap_live.ex:37
 #, elixir-autogen, elixir-format
 msgid "Montréal · September 26, 2026"
 msgstr ""
@@ -2756,7 +2764,7 @@ msgstr ""
 msgid "You no longer have access to this account."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:572
+#: lib/pauseai_ca_web/live/donate_live.ex:523
 #, elixir-autogen, elixir-format
 msgid "Amount you intend to give (CAD, optional)"
 msgstr ""
@@ -2766,9 +2774,9 @@ msgstr ""
 msgid "Browser visits — all time"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:348
-#: lib/pauseai_ca_web/live/donate_live.ex:361
-#: lib/pauseai_ca_web/live/donate_live.ex:611
+#: lib/pauseai_ca_web/components/donation_page_content.ex:182
+#: lib/pauseai_ca_web/live/donate_live.ex:325
+#: lib/pauseai_ca_web/live/donate_live.ex:562
 #, elixir-autogen, elixir-format
 msgid "Business Number"
 msgstr ""
@@ -2783,15 +2791,17 @@ msgstr ""
 msgid "Contact permission recorded"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:348
-#: lib/pauseai_ca_web/live/donate_live.ex:361
-#: lib/pauseai_ca_web/live/donate_live.ex:611
+#: lib/pauseai_ca_web/components/donation_page_content.ex:182
+#: lib/pauseai_ca_web/components/layouts.ex:423
+#: lib/pauseai_ca_web/live/donate_live.ex:325
+#: lib/pauseai_ca_web/live/donate_live.ex:562
 #, elixir-autogen, elixir-format
 msgid "Corporation number"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:694
-#: lib/pauseai_ca_web/components/layouts.ex:724
+#: lib/pauseai_ca_web/components/layouts.ex:377
+#: lib/pauseai_ca_web/components/layouts.ex:738
+#: lib/pauseai_ca_web/components/layouts.ex:768
 #: lib/pauseai_ca_web/live/donate_live.ex:25
 #, elixir-autogen, elixir-format
 msgid "Donate"
@@ -2805,7 +2815,7 @@ msgstr ""
 msgid "Donation pledges"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:541
+#: lib/pauseai_ca_web/live/donate_live.ex:492
 #, elixir-autogen, elixir-format
 msgid "If you had already made a pledge with this email, your earlier details have been kept. Contact us to change them."
 msgstr ""
@@ -2820,7 +2830,7 @@ msgstr ""
 msgid "No pledges on this page."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:588
+#: lib/pauseai_ca_web/live/donate_live.ex:539
 #, elixir-autogen, elixir-format
 msgid "Notes (optional)"
 msgstr ""
@@ -2841,18 +2851,18 @@ msgid "Pagination"
 msgstr ""
 
 #: lib/pauseai_ca/outreach_notifier.ex:29
-#: lib/pauseai_ca_web/components/auth_layout.ex:20
-#: lib/pauseai_ca_web/components/donation_page_content.ex:348
-#: lib/pauseai_ca_web/components/layouts.ex:124
-#: lib/pauseai_ca_web/components/layouts.ex:359
-#: lib/pauseai_ca_web/components/layouts.ex:669
-#: lib/pauseai_ca_web/components/layouts.ex:684
+#: lib/pauseai_ca_web/components/donation_page_content.ex:182
+#: lib/pauseai_ca_web/components/layouts.ex:125
+#: lib/pauseai_ca_web/components/layouts.ex:169
+#: lib/pauseai_ca_web/components/layouts.ex:383
+#: lib/pauseai_ca_web/components/layouts.ex:713
+#: lib/pauseai_ca_web/components/layouts.ex:728
 #: lib/pauseai_ca_web/components/layouts/root.html.heex:13
 #: lib/pauseai_ca_web/components/layouts/root.html.heex:14
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:22
 #: lib/pauseai_ca_web/editorial_copy.ex:103
-#: lib/pauseai_ca_web/live/donate_live.ex:361
-#: lib/pauseai_ca_web/live/donate_live.ex:611
+#: lib/pauseai_ca_web/live/donate_live.ex:325
+#: lib/pauseai_ca_web/live/donate_live.ex:562
+#: lib/pauseai_ca_web/live/november_press_release_live.ex:97
 #: lib/pauseai_ca_web/seo.ex:16
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada"
@@ -2870,7 +2880,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/admin_contacts_live.ex:1310
 #: lib/pauseai_ca_web/live/administrators_live.ex:113
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:174
-#: lib/pauseai_ca_web/live/donate_live.ex:608
+#: lib/pauseai_ca_web/live/donate_live.ex:559
 #: lib/pauseai_ca_web/live/local_interest_live.ex:444
 #: lib/pauseai_ca_web/live/local_interest_live.ex:454
 #: lib/pauseai_ca_web/live/local_interest_live.ex:482
@@ -2887,23 +2897,23 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:534
+#: lib/pauseai_ca_web/live/donate_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Thank you for your support"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:602
+#: lib/pauseai_ca_web/live/donate_live.ex:553
 #, elixir-autogen, elixir-format
 msgid "This does not subscribe you to a mailing list."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:149
+#: lib/pauseai_ca_web/live/donate_live.ex:137
 #, elixir-autogen, elixir-format
 msgid "We could not save your pledge right now. Please try again later."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:289
-#: lib/pauseai_ca_web/live/donate_live.ex:436
+#: lib/pauseai_ca_web/live/donate_live.ex:279
+#: lib/pauseai_ca_web/live/donate_live.ex:387
 #, elixir-autogen, elixir-format
 msgid "What your support makes possible"
 msgstr ""
@@ -2914,7 +2924,7 @@ msgstr ""
 msgid "You do not have access to this page."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:598
+#: lib/pauseai_ca_web/live/donate_live.ex:549
 #, elixir-autogen, elixir-format
 msgid "You may contact me about this pledge."
 msgstr ""
@@ -2951,41 +2961,36 @@ msgstr ""
 msgid "Today is incomplete. Days end at midnight Eastern time, with daylight saving changes."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:236
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:74
 #, elixir-autogen, elixir-format
 msgid "At Phillips Square, Montréal. Photo: Clara Lacasse."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:306
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:157
 #, elixir-autogen, elixir-format
 msgid "Calling for a global pause. Photo: Clara Lacasse."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:66
-#: lib/pauseai_ca_web/live/actions_live.ex:232
-#: lib/pauseai_ca_web/live/incubators_live.ex:384
+#: lib/pauseai_ca_web/components/street.ex:238
+#: lib/pauseai_ca_web/live/actions_live.ex:235
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:69
 #, elixir-autogen, elixir-format
 msgid "Demonstrators holding a PauseAI banner and signs at Phillips Square"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:76
+#: lib/pauseai_ca_web/components/street.ex:241
 #: lib/pauseai_ca_web/live/actions_live.ex:301
-#: lib/pauseai_ca_web/live/donate_live.ex:406
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:152
 #, elixir-autogen, elixir-format
 msgid "Demonstrators holding signs calling for a worldwide pause on AI"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:324
+#: lib/pauseai_ca_web/live/actions_live.ex:321
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:175
 #, elixir-autogen, elixir-format
 msgid "Jeremy Eliosoff wearing a yellow PauseAI shirt at the Montréal protest"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:330
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:181
 #, elixir-autogen, elixir-format
 msgid "Jeremy Eliosoff. Photo: Clara Lacasse."
@@ -3001,22 +3006,22 @@ msgstr ""
 msgid "Background on the reported incidents:"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:452
+#: lib/pauseai_ca_web/live/donate_live.ex:403
 #, elixir-autogen, elixir-format
 msgid "Bring people together"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:524
+#: lib/pauseai_ca_web/live/donate_live.ex:475
 #, elixir-autogen, elixir-format
 msgid "Continue to the form"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:446
+#: lib/pauseai_ca_web/live/donate_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Design and print flyers and posters"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:483
+#: lib/pauseai_ca_web/live/donate_live.ex:434
 #, elixir-autogen, elixir-format
 msgid "Develop and operate the website and connect the tools it needs"
 msgstr ""
@@ -3038,17 +3043,17 @@ msgstr ""
 msgid "Jeremy Eliosoff, National Leader, PauseAI Canada"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:476
+#: lib/pauseai_ca_web/live/donate_live.ex:427
 #, elixir-autogen, elixir-format
 msgid "Keep people connected"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:465
+#: lib/pauseai_ca_web/live/donate_live.ex:416
 #, elixir-autogen, elixir-format
 msgid "Make the case for policy"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:447
+#: lib/pauseai_ca_web/live/donate_live.ex:398
 #, elixir-autogen, elixir-format
 msgid "Manage social media"
 msgstr ""
@@ -3056,13 +3061,6 @@ msgstr ""
 #: lib/pauseai_ca_web/live/protest_press_release_live.ex:145
 #, elixir-autogen, elixir-format
 msgid "Media inquiries"
-msgstr ""
-
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:97
-#: lib/pauseai_ca_web/live/donate_live.ex:411
-#: lib/pauseai_ca_web/live/incubators_live.ex:405
-#, elixir-autogen, elixir-format
-msgid "Montréal, September 26. Photo: Clara Lacasse."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/protest_press_release_live.ex:13
@@ -3076,7 +3074,7 @@ msgstr ""
 msgid "Photo: Clara Lacasse."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:448
+#: lib/pauseai_ca_web/live/donate_live.ex:399
 #, elixir-autogen, elixir-format
 msgid "Photograph actions and write articles and other content"
 msgstr ""
@@ -3086,7 +3084,7 @@ msgstr ""
 msgid "Press release · September 26, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:439
+#: lib/pauseai_ca_web/live/donate_live.ex:390
 #, elixir-autogen, elixir-format
 msgid "Reach more people"
 msgstr ""
@@ -3101,12 +3099,12 @@ msgstr ""
 msgid "Recent reported incidents show AI agents attempting unauthorized access to government and company websites and coordinating through online forums. These incidents strengthen the case for slowing the development of increasingly capable systems while safety and control remain unresolved."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:459
+#: lib/pauseai_ca_web/live/donate_live.ex:410
 #, elixir-autogen, elixir-format
 msgid "Rent meeting space and support accessible gatherings"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:472
+#: lib/pauseai_ca_web/live/donate_live.ex:423
 #, elixir-autogen, elixir-format
 msgid "Research policy and prepare briefs and fact sheets"
 msgstr ""
@@ -3116,7 +3114,7 @@ msgstr ""
 msgid "See the protest recap and photos"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:519
+#: lib/pauseai_ca_web/live/donate_live.ex:470
 #, elixir-autogen, elixir-format
 msgid "Suggested pledge selected: $%{amount} CAD"
 msgstr ""
@@ -3161,17 +3159,18 @@ msgstr ""
 msgid "Canada can help lead an international response"
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:91
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:98
 #, elixir-autogen, elixir-format
 msgid "Coordinate a global pause so society has time to ensure that advanced AI remains safe and under democratic control."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:461
+#: lib/pauseai_ca_web/live/donate_live.ex:412
 #, elixir-autogen, elixir-format
 msgid "Cover travel costs to reach more communities across Canada"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:460
+#: lib/pauseai_ca_web/live/donate_live.ex:411
 #, elixir-autogen, elixir-format
 msgid "Design and facilitate workshops"
 msgstr ""
@@ -3192,16 +3191,18 @@ msgstr ""
 msgid "PauseAI Global"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:485
+#: lib/pauseai_ca_web/live/donate_live.ex:436
 #, elixir-autogen, elixir-format
 msgid "Pay for video conferencing and software for communication, design and organizing"
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:77
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:88
 #, elixir-autogen, elixir-format
 msgid "Recognize the development of artificial superintelligence as a national security threat."
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:84
 #: lib/pauseai_ca_web/live/protest_recap_live.ex:93
 #, elixir-autogen, elixir-format
 msgid "Support an international treaty banning the development of superintelligent AI."
@@ -3219,24 +3220,24 @@ msgid "We welcome Prime Minister Mark Carney's support for the international cal
 msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_donation_pledges_live.ex:76
-#: lib/pauseai_ca_web/live/donate_live.ex:565
+#: lib/pauseai_ca_web/live/donate_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Contribution frequency"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:582
+#: lib/pauseai_ca_web/live/donate_live.ex:533
 #, elixir-autogen, elixir-format
 msgid "For a monthly pledge, enter the amount you intend to give each month. No recurring payment is set up here."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_donation_pledges_live.ex:77
-#: lib/pauseai_ca_web/live/donate_live.ex:567
+#: lib/pauseai_ca_web/live/donate_live.ex:518
 #, elixir-autogen, elixir-format
 msgid "Monthly"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/admin_donation_pledges_live.ex:78
-#: lib/pauseai_ca_web/live/donate_live.ex:567
+#: lib/pauseai_ca_web/live/donate_live.ex:518
 #, elixir-autogen, elixir-format
 msgid "One-time"
 msgstr ""
@@ -3247,7 +3248,7 @@ msgid "A protest organized by PauseAI Montréal brought together around 40 peopl
 msgstr ""
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:300
-#: lib/pauseai_ca_web/live/donate_live.ex:608
+#: lib/pauseai_ca_web/live/donate_live.ex:559
 #: lib/pauseai_ca_web/live/managed_accounts_live.ex:759
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1194
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:586
@@ -3277,12 +3278,12 @@ msgstr ""
 msgid "Hosting"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:804
+#: lib/pauseai_ca_web/components/layouts.ex:847
 #, elixir-autogen, elixir-format
 msgid "Learn about the risks"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:800
+#: lib/pauseai_ca_web/components/layouts.ex:845
 #, elixir-autogen, elixir-format
 msgid "Take the test"
 msgstr ""
@@ -3298,7 +3299,7 @@ msgstr ""
 msgid "We also use external services for email (Brevo) and optional analytics (Google Analytics). The public source code is published on GitHub. The Canadian hosting statement applies to the website application and its database."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:60
+#: lib/pauseai_ca_web/live/library_live.ex:61
 #, elixir-autogen, elixir-format
 msgid "Where do I stand?"
 msgstr ""
@@ -3313,7 +3314,7 @@ msgstr ""
 msgid "An agreement will need public and political support. We are building that support through conversations, local groups and contact with elected representatives."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:390
+#: lib/pauseai_ca_web/live/donate_live.ex:353
 #, elixir-autogen, elixir-format
 msgid "Around 40 people joined our September 26 demonstration in Montréal. Your support will help us print information, hold meetings and workshops, and put proposals before elected representatives."
 msgstr ""
@@ -3323,17 +3324,18 @@ msgstr ""
 msgid "Ask your MP to support an international agreement on advanced AI."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:265
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:227
+#: lib/pauseai_ca_web/live/library_live.ex:247
 #, elixir-autogen, elixir-format
 msgid "Current and former Canadian parliamentarians from several parties have signed a statement calling for an international agreement to prohibit superintelligent AI. Read the statement and see who has signed."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:441
+#: lib/pauseai_ca_web/live/donate_live.ex:392
 #, elixir-autogen, elixir-format
 msgid "Explain AI risks and our call for a pause through printed materials, photographs, articles and social media."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:454
+#: lib/pauseai_ca_web/live/donate_live.ex:405
 #, elixir-autogen, elixir-format
 msgid "Hold meetings and workshops where people can ask questions, learn and plan local activities. Travel helps us meet people in more parts of Canada."
 msgstr ""
@@ -3344,7 +3346,7 @@ msgstr ""
 msgid "In Montréal, a call for a global pause on AI"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:478
+#: lib/pauseai_ca_web/live/donate_live.ex:429
 #, elixir-autogen, elixir-format
 msgid "Keep the website, email lists and volunteer signup tools working, and pay for the software used to organize our activities."
 msgstr ""
@@ -3360,19 +3362,19 @@ msgstr ""
 msgid "PauseAI Canada is a citizens’ group calling for an international pause in the development of advanced AI until its safety can be established."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:467
+#: lib/pauseai_ca_web/live/donate_live.ex:418
 #, elixir-autogen, elixir-format
 msgid "Prepare research, briefs and fact sheets to support specific requests to governments."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:249
+#: lib/pauseai_ca_web/live/library_live.ex:231
 #, elixir-autogen, elixir-format
 msgid "Researchers in Canada and elsewhere warn that advanced AI could escape human control. Read their arguments and the proposals for responding to that risk."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:277
-#: lib/pauseai_ca_web/live/donate_live.ex:384
-#: lib/pauseai_ca_web/seo.ex:64
+#: lib/pauseai_ca_web/live/donate_live.ex:263
+#: lib/pauseai_ca_web/live/donate_live.ex:351
+#: lib/pauseai_ca_web/seo.ex:76
 #, elixir-autogen, elixir-format
 msgid "Support PauseAI Canada"
 msgstr ""
@@ -3382,7 +3384,7 @@ msgstr ""
 msgid "Take part"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:186
+#: lib/pauseai_ca_web/components/learning_journey.ex:161
 #: lib/pauseai_ca_web/editorial_copy.ex:164
 #, elixir-autogen, elixir-format
 msgid "Ways to take part"
@@ -3413,7 +3415,7 @@ msgstr ""
 msgid "Action recorded."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:269
+#: lib/pauseai_ca_web/live/library_live.ex:251
 #, elixir-autogen, elixir-format
 msgid "Chaired by Yoshua Bengio"
 msgstr ""
@@ -3423,7 +3425,7 @@ msgstr ""
 msgid "Check your spam or promotions folder."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/library_live.ex:270
+#: lib/pauseai_ca_web/live/library_live.ex:252
 #, elixir-autogen, elixir-format
 msgid "Founded by Yoshua Bengio"
 msgstr ""
@@ -3431,11 +3433,6 @@ msgstr ""
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:1285
 #, elixir-autogen, elixir-format
 msgid "Personalize the letter before sending. Explain in your own words why this matters to you."
-msgstr ""
-
-#: lib/pauseai_ca_web/editorial_copy.ex:220
-#, elixir-autogen, elixir-format
-msgid "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact info@pauseai.ca to correct or remove your pledge."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/protest_press_release_live.ex:49
@@ -3455,12 +3452,12 @@ msgstr ""
 
 #: lib/pauseai_ca_web/editorial_copy.ex:138
 #: lib/pauseai_ca_web/live/participation_form.ex:678
-#: lib/pauseai_ca_web/live/user_live/login.ex:89
+#: lib/pauseai_ca_web/live/user_live/login.ex:94
 #, elixir-autogen, elixir-format
 msgid "Read our privacy policy."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:82
+#: lib/pauseai_ca_web/live/user_live/login.ex:87
 #, elixir-autogen, elixir-format
 msgid "Use the email address you want for your account. We will send a link to confirm it and sign you in."
 msgstr ""
@@ -3470,7 +3467,7 @@ msgstr ""
 msgid "How to contribute"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:381
+#: lib/pauseai_ca_web/components/layouts.ex:427
 #, elixir-autogen, elixir-format
 msgid "Made in Canada"
 msgstr ""
@@ -3807,8 +3804,8 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:71
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:167
-#: lib/pauseai_ca_web/live/donation_page_live.ex:316
-#: lib/pauseai_ca_web/live/donation_page_live.ex:372
+#: lib/pauseai_ca_web/live/donation_page_live.ex:257
+#: lib/pauseai_ca_web/live/donation_page_live.ex:313
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:191
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:209
 #: lib/pauseai_ca_web/live/mail_drafts_live.ex:238
@@ -3967,165 +3964,147 @@ msgstr ""
 msgid "Superadmins and group managers can already sign in. Add other reviewers here for magic-link emails only. This grants no admin role and does not allow campaign mail."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:136
+#: lib/pauseai_ca_web/components/learning_journey.ex:111
 #, elixir-autogen, elixir-format
 msgid "Browser storage is unavailable. Your list will last for this page only."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:29
+#: lib/pauseai_ca_web/components/learning_journey.ex:28
 #, elixir-autogen, elixir-format
 msgid "Choose what to explore"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:37
+#: lib/pauseai_ca_web/components/learning_journey.ex:33
 #, elixir-autogen, elixir-format
 msgid "Explore a question, read the short answer and add what interests you to your learning list."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:112
-#, elixir-autogen, elixir-format
-msgid "Explore the STOP question"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/learning_journey.ex:141
+#: lib/pauseai_ca_web/components/learning_journey.ex:116
 #, elixir-autogen, elixir-format
 msgid "Explore the library"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:100
-#, elixir-autogen, elixir-format
-msgid "I don't know"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/learning_journey.ex:215
+#: lib/pauseai_ca_web/components/learning_journey.ex:190
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:7
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:459
 #, elixir-autogen, elixir-format
 msgid "Incidents"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:177
+#: lib/pauseai_ca_web/components/learning_journey.ex:152
 #, elixir-autogen, elixir-format
 msgid "Join or start a group"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:33
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:238
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:284
 #, elixir-autogen, elixir-format
 msgid "Knowledge nuggets"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:166
+#: lib/pauseai_ca_web/components/learning_journey.ex:141
 #, elixir-autogen, elixir-format
 msgid "Later"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:806
-#: lib/pauseai_ca_web/components/learning_journey.ex:132
+#: lib/pauseai_ca_web/components/layouts.ex:851
+#: lib/pauseai_ca_web/components/learning_journey.ex:107
 #, elixir-autogen, elixir-format
 msgid "My learning list"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:61
-#: lib/pauseai_ca_web/components/learning_journey.ex:216
-#: lib/pauseai_ca_web/live/library_live.ex:78
+#: lib/pauseai_ca_web/components/learning_journey.ex:66
+#: lib/pauseai_ca_web/components/learning_journey.ex:191
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:460
 #, elixir-autogen, elixir-format
 msgid "People and quotations"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:217
-#: lib/pauseai_ca_web/live/library_live.ex:124
+#: lib/pauseai_ca_web/components/learning_journey.ex:192
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:461
 #, elixir-autogen, elixir-format
 msgid "Politics"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:113
-#, elixir-autogen, elixir-format
-msgid "Read the explanation"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/learning_journey.ex:146
+#: lib/pauseai_ca_web/components/learning_journey.ex:121
 #, elixir-autogen, elixir-format
 msgid "Receive news about AI policy and ways to take part. Choose email updates first; location can wait until you want to organize locally."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:214
+#: lib/pauseai_ca_web/components/learning_journey.ex:189
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:458
 #, elixir-autogen, elixir-format
 msgid "Research"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:157
+#: lib/pauseai_ca_web/components/learning_journey.ex:132
 #, elixir-autogen, elixir-format
 msgid "Save your learning list across devices and keep a record of your actions with an account."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:144
+#: lib/pauseai_ca_web/components/learning_journey.ex:119
 #, elixir-autogen, elixir-format
 msgid "Stay informed"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:153
+#: lib/pauseai_ca_web/components/learning_journey.ex:128
 #: lib/pauseai_ca_web/live/participation_form.ex:412
 #, elixir-autogen, elixir-format
 msgid "Subscribe"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:41
+#: lib/pauseai_ca_web/components/learning_journey.ex:38
 #, elixir-autogen, elixir-format
 msgid "Topics"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:218
+#: lib/pauseai_ca_web/components/learning_journey.ex:193
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:462
 #, elixir-autogen, elixir-format
 msgid "Treaties and action"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:155
+#: lib/pauseai_ca_web/components/learning_journey.ex:130
 #, elixir-autogen, elixir-format
 msgid "Welcome back"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:32
+#: lib/pauseai_ca_web/components/learning_journey.ex:30
 #, elixir-autogen, elixir-format
 msgid "What would you like to understand?"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:206
+#: lib/pauseai_ca_web/components/learning_journey.ex:181
 #, elixir-autogen, elixir-format
 msgid "Here is some context to explore the question."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:198
+#: lib/pauseai_ca_web/components/learning_journey.ex:173
 #, elixir-autogen, elixir-format
 msgid "Remove from my list"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:205
+#: lib/pauseai_ca_web/components/learning_journey.ex:180
 #, elixir-autogen, elixir-format
 msgid "Saved in this browser. Account synchronization failed; reload to retry."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:203
+#: lib/pauseai_ca_web/components/learning_journey.ex:178
 #, elixir-autogen, elixir-format
 msgid "Topics in your list:"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:207
+#: lib/pauseai_ca_web/components/learning_journey.ex:182
 #, elixir-autogen, elixir-format
 msgid "Yes. Read the qualifications and source."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:202
+#: lib/pauseai_ca_web/components/learning_journey.ex:177
 #, elixir-autogen, elixir-format
 msgid "Your list is empty. Add the topics that interest you."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:187
+#: lib/pauseai_ca_web/components/learning_journey.ex:162
 #, elixir-autogen, elixir-format
 msgid "Support our work"
 msgstr ""
@@ -4685,7 +4664,7 @@ msgid "Peer-preservation experiments (2026) observed models manipulating evaluat
 msgstr ""
 
 #: lib/pauseai_ca_web/components/campaign_prompt.ex:132
-#: lib/pauseai_ca_web/controllers/page_html.ex:130
+#: lib/pauseai_ca_web/controllers/page_html.ex:124
 #, elixir-autogen, elixir-format
 msgid "Play"
 msgstr ""
@@ -4964,11 +4943,6 @@ msgstr ""
 msgid "Invite someone to try the game."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:802
-#, elixir-autogen, elixir-format
-msgid "Play the Rogue Agent Popup Game"
-msgstr ""
-
 #: lib/pauseai_ca_web/controllers/rogue_game_html.ex:10
 #, elixir-autogen, elixir-format
 msgid "Select and copy the link above."
@@ -5027,7 +5001,7 @@ msgstr ""
 msgid "Correct answer"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:510
+#: lib/pauseai_ca_web/live/donation_page_live.ex:451
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:68
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:146
 #, elixir-autogen, elixir-format
@@ -5109,7 +5083,7 @@ msgstr ""
 #: lib/pauseai_ca_web/components/data_grid_components.ex:31
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:393
 #: lib/pauseai_ca_web/live/contact_lists_live.ex:564
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1052
+#: lib/pauseai_ca_web/live/donation_page_live.ex:955
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:333
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:350
 #: lib/pauseai_ca_web/live/tasks_live.ex:547
@@ -5182,7 +5156,7 @@ msgstr ""
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:311
 #: lib/pauseai_ca_web/live/chapter_live.ex:243
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:406
-#: lib/pauseai_ca_web/live/donation_page_live.ex:602
+#: lib/pauseai_ca_web/live/donation_page_live.ex:543
 #: lib/pauseai_ca_web/live/question_drafts_live.ex:394
 #, elixir-autogen, elixir-format
 msgid "Publish"
@@ -5194,8 +5168,8 @@ msgstr ""
 #: lib/pauseai_ca_web/live/chapter_history_live.ex:65
 #: lib/pauseai_ca_web/live/chapter_live.ex:76
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:126
-#: lib/pauseai_ca_web/live/donation_page_live.ex:190
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1128
+#: lib/pauseai_ca_web/live/donation_page_live.ex:131
+#: lib/pauseai_ca_web/live/donation_page_live.ex:1031
 #: lib/pauseai_ca_web/live/editorial_live.ex:153
 #: lib/pauseai_ca_web/live/editorial_live.ex:216
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:191
@@ -5222,7 +5196,7 @@ msgstr ""
 msgid "Complete this field before publishing."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/learning_journey.ex:208
+#: lib/pauseai_ca_web/components/learning_journey.ex:183
 #, elixir-autogen, elixir-format
 msgid "Read the explanation to see why."
 msgstr ""
@@ -5482,8 +5456,8 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:761
-#: lib/pauseai_ca_web/components/layouts.ex:769
+#: lib/pauseai_ca_web/components/layouts.ex:806
+#: lib/pauseai_ca_web/components/layouts.ex:814
 #: lib/pauseai_ca_web/navigation.ex:379
 #, elixir-autogen, elixir-format
 msgid "My account"
@@ -6036,19 +6010,19 @@ msgid "Choose how to take part"
 msgstr ""
 
 #: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:32
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:36
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:41
 #, elixir-autogen, elixir-format
 msgid "Confirm and continue"
 msgstr ""
 
 #: lib/pauseai_ca/participation/notifier.ex:68
 #: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:5
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:15
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:20
 #, elixir-autogen, elixir-format
 msgid "Confirm your choices"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:34
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:39
 #, elixir-autogen, elixir-format
 msgid "Confirming…"
 msgstr ""
@@ -6087,7 +6061,7 @@ msgstr ""
 msgid "I can help"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:569
+#: lib/pauseai_ca_web/components/layouts.ex:597
 #, elixir-autogen, elixir-format
 msgid "Join or help a local group"
 msgstr ""
@@ -6134,7 +6108,7 @@ msgstr ""
 msgid "PauseAI Canada newsletter"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:558
+#: lib/pauseai_ca_web/components/layouts.ex:586
 #: lib/pauseai_ca_web/live/participation_form.ex:519
 #, elixir-autogen, elixir-format
 msgid "Record my actions"
@@ -6157,16 +6131,17 @@ msgstr ""
 msgid "Subscribe me to the PauseAI Canada newsletter."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:36
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:253
-#: lib/pauseai_ca_web/live/actions_live.ex:343
+#: lib/pauseai_ca_web/components/layouts.ex:367
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:34
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:284
+#: lib/pauseai_ca_web/live/actions_live.ex:339
 #: lib/pauseai_ca_web/live/participation_form.ex:481
 #: lib/pauseai_ca_web/live/participation_form.ex:484
 #, elixir-autogen, elixir-format
 msgid "Take action"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:94
+#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "This link is invalid or has expired. Please request a new confirmation."
 msgstr ""
@@ -6193,7 +6168,7 @@ msgid "Withdraw my local request"
 msgstr ""
 
 #: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:31
-#: lib/pauseai_ca_web/live/incubators_live.ex:530
+#: lib/pauseai_ca_web/live/incubators_live.ex:517
 #, elixir-autogen, elixir-format
 msgid "Withdraw request"
 msgstr ""
@@ -6209,7 +6184,7 @@ msgstr ""
 msgid "Your choices"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:91
+#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:89
 #, elixir-autogen, elixir-format
 msgid "Your local request is withdrawn."
 msgstr ""
@@ -6259,7 +6234,7 @@ msgstr ""
 msgid "Please check the highlighted fields."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/confirmation.ex:16
+#: lib/pauseai_ca_web/live/user_live/confirmation.ex:21
 #, elixir-autogen, elixir-format
 msgid "Welcome %{email}"
 msgstr ""
@@ -6280,7 +6255,7 @@ msgstr ""
 msgid "Bilingual · language unknown only"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:516
+#: lib/pauseai_ca_web/live/donation_page_live.ex:457
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:277
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:704
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1082
@@ -6304,7 +6279,7 @@ msgstr ""
 msgid "English: %{en} · French: %{fr} · Unknown: %{unknown}"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:516
+#: lib/pauseai_ca_web/live/donation_page_live.ex:457
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:277
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:705
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1083
@@ -6323,7 +6298,7 @@ msgstr ""
 msgid "French · confirmed French recipients"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:665
+#: lib/pauseai_ca_web/live/donation_page_live.ex:606
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:886
 #: lib/pauseai_ca_web/live/newsletter_draft_live.ex:1317
 #: lib/pauseai_ca_web/live/newsletter_results_live.ex:318
@@ -6421,44 +6396,45 @@ msgstr ""
 msgid "Unsure submissions are held for review, never retried automatically."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:495
+#: lib/pauseai_ca_web/live/donate_live.ex:446
 #, elixir-autogen, elixir-format
 msgid "Choose a suggested amount or enter your own for a future contribution. We will contact you about your pledge. This form does not send a payment."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:416
+#: lib/pauseai_ca_web/components/other_giving.ex:26
+#: lib/pauseai_ca_web/live/donate_live.ex:367
 #, elixir-autogen, elixir-format
 msgid "Donate by Interac e-Transfer"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:493
+#: lib/pauseai_ca_web/live/donate_live.ex:444
 #, elixir-autogen, elixir-format
 msgid "Make a pledge"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:433
+#: lib/pauseai_ca_web/live/donate_live.ex:384
 #, elixir-autogen, elixir-format
 msgid "Prefer to make a pledge?"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:352
-#: lib/pauseai_ca_web/live/donate_live.ex:425
+#: lib/pauseai_ca_web/components/other_giving.ex:44
+#: lib/pauseai_ca_web/live/donate_live.ex:376
 #, elixir-autogen, elixir-format
 msgid "Recipient"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:345
-#: lib/pauseai_ca_web/live/donate_live.ex:418
+#: lib/pauseai_ca_web/components/other_giving.ex:29
+#: lib/pauseai_ca_web/live/donate_live.ex:369
 #, elixir-autogen, elixir-format
 msgid "Send your donation from your banking app to the address below. Autodeposit is enabled. Check that the recipient name is PauseAI Canada before confirming."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:427
+#: lib/pauseai_ca_web/live/donate_live.ex:378
 #, elixir-autogen, elixir-format
 msgid "You can donate directly without completing the pledge form."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:536
+#: lib/pauseai_ca_web/live/donate_live.ex:487
 #, elixir-autogen, elixir-format
 msgid "Your pledge is recorded. We will contact you about it. No payment has been taken through this form."
 msgstr ""
@@ -6525,7 +6501,7 @@ msgstr ""
 msgid "Edit knowledge nuggets and home-page reading cards. Changes save as drafts; Publish updates the public version."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/not_found.html.heex:10
+#: lib/pauseai_ca_web/controllers/page_html/not_found.html.heex:14
 #, elixir-autogen, elixir-format
 msgid "Go to the home page"
 msgstr ""
@@ -6578,7 +6554,7 @@ msgstr ""
 msgid "No content in this view."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_controller.ex:95
+#: lib/pauseai_ca_web/controllers/page_controller.ex:115
 #: lib/pauseai_ca_web/controllers/page_html/not_found.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Page not found"
@@ -6998,14 +6974,14 @@ msgstr ""
 msgid "Back to editing"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:344
+#: lib/pauseai_ca_web/components/layouts.ex:339
 #: lib/pauseai_ca_web/live/chapter_live.ex:120
-#: lib/pauseai_ca_web/live/incubators_live.ex:329
+#: lib/pauseai_ca_web/live/incubators_live.ex:328
 #, elixir-autogen, elixir-format
 msgid "Breadcrumbs"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:474
+#: lib/pauseai_ca_web/components/layouts.ex:502
 #, elixir-autogen, elixir-format
 msgid "Connection interrupted"
 msgstr ""
@@ -7015,7 +6991,7 @@ msgstr ""
 msgid "Content type"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:346
+#: lib/pauseai_ca_web/components/layouts.ex:341
 #, elixir-autogen, elixir-format
 msgid "Current page"
 msgstr ""
@@ -7098,8 +7074,8 @@ msgstr ""
 msgid "Enter a note of 1 to 10,000 characters."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:340
-#: lib/pauseai_ca_web/components/layouts.ex:747
+#: lib/pauseai_ca_web/components/layouts.ex:335
+#: lib/pauseai_ca_web/components/layouts.ex:792
 #: lib/pauseai_ca_web/live/manage_live.ex:29
 #: lib/pauseai_ca_web/live/manage_live.ex:44
 #, elixir-autogen, elixir-format
@@ -7136,7 +7112,7 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:82
+#: lib/pauseai_ca_web/controllers/participation_html/action.html.heex:80
 #, elixir-autogen, elixir-format
 msgid "Continue without an account"
 msgstr ""
@@ -7349,7 +7325,7 @@ msgid "Complete these prerequisites first: %{titles}"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:218
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1126
+#: lib/pauseai_ca_web/live/donation_page_live.ex:1029
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:189
 #: lib/pauseai_ca_web/live/tasks_live.ex:396
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:271
@@ -7529,7 +7505,7 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1130
+#: lib/pauseai_ca_web/live/donation_page_live.ex:1033
 #: lib/pauseai_ca_web/live/outreach_inbox_live.ex:284
 #: lib/pauseai_ca_web/live/tasks_live.ex:397
 #: lib/pauseai_ca_web/live/welcome_management_live.ex:272
@@ -7599,7 +7575,7 @@ msgstr ""
 msgid "Confirm external removal"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:499
+#: lib/pauseai_ca_web/live/incubators_live.ex:486
 #, elixir-autogen
 msgid "Create private matching reference"
 msgstr ""
@@ -7616,7 +7592,7 @@ msgstr ""
 msgid "Declined"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:541
+#: lib/pauseai_ca_web/live/incubators_live.ex:528
 #, elixir-autogen
 msgid "Edit your request"
 msgstr ""
@@ -7636,17 +7612,17 @@ msgstr ""
 msgid "External removal confirmed"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:493
+#: lib/pauseai_ca_web/live/incubators_live.ex:480
 #, elixir-autogen
 msgid "External removal is awaiting manager confirmation."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:419
+#: lib/pauseai_ca_web/live/incubators_live.ex:405
 #, elixir-autogen
 msgid "FSA: the first three characters of your postal code, for example H2X."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:345
+#: lib/pauseai_ca_web/live/incubators_live.ex:346
 #, elixir-autogen
 msgid "Find a local group, see its activities and request to join."
 msgstr ""
@@ -7672,7 +7648,7 @@ msgstr ""
 msgid "Group configuration saved."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:443
+#: lib/pauseai_ca_web/live/incubators_live.ex:429
 #, elixir-autogen
 msgid "Group events"
 msgstr ""
@@ -7697,15 +7673,15 @@ msgstr ""
 msgid "Group updated"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:687
+#: lib/pauseai_ca_web/components/layouts.ex:731
 #: lib/pauseai_ca_web/editorial_copy.ex:19
 #: lib/pauseai_ca_web/live/chapter_pages_live.ex:520
-#: lib/pauseai_ca_web/live/incubators_live.ex:330
+#: lib/pauseai_ca_web/live/incubators_live.ex:329
 #, elixir-autogen
 msgid "Home"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:568
+#: lib/pauseai_ca_web/live/incubators_live.ex:555
 #, elixir-autogen
 msgid "I agree to follow these conduct rules."
 msgstr ""
@@ -7731,15 +7707,15 @@ msgstr ""
 msgid "Join request saved"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:368
-#: lib/pauseai_ca_web/components/layouts.ex:536
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:49
+#: lib/pauseai_ca_web/components/layouts.ex:374
+#: lib/pauseai_ca_web/components/layouts.ex:564
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:47
 #: lib/pauseai_ca_web/live/chapter_live.ex:206
 #: lib/pauseai_ca_web/live/incubators_live.ex:19
-#: lib/pauseai_ca_web/live/incubators_live.ex:331
-#: lib/pauseai_ca_web/live/incubators_live.ex:334
-#: lib/pauseai_ca_web/live/incubators_live.ex:365
-#: lib/pauseai_ca_web/seo.ex:60
+#: lib/pauseai_ca_web/live/incubators_live.ex:330
+#: lib/pauseai_ca_web/live/incubators_live.ex:344
+#: lib/pauseai_ca_web/live/incubators_live.ex:373
+#: lib/pauseai_ca_web/seo.ex:72
 #, elixir-autogen
 msgid "Local groups"
 msgstr ""
@@ -7791,7 +7767,7 @@ msgstr ""
 msgid "Offer a manager-approved WhatsApp group"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:519
+#: lib/pauseai_ca_web/live/incubators_live.ex:506
 #, elixir-autogen
 msgid "Open WhatsApp invitation"
 msgstr ""
@@ -7807,7 +7783,7 @@ msgid "Please wait one minute before requesting another reference."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:803
-#: lib/pauseai_ca_web/live/incubators_live.ex:419
+#: lib/pauseai_ca_web/live/incubators_live.ex:405
 #, elixir-autogen
 msgid "Postal areas"
 msgstr ""
@@ -7872,7 +7848,7 @@ msgstr ""
 msgid "Request declined"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:542
+#: lib/pauseai_ca_web/live/incubators_live.ex:529
 #, elixir-autogen
 msgid "Request to join"
 msgstr ""
@@ -7888,7 +7864,7 @@ msgstr ""
 msgid "Requests and members"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:560
+#: lib/pauseai_ca_web/live/incubators_live.ex:547
 #, elixir-autogen
 msgid "Respect others, protect personal information and follow the group manager's conduct guidance."
 msgstr ""
@@ -7903,12 +7879,12 @@ msgstr ""
 msgid "Save group role"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:574
+#: lib/pauseai_ca_web/live/incubators_live.ex:561
 #, elixir-autogen
 msgid "Save request"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:501
+#: lib/pauseai_ca_web/live/incubators_live.ex:488
 #, elixir-autogen
 msgid "Send this reference privately to the group manager using your WhatsApp account. It expires after 15 minutes and can be used once."
 msgstr ""
@@ -7918,7 +7894,7 @@ msgstr ""
 msgid "Separate multiple areas with commas. These areas describe the group; they do not grant membership."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:512
+#: lib/pauseai_ca_web/live/incubators_live.ex:499
 #, elixir-autogen
 msgid "Show my invitation"
 msgstr ""
@@ -7933,7 +7909,7 @@ msgstr ""
 msgid "Suspended"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:521
+#: lib/pauseai_ca_web/live/incubators_live.ex:508
 #, elixir-autogen
 msgid "The group manager must approve admission in WhatsApp. Website approval does not add you automatically."
 msgstr ""
@@ -7978,7 +7954,7 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:553
+#: lib/pauseai_ca_web/live/incubators_live.ex:540
 #, elixir-autogen
 msgid "Use the phone number or identifier the manager can recognize in WhatsApp. Only group managers can review it."
 msgstr ""
@@ -7993,7 +7969,7 @@ msgstr ""
 msgid "WhatsApp identifier"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:528
+#: lib/pauseai_ca_web/live/incubators_live.ex:515
 #, elixir-autogen
 msgid "Withdraw your request and group access?"
 msgstr ""
@@ -8003,12 +7979,12 @@ msgstr ""
 msgid "You do not manage any groups."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:548
+#: lib/pauseai_ca_web/live/incubators_live.ex:535
 #, elixir-autogen
 msgid "Your WhatsApp identifier"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:491
+#: lib/pauseai_ca_web/live/incubators_live.ex:478
 #, elixir-autogen
 msgid "Your request"
 msgstr ""
@@ -8023,47 +7999,32 @@ msgstr ""
 msgid "Your request has been withdrawn."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:340
+#: lib/pauseai_ca_web/live/incubators_live.ex:337
 #, elixir-autogen
 msgid "Reload and discard unsaved request changes?"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:342
+#: lib/pauseai_ca_web/live/incubators_live.ex:339
 #, elixir-autogen
 msgid "Reload request"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:572
+#: lib/pauseai_ca_web/live/incubators_live.ex:559
 #, elixir-autogen
 msgid "Please agree to the conduct rules before saving your request."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:555
+#: lib/pauseai_ca_web/live/incubators_live.ex:542
 #, elixir-autogen
 msgid "When joining with a phone number, other WhatsApp group members can see that number. Use an active username where supported."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:316
-#, elixir-autogen, elixir-format
-msgid "A Manifund account is required to donate. You can read the full proposal without an account."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donate_live.ex:309
+#: lib/pauseai_ca_web/live/donate_live.ex:299
 #, elixir-autogen, elixir-format
 msgid "Donate on Manifund"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:342
-#, elixir-autogen, elixir-format
-msgid "Or donate by Interac e-Transfer"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donate_live.ex:324
-#, elixir-autogen, elixir-format
-msgid "Read the full proposal"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donate_live.ex:330
+#: lib/pauseai_ca_web/live/donate_live.ex:305
 #, elixir-autogen, elixir-format
 msgid "The Manifund campaign link is unavailable here. You can still donate by Interac below."
 msgstr ""
@@ -8774,29 +8735,34 @@ msgstr ""
 msgid "Capture thread replies"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:351
+#: lib/pauseai_ca_web/live/incubators_live.ex:349
 #, elixir-autogen, elixir-format
 msgid "Join a local waitlist below or offer to help start an incubator in your area."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:281
+#: lib/pauseai_ca_web/live/donate_live.ex:265
 #, elixir-autogen, elixir-format
 msgid "Help Canadians make the case for an international pause on the development of the most powerful AI systems. Your donation helps people organize locally, explain the risks, and bring concrete requests to elected representatives."
 msgstr ""
 
 #: lib/pauseai_ca_web/components/core_components.ex:208
-#: lib/pauseai_ca_web/components/donation_page_content.ex:274
-#: lib/pauseai_ca_web/components/donation_page_content.ex:293
-#: lib/pauseai_ca_web/controllers/page_html.ex:75
+#: lib/pauseai_ca_web/components/donation_page_content.ex:161
+#: lib/pauseai_ca_web/components/giving_panel.ex:79
+#: lib/pauseai_ca_web/components/giving_panel.ex:141
+#: lib/pauseai_ca_web/components/other_giving.ex:171
+#: lib/pauseai_ca_web/controllers/page_html.ex:66
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:33
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:47
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:56
 #: lib/pauseai_ca_web/editorial_copy.ex:173
-#: lib/pauseai_ca_web/live/donate_live.ex:311
-#: lib/pauseai_ca_web/live/donate_live.ex:633
-#: lib/pauseai_ca_web/live/library_live.ex:204
+#: lib/pauseai_ca_web/live/donate_live.ex:301
+#: lib/pauseai_ca_web/live/donate_live.ex:585
+#: lib/pauseai_ca_web/live/library_live.ex:164
 #, elixir-autogen, elixir-format
 msgid "Opens in a new tab"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:291
+#: lib/pauseai_ca_web/live/donate_live.ex:281
 #, elixir-autogen, elixir-format
 msgid "Support local groups in Toronto and across Canada, public meetings and outreach materials, and research and briefings for conversations with MPs."
 msgstr ""
@@ -8806,38 +8772,34 @@ msgstr ""
 msgid "Waitlist for %{group}"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:632
+#: lib/pauseai_ca_web/components/other_giving.ex:170
+#: lib/pauseai_ca_web/live/donate_live.ex:584
 #, elixir-autogen, elixir-format
 msgid "Read our brochure (PDF)"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:12
-#, elixir-autogen, elixir-format
-msgid "Account requirement"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:894
+#: lib/pauseai_ca_web/live/donation_page_live.ex:840
 #, elixir-autogen, elixir-format
 msgid "Add bucket"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:904
+#: lib/pauseai_ca_web/live/donation_page_live.ex:850
 #, elixir-autogen, elixir-format
 msgid "Add stage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:30
+#: lib/pauseai_ca_web/live/donation_page_live.ex:28
 #, elixir-autogen, elixir-format
 msgid "After gift label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:491
+#: lib/pauseai_ca_web/live/donation_page_live.ex:432
 #, elixir-autogen, elixir-format
 msgid "Another editor saved a newer version. Your fields are retained. Reload only when you are ready to discard your edits."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:529
-#: lib/pauseai_ca_web/live/donation_page_live.ex:915
+#: lib/pauseai_ca_web/live/donation_page_live.ex:470
+#: lib/pauseai_ca_web/live/donation_page_live.ex:861
 #, elixir-autogen, elixir-format
 msgid "Brochure URL"
 msgstr ""
@@ -8847,54 +8809,54 @@ msgstr ""
 msgid "Brochure link label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:841
+#: lib/pauseai_ca_web/live/donation_page_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Bucket budget (CAD)"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:825
+#: lib/pauseai_ca_web/live/donation_page_live.ex:771
 #, elixir-autogen, elixir-format
 msgid "Bucket name — English"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:830
+#: lib/pauseai_ca_web/live/donation_page_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "Bucket name — French"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:739
-#: lib/pauseai_ca_web/live/donation_page_live.ex:764
+#: lib/pauseai_ca_web/live/donation_page_live.ex:685
+#: lib/pauseai_ca_web/live/donation_page_live.ex:710
 #, elixir-autogen, elixir-format
 msgid "Bucket total"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:52
+#: lib/pauseai_ca_web/live/donation_page_live.ex:49
 #, elixir-autogen, elixir-format
 msgid "Budget and gift labels"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:31
+#: lib/pauseai_ca_web/live/donation_page_live.ex:29
 #, elixir-autogen, elixir-format
 msgid "Budget covered message"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:19
+#: lib/pauseai_ca_web/live/donation_page_live.ex:17
 #, elixir-autogen, elixir-format
 msgid "Budget explanation"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:18
+#: lib/pauseai_ca_web/live/donation_page_live.ex:16
 #, elixir-autogen, elixir-format
 msgid "Budget heading"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:550
+#: lib/pauseai_ca_web/live/donation_page_live.ex:491
 #, elixir-autogen, elixir-format
 msgid "Budget or link settings"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:526
-#: lib/pauseai_ca_web/live/donation_page_live.ex:923
+#: lib/pauseai_ca_web/live/donation_page_live.ex:467
+#: lib/pauseai_ca_web/live/donation_page_live.ex:869
 #, elixir-autogen, elixir-format
 msgid "Campaign URL"
 msgstr ""
@@ -8909,49 +8871,49 @@ msgstr ""
 msgid "Campaign heading"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:50
+#: lib/pauseai_ca_web/live/donation_page_live.ex:48
 #, elixir-autogen, elixir-format
 msgid "Campaign links and help"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:14
+#: lib/pauseai_ca_web/live/donation_page_live.ex:12
 #, elixir-autogen, elixir-format
 msgid "Campaign unavailable message"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:29
+#: lib/pauseai_ca_web/live/donation_page_live.ex:27
 #, elixir-autogen, elixir-format
 msgid "Contribution label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:28
+#: lib/pauseai_ca_web/live/donation_page_live.ex:26
 #, elixir-autogen, elixir-format
 msgid "Covered amount label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:760
+#: lib/pauseai_ca_web/live/donation_page_live.ex:706
 #, elixir-autogen, elixir-format
 msgid "Cumulative stage target (CAD)"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:643
+#: lib/pauseai_ca_web/live/donation_page_live.ex:584
 #, elixir-autogen, elixir-format
 msgid "Discard edits and reload"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:649
+#: lib/pauseai_ca_web/live/donation_page_live.ex:590
 #, elixir-autogen, elixir-format
 msgid "Discard recovered edits"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:641
+#: lib/pauseai_ca_web/live/donation_page_live.ex:582
 #, elixir-autogen, elixir-format
 msgid "Discard your edits and load the latest saved draft?"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:535
-#: lib/pauseai_ca_web/live/donation_page_live.ex:612
-#: lib/pauseai_ca_web/live/donation_page_live.ex:932
+#: lib/pauseai_ca_web/live/donation_page_live.ex:476
+#: lib/pauseai_ca_web/live/donation_page_live.ex:553
+#: lib/pauseai_ca_web/live/donation_page_live.ex:878
 #, elixir-autogen, elixir-format
 msgid "Display settings"
 msgstr ""
@@ -8961,8 +8923,8 @@ msgstr ""
 msgid "Donation button label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:46
-#: lib/pauseai_ca_web/live/donation_page_live.ex:572
+#: lib/pauseai_ca_web/live/donation_page_live.ex:44
+#: lib/pauseai_ca_web/live/donation_page_live.ex:513
 #: lib/pauseai_ca_web/navigation.ex:73
 #, elixir-autogen, elixir-format
 msgid "Donation page"
@@ -8975,50 +8937,44 @@ msgstr ""
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:340
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:354
 #: lib/pauseai_ca_web/live/chapter_live.ex:264
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1000
+#: lib/pauseai_ca_web/live/donation_page_live.ex:938
 #, elixir-autogen, elixir-format
 msgid "Draft preview"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:616
+#: lib/pauseai_ca_web/live/donation_page_live.ex:557
 #, elixir-autogen, elixir-format
 msgid "Draft revision"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:723
-#, elixir-autogen, elixir-format
-msgid "Each stage is a complete budget at its cumulative target. Bucket order breaks allocation ties. Stage targets must increase."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:574
+#: lib/pauseai_ca_web/live/donation_page_live.ex:515
 #, elixir-autogen, elixir-format
 msgid "Edit both language editions. Saving keeps a draft; publishing changes the public page."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:606
+#: lib/pauseai_ca_web/live/donation_page_live.ex:547
 #, elixir-autogen, elixir-format
 msgid "Editor sections"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:547
-#: lib/pauseai_ca_web/live/donation_page_live.ex:610
-#: lib/pauseai_ca_web/live/donation_page_live.ex:721
+#: lib/pauseai_ca_web/live/donation_page_live.ex:488
+#: lib/pauseai_ca_web/live/donation_page_live.ex:551
 #, elixir-autogen, elixir-format
 msgid "Funding stages"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:25
+#: lib/pauseai_ca_web/live/donation_page_live.ex:23
 #, elixir-autogen, elixir-format
 msgid "Funding unavailable message"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:15
+#: lib/pauseai_ca_web/live/donation_page_live.ex:13
 #, elixir-autogen, elixir-format
 msgid "Interac heading"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:16
-#: lib/pauseai_ca_web/live/donation_page_live.ex:54
+#: lib/pauseai_ca_web/live/donation_page_live.ex:14
+#: lib/pauseai_ca_web/live/donation_page_live.ex:51
 #, elixir-autogen, elixir-format
 msgid "Interac instructions"
 msgstr ""
@@ -9029,53 +8985,53 @@ msgstr ""
 msgid "Introduction"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:24
+#: lib/pauseai_ca_web/live/donation_page_live.ex:22
 #, elixir-autogen, elixir-format
 msgid "Invalid gift amount message"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:611
-#: lib/pauseai_ca_web/live/donation_page_live.ex:910
+#: lib/pauseai_ca_web/live/donation_page_live.ex:552
+#: lib/pauseai_ca_web/live/donation_page_live.ex:856
 #, elixir-autogen, elixir-format
 msgid "Links"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:866
-#: lib/pauseai_ca_web/live/donation_page_live.ex:867
+#: lib/pauseai_ca_web/live/donation_page_live.ex:812
+#: lib/pauseai_ca_web/live/donation_page_live.ex:813
 #, elixir-autogen, elixir-format
 msgid "Move bucket down"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:853
-#: lib/pauseai_ca_web/live/donation_page_live.ex:854
+#: lib/pauseai_ca_web/live/donation_page_live.ex:799
+#: lib/pauseai_ca_web/live/donation_page_live.ex:800
 #, elixir-autogen, elixir-format
 msgid "Move bucket up"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:792
-#: lib/pauseai_ca_web/live/donation_page_live.ex:793
+#: lib/pauseai_ca_web/live/donation_page_live.ex:738
+#: lib/pauseai_ca_web/live/donation_page_live.ex:739
 #, elixir-autogen, elixir-format
 msgid "Move stage down"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:779
-#: lib/pauseai_ca_web/live/donation_page_live.ex:780
+#: lib/pauseai_ca_web/live/donation_page_live.ex:725
+#: lib/pauseai_ca_web/live/donation_page_live.ex:726
 #, elixir-autogen, elixir-format
 msgid "Move stage up"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:735
+#: lib/pauseai_ca_web/live/donation_page_live.ex:681
 #, elixir-autogen, elixir-format
 msgid "New stage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:617
+#: lib/pauseai_ca_web/live/donation_page_live.ex:558
 #, elixir-autogen, elixir-format
 msgid "None"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:519
-#: lib/pauseai_ca_web/live/donation_page_live.ex:609
+#: lib/pauseai_ca_web/live/donation_page_live.ex:460
+#: lib/pauseai_ca_web/live/donation_page_live.ex:550
 #, elixir-autogen, elixir-format
 msgid "Page copy"
 msgstr ""
@@ -9085,102 +9041,97 @@ msgstr ""
 msgid "Page title"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1001
+#: lib/pauseai_ca_web/live/donation_page_live.ex:939
 #, elixir-autogen, elixir-format
 msgid "Preview only. No publication, payment or message is created."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:26
+#: lib/pauseai_ca_web/live/donation_page_live.ex:24
 #, elixir-autogen, elixir-format
 msgid "Projection explanation"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:13
-#, elixir-autogen, elixir-format
-msgid "Proposal link label"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:616
+#: lib/pauseai_ca_web/live/donation_page_live.ex:557
 #: lib/pauseai_ca_web/live/mp_template_live.ex:83
 #, elixir-autogen, elixir-format
 msgid "Published revision"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:17
+#: lib/pauseai_ca_web/live/donation_page_live.ex:15
 #, elixir-autogen, elixir-format
 msgid "Recipient label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:648
+#: lib/pauseai_ca_web/live/donation_page_live.ex:589
 #, elixir-autogen, elixir-format
 msgid "Recover edits"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:27
+#: lib/pauseai_ca_web/live/donation_page_live.ex:25
 #, elixir-autogen, elixir-format
 msgid "Remaining amount label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:21
+#: lib/pauseai_ca_web/live/donation_page_live.ex:19
 #, elixir-autogen, elixir-format
 msgid "Remaining budget explanation"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:20
+#: lib/pauseai_ca_web/live/donation_page_live.ex:18
 #, elixir-autogen, elixir-format
 msgid "Remaining budget heading"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:532
-#: lib/pauseai_ca_web/live/donation_page_live.ex:983
+#: lib/pauseai_ca_web/live/donation_page_live.ex:473
+#: lib/pauseai_ca_web/live/donation_page_live.ex:920
 #, elixir-autogen, elixir-format
 msgid "Remaining budget threshold (%)"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:878
-#: lib/pauseai_ca_web/live/donation_page_live.ex:879
+#: lib/pauseai_ca_web/live/donation_page_live.ex:824
+#: lib/pauseai_ca_web/live/donation_page_live.ex:825
 #, elixir-autogen, elixir-format
 msgid "Remove bucket"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:805
-#: lib/pauseai_ca_web/live/donation_page_live.ex:806
+#: lib/pauseai_ca_web/live/donation_page_live.ex:751
+#: lib/pauseai_ca_web/live/donation_page_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "Remove stage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:804
+#: lib/pauseai_ca_web/live/donation_page_live.ex:750
 #, elixir-autogen, elixir-format
 msgid "Remove this stage and its buckets from the draft?"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1061
+#: lib/pauseai_ca_web/live/donation_page_live.ex:964
 #, elixir-autogen, elixir-format
 msgid "Replace the current draft with this revision? The public page stays unchanged until Publish."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:406
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1066
+#: lib/pauseai_ca_web/live/donation_page_live.ex:969
 #, elixir-autogen, elixir-format
 msgid "Restore to draft"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:221
-#: lib/pauseai_ca_web/live/donation_page_live.ex:211
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1129
+#: lib/pauseai_ca_web/live/donation_page_live.ex:152
+#: lib/pauseai_ca_web/live/donation_page_live.ex:1032
 #, elixir-autogen, elixir-format
 msgid "Restored to draft"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:501
+#: lib/pauseai_ca_web/live/donation_page_live.ex:442
 #, elixir-autogen, elixir-format
 msgid "Review %{field}."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:178
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:386
-#: lib/pauseai_ca_web/live/donation_page_live.ex:613
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1045
+#: lib/pauseai_ca_web/live/donation_page_live.ex:554
+#: lib/pauseai_ca_web/live/donation_page_live.ex:948
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:360
 #, elixir-autogen, elixir-format
 msgid "Revision history"
@@ -9188,115 +9139,74 @@ msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:61
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:98
-#: lib/pauseai_ca_web/live/donation_page_live.ex:182
+#: lib/pauseai_ca_web/live/donation_page_live.ex:123
 #: lib/pauseai_ca_web/live/mp_templates_live.ex:113
 #, elixir-autogen, elixir-format
 msgid "Save your changes before publishing."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:966
-#, elixir-autogen, elixir-format
-msgid "Show the remaining budget when recorded funding is strictly above this percentage of the full budget."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:544
+#: lib/pauseai_ca_web/live/donation_page_live.ex:485
 #, elixir-autogen, elixir-format
 msgid "Stage %{number}"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:538
+#: lib/pauseai_ca_web/live/donation_page_live.ex:479
 #, elixir-autogen, elixir-format
 msgid "Stage %{stage}, bucket %{bucket}"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:746
+#: lib/pauseai_ca_web/live/donation_page_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "Stage name — English"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:751
+#: lib/pauseai_ca_web/live/donation_page_live.ex:697
 #, elixir-autogen, elixir-format
 msgid "Stage name — French"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:737
-#: lib/pauseai_ca_web/live/donation_page_live.ex:764
+#: lib/pauseai_ca_web/live/donation_page_live.ex:683
+#: lib/pauseai_ca_web/live/donation_page_live.ex:710
 #, elixir-autogen, elixir-format
 msgid "Stage target"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:23
+#: lib/pauseai_ca_web/live/donation_page_live.ex:21
 #, elixir-autogen, elixir-format
 msgid "Suggested gift explanation"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:22
+#: lib/pauseai_ca_web/live/donation_page_live.ex:20
 #, elixir-autogen, elixir-format
 msgid "Suggested gift label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:990
+#: lib/pauseai_ca_web/live/donation_page_live.ex:927
 #, elixir-autogen, elixir-format
 msgid "Switch to remaining buckets above the threshold"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:769
+#: lib/pauseai_ca_web/live/donation_page_live.ex:715
 #, elixir-autogen, elixir-format
 msgid "The bucket total must equal this stage target."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:646
+#: lib/pauseai_ca_web/live/donation_page_live.ex:587
 #, elixir-autogen, elixir-format
 msgid "This tab has unsaved edits from an earlier visit."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:32
+#: lib/pauseai_ca_web/live/donation_page_live.ex:30
 #, elixir-autogen, elixir-format
 msgid "Total budget label"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:634
+#: lib/pauseai_ca_web/live/donation_page_live.ex:575
 #, elixir-autogen, elixir-format
 msgid "Your edits remain in the form. Reloading replaces them with the latest saved draft."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:140
-#, elixir-autogen, elixir-format
-msgid "Enter a non-negative CAD amount with at most two decimal places."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1020
-#, elixir-autogen, elixir-format
-msgid "Illustrative funding (CAD)"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1003
-#, elixir-autogen, elixir-format
-msgid "Illustrative preview only. The funding amount below is synthetic and is never saved as provider data."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:1025
-#, elixir-autogen, elixir-format
-msgid "Leave blank to preview unknown funding."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/donation_page_live.ex:971
-#, elixir-autogen, elixir-format
-msgid "The threshold applies separately to the active stage budget and to the full programme budget."
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:539
-#, elixir-autogen, elixir-format
-msgid "Close"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:522
-#: lib/pauseai_ca_web/components/donation_page_content.ex:532
-#, elixir-autogen, elixir-format
-msgid "Try a donation"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:176
+#: lib/pauseai_ca_web/components/donation_page_content.ex:129
 #, elixir-autogen, elixir-format
 msgid "Pending Manifund offers: %{amount}. These offers have not been received. USD converted at %{rate} CAD on %{date} (Bank of Canada)."
 msgstr ""
@@ -9685,7 +9595,7 @@ msgstr ""
 msgid "Articles will appear here when published."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:793
+#: lib/pauseai_ca_web/components/layouts.ex:838
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:16
 #: lib/pauseai_ca_web/live/blog_editor_live.ex:235
 #: lib/pauseai_ca_web/live/blog_live.ex:35
@@ -9700,12 +9610,12 @@ msgstr ""
 msgid "Campaign closes %{date}."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:934
+#: lib/pauseai_ca_web/live/donation_page_live.ex:880
 #, elixir-autogen, elixir-format
 msgid "Campaign countdown"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:945
+#: lib/pauseai_ca_web/live/donation_page_live.ex:891
 #, elixir-autogen, elixir-format
 msgid "Closing date and time (with UTC offset)"
 msgstr ""
@@ -9715,12 +9625,12 @@ msgstr ""
 msgid "Create article"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:261
+#: lib/pauseai_ca_web/components/layouts.ex:256
 #, elixir-autogen, elixir-format
 msgid "Help build the movement for an AI pause"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:950
+#: lib/pauseai_ca_web/live/donation_page_live.ex:896
 #, elixir-autogen, elixir-format
 msgid "Match the deadline published by the fundraising platform, including its UTC offset. Example: 2026-11-27T23:59:59-07:00."
 msgstr ""
@@ -9735,12 +9645,12 @@ msgstr ""
 msgid "Replace the current draft with this revision? Publication stays unchanged."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:939
+#: lib/pauseai_ca_web/live/donation_page_live.ex:885
 #, elixir-autogen, elixir-format
 msgid "Show the campaign banner and countdown"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:264
+#: lib/pauseai_ca_web/components/layouts.ex:259
 #, elixir-autogen, elixir-format
 msgid "Support the campaign"
 msgstr ""
@@ -9855,7 +9765,7 @@ msgstr ""
 msgid "Start at least one language edition with a level-one heading (# Title) before publication. Each Markdown article allows 250,000 characters."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donation_page_live.ex:961
+#: lib/pauseai_ca_web/live/donation_page_live.ex:907
 #, elixir-autogen, elixir-format
 msgid "Show the compact menu timer during the final days"
 msgstr ""
@@ -10140,11 +10050,6 @@ msgstr ""
 msgid "This sending address is not activated. Save the draft and finish mailbox setup before sending."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:443
-#, elixir-autogen, elixir-format
-msgid "A Manifund account is required to donate"
-msgstr ""
-
 #: lib/pauseai_ca_web/components/interac_declaration_form.ex:78
 #, elixir-autogen, elixir-format
 msgid "Amount (CAD)"
@@ -10322,7 +10227,7 @@ msgstr ""
 msgid "The bank receipt could not be verified. Review the fields and try again."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:94
+#: lib/pauseai_ca_web/live/donate_live.ex:102
 #, elixir-autogen, elixir-format
 msgid "This declaration could not be recorded. Reload the page and try again."
 msgstr ""
@@ -10337,7 +10242,7 @@ msgstr ""
 msgid "This record has changed. Reload it before verifying."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/donate_live.ex:87
+#: lib/pauseai_ca_web/live/donate_live.ex:95
 #, elixir-autogen, elixir-format
 msgid "Too many declarations. Please try again later."
 msgstr ""
@@ -10476,12 +10381,12 @@ msgstr ""
 msgid "You no longer have access to this draft."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:665
+#: lib/pauseai_ca_web/components/layouts.ex:709
 #, elixir-autogen, elixir-format
 msgid "Main navigation"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:754
+#: lib/pauseai_ca_web/components/layouts.ex:799
 #: lib/pauseai_ca_web/navigation.ex:154
 #, elixir-autogen, elixir-format
 msgctxt "compact navigation"
@@ -11009,17 +10914,17 @@ msgstr ""
 msgid "November 14 marches:"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:22
+#: lib/pauseai_ca_web/live/user_live/login.ex:27
 #, elixir-autogen, elixir-format
 msgid "You are signed in as %{email}."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:23
+#: lib/pauseai_ca_web/live/user_live/login.ex:28
 #, elixir-autogen, elixir-format
 msgid "Sign out to choose another email address."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/user_live/login.ex:29
+#: lib/pauseai_ca_web/live/user_live/login.ex:34
 #, elixir-autogen, elixir-format
 msgid "Use a different account"
 msgstr ""
@@ -11644,27 +11549,27 @@ msgstr ""
 msgid "Your sent letter is recorded in your account. This confirms the website outcome, not that your MP has read it."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:718
+#: lib/pauseai_ca_web/components/donation_page_content.ex:251
 #, elixir-autogen, elixir-format
 msgid "%{percent}% of the minimum"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:199
+#: lib/pauseai_ca_web/components/donation_page_content.ex:141
 #, elixir-autogen, elixir-format
 msgid "Funds become available after the minimum is reached, Manifund approves the project and the grant agreement is signed."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:727
+#: lib/pauseai_ca_web/components/donation_page_content.ex:260
 #, elixir-autogen, elixir-format
 msgid "Minimum funding target"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:751
+#: lib/pauseai_ca_web/components/donation_page_content.ex:284
 #, elixir-autogen, elixir-format
 msgid "Minimum reached"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:733
+#: lib/pauseai_ca_web/components/donation_page_content.ex:266
 #, elixir-autogen, elixir-format
 msgid "%{amount} / %{minimum} pledged"
 msgstr ""
@@ -11787,7 +11692,7 @@ msgid "Group stage"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/incubator_management_live.ex:814
-#: lib/pauseai_ca_web/live/incubators_live.ex:416
+#: lib/pauseai_ca_web/live/incubators_live.ex:402
 #, elixir-autogen, elixir-format
 msgid "Incubator"
 msgstr ""
@@ -12380,7 +12285,7 @@ msgstr ""
 msgid "The provider could not return a usable answer. Your message is retained."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:397
+#: lib/pauseai_ca_web/components/layouts.ex:414
 #, elixir-autogen, elixir-format
 msgid "%{platform} (opens in a new tab)"
 msgstr ""
@@ -12410,7 +12315,7 @@ msgstr ""
 msgid "Insufficient token allowance"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:383
+#: lib/pauseai_ca_web/components/layouts.ex:401
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada social accounts"
 msgstr ""
@@ -12440,47 +12345,47 @@ msgstr ""
 msgid "Your remaining token allowance cannot cover another request. Your draft is retained."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:79
+#: lib/pauseai_ca_web/seo.ex:91
 #, elixir-autogen, elixir-format
 msgid "Contact your MP about AI safety"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:105
+#: lib/pauseai_ca_web/seo.ex:117
 #, elixir-autogen, elixir-format
 msgid "Explore AI control and safety questions through PauseAI Canada's interactive Rogue Agent game."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:71
+#: lib/pauseai_ca_web/seo.ex:83
 #, elixir-autogen, elixir-format
 msgid "Explore research, questions and learning resources about advanced AI risks and the case for a global pause."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:61
+#: lib/pauseai_ca_web/seo.ex:73
 #, elixir-autogen, elixir-format
 msgid "Find a PauseAI Canada group or incubator, join a local waitlist or offer to help organize in your community."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:68
+#: lib/pauseai_ca_web/seo.ex:80
 #, elixir-autogen, elixir-format
 msgid "Get involved with PauseAI Canada"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:69
+#: lib/pauseai_ca_web/seo.ex:81
 #, elixir-autogen, elixir-format
 msgid "Get updates, join a local group or offer your help with PauseAI Canada."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:65
+#: lib/pauseai_ca_web/seo.ex:77
 #, elixir-autogen, elixir-format
 msgid "Help fund local organizing and PauseAI Canada's work toward international safeguards for advanced AI."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:57
+#: lib/pauseai_ca_web/seo.ex:69
 #, elixir-autogen, elixir-format
 msgid "How PauseAI Canada handles personal information, website activity and communication preferences."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:53
+#: lib/pauseai_ca_web/seo.ex:65
 #, elixir-autogen, elixir-format
 msgid "How PauseAI Canada works toward an internationally coordinated pause on advanced AI through public action and political engagement."
 msgstr ""
@@ -12495,17 +12400,17 @@ msgstr ""
 msgid "Meet the Canadian movement calling for international safeguards and a global pause on advanced AI."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:102
+#: lib/pauseai_ca_web/seo.ex:114
 #, elixir-autogen, elixir-format
 msgid "Montréal protest press release"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:98
+#: lib/pauseai_ca_web/seo.ex:110
 #, elixir-autogen, elixir-format
 msgid "Montréal protest — September 26, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:74
+#: lib/pauseai_ca_web/seo.ex:86
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada articles"
 msgstr ""
@@ -12515,42 +12420,42 @@ msgstr ""
 msgid "PauseAI Canada — A global pause on advanced AI"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:75
+#: lib/pauseai_ca_web/seo.ex:87
 #, elixir-autogen, elixir-format
 msgid "Read news, analysis and updates from PauseAI Canada, with practical ways to get involved."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:99
+#: lib/pauseai_ca_web/seo.ex:111
 #, elixir-autogen, elixir-format
 msgid "Read the recap of PauseAI Canada's September 26, 2026 protest in Montréal."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:104
+#: lib/pauseai_ca_web/seo.ex:116
 #, elixir-autogen, elixir-format
 msgid "Rogue Agent"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:103
+#: lib/pauseai_ca_web/seo.ex:115
 #, elixir-autogen, elixir-format
 msgid "The press release for PauseAI Canada's September 26, 2026 protest in Montréal."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:84
+#: lib/pauseai_ca_web/seo.ex:96
 #, elixir-autogen, elixir-format
 msgid "Understand the Warning Shot Protocol and take action on advanced AI risks with PauseAI Canada."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:70
+#: lib/pauseai_ca_web/seo.ex:82
 #, elixir-autogen, elixir-format
 msgid "Understand the risks of advanced AI"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:83
+#: lib/pauseai_ca_web/seo.ex:95
 #, elixir-autogen, elixir-format
 msgid "Warning Shot Protocol"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:80
+#: lib/pauseai_ca_web/seo.ex:92
 #, elixir-autogen, elixir-format
 msgid "Write to your Member of Parliament about advanced AI risks and international safeguards using PauseAI Canada's letter tool."
 msgstr ""
@@ -12846,31 +12751,23 @@ msgstr ""
 msgid "Confirm that you reviewed the displayed question and input review results."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:215
+#: lib/pauseai_ca_web/components/layouts.ex:182
+#: lib/pauseai_ca_web/components/layouts.ex:199
 #, elixir-autogen, elixir-format
 msgctxt "header account entry"
 msgid "Sign in"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:154
+#: lib/pauseai_ca_web/components/layouts.ex:211
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:293
 #, elixir-autogen, elixir-format
 msgctxt "header donation link"
 msgid "Donate"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:160
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:157
 #, elixir-autogen, elixir-format
 msgid "Show my path"
-msgstr ""
-
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:102
-#, elixir-autogen, elixir-format
-msgid "London, February 28. Photo: Emily Whitty."
-msgstr ""
-
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:85
-#, elixir-autogen, elixir-format
-msgid "Two London marchers holding a PauseAI sign and a handwritten placard"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/november_press_release_live.ex:66
@@ -12929,7 +12826,7 @@ msgstr ""
 msgid "Marchers carrying PauseAI signs and a banner through Montréal on November 14."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:27
+#: lib/pauseai_ca_web/live/actions_live.ex:26
 #, elixir-autogen, elixir-format
 msgid "Marches and public actions for an international treaty on advanced AI."
 msgstr ""
@@ -12939,21 +12836,21 @@ msgstr ""
 msgid "Media Contact"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:93
+#: lib/pauseai_ca_web/seo.ex:105
 #, elixir-autogen, elixir-format
 msgid "Montréal march press release — November 16, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:364
+#: lib/pauseai_ca_web/components/layouts.ex:393
 #: lib/pauseai_ca_web/live/actions_live.ex:8
-#: lib/pauseai_ca_web/live/actions_live.ex:24
-#: lib/pauseai_ca_web/live/actions_live.ex:32
-#: lib/pauseai_ca_web/seo.ex:87
+#: lib/pauseai_ca_web/live/actions_live.ex:25
+#: lib/pauseai_ca_web/live/actions_live.ex:33
+#: lib/pauseai_ca_web/seo.ex:99
 #, elixir-autogen, elixir-format
 msgid "Our actions"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/november_press_release_live.ex:111
+#: lib/pauseai_ca_web/live/november_press_release_live.ex:114
 #, elixir-autogen, elixir-format
 msgid "Our actions and photos"
 msgstr ""
@@ -12983,24 +12880,17 @@ msgstr ""
 msgid "PauseAI Canada calls on Prime Minister Mark Carney to commit to pressuring the leaders of the United States and China at the summit to establish such a treaty. Given the existential risks posed by superintelligence, negotiating an international treaty banning its development must be treated as a top priority for Canada's national security."
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:94
+#: lib/pauseai_ca_web/seo.ex:106
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada's November 16 press release following the November 14 Montréal march for an AI treaty."
 msgstr ""
 
 #: lib/pauseai_ca/incubators/chapter_markdown.ex:19
-#: lib/pauseai_ca_web/live/actions_live.ex:184
-#: lib/pauseai_ca_web/live/incubators_live.ex:410
 #, elixir-autogen, elixir-format
 msgid "Photo source: PauseAI Toronto."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:72
-#, elixir-autogen, elixir-format
-msgid "Photo: Clara Lacasse. November 14, 2026."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/november_press_release_live.ex:115
+#: lib/pauseai_ca_web/live/november_press_release_live.ex:118
 #, elixir-autogen, elixir-format
 msgid "Press photos · Clara Lacasse"
 msgstr ""
@@ -13010,7 +12900,7 @@ msgstr ""
 msgid "Press release · November 16, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/seo.ex:88
+#: lib/pauseai_ca_web/seo.ex:100
 #, elixir-autogen, elixir-format
 msgid "Read about PauseAI Canada's Montréal and Toronto marches, with photographs and Montréal press releases."
 msgstr ""
@@ -13026,6 +12916,7 @@ msgstr ""
 msgid "See our September Montréal demonstration and the November 14 marches in Montréal and Toronto."
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:70
 #: lib/pauseai_ca_web/editorial_copy.ex:119
 #, elixir-autogen, elixir-format
 msgid "See our actions and photos"
@@ -13036,7 +12927,7 @@ msgstr ""
 msgid "The Coalition for an AI Treaty brought together PauseAI Canada, Stop the AI Race and Horizon Omega for a march in Montréal on November 14."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:159
+#: lib/pauseai_ca_web/live/actions_live.ex:155
 #, elixir-autogen, elixir-format
 msgid "The Montréal and Toronto marches were part of a day of action ahead of the APEC summit."
 msgstr ""
@@ -13052,24 +12943,18 @@ msgid "They called for an international treaty prohibiting the development of ar
 msgstr ""
 
 #: lib/pauseai_ca/incubators/chapter_markdown.ex:17
-#: lib/pauseai_ca_web/live/actions_live.ex:177
 #, elixir-autogen, elixir-format
 msgid "Toronto marchers crossing a downtown street with signs calling for an AI treaty."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:154
+#: lib/pauseai_ca_web/live/actions_live.ex:150
 #, elixir-autogen, elixir-format
 msgid "Toronto’s AI Treaty March began with speeches at Queen’s Park. Participants marched to the U.S. Consulate and finished at Nathan Phillips Square."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:166
+#: lib/pauseai_ca_web/live/actions_live.ex:162
 #, elixir-autogen, elixir-format
 msgid "Toronto’s account of the march"
-msgstr ""
-
-#: lib/pauseai_ca_web/live/november_press_release_live.ex:97
-#, elixir-autogen, elixir-format
-msgid "Volunteer, PauseAI Canada"
 msgstr ""
 
 #: lib/pauseai_ca_web/live/november_press_release_live.ex:78
@@ -13077,28 +12962,28 @@ msgstr ""
 msgid "“People are starting to recognize the threat. In the past few months, \"AI takeover\" and \"human extinction\" have entered the mainstream discourse, alongside calls for a global AI pause. And actionable paths to a pause are starting to take shape. AI hardware can be replaced to lock in current capabilities. There are roadmaps for collaboration even among adversarial nations. Anyone listening to this can talk to their political representative about AI risks, and get in touch with PauseAI, ControlAI, Stop the AI Race, or any number of the proliferating groups dedicated to AI safety. This crisis concerns us all, and everyone can do their part to ensure humanity remains in control of its destiny.”"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:50
-#: lib/pauseai_ca_web/live/actions_live.ex:149
+#: lib/pauseai_ca_web/live/actions_live.ex:54
+#: lib/pauseai_ca_web/live/actions_live.ex:143
 #, elixir-autogen, elixir-format
 msgid "November 14, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:220
+#: lib/pauseai_ca_web/live/actions_live.ex:221
 #, elixir-autogen, elixir-format
 msgid "September 26, 2026"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:37
+#: lib/pauseai_ca_web/live/actions_live.ex:38
 #, elixir-autogen, elixir-format
 msgid "Montréal · Nov. 14"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:45
+#: lib/pauseai_ca_web/live/actions_live.ex:46
 #, elixir-autogen, elixir-format
 msgid "Montréal · Sept. 26"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:41
+#: lib/pauseai_ca_web/live/actions_live.ex:42
 #, elixir-autogen, elixir-format
 msgid "Toronto · Nov. 14"
 msgstr ""
@@ -13139,17 +13024,13 @@ msgid "Enter your details and postal code, then choose Continue to my letter."
 msgstr ""
 
 #: lib/pauseai_ca/incubators/chapter_markdown.ex:20
-#: lib/pauseai_ca_web/live/actions_live.ex:137
+#: lib/pauseai_ca_web/live/actions_live.ex:134
 #, elixir-autogen, elixir-format
 msgid "Marchers with a megaphone and signs calling for a treaty now."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:125
-#, elixir-autogen, elixir-format
-msgid "Marching through downtown Montréal. Photo: Clara Lacasse."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/actions_live.ex:61
+#: lib/pauseai_ca_web/components/street.ex:254
+#: lib/pauseai_ca_web/live/actions_live.ex:67
 #, elixir-autogen, elixir-format
 msgid "Montréal marchers gathered behind the orange PauseAI banner with signs calling for an AI treaty on November 14."
 msgstr ""
@@ -13160,7 +13041,6 @@ msgid "Review my letter"
 msgstr ""
 
 #: lib/pauseai_ca/incubators/chapter_markdown.ex:21
-#: lib/pauseai_ca_web/live/actions_live.ex:141
 #, elixir-autogen, elixir-format
 msgid "Voices for an AI treaty. Photo: Clara Lacasse."
 msgstr ""
@@ -13185,7 +13065,8 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:244
+#: lib/pauseai_ca_web/components/layouts.ex:363
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:275
 #, elixir-autogen, elixir-format
 msgctxt "homepage CTA"
 msgid "Get updates"
@@ -13194,11 +13075,6 @@ msgstr ""
 #: lib/pauseai_ca_web/live/assistant_live.ex:873
 #, elixir-autogen, elixir-format
 msgid "Drag this button to move it, or use the arrow keys when focused. Home resets its position."
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:188
-#, elixir-autogen, elixir-format
-msgid "We have raised %{usd} through Manifund (%{cad})."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/assistant_instructions_live.ex:190
@@ -13428,7 +13304,7 @@ msgid "Distribute flyers"
 msgstr ""
 
 #: lib/pauseai_ca_web/components/volunteer_forms.ex:317
-#: lib/pauseai_ca_web/controllers/page_html.ex:109
+#: lib/pauseai_ca_web/controllers/page_html.ex:103
 #, elixir-autogen
 msgid "Put up posters"
 msgstr ""
@@ -13652,7 +13528,7 @@ msgstr ""
 msgid "Edit chapter homepage"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:415
+#: lib/pauseai_ca_web/live/incubators_live.ex:401
 #, elixir-autogen
 msgid "Visit chapter homepage"
 msgstr ""
@@ -13667,7 +13543,7 @@ msgstr ""
 msgid "Check the chapter address and welcome text. Your changes have not been saved."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/chapter_live.ex:341
+#: lib/pauseai_ca_web/live/chapter_live.ex:340
 #, elixir-autogen
 msgid "A local chapter of PauseAI Canada."
 msgstr ""
@@ -14053,7 +13929,7 @@ msgstr ""
 msgid "Local area"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:613
+#: lib/pauseai_ca_web/components/layouts.ex:635
 #, elixir-autogen, elixir-format
 msgid "Manage overview"
 msgstr ""
@@ -14334,19 +14210,9 @@ msgstr ""
 msgid "Use lowercase letters, digits and hyphens, up to 80 characters."
 msgstr ""
 
-#: lib/pauseai_ca_web/live/actions_live.ex:198
-#, elixir-autogen
-msgid "A speaker addresses the crowd at Queen’s Park."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/actions_live.ex:210
+#: lib/pauseai_ca_web/live/actions_live.ex:211
 #, elixir-autogen
 msgid "Marchers hold up their signs in downtown Toronto."
-msgstr ""
-
-#: lib/pauseai_ca_web/live/incubators_live.ex:393
-#, elixir-autogen
-msgid "Two marchers hold signs calling for an AI treaty in Toronto."
 msgstr ""
 
 #: lib/pauseai_ca_web/live/warning_shot_live.ex:1226
@@ -15088,21 +14954,6 @@ msgstr ""
 msgid "The original message exceeds the %{size} MB limit."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:147
-#, elixir-autogen
-msgid "Current milestone"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:151
-#, elixir-autogen
-msgid "Full funding goal"
-msgstr ""
-
-#: lib/pauseai_ca_web/components/donation_page_content.ex:281
-#, elixir-autogen
-msgid "Read our 2027 outlook (PDF, English)"
-msgstr ""
-
 #: lib/pauseai_ca_web/live/tasks_live.ex:744
 #, elixir-autogen, elixir-format
 msgid "Add person"
@@ -15413,7 +15264,7 @@ msgstr ""
 msgid "Local Groups"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:579
+#: lib/pauseai_ca_web/components/layouts.ex:601
 #, elixir-autogen, elixir-format
 msgid "Shop"
 msgstr ""
@@ -15779,23 +15630,23 @@ msgctxt "role"
 msgid "Revoke"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:116
+#: lib/pauseai_ca_web/controllers/page_html.ex:110
 #, elixir-autogen, elixir-format
 msgid "Ask the Assistant"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:125
+#: lib/pauseai_ca_web/controllers/page_html.ex:119
 #, elixir-autogen, elixir-format
 msgid "Assign a task"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:138
+#: lib/pauseai_ca_web/controllers/page_html.ex:132
 #: lib/pauseai_ca_web/controllers/page_html/help.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Captions"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:117
+#: lib/pauseai_ca_web/controllers/page_html.ex:111
 #, elixir-autogen, elixir-format
 msgid "Check the queue"
 msgstr ""
@@ -15805,7 +15656,7 @@ msgstr ""
 msgid "Choose Send my interest. In your email, select Confirm and continue."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:110
+#: lib/pauseai_ca_web/controllers/page_html.ex:104
 #, elixir-autogen, elixir-format
 msgid "Confirm by email"
 msgstr ""
@@ -15815,7 +15666,7 @@ msgstr ""
 msgid "Download video"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:135
+#: lib/pauseai_ca_web/controllers/page_html.ex:129
 #, elixir-autogen, elixir-format
 msgid "Exit full screen"
 msgstr ""
@@ -15825,6 +15676,7 @@ msgstr ""
 msgid "Filmed on a test site with fictional people."
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:60
 #: lib/pauseai_ca_web/controllers/page_html/help.html.heex:92
 #, elixir-autogen, elixir-format
 msgid "Find a local group"
@@ -15835,7 +15687,7 @@ msgstr ""
 msgid "Find help putting up posters"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:123
+#: lib/pauseai_ca_web/controllers/page_html.ex:117
 #, elixir-autogen, elixir-format
 msgid "Find volunteers"
 msgstr ""
@@ -15850,19 +15702,19 @@ msgstr ""
 msgid "For posters, open Talk to the public and check Put up posters. You can add where and when you’re free."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:133
+#: lib/pauseai_ca_web/controllers/page_html.ex:127
 #, elixir-autogen, elixir-format
 msgid "Forward 5 seconds"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:134
+#: lib/pauseai_ca_web/controllers/page_html.ex:128
 #, elixir-autogen, elixir-format
 msgid "Full screen"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/layouts.ex:372
-#: lib/pauseai_ca_web/components/layouts.ex:541
-#: lib/pauseai_ca_web/controllers/page_controller.ex:46
+#: lib/pauseai_ca_web/components/layouts.ex:380
+#: lib/pauseai_ca_web/components/layouts.ex:569
+#: lib/pauseai_ca_web/controllers/page_controller.ex:66
 #: lib/pauseai_ca_web/controllers/page_html/help.html.heex:24
 #, elixir-autogen, elixir-format
 msgid "Help"
@@ -15874,7 +15726,7 @@ msgstr ""
 msgid "Jump to a step"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:136
+#: lib/pauseai_ca_web/controllers/page_html.ex:130
 #, elixir-autogen, elixir-format
 msgid "Mute"
 msgstr ""
@@ -15889,7 +15741,7 @@ msgstr ""
 msgid "Open the requests without an organizer. Choose I’ll follow up before emailing the volunteer to arrange a welcome call."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:131
+#: lib/pauseai_ca_web/controllers/page_html.ex:125
 #, elixir-autogen, elixir-format
 msgid "Pause"
 msgstr ""
@@ -15899,33 +15751,33 @@ msgstr ""
 msgid "Play video"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:140
+#: lib/pauseai_ca_web/controllers/page_html.ex:134
 #, elixir-autogen, elixir-format
 msgid "Playback could not start. Try Play again."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:132
+#: lib/pauseai_ca_web/controllers/page_html.ex:126
 #, elixir-autogen, elixir-format
 msgid "Rewind 5 seconds"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:139
+#: lib/pauseai_ca_web/controllers/page_html.ex:133
 #, elixir-autogen, elixir-format
 msgid "Seek"
 msgstr ""
 
+#: lib/pauseai_ca_web/controllers/page_html.ex:112
 #: lib/pauseai_ca_web/controllers/page_html.ex:118
-#: lib/pauseai_ca_web/controllers/page_html.ex:124
 #, elixir-autogen, elixir-format
 msgid "Take a request"
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:141
+#: lib/pauseai_ca_web/controllers/page_html.ex:135
 #, elixir-autogen, elixir-format
 msgid "This video could not be played. Download the video instead."
 msgstr ""
 
-#: lib/pauseai_ca_web/controllers/page_html.ex:137
+#: lib/pauseai_ca_web/controllers/page_html.ex:131
 #, elixir-autogen, elixir-format
 msgid "Unmute"
 msgstr ""
@@ -15945,7 +15797,7 @@ msgstr ""
 msgid "Volunteers"
 msgstr ""
 
-#: lib/pauseai_ca_web/live/incubators_live.ex:346
+#: lib/pauseai_ca_web/live/incubators_live.ex:358
 #, elixir-autogen, elixir-format
 msgid "Watch the signup video"
 msgstr ""
@@ -15959,4 +15811,536 @@ msgstr ""
 #: lib/pauseai_ca_web/controllers/page_html/help.html.heex:16
 #, elixir-autogen, elixir-format
 msgid "Welcome a volunteer"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:262
+#, elixir-autogen, elixir-format
+msgid "A PauseAI volunteer explains the call for a pause to two people in Montréal."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:272
+#, elixir-autogen, elixir-format
+msgid "A marcher carries a sign reading “Make a deal: pause AI”, with the CN Tower behind."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:283
+#, elixir-autogen, elixir-format
+msgid "A marcher holds a sign reading “If you can’t steer, don’t race”."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:235
+#, elixir-autogen, elixir-format
+msgid "A marcher in Toronto holds a hand-painted stop sign reading “Global pause now”."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:286
+#, elixir-autogen, elixir-format
+msgid "A marcher raises a sign reading “AI treaty now” outside a Toronto courthouse."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:232
+#, elixir-autogen, elixir-format
+msgid "A volunteer in Montréal holds a giant round pause button."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:102
+#, elixir-autogen, elixir-format
+msgid "Ask your MP to support a treaty"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:245
+#, elixir-autogen, elixir-format
+msgid "Demonstrators in Montréal hold signs reading “Le futur est humain!” and “Non à l’IA incontrôlable”."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:79
+#, elixir-autogen, elixir-format
+msgid "Donate with Zeffy"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:402
+#, elixir-autogen, elixir-format
+msgid "Follow us"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:268
+#, elixir-autogen, elixir-format
+msgid "Four PauseAI volunteers with signs in front of the Toronto sign."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:288
+#, elixir-autogen, elixir-format
+msgid "Fund the work in Canada"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:44
+#, elixir-autogen, elixir-format
+msgid "Give once or every month"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:250
+#, elixir-autogen, elixir-format
+msgid "Hand-lettered French signs raised against the Montréal skyline."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:354
+#, elixir-autogen, elixir-format
+msgid "Hear about meetings, marches and AI policy in Canada"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:280
+#, elixir-autogen, elixir-format
+msgid "Marchers gather with signs and a banner at Nathan Phillips Square in Toronto."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:277
+#, elixir-autogen, elixir-format
+msgid "Marchers walk along a downtown Toronto sidewalk with PauseAI signs."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:265
+#, elixir-autogen, elixir-format
+msgid "Marchers with signs and a long banner on University Avenue in Toronto."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:148
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_page_content.ex:74
+#, elixir-autogen, elixir-format
+msgid "Other ways to give"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:259
+#, elixir-autogen, elixir-format
+msgid "Passersby stop to read the signs at Phillips Square in Montréal."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:422
+#, elixir-autogen, elixir-format
+msgid "PauseAI Canada is a federally incorporated not-for-profit."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:165
+#, elixir-autogen, elixir-format
+msgid "PauseAI Canada is a federally incorporated not-for-profit. Please do not assume that your donation is tax-deductible."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:88
+#, elixir-autogen, elixir-format
+msgid "The Zeffy form is not configured here. You can still donate by Interac below."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "What we ask of Canada"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:65
+#, elixir-autogen, elixir-format
+msgid "Zeffy donation form for PauseAI Canada"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:81
+#, elixir-autogen, elixir-format
+msgid "Skip to content"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:244
+#, elixir-autogen, elixir-format
+msgid "On the streets of Montréal and Toronto"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html.ex:71
+#, elixir-autogen, elixir-format
+msgid "Source: %{source}"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/team.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Board of Directors"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:54
+#, elixir-autogen, elixir-format
+msgid "Card, Apple Pay, Google Pay"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:144
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:56
+#, elixir-autogen, elixir-format
+msgid "Copy address"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/team.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Core team"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:95
+#, elixir-autogen, elixir-format
+msgid "Credits"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:102
+#: lib/pauseai_ca_web/components/giving_panel.ex:140
+#, elixir-autogen, elixir-format
+msgid "Donate $%{amount}"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:101
+#: lib/pauseai_ca_web/components/giving_panel.ex:139
+#, elixir-autogen, elixir-format
+msgid "Donate $%{amount} a month"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:105
+#, elixir-autogen, elixir-format
+msgid "How often"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "How we get there"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:14
+#, elixir-autogen, elixir-format
+msgid "Interac e-Transfer"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:93
+#, elixir-autogen, elixir-format
+msgid "Meet the team"
+msgstr ""
+
+#: lib/pauseai_ca_web/seo.ex:61
+#, elixir-autogen, elixir-format
+msgid "Meet the volunteers, staff and board of directors behind PauseAI Canada, with their roles and backgrounds."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:105
+#, elixir-autogen, elixir-format
+msgid "Montréal, November 14, 2026"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:104
+#, elixir-autogen, elixir-format
+msgid "Montréal, September 26, 2026"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:50
+#, elixir-autogen, elixir-format
+msgid "No fee for us"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:179
+#: lib/pauseai_ca_web/components/street.ex:79
+#: lib/pauseai_ca_web/controllers/page_controller.ex:52
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:63
+#: lib/pauseai_ca_web/controllers/page_html/team.html.heex:11
+#: lib/pauseai_ca_web/seo.ex:60
+#, elixir-autogen, elixir-format
+msgid "Our team"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:47
+#, elixir-autogen, elixir-format
+msgid "Payment service"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:120
+#, elixir-autogen, elixir-format
+msgid "Photo credits"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:149
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:43
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:49
+#: lib/pauseai_ca_web/controllers/page_html/team.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Read our outlook 2027"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:134
+#, elixir-autogen, elixir-format
+msgid "Read the plan"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:35
+#, elixir-autogen, elixir-format
+msgid "Send to"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:16
+#, elixir-autogen, elixir-format
+msgid "Show e-Transfer details"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:387
+#, elixir-autogen, elixir-format
+msgid "Team"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/street.ex:107
+#, elixir-autogen, elixir-format
+msgid "Toronto, November 14, 2026"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "We turn public concern about AI into political pressure, so that Canada backs an international treaty."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:117
+#, elixir-autogen, elixir-format
+msgid "amount in Canadian dollars"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:126
+#, elixir-autogen, elixir-format
+msgid "$%{amount}"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:34
+#, elixir-autogen, elixir-format
+msgctxt "donation frequency"
+msgid "Monthly"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:36
+#, elixir-autogen, elixir-format
+msgctxt "donation frequency"
+msgid "Once"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "12 to 24 months"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Budget"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Come to a meetup, a talk or a march, in person or online. Newcomers are welcome."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Coming up"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "Elsewhere in Canada"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "Essay: civic movements"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Go to a section"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "If we are funded, we will run two streams of work side by side in 2027, so that one does not depend on the other."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Montréal calendar"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Near you"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Open the calendar on Luma"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:78
+#, elixir-autogen, elixir-format
+msgid "Open the form on Zeffy"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "Organisation and team"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Our board"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:175
+#: lib/pauseai_ca_web/components/street.ex:75
+#: lib/pauseai_ca_web/controllers/page_controller.ex:53
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:19
+#: lib/pauseai_ca_web/seo.ex:56
+#, elixir-autogen, elixir-format
+msgid "Outlook 2027"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:24
+#, elixir-autogen, elixir-format
+msgid "PauseAI Canada events calendar on Luma"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:176
+#: lib/pauseai_ca_web/components/street.ex:77
+#, elixir-autogen, elixir-format
+msgid "Recent actions"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "Risks and how we would handle them"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:54
+#, elixir-autogen, elixir-format
+msgid "Stream 1: the first 12 months"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Stream 2: 12 to 24 months"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "The first 12 months"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/events.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "Toronto calendar"
+msgstr ""
+
+#: lib/pauseai_ca_web/seo.ex:53
+#, elixir-autogen, elixir-format
+msgid "Upcoming PauseAI Canada meetups, talks and marches, in person and online, with calendars for Montréal and Toronto."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Work directly with government, through a full-time policy lead, on what an international pause would need."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "page %{page}"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/outlook.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Build a national movement of local and campus groups, and turn public concern into advocacy: letters to MPs, meetings with them and briefings for provincial legislatures."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:96
+#, elixir-autogen, elixir-format
+msgid "Do you accept non-cash donations?"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:100
+#, elixir-autogen, elixir-format
+msgid "I live in Canada. Is my donation tax-deductible?"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:104
+#, elixir-autogen, elixir-format
+msgid "I live in the US. Is my donation tax-deductible?"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:92
+#, elixir-autogen, elixir-format
+msgid "Is PauseAI Canada a registered charity?"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:93
+#, elixir-autogen, elixir-format
+msgid "No. PauseAI Canada is a federally incorporated not-for-profit, not a registered charity."
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/about.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Our plan and goals for 2027."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:112
+#, elixir-autogen, elixir-format
+msgid "Questions about giving"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:82
+#, elixir-autogen, elixir-format
+msgid "This opens our donation form on Zeffy in a new tab. Choose any amount, once or monthly. Zeffy covers the card fees, so PauseAI Canada receives your whole gift. At checkout, Zeffy adds an optional contribution for itself, which you can set to zero."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/actions_live.ex:175
+#, elixir-autogen, elixir-format
+msgid "Toronto marchers hold a black banner reading “Make a deal: pause AI, international treaty”."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:75
+#, elixir-autogen, elixir-format
+msgid "Use that address for transfers only. For questions, write to"
+msgstr ""
+
+#: lib/pauseai_ca_web/seo.ex:57
+#, elixir-autogen, elixir-format
+msgid "What PauseAI Canada plans to do in 2027: national organizing, advocacy and policy work, with its team and budget."
+msgstr ""
+
+#: lib/pauseai_ca_web/live/actions_live.ex:194
+#, elixir-autogen, elixir-format
+msgid "A marcher carries a sign reading “Make a deal, pause AI” in downtown Toronto."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/layouts.ex:856
+#, elixir-autogen, elixir-format
+msgid "Rogue Agent Game"
+msgstr ""
+
+#: lib/pauseai_ca_web/controllers/page_html/home.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Canada can help\npause the race to\nsuperintelligent AI"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:105
+#, elixir-autogen, elixir-format
+msgid "Gifts made directly to us do not come with a US tax receipt. We work with American fiscal sponsors that could issue receipts for eligible gifts. If you are considering a larger gift, please write to us."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:101
+#, elixir-autogen, elixir-format
+msgid "Gifts made directly to us do not come with an official donation receipt. We work with Canadian fiscal sponsors that could issue receipts for eligible gifts. If you are considering a larger gift, please write to us."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/other_giving.ex:97
+#, elixir-autogen, elixir-format
+msgid "If you would like to give securities or make another non-cash gift, please write to us."
+msgstr ""
+
+#: lib/pauseai_ca_web/editorial_copy.ex:220
+#, elixir-autogen, elixir-format
+msgid "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact donate@pauseai.ca to correct or remove your pledge."
 msgstr ""

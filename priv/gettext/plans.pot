@@ -1,0 +1,133 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:9
+#, elixir-autogen
+msgid "Events and printing"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:10
+#, elixir-autogen
+msgid "Campus organizing"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:11
+#, elixir-autogen
+msgid "Media and films"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:12
+#, elixir-autogen
+msgid "Volunteer support and travel"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:13
+#, elixir-autogen
+msgid "Staff and stipends"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:14
+#, elixir-autogen
+msgid "Operations"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:15
+#, elixir-autogen
+msgid "Contingency"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:75
+#, elixir-autogen
+msgid "What we could do in 2027"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:77
+#, elixir-autogen
+msgid "Compare three possible budgets for the year. All amounts are in US dollars."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:81
+#, elixir-autogen
+msgid "Amounts and percentages are rounded."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:86
+#, elixir-autogen
+msgid "Volunteer-run"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:87
+#, elixir-autogen
+msgid "Local groups led by volunteers"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:88
+#, elixir-autogen
+msgid "Volunteers host local events and start a campus program at the University of Toronto. This plan sets aside $19,500 for meals, transit and training so more people can take part."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:96
+#, elixir-autogen
+msgid "Part-time team"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:97
+#, elixir-autogen
+msgid "Four part-time staff"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:98
+#, elixir-autogen
+msgid "Four people work half time on national coordination, policy, media and local organizing. Volunteers have a $20,000 fund for meals, transit and training."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:106
+#, elixir-autogen
+msgid "Full team"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:107
+#, elixir-autogen
+msgid "Four full-time staff and five volunteer stipends"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_plans.ex:108
+#, elixir-autogen
+msgid "The team could support about 187 events and expand the university pilot to 30 more campuses. Five volunteers would receive stipends for up to ten hours a week."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_page_content.ex:103
+#, elixir-autogen
+msgid "raised"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_page_content.ex:104
+#, elixir-autogen
+msgid "Goal"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_page_content.ex:109
+#, elixir-autogen
+msgid "Manifund campaign progress"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/donation_page_content.ex:112
+#, elixir-autogen
+msgid "%{percent}% of our Manifund goal"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/donation_page_live.ex:646
+#, elixir-autogen
+msgid "Previous gift labels (archived)"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/donation_page_live.ex:665
+#, elixir-autogen
+msgid "Previous budgets (archived)"
+msgstr ""
+
+#: lib/pauseai_ca_web/live/donation_page_live.ex:668
+#, elixir-autogen
+msgid "These settings and gift labels are kept for earlier revisions. They do not change the 2027 plans."
+msgstr ""

@@ -190,9 +190,8 @@ if System.get_env("ATDD") == "true" do
           (() => {
             const content = document.querySelector('.management-content');
             const page = document.querySelector('#administrators');
-            const outer = getComputedStyle(content);
-            const inner = getComputedStyle(page);
-            return parseFloat(outer.paddingLeft) === 0 && parseFloat(inner.paddingLeft) === 20
+            const inset = parseFloat(getComputedStyle(content).paddingLeft);
+            return Math.abs(page.getBoundingClientRect().left - inset) <= 1
               && page.getBoundingClientRect().width <= 1024;
           })()
           """,

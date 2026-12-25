@@ -63,7 +63,7 @@ if System.get_env("ATDD") == "true" do
           |> visit("/#{locale}")
           |> refute_has("#montreal-protest-banner")
           |> PhoenixTest.Playwright.evaluate(
-            "(() => {const d=document.querySelector('#donate-link'), t=document.querySelector('#menu-countdown'),g=document.querySelector('#involvement-menu');return d.parentElement===t.parentElement && t.parentElement===g.parentElement && d.nextElementSibling===t && t.nextElementSibling===g})()",
+            "(() => {const d=document.querySelector('#donate-link'), t=document.querySelector('#menu-countdown'), r=t.getBoundingClientRect();return d.closest('nav')===t.closest('nav') && r.width>0 && r.left>=0 && r.right<=innerWidth})()",
             &assert(&1)
           )
           |> assert_has("#menu-countdown [data-countdown-digits]:not([hidden])")
@@ -114,7 +114,7 @@ if System.get_env("ATDD") == "true" do
         browser =
           browser
           |> PhoenixTest.Playwright.evaluate(
-            "(() => { const p=document.querySelector('#donation-countdown-panel').getBoundingClientRect();const c=document.querySelector('#donation-campaign-copy').getBoundingClientRect();return p.height<210 && (innerWidth<768 || p.left>=c.right) })()",
+            "(() => { const p=document.querySelector('#donation-countdown-panel').getBoundingClientRect();const c=document.querySelector('#donation-campaign-copy').getBoundingClientRect();return p.height<210 && p.left>=0 && p.right<=innerWidth && (innerWidth<1024 || p.left>=c.right) })()",
             &assert(&1)
           )
 

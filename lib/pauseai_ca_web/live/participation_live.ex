@@ -30,9 +30,10 @@ defmodule PauseAiCaWeb.ParticipationLive do
       current_scope={@current_scope}
       locale={@locale}
     >
-      <div class="mx-auto max-w-5xl px-5 py-12">
+      <div class="pa-wrap  py-12">
         <.live_component
           module={PauseAiCaWeb.ParticipationForm}
+          heading_tag="h1"
           id="participation-entry"
           locale={@locale}
           current_scope={@current_scope}

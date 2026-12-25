@@ -37,6 +37,9 @@ defmodule PauseAiCa.Donations.Pages do
   def save(scope, %Page{} = page, payload) do
     mutate(scope, page, fn current ->
       case PagePayload.validate(payload, :draft) do
+        {:ok, validated} when validated == current.payload ->
+          current
+
         {:ok, validated} ->
           persist(current, %{payload: validated, updated_by: scope.user.id}, scope, "saved")
 

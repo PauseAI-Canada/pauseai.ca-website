@@ -29,8 +29,8 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
           else: ~p"/fr/manifestation-montreal-2026-09-26/communique"
       }
     >
-      <article id="protest-press-release-page" class="mx-auto max-w-4xl px-5 py-14">
-        <p class="font-heading text-sm uppercase tracking-[0.18em] text-stone-600">
+      <article id="protest-press-release-page" class="pa-wrap  py-14">
+        <p class="font-heading text-sm text-stone-600">
           {gettext("Press release · September 26, 2026")}
         </p>
         <h1 class="mt-5 font-heading text-5xl leading-[1.04] text-stone-950 sm:text-6xl">
@@ -41,7 +41,7 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
             "MONTRÉAL, September 26, 2026 — PauseAI Canada organized a demonstration attended by around 40 people. We call on the Canadian government to recognize the development of artificial superintelligence as a national security threat and support an international treaty banning its development."
           )}
         </p>
-        <section id="canada-policy-update" class="mt-10 border-l-4 border-brand bg-brand-wash p-6">
+        <section id="canada-policy-update" class="mt-10 bg-brand-wash p-6 sm:p-10">
           <h2 class="font-heading text-2xl text-stone-950">
             {gettext("Canada's next step")}
           </h2>
@@ -59,12 +59,12 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
             <a
               href="https://www.regjeringen.no/contentassets/35b2ea6933304966bd739ff4b8107300/a-call-for-control-of-frontier-ai-models-final.pdf"
               rel="noreferrer"
-              class="underline decoration-brand decoration-2 underline-offset-4"
+              class="pa-go"
             >{gettext("Read the leaders' call (PDF)")}</a>
             <a
               href="https://controlai.org/canada-statement/en"
               rel="noreferrer"
-              class="underline decoration-brand decoration-2 underline-offset-4"
+              class="pa-go"
             >{gettext("Read ControlAI's Canada statement")}</a>
           </div>
         </section>
@@ -87,7 +87,7 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
               <a
                 href="https://www.pm.gov.au/media/press-conference-new-york"
                 rel="noreferrer"
-                class="underline decoration-brand decoration-2 underline-offset-4"
+                class="pa-go"
               >
                 {gettext("Australian Prime Minister, September 24, 2026")}
               </a>
@@ -96,14 +96,14 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
               <a
                 href="https://transluce.org/agent-activity"
                 rel="noreferrer"
-                class="underline decoration-brand decoration-2 underline-offset-4"
+                class="pa-go"
               >
                 {gettext("Transluce incident research, September 2026")}
               </a>
             </li>
           </ul>
         </div>
-        <figure class="mt-12 grid items-start gap-6 border-l-4 border-brand bg-brand-wash p-6 sm:grid-cols-[1fr_9rem]">
+        <figure class="mt-12 grid items-start gap-6 bg-brand-wash p-6 sm:p-10 sm:grid-cols-[1fr_9rem]">
           <blockquote class="text-xl leading-8 text-stone-900">
             <p>
               “{gettext(
@@ -143,7 +143,7 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
           </p>
           <p class="mt-5">
             {gettext("Media inquiries")}:
-            <a href="mailto:info@pauseai.ca" class="underline">info@pauseai.ca</a>
+            <a href="mailto:media@pauseai.ca" class="font-semibold text-brand-ink">media@pauseai.ca</a>
           </p>
           <.link
             href={
@@ -151,7 +151,7 @@ defmodule PauseAiCaWeb.ProtestPressReleaseLive do
                 do: ~p"/fr/manifestation-montreal-2026-09-26",
                 else: ~p"/en/montreal-protest-2026-09-26"
             }
-            class="mt-8 inline-block font-semibold underline decoration-brand decoration-2 underline-offset-4"
+            class="pa-go mt-7"
           >
             {gettext("See the protest recap and photos")}
           </.link>

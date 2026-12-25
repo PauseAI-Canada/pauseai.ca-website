@@ -33,30 +33,28 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
         ] do
       {:ok, view, _} = live(conn, path)
       assert has_element?(view, "h1", title)
-      assert has_element?(view, "#donation-funding-unknown")
-      assert has_element?(view, "#donation-mobile-funding-unknown")
-      assert has_element?(view, "#donation-gift-form")
-      assert has_element?(view, "#donation-buckets article[data-kind='bucket']")
+      assert has_element?(view, "#donation-plan-volunteer:checked")
+
+      assert has_element?(
+               view,
+               "#donation-budget-volunteer",
+               if(path == "/en/donate", do: "Local groups", else: "groupes locaux")
+             )
+
       refute has_element?(view, "#donation-minimum-progress")
       refute has_element?(view, "#donation-funding-source")
-      refute has_element?(view, "#donation-buckets [role='progressbar']")
-      html = render_change(form(view, "#donation-gift-form", gift: %{amount: "50"}))
-      assert bucket_ids(html) == ["bucket:first:small-first", "bucket:first:small-second"]
-      assert has_element?(view, "#donation-funding-unknown")
+      refute has_element?(view, "#donation-funding-raised")
+      refute has_element?(view, "#donation-gift-form")
+      refute has_element?(view, "#donation-buckets")
       assert Repo.aggregate(Pledge, :count) == 0
       assert has_element?(view, "#manifund-donate[data-donation='manifund'][target='_blank']")
       assert has_element?(view, "#donation-brochure[data-donation='brochure']")
 
-      expected_phrase =
-        if path == "/fr/faire-un-don",
-          do: "Un compte Manifund est nécessaire pour faire un don",
-          else: "A Manifund account is required to donate"
-
-      assert has_element?(
-               view,
-               "#manifund-account-requirement mark.bg-yellow-200",
-               expected_phrase
-             )
+      # The Manifund card keeps its description and button, nothing else.
+      refute has_element?(view, "#donation-allocation", "unavailable")
+      refute has_element?(view, "#manifund-account-requirement")
+      refute has_element?(view, "#manifund-proposal")
+      refute has_element?(view, "#donation-plans details")
 
       assert has_element?(view, "#donation-email", "pauseaicanada@proton.me")
     end
@@ -68,179 +66,103 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     refute render(view) =~ "Secret unfinished draft"
   end
 
-  test "Interac starts closed during the active campaign and open afterwards", %{conn: conn} do
-    previous = Application.get_env(:pauseai_ca, :manifund_donations_enabled)
-    on_exit(fn -> Application.put_env(:pauseai_ca, :manifund_donations_enabled, previous) end)
-    publish(payload())
-
-    for active <- [true, false] do
-      Application.put_env(:pauseai_ca, :manifund_donations_enabled, active)
-      {:ok, view, _} = live(conn, "/fr/faire-un-don")
-      assert has_element?(view, "details#donate-interac > summary")
-      assert has_element?(view, "details#donate-interac[open]") == not active
-    end
-  end
-
-  test "gift preview retains newly completed goals, preserves ties and never saves a pledge", %{
+  test "Interac opens in a dialog and does not ask donors to describe their transfer", %{
     conn: conn
   } do
-    enable_funding(0)
     publish(payload())
-    revision_count = Repo.aggregate(PageRevision, :count)
-    {:ok, view, _} = live(conn, "/en/donate")
-    assert bucket_ids(render(view)) == ["bucket:first:small-first"]
 
-    html = view |> form("#donation-gift-form", gift: %{amount: "50"}) |> render_change()
-    assert bucket_ids(html) == ["bucket:first:small-first", "bucket:first:small-second"]
-    refute has_element?(view, "#donation-funding-unknown")
-
-    html = view |> form("#donation-gift-form", gift: %{amount: ""}) |> render_change()
-    assert bucket_ids(html) == ["bucket:first:small-first"]
-    html = view |> render_change("preview_gift", %{"gift" => %{"amount" => "bad"}})
-    assert html =~ Pages.defaults()["editions"]["en"]["gift_invalid"]
-    assert has_element?(view, "#donation-gift[value='bad']")
-    render_click(view, "save", %{"pledge" => %{"amount" => "50"}})
-    assert Repo.aggregate(Pledge, :count) == 0
-    assert Repo.aggregate(PageRevision, :count) == revision_count
-  end
-
-  test "known observations select remaining mode, while CMS preview controls stay local and links inert" do
-    page = payload()
-
-    html =
-      render_component(&DonationPageContent.content/1,
-        page: page,
-        locale: "en",
-        observation: %{amount_minor: 15_001, currency: "CAD"},
-        preview_mode: true,
-        preview_event: "preview_gift_change",
-        gift_minor: 2_500,
-        gift_value: "25"
-      )
-
-    assert html =~ "Remaining authored heading"
-    refute html =~ "id=\"donation-cms-preview-funding-unknown\""
-    document = LazyHTML.from_fragment(html)
-
-    assert LazyHTML.query(document, "#donation-cms-preview-gift-form")
-           |> LazyHTML.attribute("phx-change") == ["preview_gift_change"]
-
-    assert LazyHTML.query(document, "#donation-cms-preview-gift")
-           |> LazyHTML.attribute("disabled") == []
-
-    assert LazyHTML.query(document, "a") |> LazyHTML.attribute("href") == []
-    assert LazyHTML.query(document, "[data-donation]") |> Enum.empty?()
-    refute html =~ "TrackOutbound"
-
-    at_threshold =
-      render_component(&DonationPageContent.content/1,
-        page: page,
-        locale: "en",
-        observation: %{amount_minor: 15_000, currency: "CAD"}
-      )
-
-    refute at_threshold =~ "Remaining authored heading"
-  end
-
-  test "blank optional allocation headings never leave an orphaned accessible-name reference" do
-    page =
-      payload()
-      |> put_in(["editions", "en", "allocation_heading"], "")
-      |> put_in(["editions", "en", "remaining_heading"], "")
-
-    for observation <- [nil, %{amount_minor: 15_001, currency: "CAD"}] do
-      html =
-        render_component(&DonationPageContent.content/1,
-          page: page,
-          locale: "en",
-          observation: observation,
-          preview_mode: true
-        )
-
-      document = LazyHTML.from_fragment(html)
-      assert LazyHTML.query(document, "section[aria-labelledby]") |> Enum.empty?()
-      assert LazyHTML.query(document, "#donation-cms-preview-allocation-heading") |> Enum.empty?()
-      refute LazyHTML.query(document, "#donation-cms-preview-buckets") |> Enum.empty?()
+    for {path, title} <- [
+          {"/en/donate", "Donate by Interac e-Transfer"},
+          {"/fr/faire-un-don", "Faire un don par virement Interac"}
+        ] do
+      {:ok, view, _} = live(conn, path)
+      assert has_element?(view, "button[popovertarget='donate-interac']")
+      assert has_element?(view, "#donate-interac[popover][role=dialog] h2", title)
+      assert has_element?(view, "#donate-interac #donation-email", "pauseaicanada@proton.me")
+      refute has_element?(view, "#interac-declaration-form")
     end
   end
 
-  test "mobile dialog shares one projected result with unique IDs and a compact input" do
-    html =
-      render_component(&DonationPageContent.content/1,
-        page: payload(),
-        locale: "en",
-        observation: %{amount_minor: 0, currency: "CAD"},
-        gift_minor: 5_000,
-        gift_value: "50"
-      )
+  test "each annual plan uses its own seven line items and a rounded annual total" do
+    html = render_component(&DonationPageContent.content/1, page: payload(), locale: "en")
+    doc = LazyHTML.from_fragment(html)
 
-    document = LazyHTML.from_fragment(html)
-    ids = document |> LazyHTML.query("[id]") |> LazyHTML.attribute("id")
-    assert Enum.uniq(ids) == ids
+    for {key, amount, costs} <- [
+          {"volunteer", "US$99,957",
+           [1_780_000, 1_150_000, 3_469_680, 1_950_000, 0, 1_170_000, 475_984]},
+          {"part-time", "US$269,119",
+           [1_930_000, 1_190_000, 3_555_000, 2_060_000, 15_155_400, 1_740_000, 1_281_520]},
+          {"full", "US$522,666",
+           [3_840_000, 2_380_000, 7_110_000, 460_000, 34_247_680, 1_740_000, 2_488_884]}
+        ] do
+      panel = LazyHTML.query(doc, "#donation-budget-#{key}")
 
-    assert LazyHTML.query(document, "#donation-mobile-open[aria-haspopup=dialog]")
-           |> LazyHTML.text()
-           |> String.trim() == "Try a donation"
+      assert LazyHTML.query(panel, "[data-cost]")
+             |> LazyHTML.attribute("data-cost")
+             |> Enum.map(&String.to_integer/1) == costs
 
-    assert LazyHTML.query(document, "#donation-mobile-dialog[open]") |> Enum.empty?()
+      assert panel |> LazyHTML.query("a") |> Enum.empty?()
 
-    assert LazyHTML.query(document, "#donation-mobile-dialog")
-           |> LazyHTML.attribute("aria-labelledby") == ["donation-mobile-title"]
+      assert LazyHTML.query(doc, "label[for='donation-plan-#{key}'] b") |> LazyHTML.text() ==
+               amount
+    end
 
-    assert LazyHTML.query(document, "#donation-mobile-gift[value='50']") |> Enum.count() == 1
-    assert LazyHTML.query(document, "#donation-mobile-dialog [autofocus]") |> Enum.empty?()
-    assert LazyHTML.query(document, "#donation-mobile-dialog a[href]") |> Enum.empty?()
-
-    refute LazyHTML.query(document, "#donation-mobile-dialog") |> LazyHTML.text() =~
-             payload()["editions"]["en"]["gift_note"]
-
-    desktop =
-      LazyHTML.query(document, "#donation-buckets")
-      |> LazyHTML.attribute("data-cards")
-      |> hd()
-      |> Jason.decode!()
-
-    mobile =
-      LazyHTML.query(document, "#donation-mobile-buckets")
-      |> LazyHTML.attribute("data-cards")
-      |> hd()
-      |> Jason.decode!()
-
-    assert mobile == desktop
-    assert Enum.any?(mobile, &(&1["key"] == "bucket:first:small-first" and &1["full"]))
-    assert Enum.any?(mobile, &(&1["key"] == "bucket:first:small-second"))
+    refute html =~ "Remaining authored heading"
+    refute html =~ "Try a donation"
   end
 
-  test "mobile CMS preview uses its own form namespace and keeps links inert" do
+  test "plan controls identify their panels in both editions with no duplicate ids or gift submission" do
+    for locale <- ["en", "fr"] do
+      html = render_component(&DonationPageContent.content/1, page: payload(), locale: locale)
+      doc = LazyHTML.from_fragment(html)
+      ids = doc |> LazyHTML.query("[id]") |> LazyHTML.attribute("id")
+      assert Enum.uniq(ids) == ids
+
+      assert LazyHTML.query(doc, "#donation-plans input:checked") |> LazyHTML.attribute("value") ==
+               ["volunteer"]
+
+      for id <-
+            LazyHTML.query(doc, "#donation-plans [aria-controls]")
+            |> LazyHTML.attribute("aria-controls"),
+          do: assert(id in ids)
+
+      assert LazyHTML.query(
+               doc,
+               "#donation-plans [phx-change], #donation-plans [phx-click], #donation-mobile-dialog"
+             )
+             |> Enum.empty?()
+    end
+  end
+
+  test "CMS preview has its own control ids and no live payment, budget or tracking links" do
     html =
       render_component(&DonationPageContent.content/1,
         page: payload(),
-        locale: "en",
-        preview_mode: true,
-        preview_event: "preview-gift",
-        gift_minor: 5_000,
-        gift_value: "50"
+        locale: "fr",
+        preview_mode: true
       )
 
-    document = LazyHTML.from_fragment(html)
+    doc = LazyHTML.from_fragment(html)
 
-    assert LazyHTML.query(document, "#donation-cms-preview-mobile-gift-form")
-           |> LazyHTML.attribute("phx-change") == ["preview-gift"]
+    assert LazyHTML.query(doc, "#donation-cms-preview-plans input[type=radio]") |> Enum.count() ==
+             3
 
-    assert LazyHTML.query(document, "#donation-cms-preview-mobile-gift[value='50']")
-           |> Enum.count() == 1
-
-    assert LazyHTML.query(document, "#donation-cms-preview-mobile-dialog a[href]")
+    assert LazyHTML.query(doc, "a[href], [data-donation], [phx-hook*='TrackOutbound']")
            |> Enum.empty?()
 
-    assert LazyHTML.query(document, "#donation-cms-preview-mobile-dialog [data-donation]")
-           |> Enum.empty?()
+    assert html =~ "Équipe complète"
+    assert html =~ "522 666 $ US"
+  end
 
-    assert LazyHTML.query(
-             document,
-             "#donation-cms-preview-mobile-dialog [phx-hook*='TrackOutbound']"
-           )
-           |> Enum.empty?()
+  test "retired gift events never change a pledge, revision or plan", %{conn: conn} do
+    publish(payload())
+    revisions = Repo.aggregate(PageRevision, :count)
+    {:ok, view, _} = live(conn, "/en/donate")
+    render_change(view, "preview_gift", %{"gift" => %{"amount" => "50"}})
+    render_click(view, "save", %{"pledge" => %{"amount" => "50"}})
+    assert Repo.aggregate(Pledge, :count) == 0
+    assert Repo.aggregate(PageRevision, :count) == revisions
+    assert has_element?(view, "#donation-plan-volunteer:checked")
   end
 
   test "public funding uses only the configured campaign and discloses the dated pending-offer measure",
@@ -251,8 +173,8 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     assert has_element?(view, "#donation-funding-source", "Pending Manifund offers")
     assert html =~ "These offers have not been received"
     assert html =~ "1.4038"
-    assert has_element?(view, "#donation-gift-form")
-    assert html =~ "Remaining authored heading"
+    assert has_element?(view, "#donation-plans")
+    refute html =~ "Remaining authored heading"
 
     changed =
       put_in(payload(), ["links", "campaign"], "https://manifund.org/projects/another-project")
@@ -263,12 +185,11 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     {:ok, mismatched, _} = live(conn, "/en/donate")
     refute has_element?(mismatched, "#donation-funding-source")
     refute has_element?(mismatched, "#donation-minimum-progress")
-    assert has_element?(mismatched, "#donation-funding-unknown")
-    assert has_element?(mismatched, "#donation-gift-form")
+    assert has_element?(mismatched, "#donation-plans")
     assert has_element?(mismatched, "#manifund-donate")
   end
 
-  test "the campaign percentage uses its USD minimum and stays independent of the CAD simulator",
+  test "the campaign percentage uses its USD minimum and stays independent of the annual plans",
        %{conn: conn} do
     enable_funding(14_113)
     publish(payload())
@@ -287,34 +208,39 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
                "#donation-minimum-progress [role=progressbar][aria-valuenow='1.0']"
              )
 
-      view |> form("#donation-gift-form", gift: %{amount: "9900"}) |> render_change()
+      assert has_element?(view, "#donation-budget-full")
       assert has_element?(view, "#donation-minimum-percent", percent)
       {:ok, reloaded, _} = live(conn, path)
       assert has_element?(reloaded, "#donation-minimum-percent", percent)
     end
   end
 
-  test "the public page uses reported active funding as the bucket baseline", %{conn: conn} do
+  test "active funding uses the campaign goal independently of the annual plans", %{conn: conn} do
     enable_funding(1_443_391, %{measure: :raised, raised_minor: 1_010_000})
     publish(put_in(Pages.defaults(), ["editions", "en", "title"], "Active campaign"))
 
     for path <- ["/en/donate", "/fr/faire-un-don"] do
       {:ok, view, _} = live(conn, path)
 
-      {voice, pilot, full} =
+      {raised, goal} =
         if path == "/en/donate",
-          do: {"We have raised", "C$38,000", "C$1,595,000"},
-          else: {"Nous avons recueilli", "38 000 $ CA", "1 595 000 $ CA"}
+          do: {"US$10,100", "US$100,000"},
+          else: {"10 100 $ US", "100 000 $ US"}
 
-      assert has_element?(view, "#donation-funding-raised", voice)
-      assert has_element?(view, "#donation-goals", pilot)
-      assert has_element?(view, "#donation-goals", full)
+      assert has_element?(view, "#donation-funding-raised", raised)
+      assert has_element?(view, "#donation-funding-raised", goal)
+
+      assert has_element?(
+               view,
+               "#donation-funding-raised progress[value='1010000'][max='10000000']"
+             )
+
+      refute has_element?(view, "#donation-goals")
       assert has_element?(view, "a#donation-outlook[href='/documents/paic-outlook-2027.pdf']")
       pdf = get(conn, "/documents/paic-outlook-2027.pdf")
       assert response(pdf, 200) =~ "%PDF-"
       assert get_resp_header(pdf, "content-type") |> List.first() =~ "application/pdf"
-      assert has_element?(view, "#donation-buckets [role='progressbar']")
-      refute has_element?(view, "#donation-funding-unknown")
+      assert has_element?(view, "#donation-budget-volunteer [data-cost='1780000']")
       refute has_element?(view, "#donation-funding-source")
       refute has_element?(view, "#donation-minimum-progress")
     end
@@ -377,27 +303,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     Application.put_env(:pauseai_ca, :donation_funding_cache, cache)
   end
 
-  test "account emphasis preserves authored copy, escapes markup and leaves different wording unchanged" do
-    note =
-      "Custom preface. A Manifund account is required to donate. Authored qualification <em>stays text</em>."
-
-    html = render_component(&DonationPageContent.account_requirement/1, text: note, locale: "en")
-    document = LazyHTML.from_fragment(html)
-
-    assert LazyHTML.query(document, "mark") |> LazyHTML.text() ==
-             "A Manifund account is required to donate"
-
-    assert LazyHTML.query(document, "em") |> Enum.empty?()
-    assert LazyHTML.text(document) |> String.trim() == note
-    changed = "Use the account described in this authored note."
-
-    html =
-      render_component(&DonationPageContent.account_requirement/1, text: changed, locale: "en")
-
-    assert LazyHTML.from_fragment(html) |> LazyHTML.query("mark") |> Enum.empty?()
-    assert html =~ changed
-  end
-
   defp admin_scope do
     user_fixture()
     |> Ecto.Changeset.change(superadmin: true)
@@ -411,17 +316,6 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     {:ok, draft} = Pages.save(scope, page, payload)
     {:ok, published} = Pages.publish(scope, draft)
     published
-  end
-
-  defp bucket_ids(html) do
-    html
-    |> LazyHTML.from_fragment()
-    |> LazyHTML.query("#donation-buckets")
-    |> LazyHTML.attribute("data-cards")
-    |> hd()
-    |> Jason.decode!()
-    |> Enum.filter(&(&1["kind"] == "bucket"))
-    |> Enum.map(& &1["key"])
   end
 
   defp payload do

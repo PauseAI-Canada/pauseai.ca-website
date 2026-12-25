@@ -144,7 +144,7 @@ defmodule PauseAiCaWeb.DonationPageLiveTest do
     assert Pages.published() == nil
   end
 
-  test "interactive preview simulations never persist funding or gift values", %{
+  test "annual budgets in preview do not persist funding or gift values", %{
     conn: conn,
     scope: scope
   } do
@@ -152,17 +152,9 @@ defmodule PauseAiCaWeb.DonationPageLiveTest do
     {:ok, original} = Pages.get_or_create(scope)
     view |> form("#donation-page-form") |> render_submit(%{"intent" => "preview"})
 
-    view
-    |> form("#donation-preview-funding-form", %{"funding" => %{"amount" => "900000"}})
-    |> render_change()
-
-    view
-    |> form("#donation-cms-preview-gift-form", %{"gift" => %{"amount" => "25.01"}})
-    |> render_change()
-
-    assert has_element?(view, "#donation-preview-funding[value='900000']")
-    assert has_element?(view, "#donation-cms-preview-gift[value='25.01']")
-    assert has_element?(view, "#donation-preview", "synthetic")
+    refute has_element?(view, "#donation-preview-funding-form")
+    refute has_element?(view, "#donation-cms-preview-gift-form")
+    assert has_element?(view, "#donation-cms-preview-plan-volunteer:checked")
     refute has_element?(view, "#donation-preview a[href]")
     {:ok, unchanged} = Pages.get_or_create(scope)
     assert unchanged.payload == original.payload

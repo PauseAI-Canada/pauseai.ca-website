@@ -1,0 +1,49 @@
+<Layouts.app
+  show_current_breadcrumb={false}
+  flash={@flash}
+  current_scope={@current_scope}
+  locale={@locale}
+  translated_path={if(@locale == "fr", do: ~p"/en/team", else: ~p"/fr/equipe")}
+>
+  <.about_tabs current={:team} locale={@locale} />
+  <article id="team">
+    <header class="pa-wrap pa-team-head">
+      <h1 class="font-heading">{gettext("Our team")}</h1>
+    </header>
+    <section
+      :for={
+        {id, title, people} <- [
+          {"core-team", gettext("Core team"), PauseAiCa.Team.core(@locale)},
+          {"board", gettext("Board of Directors"), PauseAiCa.Team.board(@locale)}
+        ]
+      }
+      id={id}
+      class="pa-wrap pa-team"
+      aria-labelledby={"#{id}-title"}
+    >
+      <h2 id={"#{id}-title"} class="font-heading">{title}</h2>
+      <ul>
+        <li :for={person <- people} id={"#{id}-#{person.id}"}>
+          <img
+            src={PauseAiCaWeb.Endpoint.static_path("/images/team/#{person.id}.webp")}
+            width="320"
+            height="320"
+            alt=""
+            loading="lazy"
+          />
+          <div class="pa-person-name">
+            <h3><a href={person.url} rel="noopener">{person.name}</a></h3>
+            <p :if={person.role}>{person.role}</p>
+          </div>
+          <p :if={person.duty} class="pa-person-duty">{person.duty}</p>
+          <p :if={person.bio} class="pa-person-bio">{person.bio}</p>
+        </li>
+      </ul>
+    </section>
+    <p class="pa-wrap pa-team-more">
+      <a class="pa-go" href={~p"/documents/paic-outlook-2027.pdf"}>{gettext(
+        "Read our outlook 2027"
+      )}</a>
+    </p>
+  </article>
+</Layouts.app>

@@ -48,7 +48,7 @@ defmodule PauseAiCaWeb.BlogContent do
       :for={section <- @sections}
       id={@prefix <> "-section-" <> section.id}
       open={expanded?(section, @depth, @nesting)}
-      class="my-5 rounded-xl border border-stone-300 p-4 sm:p-5"
+      class="my-5 rounded border border-stone-300 p-4 sm:p-5"
     >
       <summary class="cursor-pointer py-2 font-heading text-xl font-semibold">
         <span role="heading" aria-level={section.level}>{section.title}</span>

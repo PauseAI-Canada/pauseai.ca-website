@@ -83,6 +83,12 @@ defmodule PauseAiCaWeb.Router do
     get "/fr/strategie", PageController, :strategy_fr
     get "/en/about", PageController, :about_en
     get "/fr/a-propos", PageController, :about_fr
+    get "/en/events", PageController, :events_en
+    get "/fr/evenements", PageController, :events_fr
+    get "/en/outlook-2027", PageController, :outlook_en
+    get "/fr/perspectives-2027", PageController, :outlook_fr
+    get "/en/team", PageController, :team_en
+    get "/fr/equipe", PageController, :team_fr
     get "/en/help", PageController, :help_en
     get "/fr/aide", PageController, :help_fr
     get "/en/privacy", PageController, :privacy_en

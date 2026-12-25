@@ -38,6 +38,15 @@ if System.get_env("ATDD") == "true" do
       test "DON-INTERAC-01 declaration to private bank receipt #{locale}", context do
         locale = unquote(locale)
         scenario_id = "DON-INTERAC-01-#{locale}"
+        previous = Application.get_env(:pauseai_ca, :interac_declaration_enabled)
+        Application.put_env(:pauseai_ca, :interac_declaration_enabled, true)
+
+        on_exit(fn ->
+          if is_nil(previous),
+            do: Application.delete_env(:pauseai_ca, :interac_declaration_enabled),
+            else: Application.put_env(:pauseai_ca, :interac_declaration_enabled, previous)
+        end)
+
         Ecto.Adapters.SQL.Sandbox.mode(Repo, {:shared, self()})
         admin = user_fixture() |> Ecto.Changeset.change(superadmin: true) |> Repo.update!()
         assert_receive {:email, _}
@@ -61,10 +70,10 @@ if System.get_env("ATDD") == "true" do
           |> click("#donate-link")
           |> assert_path(path)
           |> assert_has("[data-phx-main].phx-connected")
-          |> assert_has("#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#interac-declaration-form")
           |> capture(scenario_id, "Interac section starts collapsed", "Open the Interac summary")
-          |> click("#donate-interac > summary")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> assert_has("#interac-declaration-form")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me")
           |> assert_anonymous_default()
@@ -74,7 +83,7 @@ if System.get_env("ATDD") == "true" do
             "Enter private matching details and choose the acknowledgement preference"
           )
           |> fill_in(tr(locale, "Name shown on transfer"), with: "Synthetic bank sender")
-          |> assert_has("#donate-interac[open]")
+          |> assert_has("#donate-interac:popover-open")
           |> fill_in(tr(locale, "Contact email"), with: email)
           |> fill_in(tr(locale, "Amount (CAD)"), with: "25.50")
           |> select(tr(locale, "Anonymous donation"),

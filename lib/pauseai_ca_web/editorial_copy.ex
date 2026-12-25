@@ -218,7 +218,7 @@ defmodule PauseAiCaWeb.EditorialCopy do
       {"donations_heading", gettext("Donation pledges")},
       {"donations",
        gettext(
-         "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact info@pauseai.ca to correct or remove your pledge."
+         "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact donate@pauseai.ca to correct or remove your pledge."
        )},
       {"contact_line", gettext("Questions: info@pauseai.ca")}
     ]

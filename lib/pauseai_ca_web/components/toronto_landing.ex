@@ -26,7 +26,7 @@ defmodule PauseAiCaWeb.TorontoLanding do
             alt="Toronto marchers calling for an international AI treaty in Nathan Phillips Square."
             fetchpriority="high"
           />
-          <figcaption>Toronto AI Treaty March · PauseAI Toronto</figcaption>
+          <figcaption><PauseAiCaWeb.Street.credits_toggle /></figcaption>
         </figure>
       </header>
       <section :for={section <- @sections} class="toronto-story">

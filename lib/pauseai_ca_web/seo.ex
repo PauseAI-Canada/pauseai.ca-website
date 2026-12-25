@@ -49,6 +49,18 @@ defmodule PauseAiCaWeb.SEO do
          gettext(
            "Meet the Canadian movement calling for international safeguards and a global pause on advanced AI."
          )},
+        {"/events", "/evenements", gettext("Events"),
+         gettext(
+           "Upcoming PauseAI Canada meetups, talks and marches, in person and online, with calendars for Montréal and Toronto."
+         )},
+        {"/outlook-2027", "/perspectives-2027", gettext("Outlook 2027"),
+         gettext(
+           "What PauseAI Canada plans to do in 2027: national organizing, advocacy and policy work, with its team and budget."
+         )},
+        {"/team", "/equipe", gettext("Our team"),
+         gettext(
+           "Meet the volunteers, staff and board of directors behind PauseAI Canada, with their roles and backgrounds."
+         )},
         {"/strategy", "/strategie", gettext("Our strategy"),
          gettext(
            "How PauseAI Canada works toward an internationally coordinated pause on advanced AI through public action and political engagement."

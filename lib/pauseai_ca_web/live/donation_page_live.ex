@@ -9,8 +9,6 @@ defmodule PauseAiCaWeb.DonationPageLive do
     {"campaign_heading", gettext_noop("Campaign heading")},
     {"campaign_body", gettext_noop("Campaign description")},
     {"cta_label", gettext_noop("Donation button label")},
-    {"account_requirement", gettext_noop("Account requirement")},
-    {"proposal_label", gettext_noop("Proposal link label")},
     {"unavailable_note", gettext_noop("Campaign unavailable message")},
     {"interac_heading", gettext_noop("Interac heading")},
     {"interac_body", gettext_noop("Interac instructions")},
@@ -47,8 +45,7 @@ defmodule PauseAiCaWeb.DonationPageLive do
            edition: locale,
            fields: @fields,
            copy_groups: [
-             {gettext_noop("Campaign links and help"),
-              ~w(brochure_label account_requirement proposal_label unavailable_note)},
+             {gettext_noop("Campaign links and help"), ~w(brochure_label unavailable_note)},
              {gettext_noop("Budget and gift labels"),
               ~w(allocation_heading allocation_note remaining_heading remaining_note gift_label gift_note gift_invalid funding_unknown projection_note remaining_label covered_label toward_label after_gift_label complete_note budget_label)},
              {gettext_noop("Interac instructions"),
@@ -58,12 +55,6 @@ defmodule PauseAiCaWeb.DonationPageLive do
            stale: false,
            dirty: false,
            preview: nil,
-           preview_gift_minor: 0,
-           preview_gift_value: "0",
-           preview_gift_error: nil,
-           preview_funding_minor: nil,
-           preview_funding_value: "",
-           preview_funding_error: nil,
            recovery: nil,
            status: gettext("Saved")
          )
@@ -91,56 +82,6 @@ defmodule PauseAiCaWeb.DonationPageLive do
 
   defp dispatch("edition", %{"edition" => edition}, socket) when edition in ["en", "fr"],
     do: {:noreply, assign(socket, edition: edition)}
-
-  defp dispatch(
-         "preview-gift",
-         %{"gift" => %{"amount" => value}},
-         %{assigns: %{preview: preview}} = socket
-       )
-       when is_map(preview) do
-    case PauseAiCaWeb.DonationPageContent.gift_amount_minor(value) do
-      {:ok, amount} ->
-        {:noreply,
-         assign(socket,
-           preview_gift_minor: amount,
-           preview_gift_value: value,
-           preview_gift_error: nil
-         )}
-
-      :error ->
-        {:noreply,
-         assign(socket,
-           preview_gift_value: value,
-           preview_gift_error:
-             get_in(preview, ["editions", socket.assigns.edition, "gift_invalid"])
-         )}
-    end
-  end
-
-  defp dispatch(
-         "preview-funding",
-         %{"funding" => %{"amount" => value}},
-         %{assigns: %{preview: preview}} = socket
-       )
-       when is_map(preview) do
-    case PauseAiCaWeb.DonationPageContent.gift_amount_minor(value) do
-      {:ok, amount} ->
-        {:noreply,
-         assign(socket,
-           preview_funding_minor: if(value == "", do: nil, else: amount),
-           preview_funding_value: value,
-           preview_funding_error: nil
-         )}
-
-      :error ->
-        {:noreply,
-         assign(socket,
-           preview_funding_value: value,
-           preview_funding_error:
-             gettext("Enter a non-negative CAD amount with at most two decimal places.")
-         )}
-    end
-  end
 
   defp dispatch("submit", %{"page" => values, "intent" => "preview"}, socket) do
     socket = edit(socket, values)
@@ -701,7 +642,9 @@ defmodule PauseAiCaWeb.DonationPageLive do
               class="rounded-lg border border-stone-300 bg-stone-50 p-4"
             >
               <summary class="cursor-pointer font-semibold">
-                {Gettext.gettext(PauseAiCaWeb.Gettext, group)}
+                {if "gift_label" in keys,
+                  do: dgettext("plans", "Previous gift labels (archived)"),
+                  else: Gettext.gettext(PauseAiCaWeb.Gettext, group)}
               </summary>
               <div class="mt-4 space-y-4">
                 <.input
@@ -717,11 +660,14 @@ defmodule PauseAiCaWeb.DonationPageLive do
               </div>
             </details>
           </fieldset>
-          <section id="donation-stages" class="mt-6 space-y-4">
-            <h2 class="text-2xl font-semibold">{gettext("Funding stages")}</h2>
+          <details id="donation-stages" class="mt-6 space-y-4">
+            <summary class="cursor-pointer font-semibold">
+              {dgettext("plans", "Previous budgets (archived)")}
+            </summary>
             <p>
-              {gettext(
-                "Each stage is a complete budget at its cumulative target. Bucket order breaks allocation ties. Stage targets must increase."
+              {dgettext(
+                "plans",
+                "These settings and gift labels are kept for earlier revisions. They do not change the 2027 plans."
               )}
             </p>
             <details
@@ -902,7 +848,7 @@ defmodule PauseAiCaWeb.DonationPageLive do
               data-action="stage-add"
               class={button_class()}
             >{gettext("Add stage")}</button>
-          </section>
+          </details>
           <section
             id="donation-links"
             class="mt-6 space-y-4 rounded-xl border border-stone-300 bg-white p-5"
@@ -962,34 +908,26 @@ defmodule PauseAiCaWeb.DonationPageLive do
                 value={PauseAiCa.Donations.Campaign.settings(@payload)["urgent_window_days"]}
               />
             </fieldset>
-            <p>
-              {gettext(
-                "Show the remaining budget when recorded funding is strictly above this percentage of the full budget."
-              )}
-            </p>
-            <p class="text-sm text-stone-600">
-              {gettext(
-                "The threshold applies separately to the active stage budget and to the full programme budget."
-              )}
-            </p>
-            <.input type="hidden" name="page[display][mode]" value="remaining_after_threshold" />
-            <.input
-              id="donation-threshold"
-              name="page[display][remaining_threshold_percent]"
-              type="number"
-              min="0"
-              max="100"
-              step="1"
-              label={gettext("Remaining budget threshold (%)")}
-              value={get_in(@payload, ["display", "remaining_threshold_percent"])}
-            />
-            <.input
-              id="donation-remaining-enabled"
-              name="page[display][show_remaining_above]"
-              type="checkbox"
-              label={gettext("Switch to remaining buckets above the threshold")}
-              value={get_in(@payload, ["display", "show_remaining_above"])}
-            />
+            <div hidden>
+              <.input type="hidden" name="page[display][mode]" value="remaining_after_threshold" />
+              <.input
+                id="donation-threshold"
+                name="page[display][remaining_threshold_percent]"
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                label={gettext("Remaining budget threshold (%)")}
+                value={get_in(@payload, ["display", "remaining_threshold_percent"])}
+              />
+              <.input
+                id="donation-remaining-enabled"
+                name="page[display][show_remaining_above]"
+                type="checkbox"
+                label={gettext("Switch to remaining buckets above the threshold")}
+                value={get_in(@payload, ["display", "show_remaining_above"])}
+              />
+            </div>
           </section>
         </.form>
         <section
@@ -999,45 +937,10 @@ defmodule PauseAiCaWeb.DonationPageLive do
         >
           <h2 class="text-2xl font-semibold">{gettext("Draft preview")}</h2>
           <p>{gettext("Preview only. No publication, payment or message is created.")}</p>
-          <p class="rounded-lg border border-amber-400 bg-amber-50 p-3">
-            {gettext(
-              "Illustrative preview only. The funding amount below is synthetic and is never saved as provider data."
-            )}
-          </p>
-          <.form
-            for={to_form(%{}, as: "funding")}
-            id="donation-preview-funding-form"
-            phx-change="preview-funding"
-            phx-submit="preview-funding"
-          >
-            <.input
-              id="donation-preview-funding"
-              name="funding[amount]"
-              type="number"
-              min="0"
-              max="999999999.99"
-              step="0.01"
-              label={gettext("Illustrative funding (CAD)")}
-              value={@preview_funding_value}
-              errors={if @preview_funding_error, do: [@preview_funding_error], else: []}
-            />
-            <p class="mt-2 text-sm text-stone-600">
-              {gettext("Leave blank to preview unknown funding.")}
-            </p>
-          </.form>
           <PauseAiCaWeb.DonationPageContent.content
             page={@preview}
             locale={@edition}
             preview_mode={true}
-            gift_minor={@preview_gift_minor}
-            gift_value={@preview_gift_value}
-            input_error={@preview_gift_error}
-            preview_event="preview-gift"
-            observation={
-              if is_integer(@preview_funding_minor),
-                do: %{amount_minor: @preview_funding_minor, currency: "CAD"},
-                else: nil
-            }
           />
         </section>
         <details id="donation-history" class="rounded-xl border border-stone-300 bg-white p-5">
