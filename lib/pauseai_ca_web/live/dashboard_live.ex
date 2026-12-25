@@ -260,21 +260,21 @@ defmodule PauseAiCaWeb.DashboardLive do
       locale={@locale}
       translated_path={if(@locale == "fr", do: ~p"/en/dashboard", else: ~p"/fr/tableau-de-bord")}
     >
-      <section class="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
+      <section class="pa-wrap grid gap-10  py-12 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
         <div>
           <p class="eyebrow">
             {gettext("Your private workspace")}
           </p>
-          <h1 class="mt-3 font-serif text-5xl leading-tight text-stone-950">
+          <h1 class="mt-3 font-heading text-5xl leading-tight text-stone-950">
             {gettext("My dashboard")}
           </h1>
 
           <div
             :if={@needs_local_context}
             id="fsa-reminder"
-            class="mt-8 rounded-3xl border border-brand/40 bg-brand-wash p-6"
+            class="mt-8 rounded border border-brand/40 bg-brand-wash p-6"
           >
-            <h2 class="font-serif text-2xl text-stone-950">
+            <h2 class="font-heading text-2xl text-stone-950">
               {gettext("Your local area")}
             </h2>
             <p class="mt-2 leading-7 text-stone-600">
@@ -286,7 +286,7 @@ defmodule PauseAiCaWeb.DashboardLive do
               navigate={
                 if(@locale == "fr", do: ~p"/fr/profil#location", else: ~p"/en/profile#location")
               }
-              class="mt-4 inline-flex rounded-full bg-stone-900 px-5 py-3 font-semibold text-white hover:bg-stone-700"
+              class="pa-btn pa-btn-ink mt-4"
             >
               {gettext("Add my postal area")}
             </.link>
@@ -295,9 +295,9 @@ defmodule PauseAiCaWeb.DashboardLive do
           <div
             :if={@representative}
             id="dashboard-mp"
-            class="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
+            class="mt-8 pt-4 pb-6"
           >
-            <h2 class="font-serif text-2xl text-stone-950">
+            <h2 class="font-heading text-2xl text-stone-950">
               {gettext("My MP")}
             </h2>
             <p class="mt-3 font-heading text-xl font-bold text-stone-950">
@@ -322,9 +322,9 @@ defmodule PauseAiCaWeb.DashboardLive do
 
           <div
             id="saved-resources"
-            class="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
+            class="mt-8 pt-4 pb-6"
           >
-            <h2 class="font-serif text-2xl text-stone-950">
+            <h2 class="font-heading text-2xl text-stone-950">
               {gettext("Saved for later")}
             </h2>
             <p :if={@saved_resources == [] && @custom_resource_urls == []} class="mt-3">
@@ -333,7 +333,7 @@ defmodule PauseAiCaWeb.DashboardLive do
             <ul class="mt-3 space-y-2">
               <li :for={resource <- @saved_resources}>
                 <a
-                  class="font-semibold text-stone-700 underline decoration-brand underline-offset-4"
+                  class="font-semibold text-stone-700 underline underline-offset-[.3em]"
                   href={saved_resource_url(resource, @locale)}
                 >
                   {saved_resource_label(resource, @locale)}
@@ -341,7 +341,7 @@ defmodule PauseAiCaWeb.DashboardLive do
               </li>
               <li :for={url <- @custom_resource_urls}>
                 <a
-                  class="font-semibold text-stone-700 underline decoration-brand underline-offset-4"
+                  class="font-semibold text-stone-700 underline underline-offset-[.3em]"
                   href={url}
                   target="_blank"
                   rel="noreferrer"
@@ -358,8 +358,8 @@ defmodule PauseAiCaWeb.DashboardLive do
             </.link>
           </div>
 
-          <div class="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-            <p class="text-sm font-semibold uppercase tracking-widest text-brand-ink">
+          <div class="mt-8 pt-4 pb-6">
+            <p class="text-sm text-stone-600">
               {@action_count} {gettext("actions recorded")}
             </p>
             <h2 id="suggested-next-step" class="mt-3 font-heading text-2xl text-stone-950">
@@ -371,18 +371,18 @@ defmodule PauseAiCaWeb.DashboardLive do
             </p>
             <.link
               href={@recommendation.href}
-              class="mt-4 inline-flex rounded-full bg-brand px-5 py-2.5 font-semibold text-stone-950 hover:bg-brand-strong"
+              class="pa-btn pa-btn-orange mt-4"
             >{@recommendation.cta}</.link>
           </div>
 
           <section
             id="engagement-ladder"
-            class="mt-8 overflow-hidden rounded-3xl bg-stone-900 p-6 text-white"
+            class="mt-8 pt-4"
           >
             <h2 class="font-heading text-2xl">
               {gettext("Other ways to act")}
             </h2>
-            <p class="mt-2 text-sm leading-6 text-white/70">
+            <p class="mt-2 text-sm leading-6 text-stone-600">
               {gettext("Your suggested next step is only one option. Choose what fits you now.")}
             </p>
             <ol class="mt-6 flex flex-col-reverse px-2">
@@ -390,16 +390,16 @@ defmodule PauseAiCaWeb.DashboardLive do
                 :for={{step, i} <- Enum.with_index(Ladder.steps(@locale), 1)}
                 id={"ladder-step-#{i}"}
                 data-current={i == @ladder_position}
-                class="relative border-x-[6px] border-white/30 px-4 pb-5"
+                class="relative pb-5"
               >
                 <div class={[
-                  "relative border-t-[6px] pt-3",
-                  i == @ladder_position && "border-brand",
-                  i != @ladder_position && "border-white/30"
+                  "relative px-4 pt-3",
+                  i == @ladder_position && "border-t-[6px] border-brand",
+                  i != @ladder_position && ""
                 ]}>
                   <span
                     :if={i == @ladder_position or (@ladder_position == 0 and i == 1)}
-                    class="absolute right-0 top-0 -translate-y-1/2 rounded-full bg-brand px-3 py-1 text-xs font-bold text-stone-950 shadow"
+                    class="absolute right-0 top-0 -translate-y-1/2 bg-brand px-3 py-1 text-xs font-semibold text-black"
                   >
                     ← {if(@ladder_position == 0,
                       do: gettext("Start here"),
@@ -407,7 +407,7 @@ defmodule PauseAiCaWeb.DashboardLive do
                     )}
                   </span>
                   <strong class="block text-sm">{i}. {step.title}</strong>
-                  <span class="block pr-2 text-sm text-white/70">{step.examples}</span>
+                  <span class="block pr-2 text-sm text-stone-600">{step.examples}</span>
                 </div>
               </li>
             </ol>
@@ -418,9 +418,9 @@ defmodule PauseAiCaWeb.DashboardLive do
           <div
             :if={@pending != []}
             id="pending-actions"
-            class="rounded-3xl border-2 border-brand bg-brand-wash p-6 sm:p-8"
+            class="rounded border-2 border-brand bg-brand-wash p-6 sm:p-8"
           >
-            <h2 class="font-heading text-2xl uppercase tracking-wide text-stone-950">
+            <h2 class="font-heading text-2xl text-stone-950">
               {gettext("Did you complete these actions?")}
             </h2>
             <p class="mt-2 leading-7 text-stone-700">
@@ -433,7 +433,7 @@ defmodule PauseAiCaWeb.DashboardLive do
               <li
                 :for={action <- @pending}
                 id={"pending-#{action.id}"}
-                class="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4"
+                class="flex flex-wrap items-center gap-3 rounded bg-white p-4"
               >
                 <div class="mr-auto">
                   <p class="font-semibold text-stone-900">
@@ -446,7 +446,7 @@ defmodule PauseAiCaWeb.DashboardLive do
                   id={"confirm-#{action.id}"}
                   phx-click="confirm-action"
                   phx-value-id={action.id}
-                  class="rounded-full bg-brand px-5 py-2.5 font-heading font-bold text-stone-950 transition hover:bg-brand-strong"
+                  class="pa-btn pa-btn-orange"
                 >
                   {gettext("Yes, I did")}
                 </button>
@@ -463,8 +463,8 @@ defmodule PauseAiCaWeb.DashboardLive do
             </ul>
           </div>
 
-          <div id="action-editor" class="rounded-3xl bg-stone-900 p-6 text-white shadow-xl sm:p-8">
-            <h2 class="font-serif text-3xl">
+          <div id="action-editor" class="bg-brand-wash p-6 sm:p-8">
+            <h2 class="font-heading text-3xl">
               {if(@editing_id, do: gettext("Edit action"), else: gettext("Record an action"))}
             </h2>
             <.form
@@ -515,7 +515,7 @@ defmodule PauseAiCaWeb.DashboardLive do
               <div class="flex gap-3">
                 <button
                   id="save-action"
-                  class="rounded-full bg-brand px-5 py-3 font-semibold text-white hover:bg-brand-strong"
+                  class="pa-btn pa-btn-orange"
                 >
                   {if(@editing_id,
                     do: gettext("Save changes"),
@@ -537,14 +537,14 @@ defmodule PauseAiCaWeb.DashboardLive do
           <div id="actions" phx-update="stream" class="space-y-3">
             <div
               id="actions-empty"
-              class="hidden rounded-3xl border border-dashed border-stone-300 p-8 text-center text-stone-500 only:block"
+              class="hidden rounded border border-dashed border-stone-300 p-8 text-center text-stone-500 only:block"
             >
               {gettext("No actions yet. Record the first thing you have already done.")}
             </div>
             <article
               :for={{id, action} <- @streams.actions}
               id={id}
-              class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
+              class="pt-4 pb-6"
             >
               <div class="flex items-start justify-between gap-5">
                 <div>

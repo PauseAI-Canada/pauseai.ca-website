@@ -358,14 +358,14 @@ defmodule PauseAiCaWeb.SlackCommunityLive do
         <h1 class="text-3xl font-bold">{gettext("Conversations")}</h1>
         <p
           :if={!@configured}
-          class="rounded-xl border border-base-300 bg-base-200 p-4"
+          class="rounded border border-base-300 bg-base-200 p-4"
           id="slack-setup"
         >
           {gettext(
             "Slack conversations are awaiting site configuration. Please contact the site team."
           )}
         </p>
-        <div :if={@configured} class="rounded-xl border border-base-300 bg-base-200 p-4 space-y-3">
+        <div :if={@configured} class="rounded border border-base-300 bg-base-200 p-4 space-y-3">
           <p :if={@link}>{gettext("Slack account connected")}: {@link.provider_user_id}</p>
           <.form
             :if={!@link}
@@ -434,7 +434,7 @@ defmodule PauseAiCaWeb.SlackCommunityLive do
             </p><article
               :for={message <- @results || @messages}
               id={"slack-message-#{message.id}"}
-              class="rounded-xl border border-base-300 p-4 space-y-2"
+              class="rounded border border-base-300 p-4 space-y-2"
             >
               <p :if={@results} class="text-sm">
                 {gettext("Channel")}: {Slack.channel_name(message.channel_id)}
@@ -486,7 +486,7 @@ defmodule PauseAiCaWeb.SlackCommunityLive do
             id="slack-draft"
             phx-submit="save"
             phx-change="edit"
-            class="rounded-xl border border-base-300 p-5 space-y-4"
+            class="rounded border border-base-300 p-5 space-y-4"
           >
             <input type="hidden" name="_chat_ref" value={form_ref(assigns)} />
             <h2 class="text-xl font-semibold">{gettext("Write a message")}</h2><p :if={@target}>
@@ -511,7 +511,7 @@ defmodule PauseAiCaWeb.SlackCommunityLive do
         <section
           :if={@draft}
           id="slack-post-review"
-          class="rounded-xl border border-base-300 p-5 space-y-3"
+          class="rounded border border-base-300 p-5 space-y-3"
         >
           <h2 class="text-xl font-semibold">{gettext("Review Slack post")}</h2><p>
             {gettext("Channel")}: {Slack.channel_name(@draft.channel_id)}

@@ -218,12 +218,12 @@ defmodule PauseAiCaWeb.ProfileLive do
       <section
         id="profile"
         class={[
-          "mx-auto max-w-4xl px-5 py-12 sm:py-20",
+          "pa-wrap  py-12 sm:py-20",
           PauseAiCaWeb.ProfileComponents.form_styles()
         ]}
       >
         <PauseAiCaWeb.ProfileComponents.profile_navigation locale={@locale} current={:personal} />
-        <h1 class="mt-3 font-serif text-5xl text-stone-950">
+        <h1 class="mt-3 font-heading text-5xl text-stone-950">
           {gettext("My profile")}
         </h1>
 
@@ -238,10 +238,10 @@ defmodule PauseAiCaWeb.ProfileLive do
             data-submitted={to_string(@profile_saved?)}
             phx-change="change-profile"
             phx-submit="save-profile"
-            class="space-y-6 rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6"
+            class="space-y-6 rounded border border-stone-200 bg-white p-5 sm:p-6"
           >
             <section aria-labelledby="identity-title">
-              <h2 id="identity-title" class="mb-4 text-balance font-serif text-3xl">
+              <h2 id="identity-title" class="mb-4 text-balance font-heading text-3xl">
                 {gettext("Contact details")}
               </h2>
               <div class="grid gap-4 sm:grid-cols-2">
@@ -274,7 +274,7 @@ defmodule PauseAiCaWeb.ProfileLive do
                   options={contact_options(@profile_values.contact_preference)}
                 />
                 <details
-                  class="rounded-xl border border-stone-200 p-3 sm:col-span-2"
+                  class="rounded border border-stone-200 p-3 sm:col-span-2"
                   open={@contact_open?}
                 >
                   <summary class="cursor-pointer font-semibold">
@@ -301,7 +301,7 @@ defmodule PauseAiCaWeb.ProfileLive do
               class="scroll-mt-24 border-t border-stone-200 pt-5"
               aria-labelledby="profile-location-title"
             >
-              <h2 id="profile-location-title" class="mb-4 text-balance font-serif text-3xl">
+              <h2 id="profile-location-title" class="mb-4 text-balance font-heading text-3xl">
                 {gettext("Location and local updates")}
               </h2>
               <div class="grid gap-4 sm:grid-cols-2">
@@ -320,7 +320,7 @@ defmodule PauseAiCaWeb.ProfileLive do
                 <div
                   :if={@city_conflict != ""}
                   id="profile-city-conflict"
-                  class="rounded-xl bg-stone-100 p-3 sm:col-span-2"
+                  class="rounded bg-stone-100 p-3 sm:col-span-2"
                 >
                   <p>
                     {gettext(
@@ -370,9 +370,9 @@ defmodule PauseAiCaWeb.ProfileLive do
             <details
               id="mp-lookup"
               open={@lookup_open?}
-              class="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6"
+              class="rounded border border-stone-200 bg-white p-5 sm:p-6"
             >
-              <summary class="cursor-pointer text-balance font-serif text-3xl">
+              <summary class="cursor-pointer text-balance font-heading text-3xl">
                 {gettext("Find my MP")}
               </summary>
               <p class="mt-3 text-stone-600">
@@ -412,14 +412,14 @@ defmodule PauseAiCaWeb.ProfileLive do
                 </p>
                 <p class="text-stone-600">{@lookup_result["district"]}</p>
                 <p class="text-sm text-stone-500">{@lookup_result["party"]}</p>
-                <p id="mp-position" class="mt-4 rounded-2xl bg-stone-100 p-4 text-sm text-stone-700">
+                <p id="mp-position" class="mt-4 rounded bg-stone-100 p-4 text-sm text-stone-700">
                   {gettext("Position on pausing advanced AI: not yet documented by PauseAI Canada.")}
                 </p>
               </div>
             </details>
 
-            <section class="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-              <h2 class="text-balance font-serif text-3xl text-stone-950">
+            <section class="pt-4 pb-6">
+              <h2 class="text-balance font-heading text-3xl text-stone-950">
                 {gettext("My learning path")}
               </h2>
               <ul id="profile-saved-resources" class="mt-5 space-y-3">
