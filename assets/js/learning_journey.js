@@ -117,7 +117,15 @@ function initialize() {
   }, 60 * 1000)
   window.addEventListener("storage", event => {if (event.key === key) {state = read(); state.ids = valid(state.ids); render()}})
 }
+// A link to one question opens its answer.
+function openLinkedQuestion() {
+  const id = decodeURIComponent(location.hash.slice(1))
+  if (id.startsWith("nugget-")) document.getElementById(id)?.querySelector("[data-explanation]")?.setAttribute("open", "")
+}
+window.addEventListener("hashchange", openLinkedQuestion)
+window.addEventListener("phx:page-loading-stop", openLinkedQuestion)
 initialize()
+openLinkedQuestion()
 document.addEventListener("DOMContentLoaded", initialize)
 window.addEventListener("phx:page-loading-stop", initialize)
 // Retain the established questionnaire, footer and individual-bookmark journeys.

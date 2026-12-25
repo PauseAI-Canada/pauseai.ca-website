@@ -320,19 +320,16 @@ defmodule PauseAiCaWeb.IncubatorsLive do
     >
       <section
         class={[
-          "mx-auto px-3 sm:px-5 py-8 space-y-6",
-          if(@group, do: "max-w-4xl", else: "max-w-6xl"),
+          if(@group, do: "mx-auto max-w-4xl space-y-6 px-5 py-8", else: "pb-0"),
           " [&_.label]:whitespace-normal [&_.label]:items-start [&_.label]:max-w-full [&_.checkbox]:shrink-0"
         ]}
         id="incubators"
       >
-        <nav aria-label={gettext("Breadcrumbs")} class="text-sm">
+        <nav :if={@group} aria-label={gettext("Breadcrumbs")} class="text-sm">
           <.link href={"/#{@locale}"} class="underline">{gettext("Home")}</.link>
           / <.link href={directory(@locale)} class="underline">{gettext("Local groups")}</.link>
         </nav>
-        <h1 class="text-3xl font-bold">
-          {if @group, do: title(@group, @locale), else: gettext("Local groups")}
-        </h1>
+        <h1 :if={@group} class="font-heading">{title(@group, @locale)}</h1>
         <div :if={@error} role="alert" class="rounded-lg border border-warning p-4">{@error}</div>
         <button
           :if={@error && @group}
@@ -340,74 +337,63 @@ defmodule PauseAiCaWeb.IncubatorsLive do
           data-confirm={gettext("Reload and discard unsaved request changes?")}
           class="btn btn-outline"
         >{gettext("Reload request")}</button>
-        <div :if={!@group} class="space-y-4">
-          <p>
-            {gettext("Find a local group, see its activities and request to join.")}
-            <.link href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")} class="underline">{gettext(
-              "Watch the signup video"
-            )}</.link>
-          </p>
-          <p :if={@groups == []}>
-            {gettext("Join a local waitlist below or offer to help start an incubator in your area.")}
-          </p>
-          <div class="chapter-directory">
-            <div :if={@groups != []} class="chapter-map" id="chapter-map">
+        <div :if={!@group}>
+          <header class="pa-masthead has-photo">
+            <div>
+              <div class="pa-masthead-copy">
+                <h1 class="font-heading">{gettext("Local groups")}</h1>
+                <p class="pa-lead">
+                  {gettext("Find a local group, see its activities and request to join.")}
+                </p>
+                <p :if={@groups == []} class="mt-3">
+                  {gettext(
+                    "Join a local waitlist below or offer to help start an incubator in your area."
+                  )}
+                </p>
+                <div class="pa-masthead-actions">
+                  <a href="#group-participation" class="pa-btn pa-btn-ink">{gettext("Get involved")}</a>
+                  <.link
+                    href={if(@locale == "fr", do: ~p"/fr/aide", else: ~p"/en/help")}
+                    class="pa-link"
+                  >{gettext("Watch the signup video")}</.link>
+                </div>
+              </div>
+            </div>
+            <div class="chapter-map flex flex-col justify-center !px-6 py-8" id="chapter-map">
               <div class="relative">
                 <img src={~p"/images/canada-chapters.svg"} width="640" height="520" alt="" />
                 <span
                   :for={group <- @groups}
                   :if={chapter_location(group)}
-                  class="absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-700 ring-2 ring-white"
+                  class="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-black bg-brand"
                   style={"left: #{chapter_location(group).x}%; top: #{chapter_location(group).y}%"}
                   aria-hidden="true"
                 ></span>
               </div>
-              <nav class="chapter-map-pins" aria-label={gettext("Local groups")}>
+              <nav :if={@groups != []} class="chapter-map-pins" aria-label={gettext("Local groups")}>
                 <a :for={group <- @groups} href={"#group-#{group.group_id}"}>
                   {title(group, @locale)}
                 </a>
               </nav>
             </div>
-            <div class="chapter-cards">
+          </header>
+          <div class="chapter-directory-list">
+            <div class="chapter-list">
               <article
-                :for={group <- @groups}
-                class="chapter-card"
+                :for={{group, index} <- Enum.with_index(@groups)}
+                class={["chapter-card pa-spread", rem(index, 2) == 1 && "pa-flip"]}
                 id={"group-#{group.group_id}"}
               >
-                <img
-                  :if={chapter_location(group) && chapter_location(group).city == "montreal"}
-                  src={~p"/images/protest-2026-09-26/clara-lacasse-3-small.webp"}
-                  width="640"
-                  height="512"
-                  loading="lazy"
-                  class="chapter-card-photo"
-                  alt={gettext("Demonstrators holding a PauseAI banner and signs at Phillips Square")}
-                />
-                <img
-                  :if={chapter_location(group) && chapter_location(group).city == "toronto"}
-                  src={~p"/images/toronto-site/t-treaty.jpg"}
-                  width="871"
-                  height="680"
-                  loading="lazy"
-                  class="block h-auto w-full"
-                  alt={gettext("Two marchers hold signs calling for an AI treaty in Toronto.")}
-                />
-                <div class="chapter-card-content space-y-3">
-                  <h2 class="text-2xl font-bold">{title(group, @locale)}</h2>
-                  <.link
-                    :if={chapter_location(group) && chapter_location(group).city == "montreal"}
-                    href={
-                      if @locale == "fr",
-                        do: ~p"/fr/manifestation-montreal-2026-09-26",
-                        else: ~p"/en/montreal-protest-2026-09-26"
-                    }
-                    class="chapter-card-credit underline"
-                  >{gettext("Montréal, September 26. Photo: Clara Lacasse.")}</.link>
-                  <.link
-                    :if={chapter_location(group) && chapter_location(group).city == "toronto"}
-                    href={(if @locale == "fr", do: "/fr/nos-actions", else: "/en/our-actions") <> "#toronto-2026-11-14"}
-                    class="chapter-card-credit underline"
-                  >{gettext("Photo source: PauseAI Toronto.")}</.link>
+                <figure>
+                  <.street_photo
+                    :if={chapter_photo(group)}
+                    name={chapter_photo(group)}
+                    sizes="(min-width: 900px) 66vw, 100vw"
+                  />
+                  <span :if={!chapter_photo(group)} class="pa-mark" aria-hidden="true"></span>
+                </figure>
+                <div class="chapter-card-content pa-spread-copy">
+                  <h2 class="font-heading">{title(group, @locale)}</h2>
                   <.link
                     :if={group.chapter_slug}
                     href={"/groups/#{group.chapter_slug}?locale=#{@locale}"}
@@ -467,8 +453,9 @@ defmodule PauseAiCaWeb.IncubatorsLive do
                 </div>
               </article>
             </div>
+            <p class="pa-wrap"><.credits_toggle /></p>
           </div>
-          <div id="group-participation" class="rounded-xl border border-base-300 p-5">
+          <div id="group-participation" class="pa-wrap pa-band">
             <.live_component
               module={PauseAiCaWeb.ParticipationForm}
               id="groups-participation-entry"
@@ -577,5 +564,14 @@ defmodule PauseAiCaWeb.IncubatorsLive do
       </section>
     </Layouts.app>
     """
+  end
+
+  # A group without a photograph of its own city shows the pause mark instead.
+  defp chapter_photo(group) do
+    case chapter_location(group) do
+      %{city: "montreal"} -> "montreal-banner"
+      %{city: "toronto"} -> "toronto-march"
+      _ -> nil
+    end
   end
 end

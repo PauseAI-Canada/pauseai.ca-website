@@ -37,6 +37,26 @@ defmodule PauseAiCaWeb.PageController do
   def strategy_fr(conn, _params), do: render_editorial(conn, :strategy, "fr", "Notre stratégie")
   def about_en(conn, _params), do: render_editorial(conn, :about, "en", "Who we are")
   def about_fr(conn, _params), do: render_editorial(conn, :about, "fr", "Qui sommes-nous?")
+  def team_en(conn, _params), do: public_page(conn, :team, "en")
+  def team_fr(conn, _params), do: public_page(conn, :team, "fr")
+  def outlook_en(conn, _params), do: public_page(conn, :outlook, "en")
+  def outlook_fr(conn, _params), do: public_page(conn, :outlook, "fr")
+  def events_en(conn, _params), do: public_page(conn, :events, "en")
+  def events_fr(conn, _params), do: public_page(conn, :events, "fr")
+
+  defp public_page(conn, page, locale) do
+    Gettext.put_locale(PauseAiCaWeb.Gettext, locale)
+
+    title =
+      case page do
+        :team -> gettext("Our team")
+        :outlook -> gettext("Outlook 2027")
+        :events -> gettext("Events")
+      end
+
+    conn |> assign(:locale, locale) |> render(page, locale: locale, page_title: title)
+  end
+
   def help_en(conn, params), do: help(conn, params, "en")
   def help_fr(conn, params), do: help(conn, params, "fr")
 
