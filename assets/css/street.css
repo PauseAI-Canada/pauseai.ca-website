@@ -541,6 +541,9 @@ main label:is(.border, .border-2):has(:checked) { background: var(--color-brand)
 .pa-dialog dd { font-size: 1.0625rem; }
 .pa-dialog dd a { text-decoration: underline; text-underline-offset: .25em; }
 .pa-dialog-close { position: absolute; top: 1.1rem; right: 1.1rem; width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--field); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.pa-match { margin-top: 1.25rem; }
+.pa-match summary { width: fit-content; padding: .35rem 0; color: var(--color-stone-600); font-size: .9375rem; cursor: pointer; }
+.pa-match summary:hover, .pa-match details[open] summary { color: #000; }
 .pa-dialog-close:hover { background: var(--color-brand-wash); }
 
 /* Two buttons side by side are always the same width. */

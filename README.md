@@ -155,5 +155,4 @@ off until PauseAI Canada decides to open card donations there. No real checkout 
 Set `config :pauseai_ca, :zeffy_form_on_page, true` to show Zeffy's form on the page instead of a button.
 
 `/en/donate?gift=monthly-25` and `/fr/faire-un-don?gift=once` redirect straight to a configured link.
-The form asking donors to describe an Interac transfer is off unless
-`config :pauseai_ca, :interac_declaration_enabled, true` is set.
+Donors can report an Interac transfer from a small optional line inside the Interac dialog.

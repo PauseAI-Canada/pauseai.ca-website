@@ -38,15 +38,6 @@ if System.get_env("ATDD") == "true" do
       test "DON-INTERAC-01 declaration to private bank receipt #{locale}", context do
         locale = unquote(locale)
         scenario_id = "DON-INTERAC-01-#{locale}"
-        previous = Application.get_env(:pauseai_ca, :interac_declaration_enabled)
-        Application.put_env(:pauseai_ca, :interac_declaration_enabled, true)
-
-        on_exit(fn ->
-          if is_nil(previous),
-            do: Application.delete_env(:pauseai_ca, :interac_declaration_enabled),
-            else: Application.put_env(:pauseai_ca, :interac_declaration_enabled, previous)
-        end)
-
         Ecto.Adapters.SQL.Sandbox.mode(Repo, {:shared, self()})
         admin = user_fixture() |> Ecto.Changeset.change(superadmin: true) |> Repo.update!()
         assert_receive {:email, _}
@@ -74,6 +65,8 @@ if System.get_env("ATDD") == "true" do
           |> refute_has("#interac-declaration-form")
           |> capture(scenario_id, "Interac section starts collapsed", "Open the Interac summary")
           |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> refute_has("#interac-declaration-form")
+          |> click("#interac-declaration summary")
           |> assert_has("#interac-declaration-form")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me")
           |> assert_anonymous_default()

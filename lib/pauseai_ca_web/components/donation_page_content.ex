@@ -80,7 +80,6 @@ defmodule PauseAiCaWeb.DonationPageContent do
             preview_mode={@preview_mode}
           >
             <PauseAiCaWeb.InteracDeclarationForm.declaration
-              :if={interac_declaration?()}
               form={@interac_form}
               submission_token={@interac_submission_token}
               saved={@interac_saved}
@@ -230,11 +229,6 @@ defmodule PauseAiCaWeb.DonationPageContent do
     </section>
     """
   end
-
-  # Asking donors to describe their own transfer is off by default; organizers match
-  # Interac gifts from the bank record. The form stays available behind this setting.
-  defp interac_declaration?,
-    do: Application.get_env(:pauseai_ca, :interac_declaration_enabled, false)
 
   attr :progress, :map, required: true
   attr :locale, :string, required: true

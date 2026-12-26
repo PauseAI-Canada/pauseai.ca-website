@@ -98,22 +98,22 @@ msgstr "Quatre postes à temps plein et cinq bénévoles indemnisés"
 msgid "The team could support about 187 events and expand the university pilot to 30 more campuses. Five volunteers would receive stipends for up to ten hours a week."
 msgstr "L’équipe pourrait soutenir environ 187 événements et étendre le projet pilote à 30 autres campus. Cinq bénévoles recevraient une indemnité pour un maximum de dix heures par semaine."
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:103
+#: lib/pauseai_ca_web/components/donation_page_content.ex:102
 #, elixir-autogen
 msgid "raised"
 msgstr "recueillis"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:104
+#: lib/pauseai_ca_web/components/donation_page_content.ex:103
 #, elixir-autogen
 msgid "Goal"
 msgstr "Objectif"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:109
+#: lib/pauseai_ca_web/components/donation_page_content.ex:108
 #, elixir-autogen
 msgid "Manifund campaign progress"
 msgstr "Progrès de la campagne Manifund"
 
-#: lib/pauseai_ca_web/components/donation_page_content.ex:112
+#: lib/pauseai_ca_web/components/donation_page_content.ex:111
 #, elixir-autogen
 msgid "%{percent}% of our Manifund goal"
 msgstr "%{percent} % de notre objectif sur Manifund"

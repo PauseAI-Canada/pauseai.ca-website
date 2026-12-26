@@ -19,97 +19,98 @@ defmodule PauseAiCaWeb.InteracDeclarationForm do
       )
 
     ~H"""
-    <section id={@prefix} class="mt-5 max-w-2xl rounded-lg border border-stone-300 bg-white p-4">
-      <h3 class="font-heading text-xl">{gettext("Help us match your transfer")}</h3>
-      <p class="mt-2 text-sm leading-6 text-stone-700">
-        {gettext(
-          "Send your transfer from your banking app. This declaration stays pending until we match it to a bank deposit."
-        )}
-      </p>
-      <p :if={@saved} id="interac-declaration-status" role="status" class="mt-4 font-semibold">
+    <div id={@prefix} class="pa-match">
+      <p :if={@saved} id="interac-declaration-status" role="status" class="font-semibold">
         {gettext("Declaration recorded. Awaiting bank verification.")}
       </p>
-      <.form
-        :if={!@saved}
-        for={@form}
-        id={"#{@prefix}-form"}
-        phx-change={if !@preview_mode, do: "validate_interac"}
-        phx-submit={if !@preview_mode, do: "declare_interac"}
-        class="mt-4 space-y-4"
-      >
-        <input
-          type="hidden"
-          name="interac[submission_token]"
-          value={@submission_token}
-          disabled={@preview_mode}
-        />
-        <p :if={@linked_account} class="text-sm text-stone-700">
+      <details :if={!@saved} id={"#{@prefix}-details"} phx-mounted={JS.ignore_attributes(["open"])}>
+        <summary>{gettext("Sent a transfer? Let us know (optional)")}</summary>
+        <p class="mt-3 text-sm leading-6 text-stone-700">
           {gettext(
-            "This declaration is linked to your signed-in account. Your account email is read-only here."
+            "This helps us match your gift to its bank deposit. Filling this in does not send any money."
           )}
         </p>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <.input
-            field={@form[:name]}
-            id={"#{@prefix}-name"}
-            label={gettext("Name shown on transfer")}
-            autocomplete="name"
-            maxlength="160"
-            required={!@linked_account}
+        <.form
+          for={@form}
+          id={"#{@prefix}-form"}
+          phx-change={if !@preview_mode, do: "validate_interac"}
+          phx-submit={if !@preview_mode, do: "declare_interac"}
+          class="mt-4 space-y-4"
+        >
+          <input
+            type="hidden"
+            name="interac[submission_token]"
+            value={@submission_token}
             disabled={@preview_mode}
           />
-          <.input
-            field={@form[:email]}
-            id={"#{@prefix}-email"}
-            type="email"
-            label={if @linked_account, do: gettext("Account email"), else: gettext("Contact email")}
-            autocomplete="email"
-            maxlength="160"
-            required
-            readonly={@linked_account}
-            disabled={@preview_mode}
-          />
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="max-w-48">
+          <p :if={@linked_account} class="text-sm text-stone-700">
+            {gettext(
+              "This declaration is linked to your signed-in account. Your account email is read-only here."
+            )}
+          </p>
+          <div class="grid gap-4">
             <.input
-              field={@form[:amount]}
-              id={"#{@prefix}-amount"}
-              label={gettext("Amount (CAD)")}
-              inputmode="decimal"
-              placeholder="25.00"
+              field={@form[:name]}
+              id={"#{@prefix}-name"}
+              label={gettext("Name shown on transfer")}
+              autocomplete="name"
+              maxlength="160"
+              required={!@linked_account}
+              disabled={@preview_mode}
+            />
+            <.input
+              field={@form[:email]}
+              id={"#{@prefix}-email"}
+              type="email"
+              label={if @linked_account, do: gettext("Account email"), else: gettext("Contact email")}
+              autocomplete="email"
+              maxlength="160"
               required
+              readonly={@linked_account}
               disabled={@preview_mode}
             />
           </div>
-          <.input
-            field={@form[:anonymous]}
-            id={"#{@prefix}-anonymous"}
-            type="select"
-            label={gettext("Anonymous donation")}
-            aria-label={gettext("Anonymous donation")}
-            options={[{gettext("Yes"), "true"}, {gettext("No"), "false"}]}
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <.input
+                field={@form[:amount]}
+                id={"#{@prefix}-amount"}
+                label={gettext("Amount (CAD)")}
+                inputmode="decimal"
+                placeholder="25.00"
+                required
+                disabled={@preview_mode}
+              />
+            </div>
+            <.input
+              field={@form[:anonymous]}
+              id={"#{@prefix}-anonymous"}
+              type="select"
+              label={gettext("Anonymous donation")}
+              aria-label={gettext("Anonymous donation")}
+              options={[{gettext("Yes"), "true"}, {gettext("No"), "false"}]}
+              disabled={@preview_mode}
+            />
+          </div>
+          <p id={"#{@prefix}-privacy"} class="text-sm leading-6 text-stone-700">
+            {gettext(
+              "Anonymous means no public acknowledgement. Authorized organizers still see your private matching details."
+            )}
+          </p>
+          <div class="hidden" aria-hidden="true">
+            <input name="interac[website]" tabindex="-1" autocomplete="off" disabled={@preview_mode} />
+          </div>
+          <button
+            type="submit"
             disabled={@preview_mode}
-          />
-        </div>
-        <p id={"#{@prefix}-privacy"} class="text-sm leading-6 text-stone-700">
-          {gettext(
-            "Anonymous means no public acknowledgement. Authorized organizers still see your private matching details."
-          )}
-        </p>
-        <div class="hidden" aria-hidden="true">
-          <input name="interac[website]" tabindex="-1" autocomplete="off" disabled={@preview_mode} />
-        </div>
-        <button
-          type="submit"
-          disabled={@preview_mode}
-          phx-disable-with={gettext("Recording…")}
-          class="rounded-lg bg-stone-900 px-4 py-2 font-semibold text-white disabled:opacity-60"
-        >
-          {gettext("Record donation")}
-        </button>
-      </.form>
-    </section>
+            phx-disable-with={gettext("Recording…")}
+            class="pa-btn pa-btn-ink disabled:opacity-60"
+          >
+            {gettext("Record donation")}
+          </button>
+        </.form>
+      </details>
+    </div>
     """
   end
 end

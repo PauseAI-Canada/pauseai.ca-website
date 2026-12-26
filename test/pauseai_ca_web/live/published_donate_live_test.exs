@@ -66,9 +66,7 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
     refute render(view) =~ "Secret unfinished draft"
   end
 
-  test "Interac opens in a dialog and does not ask donors to describe their transfer", %{
-    conn: conn
-  } do
+  test "Interac opens in a dialog with the transfer form folded away as optional", %{conn: conn} do
     publish(payload())
 
     for {path, title} <- [
@@ -79,7 +77,11 @@ defmodule PauseAiCaWeb.PublishedDonateLiveTest do
       assert has_element?(view, "button[popovertarget='donate-interac']")
       assert has_element?(view, "#donate-interac[popover][role=dialog] h2", title)
       assert has_element?(view, "#donate-interac #donation-email", "pauseaicanada@proton.me")
-      refute has_element?(view, "#interac-declaration-form")
+
+      assert has_element?(
+               view,
+               "#donate-interac details:not([open]) #interac-declaration-form"
+             )
     end
   end
 

@@ -311,7 +311,6 @@ defmodule PauseAiCaWeb.DonateLive do
             <div class="pa-ways">
               <PauseAiCaWeb.OtherGiving.interac>
                 <PauseAiCaWeb.InteracDeclarationForm.declaration
-                  :if={Application.get_env(:pauseai_ca, :interac_declaration_enabled, false)}
                   form={@interac_form}
                   submission_token={@interac_submission_token}
                   saved={@interac_saved}
