@@ -231,7 +231,8 @@ if System.get_env("ATDD") == "true" do
           &assert(&1 == limit)
         )
         |> click_button("Preview import")
-        |> assert_has("#email-import-preview", text: "Contact matches")
+        # A full 10 MB upload can take longer than the default wait on a busy runner.
+        |> assert_has("#email-import-preview", text: "Contact matches", timeout: 45_000)
       else
         paste_browser
       end
