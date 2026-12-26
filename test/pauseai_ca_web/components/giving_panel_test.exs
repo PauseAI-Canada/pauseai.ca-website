@@ -32,22 +32,24 @@ defmodule PauseAiCaWeb.GivingPanelTest do
     )
 
     for {path, locale, label} <- [
-          {~p"/en/donate", "en", "Donate $25 a month"},
-          {~p"/fr/faire-un-don", "fr-CA", "Donner 25 $ par mois"}
+          {~p"/en/donate", "en", "Donate with Stripe"},
+          {~p"/fr/faire-un-don", "fr-CA", "Donner avec Stripe"}
         ] do
       {:ok, view, _} = live(conn, path)
       assert has_element?(view, "[name='donation-service'][value=zeffy][checked]")
 
-      assert has_element?(
-               view,
-               "#donation-stripe-link[href='https://donate.stripe.com/testTwentyFive?locale=#{locale}']",
-               label
-             )
+      # The page never arrives with a payable link: the script adds it once it matches the choice.
+      assert has_element?(view, "#donation-stripe-link[aria-disabled=true]:not([href])", label)
 
-      assert has_element?(
-               view,
-               "[data-href='https://donate.stripe.com/testOnce?prefilled_amount=10000&locale=#{locale}']"
-             )
+      for {name, amount, href} <- [
+            {"monthly", 25, "testTwentyFive?locale=#{locale}"},
+            {"once", 100, "testOnce?prefilled_amount=10000&locale=#{locale}"}
+          ] do
+        assert has_element?(
+                 view,
+                 "[name='donation-amount-#{name}'][value='#{amount}'][data-href='https://donate.stripe.com/#{href}']"
+               )
+      end
     end
   end
 

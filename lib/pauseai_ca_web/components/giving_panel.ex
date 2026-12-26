@@ -43,7 +43,12 @@ defmodule PauseAiCaWeb.GivingPanel do
     <section id={"#{@prefix}-give"} class="pa-give-panel" aria-labelledby={"#{@prefix}-give-title"}>
       <h2 id={"#{@prefix}-give-title"} class="font-heading">{gettext("Give once or every month")}</h2>
 
-      <fieldset :if={@stripe? && @campaign} class="pa-switch mt-6">
+      <fieldset
+        :if={@stripe? && @campaign}
+        id={"#{@prefix}-service"}
+        phx-update="ignore"
+        class="pa-switch mt-6"
+      >
         <legend class="sr-only">{gettext("Payment service")}</legend>
         <label>
           <input type="radio" name={"#{@prefix}-service"} value="zeffy" checked />
@@ -109,9 +114,8 @@ defmodule PauseAiCaWeb.GivingPanel do
           </label>
         </fieldset>
         <fieldset
-          :for={{{key, label, amounts}, index} <- Enum.with_index(@frequencies)}
+          :for={{key, label, amounts} <- @frequencies}
           data-frequency={key}
-          hidden={index > 0}
           class="pa-amounts"
         >
           <legend class="sr-only">{label}: {gettext("amount in Canadian dollars")}</legend>
@@ -126,33 +130,39 @@ defmodule PauseAiCaWeb.GivingPanel do
             <span>{gettext("$%{amount}", amount: amount)}</span>
           </label>
         </fieldset>
-        <% {key, _, amounts} = hd(@frequencies) %>
+        <%!-- No address until the script has matched it to the chosen amount and frequency. --%>
         <a
           id={"#{@prefix}-stripe-link"}
-          href={if !@preview_mode, do: gift_url(@stripe, key, default_amount(amounts), @locale)}
+          role="link"
           target={if !@preview_mode, do: "_blank"}
           rel={if !@preview_mode, do: "noopener noreferrer"}
-          aria-disabled={if @preview_mode, do: "true"}
+          aria-disabled="true"
           class="pa-btn pa-btn-orange mt-4"
         >
-          <span data-gift-label>{if key == "monthly",
-            do: gettext("Donate $%{amount} a month", amount: default_amount(amounts)),
-            else: gettext("Donate $%{amount}", amount: default_amount(amounts))}</span>
+          <span data-gift-label>{gettext("Donate with Stripe")}</span>
           <span class="sr-only">{gettext("Opens in a new tab")}</span>
         </a>
+        <p :if={!@preview_mode} data-gift-wait class="pa-give-note pa-gift-wait">
+          {gettext("If this button stays grey, reload the page or choose another way to give.")}
+        </p>
         <script :type={Phoenix.LiveView.ColocatedHook} name=".StripeGift">
           export default {
             mounted() {
-              const root = this.el, link = root.querySelector("a.pa-btn")
+              const root = this.el, link = root.querySelector("a.pa-btn"), wait = root.querySelector("[data-gift-wait]")
               const update = () => {
-                const key = root.querySelector("input[name$='-frequency']:checked")?.value
+                link.removeAttribute("href")
+                link.setAttribute("aria-disabled", "true")
                 const sets = [...root.querySelectorAll("[data-frequency]")]
-                sets.forEach(set => set.hidden = key ? set.dataset.frequency !== key : false)
-                const current = sets.find(set => !set.hidden)
-                const amount = current.querySelector("input:checked")
-                if (amount.dataset.href) link.href = amount.dataset.href
-                const label = current.dataset.frequency === "monthly" ? root.dataset.monthlyLabel : root.dataset.onceLabel
+                const key = root.querySelector("input[name$='-frequency']:checked")?.value || sets[0].dataset.frequency
+                sets.forEach(set => set.hidden = set.dataset.frequency !== key)
+                const amount = sets.find(set => !set.hidden)?.querySelector("input:checked")
+                if (!amount) return
+                const label = key === "monthly" ? root.dataset.monthlyLabel : root.dataset.onceLabel
                 root.querySelector("[data-gift-label]").textContent = label.replace("{amount}", amount.value)
+                if (!amount.dataset.href) return
+                link.href = amount.dataset.href
+                link.removeAttribute("aria-disabled")
+                if (wait) wait.hidden = true
               }
               root.addEventListener("change", update)
               update()

@@ -9177,7 +9177,7 @@ msgstr "Aidez les Canadiennes et les Canadiens à défendre une pause internatio
 #: lib/pauseai_ca_web/components/core_components.ex:208
 #: lib/pauseai_ca_web/components/donation_page_content.ex:161
 #: lib/pauseai_ca_web/components/giving_panel.ex:79
-#: lib/pauseai_ca_web/components/giving_panel.ex:141
+#: lib/pauseai_ca_web/components/giving_panel.ex:138
 #: lib/pauseai_ca_web/components/other_giving.ex:171
 #: lib/pauseai_ca_web/controllers/page_html.ex:66
 #: lib/pauseai_ca_web/controllers/page_html/events.html.heex:33
@@ -16362,7 +16362,7 @@ msgstr "Des passants s’arrêtent pour lire les pancartes au square Phillips, �
 msgid "PauseAI Canada is a federally incorporated not-for-profit."
 msgstr "PauseIA Canada est une organisation à but non lucratif constituée en vertu d’une loi fédérale."
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:165
+#: lib/pauseai_ca_web/components/giving_panel.ex:170
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada is a federally incorporated not-for-profit. Please do not assume that your donation is tax-deductible."
 msgstr "PauseIA Canada est une organisation à but non lucratif constituée en vertu d’une loi fédérale. Ne tenez pas pour acquis que votre don est déductible d’impôt."
@@ -16428,13 +16428,11 @@ msgid "Credits"
 msgstr "Crédits"
 
 #: lib/pauseai_ca_web/components/giving_panel.ex:102
-#: lib/pauseai_ca_web/components/giving_panel.ex:140
 #, elixir-autogen, elixir-format
 msgid "Donate $%{amount}"
 msgstr "Donner %{amount} $"
 
 #: lib/pauseai_ca_web/components/giving_panel.ex:101
-#: lib/pauseai_ca_web/components/giving_panel.ex:139
 #, elixir-autogen, elixir-format
 msgid "Donate $%{amount} a month"
 msgstr "Donner %{amount} $ par mois"
@@ -16537,12 +16535,12 @@ msgstr "Toronto, 14 novembre 2026"
 msgid "We turn public concern about AI into political pressure, so that Canada backs an international treaty."
 msgstr "Nous transformons l’inquiétude du public face à l’IA en pression politique, pour que le Canada appuie un traité international."
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:117
+#: lib/pauseai_ca_web/components/giving_panel.ex:116
 #, elixir-autogen, elixir-format
 msgid "amount in Canadian dollars"
 msgstr "montant en dollars canadiens"
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:126
+#: lib/pauseai_ca_web/components/giving_panel.ex:125
 #, elixir-autogen, elixir-format
 msgid "$%{amount}"
 msgstr "%{amount} $"
@@ -16783,3 +16781,13 @@ msgstr "Si vous souhaitez donner des titres ou faire un autre don en nature, éc
 #, elixir-autogen, elixir-format
 msgid "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact donate@pauseai.ca to correct or remove your pledge."
 msgstr "Lorsque vous faites une promesse de don, nous conservons votre nom, votre courriel, la fréquence de votre contribution, le montant et les commentaires facultatifs, votre langue de préférence et votre autorisation de contact au sujet de cette promesse. Les administrateurs autorisés utilisent ces renseignements pour le suivi. Aucune information de paiement n’est recueillie; cette démarche ne crée pas de compte et ne vous inscrit pas aux nouvelles. Contactez donate@pauseai.ca pour corriger ou supprimer votre promesse de don."
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:137
+#, elixir-autogen, elixir-format
+msgid "Donate with Stripe"
+msgstr "Donner avec Stripe"
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:141
+#, elixir-autogen, elixir-format
+msgid "If this button stays grey, reload the page or choose another way to give."
+msgstr "Si ce bouton reste gris, rechargez la page ou choisissez une autre façon de donner."

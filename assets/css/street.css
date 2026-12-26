@@ -563,6 +563,11 @@ main label:is(.border, .border-2):has(:checked) { background: var(--color-brand)
 .pa-switch input:focus-visible + span, .pa-amounts input:focus-visible + span { outline: 3px solid #000; outline-offset: 2px; }
 .pa-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .9rem; }
 .pa-amounts[hidden] { display: none; }
+.pa-give-panel:has([name$="-frequency"][value=monthly]:checked) [data-frequency=once], .pa-give-panel:has([name$="-frequency"][value=once]:checked) [data-frequency=monthly] { display: none; }
+.pa-give-panel .pa-btn[aria-disabled=true], .pa-give-panel .pa-btn[aria-disabled=true]:hover { background: var(--field); color: rgb(0 0 0 / .6); cursor: not-allowed; }
+.pa-gift-wait { animation: pa-gift-wait 0s 4s both; }
+.pa-gift-wait[hidden] { display: none; }
+@keyframes pa-gift-wait { from { visibility: hidden; } to { visibility: visible; } }
 .pa-amounts label { position: relative; }
 .pa-amounts span { display: grid; place-items: center; min-height: 3rem; border-radius: 99px; background: var(--field); font-weight: 550; font-variant-numeric: tabular-nums; }
 .pa-amounts label:hover span { background: var(--color-brand-wash); }

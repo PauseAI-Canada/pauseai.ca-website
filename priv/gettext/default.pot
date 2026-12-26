@@ -8748,7 +8748,7 @@ msgstr ""
 #: lib/pauseai_ca_web/components/core_components.ex:208
 #: lib/pauseai_ca_web/components/donation_page_content.ex:161
 #: lib/pauseai_ca_web/components/giving_panel.ex:79
-#: lib/pauseai_ca_web/components/giving_panel.ex:141
+#: lib/pauseai_ca_web/components/giving_panel.ex:138
 #: lib/pauseai_ca_web/components/other_giving.ex:171
 #: lib/pauseai_ca_web/controllers/page_html.ex:66
 #: lib/pauseai_ca_web/controllers/page_html/events.html.heex:33
@@ -15923,7 +15923,7 @@ msgstr ""
 msgid "PauseAI Canada is a federally incorporated not-for-profit."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:165
+#: lib/pauseai_ca_web/components/giving_panel.ex:170
 #, elixir-autogen, elixir-format
 msgid "PauseAI Canada is a federally incorporated not-for-profit. Please do not assume that your donation is tax-deductible."
 msgstr ""
@@ -15989,13 +15989,11 @@ msgid "Credits"
 msgstr ""
 
 #: lib/pauseai_ca_web/components/giving_panel.ex:102
-#: lib/pauseai_ca_web/components/giving_panel.ex:140
 #, elixir-autogen, elixir-format
 msgid "Donate $%{amount}"
 msgstr ""
 
 #: lib/pauseai_ca_web/components/giving_panel.ex:101
-#: lib/pauseai_ca_web/components/giving_panel.ex:139
 #, elixir-autogen, elixir-format
 msgid "Donate $%{amount} a month"
 msgstr ""
@@ -16098,12 +16096,12 @@ msgstr ""
 msgid "We turn public concern about AI into political pressure, so that Canada backs an international treaty."
 msgstr ""
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:117
+#: lib/pauseai_ca_web/components/giving_panel.ex:116
 #, elixir-autogen, elixir-format
 msgid "amount in Canadian dollars"
 msgstr ""
 
-#: lib/pauseai_ca_web/components/giving_panel.ex:126
+#: lib/pauseai_ca_web/components/giving_panel.ex:125
 #, elixir-autogen, elixir-format
 msgid "$%{amount}"
 msgstr ""
@@ -16343,4 +16341,14 @@ msgstr ""
 #: lib/pauseai_ca_web/editorial_copy.ex:220
 #, elixir-autogen, elixir-format
 msgid "When you make a pledge, we store your name, email, contribution frequency, optional amount and notes, preferred language, and permission to contact you about the pledge. Authorized administrators use these details for follow-up. No payment information is collected, and making a pledge does not create an account or subscribe you to updates. Contact donate@pauseai.ca to correct or remove your pledge."
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:137
+#, elixir-autogen, elixir-format
+msgid "Donate with Stripe"
+msgstr ""
+
+#: lib/pauseai_ca_web/components/giving_panel.ex:141
+#, elixir-autogen, elixir-format
+msgid "If this button stays grey, reload the page or choose another way to give."
 msgstr ""
