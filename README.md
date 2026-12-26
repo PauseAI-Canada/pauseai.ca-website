@@ -139,8 +139,8 @@ sees card data. Set the links at release time; the Stripe choice stays hidden un
 - `PAUSEAI_STRIPE_ONCE_URL`: a one-time link where the donor chooses the amount, in CAD
 - `PAUSEAI_STRIPE_MONTHLY_5_URL`, `_10_`, `_25_`, `_50_`, `_100_` and `_250_`: monthly links in CAD
 
-PauseAI Canada's links were created on December 24, 2026 and are switched off in Stripe. They stay
-off until PauseAI Canada decides to open card donations there. No real checkout has been tested.
+PauseAI Canada's links were created on December 24, 2026 and are open in Stripe as of December 26, 2026,
+so a completed checkout charges a real card. No donation has been completed through them yet.
 
 | Setting | Link |
 | --- | --- |
