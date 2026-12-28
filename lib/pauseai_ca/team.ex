@@ -14,7 +14,7 @@ defmodule PauseAiCa.Team do
         {"As the Interim Executive Director, Muhammad will lead organizational direction, operations, and partnerships.",
          "À titre de directeur général par intérim, Muhammad dirigera l’orientation de l’organisation, les opérations et les partenariats."},
       bio:
-        {"Muhammad Zane co-founded Latent Minds, a non-profit studying the welfare of AI systems. He founded PauseAI Toronto and is Interim CEO at PauseAI Canada, where he works on strategy for unilateral and multilateral pause initiatives. He also advises Pacing Research on the economics of slowing frontier AI and Risk and Rewards (RAR) on how middle powers can navigate the concentration of power in space.",
+        {"Muhammad Zane co-founded Latent Minds, a non-profit studying the welfare of AI systems. He founded PauseAI Toronto and is Interim Executive Director at PauseAI Canada, where he works on strategy for unilateral and multilateral pause initiatives. He also advises Pacing Research on the economics of slowing frontier AI and Risk and Rewards (RAR) on how middle powers can navigate the concentration of power in space.",
          "Muhammad Zane a cofondé Latent Minds, un organisme sans but lucratif qui étudie le bien-être des systèmes d’IA. Il a fondé PauseAI Toronto et dirige PauseIA Canada par intérim, où il travaille à la stratégie des initiatives de pause unilatérales et multilatérales. Il conseille aussi Pacing Research sur l’économie d’un ralentissement de l’IA de pointe, et Risk and Rewards (RAR) sur la façon dont les puissances moyennes peuvent composer avec la concentration du pouvoir dans l’espace."}
     },
     %{
