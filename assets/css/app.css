@@ -49,8 +49,8 @@
   --color-neutral-content: oklch(98% 0.003 247.858);
   --color-info: oklch(58% 0.158 241.966);
   --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(60% 0.118 184.704);
-  --color-success-content: oklch(98% 0.014 180.72);
+  --color-success: oklch(20% 0 0);
+  --color-success-content: oklch(98% 0 0);
   --color-warning: oklch(66% 0.179 58.318);
   --color-warning-content: oklch(98% 0.022 95.277);
   --color-error: oklch(58% 0.253 17.585);
@@ -84,8 +84,8 @@
   --color-neutral-content: oklch(98% 0 0);
   --color-info: oklch(62% 0.214 259.815);
   --color-info-content: oklch(97% 0.014 254.604);
-  --color-success: oklch(70% 0.14 182.503);
-  --color-success-content: oklch(98% 0.014 180.72);
+  --color-success: oklch(80% 0 0);
+  --color-success-content: oklch(98% 0 0);
   --color-warning: oklch(66% 0.179 58.318);
   --color-warning-content: oklch(98% 0.022 95.277);
   --color-error: oklch(58% 0.253 17.585);
@@ -318,8 +318,8 @@ h1, h2, h3 {
 }
 
 .belief-option.is-selected {
-  border-color: #18352f;
-  background: #18352f;
+  border-color: #1a1a1a;
+  background: #1a1a1a;
   color: white;
 }
 
@@ -371,14 +371,14 @@ h1, h2, h3 {
 .crm-surface input,.crm-surface select,.crm-surface textarea{color:var(--color-base-content);background:var(--color-base-100);border-color:var(--color-base-300)}
 .crm-surface .pme-editor{--pme-surface:var(--color-base-100);--pme-text:var(--color-base-content);--pme-border:var(--color-base-300);--pme-accent:var(--color-primary)}
 .crm-surface .label{color:var(--color-base-content);opacity:1}
-.pme-preview-content h1{font-size:1.7rem;font-weight:700;margin:.5rem 0 1rem}.pme-preview-content h2{font-size:1.4rem;font-weight:700;margin:1.2rem 0 .6rem}.pme-preview-content h3{font-size:1.2rem;font-weight:700;margin:1rem 0 .5rem}.pme-preview-content p{margin:.6rem 0}.pme-preview-content a{color:#24533f;text-decoration:underline}
+.pme-preview-content h1{font-size:1.7rem;font-weight:700;margin:.5rem 0 1rem}.pme-preview-content h2{font-size:1.4rem;font-weight:700;margin:1.2rem 0 .6rem}.pme-preview-content h3{font-size:1.2rem;font-weight:700;margin:1rem 0 .5rem}.pme-preview-content p{margin:.6rem 0}.pme-preview-content a{color:#1a1a1a;text-decoration:underline}
 /* Shared topic labels include text: color is supplementary. */
 .learning-topic {display:inline-block;border-radius:999px;padding:.25rem .7rem;font-size:.875rem;font-weight:700;background:var(--topic-bg);color:var(--topic-ink)}
 .topic-research {--topic-bg:#dbeafe;--topic-ink:#1e40af}
 .topic-incidents {--topic-bg:#fef3c7;--topic-ink:#92400e}
 .topic-voices {--topic-bg:#ede9fe;--topic-ink:#5b21b6}
-.topic-politics {--topic-bg:#ccfbf1;--topic-ink:#115e59}
-.topic-treaty {--topic-bg:#dcfce7;--topic-ink:#166534}
+.topic-politics {--topic-bg:#ffe7cc;--topic-ink:#1a1a1a}
+.topic-treaty {--topic-bg:#f2f2f2;--topic-ink:#1a1a1a}
 .learning-answer {display:block;width:100%;text-align:left;border:1px solid #78716c;border-radius:.6rem;padding:.65rem .8rem}
 .learning-answer[aria-pressed=true] {background:#e7e5e4;border:2px solid #292524}
 .learning-journey button:focus-visible,.learning-journey a:focus-visible {outline:3px solid #1d4ed8;outline-offset:4px}
@@ -394,7 +394,7 @@ h1, h2, h3 {
 .resource-bookmark-tooltip {position:absolute;right:0;top:calc(100% + .35rem);z-index:10;width:max-content;max-width:14rem;padding:.25rem .5rem;border-radius:.25rem;background:#292524;color:#fff;font-size:.875rem;opacity:0;pointer-events:none}
 .resource-bookmark:hover .resource-bookmark-tooltip,.resource-bookmark:focus-visible .resource-bookmark-tooltip {opacity:1}
 
-.resource-bookmark-help{position:absolute;right:4rem;top:1rem;z-index:20}.bookmark-help summary{display:flex;align-items:center;justify-content:center;width:28px;height:28px;list-style:none;border:2px solid #57534e;border-radius:50%;font-weight:700;cursor:pointer;background:#fff;color:#292524}.bookmark-help summary::-webkit-details-marker{display:none}.bookmark-help .bookmark-bubble{position:absolute;right:0;top:calc(100% + 10px);z-index:30;width:270px;max-width:80vw;padding:16px;background:#fff;color:#292524;border:1px solid #57534e;border-radius:12px;box-shadow:0 8px 24px #29252430}.bookmark-help a{display:inline-block;margin-top:8px;text-decoration:underline;color:#115e59}.bookmark-help summary:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px}
+.resource-bookmark-help{position:absolute;right:4rem;top:1rem;z-index:20}.bookmark-help summary{display:flex;align-items:center;justify-content:center;width:28px;height:28px;list-style:none;border:2px solid #57534e;border-radius:50%;font-weight:700;cursor:pointer;background:#fff;color:#292524}.bookmark-help summary::-webkit-details-marker{display:none}.bookmark-help .bookmark-bubble{position:absolute;right:0;top:calc(100% + 10px);z-index:30;width:270px;max-width:80vw;padding:16px;background:#fff;color:#292524;border:1px solid #57534e;border-radius:12px;box-shadow:0 8px 24px #29252430}.bookmark-help a{display:inline-block;margin-top:8px;text-decoration:underline;color:#1a1a1a}.bookmark-help summary:focus-visible{outline:3px solid #1d4ed8;outline-offset:4px}
 
 .resource-bookmark-help-inline{display:inline-block;position:relative;margin-left:.5rem}
 
@@ -407,8 +407,8 @@ h1, h2, h3 {
 .topic-research {--category-color:#1e40af}
 .topic-incidents {--category-color:#92400e}
 .topic-voices {--category-color:#5b21b6}
-.topic-politics {--category-color:#115e59}
-.topic-treaty {--category-color:#166534}
+.topic-politics {--category-color:#1a1a1a}
+.topic-treaty {--category-color:#1a1a1a}
 .learning-card {position:relative;padding-bottom:50px}
 .learning-card::before,.learning-card::after {content:"";position:absolute;bottom:0;width:9px;height:34px;pointer-events:none;background:var(--category-color)}
 .learning-card::before {right:39px}
@@ -514,7 +514,7 @@ h1, h2, h3 {
 .assistant-review-scores dl > div { display: flex; gap: 1rem; justify-content: space-between; }
 .assistant-review-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
 .assistant-review-exchange button { min-height: 44px; border: 1px solid #78716c; padding: .6rem .85rem; border-radius: .5rem; font: inherit; cursor: pointer; }
-.assistant-review-exchange .assistant-review-approve { background: #166534; color: #fff; }
+.assistant-review-exchange .assistant-review-approve { background: #1a1a1a; color: #fff; }
 .assistant-review-exchange .assistant-review-reject { background: #fff; color: #991b1b; }
 .assistant-review-exchange button:focus-visible, .assistant-review-confirmation textarea:focus-visible, .assistant-review-confirmation input:focus-visible { outline: 3px solid #c2410c; outline-offset: 3px; }
 .assistant-review-exchange button:disabled, .assistant-review-confirmation fieldset:disabled { opacity: .65; cursor: wait; }
@@ -525,7 +525,7 @@ h1, h2, h3 {
 .assistant-review-confirmation label:has(input[type=checkbox]) { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
 
 .assistant-review-exchange { overflow-wrap: anywhere; }
-.assistant-review-confirmation input[type=checkbox] { accent-color: #166534; }
+.assistant-review-confirmation input[type=checkbox] { accent-color: #1a1a1a; }
 
 /* Keep the floating launcher clear of the operator's review confirmation. */
 body:has(#assistant-review-confirmation) #site-assistant-launcher {
@@ -762,3 +762,6 @@ body:has(#site-assistant-launcher) #site-footer {
 }
 :is(#managed-account-form, #email-history-form) button.btn:hover:enabled { background: #fed7aa; }
 :is(#managed-account-form, #email-history-form) button.btn:focus-visible { outline: 3px solid #7c2d12; outline-offset: 2px; }
+
+/* National front end. Last on purpose: it sets the site-wide tokens. */
+@import "./street.css";

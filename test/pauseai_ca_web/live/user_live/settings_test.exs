@@ -93,8 +93,8 @@ defmodule PauseAiCaWeb.UserLive.SettingsTest do
     test "uses the account card layout", %{conn: conn, user: user} do
       {:ok, view, _html} = live(log_in_user(conn, user), ~p"/users/settings")
 
-      assert has_element?(view, "#account-settings.max-w-3xl")
-      assert has_element?(view, "#password_form.rounded-3xl")
+      assert has_element?(view, "main #account-settings")
+      assert has_element?(view, "#account-settings #password_form")
       assert has_element?(view, "#password_form", "Mot de passe")
     end
 

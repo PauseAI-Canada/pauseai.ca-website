@@ -49,7 +49,7 @@ defmodule PauseAiCaWeb.MPTemplateLive do
       locale={@locale}
       translated_path={@translated_path}
     >
-      <section id="mp-campaign-template" class="mx-auto max-w-3xl space-y-6 px-5 py-10">
+      <section id="mp-campaign-template" class="pa-wrap space-y-6  py-10">
         <article :if={@campaign} class="space-y-5">
           <h1 class="font-heading text-3xl">{@campaign.title}</h1>
           <p id="mp-template-purpose" class="whitespace-pre-wrap break-words">{@campaign.purpose}</p>
@@ -89,7 +89,7 @@ defmodule PauseAiCaWeb.MPTemplateLive do
           <.link id="mp-template-personalize" href={@letter_path} class="btn btn-primary">{gettext(
             "Personalize this letter"
           )}</.link>
-          <section class="space-y-3 rounded-xl border p-5 min-w-0">
+          <section class="space-y-3 rounded border p-5 min-w-0">
             <h2 class="font-heading text-xl">{@campaign.subject}</h2>
             <div id="mp-template-public-body" class="prose max-w-none break-words">
               {raw(@campaign.html)}

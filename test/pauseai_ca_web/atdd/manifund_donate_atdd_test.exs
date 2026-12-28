@@ -73,28 +73,20 @@ if System.get_env("ATDD") == "true" do
           |> assert_path(path)
           |> assert_has("[data-phx-main].phx-connected")
           |> assert_has("#manifund-donate", text: tr(locale, "Donate on Manifund"))
-          |> assert_has("#manifund-account-requirement",
-            text:
-              tr(
-                locale,
-                "A Manifund account is required to donate. You can read the full proposal without an account."
-              )
-          )
           |> assert_has(
             "#manifund-donate[href='#{@url}'][target='_blank'][data-donation='manifund']"
           )
           |> assert_has("#manifund-donate .sr-only", text: tr(locale, "Opens in a new tab"))
           |> refute_has("#manifund-donate", text: "↗")
-          |> assert_has("#manifund-proposal[href='#{@url}']")
-          |> assert_has("details#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#donation-email")
           |> capture(
             id,
             "Interac details start collapsed",
             "Click the Interac summary to reveal the transfer address and recipient"
           )
-          |> click("#donate-interac > summary")
-          |> assert_has("details#donate-interac[open]")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> assert_has("#donate-interac:popover-open")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me", exact: true)
           |> assert_has("#donate-interac strong", text: "PauseAI Canada")
           |> refute_has("#pledge-form")
@@ -122,15 +114,15 @@ if System.get_env("ATDD") == "true" do
           |> assert_has("[data-phx-main].phx-connected")
           |> assert_has("#manifund-unavailable")
           |> refute_has("#manifund-donate")
-          |> assert_has("details#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#donation-email")
           |> capture(
             id,
             "Interac details start collapsed",
             "Click the Interac summary to reveal the transfer address and recipient"
           )
-          |> click("#donate-interac > summary")
-          |> assert_has("details#donate-interac[open]")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> assert_has("#donate-interac:popover-open")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me", exact: true)
           |> capture(
             id,

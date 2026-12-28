@@ -25,7 +25,7 @@ defmodule PauseAiCaWeb.ProfileComponents do
         class={[
           "inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-stone-100",
           if(page == @current,
-            do: "bg-stone-100 text-green-900 shadow-[inset_0_-2px_currentColor]",
+            do: "bg-stone-100 text-black shadow-[inset_0_-2px_currentColor]",
             else: "text-stone-900"
           )
         ]}

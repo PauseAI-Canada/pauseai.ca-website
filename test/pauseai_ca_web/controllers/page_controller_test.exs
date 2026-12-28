@@ -7,8 +7,8 @@ defmodule PauseAiCaWeb.PageControllerTest do
     for path <- ["/en/our-actions", "/fr/nos-actions"] do
       html = conn |> get(path) |> html_response(200)
 
-      for name <- ["t-speech", "t-freeze"] do
-        photo = "/images/toronto-site/#{name}.jpg"
+      for name <- ["toronto-sign-1200", "toronto-freeze-1600"] do
+        photo = "/images/protest-2026-11-14/#{name}.webp"
         assert html =~ ~s(href="#{photo}")
         assert html =~ ~s(src="#{photo}")
         assert File.regular?(Application.app_dir(:pauseai_ca, "priv/static" <> photo))

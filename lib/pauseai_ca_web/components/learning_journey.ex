@@ -2,7 +2,6 @@ defmodule PauseAiCaWeb.LearningJourney do
   use PauseAiCaWeb, :html
   attr :locale, :string, required: true
   attr :current_scope, :any, default: nil
-  attr :quiz, :boolean, default: false
 
   def journey(assigns) do
     catalogue = PauseAiCa.Learning.QuestionBank.catalogue(assigns.locale)
@@ -10,12 +9,12 @@ defmodule PauseAiCaWeb.LearningJourney do
     assigns =
       assigns
       |> assign(:catalogue, catalogue)
-      |> assign(:nuggets, Enum.reject(catalogue, &(assigns.quiz && &1["incident"])))
+      |> assign(:groups, groups(catalogue))
 
     ~H"""
     <section
-      id={if(@quiz, do: "questions", else: "knowledge")}
-      class="learning-journey mx-auto max-w-5xl px-5 py-14"
+      id="knowledge"
+      class="learning-journey pa-wrap pa-band"
       phx-update="ignore"
       data-learning-root
       data-learning-catalog={Jason.encode!(Enum.map(@catalogue, &Map.take(&1, ["id", "title"])))}
@@ -28,105 +27,81 @@ defmodule PauseAiCaWeb.LearningJourney do
     >
       <p class="eyebrow">{gettext("Choose what to explore")}</p>
       <h2 class="mt-3 font-heading text-4xl">
-        {if(@quiz,
-          do: gettext("What would you like to understand?"),
-          else: gettext("Knowledge nuggets")
-        )}
+        {gettext("What would you like to understand?")}
       </h2>
       <p class="mt-4 max-w-3xl leading-7">
         {gettext(
           "Explore a question, read the short answer and add what interests you to your learning list."
         )}
       </p>
-      <nav aria-label={gettext("Topics")} class="learning-topics mt-6 flex flex-wrap gap-2">
-        <span :for={{topic, label} <- topics()} class={"learning-topic topic-#{topic}"}>{label}</span>
-      </nav>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
-        <article
-          :for={n <- @nuggets}
-          id={"nugget-#{n["id"]}"}
-          class={[
-            "learning-card topic-#{n["topic"]} relative rounded-2xl border border-stone-200 bg-white p-6",
-            n["id"] in ["bengio-speed", "research-acceleration"] && n["topic"] != "voices" &&
-              "has-voice-category"
-          ]}
-          data-nugget={n["id"]}
-          data-nugget-title={n["title"]}
-          data-quiz-correct={n["correct"] || 0}
-        >
-          <span class={"learning-topic mr-10 topic-#{n["topic"]}"}>{topic_label(n["topic"])}</span>
-          <span
-            :if={n["id"] in ["bengio-speed", "research-acceleration"] && n["topic"] != "voices"}
-            class="learning-topic topic-voices"
-          >{gettext("People and quotations")}</span>
-          <img
-            :if={n["incident"]}
-            src={~p"/images/incident-icons/#{n["id"] <> ".svg"}"}
-            alt=""
-            width="48"
-            height="48"
-            class="mt-4"
-          />
-          <figure :if={n["image_url"] not in [nil, ""]} class="mt-4">
-            <img src={n["image_url"]} alt={n["image_alt"]} loading="lazy" class="w-full rounded-lg" />
-            <figcaption :if={n["image_credit"] not in [nil, ""]} class="mt-1 text-sm">
-              {n["image_credit"]}
-            </figcaption>
-          </figure>
-          <p :if={n["evidence"] not in [nil, ""]} class="mt-3 text-sm text-stone-600">
-            {n["evidence"]}
-          </p>
-          <h3 class="mt-3 pr-10 font-heading text-2xl">
-            {if(@quiz, do: n["question"], else: n["title"])}
-          </h3>
-          <div
-            :if={@quiz && !n["discussion"]}
-            class="mt-5 space-y-2"
-            role="group"
-            aria-label={n["question"]}
+      <div class="pa-topics">
+        <nav aria-label={gettext("Topics")}>
+          <a :for={{topic, label, _} <- @groups} href={"#topic-#{topic}"}>{label}</a>
+        </nav>
+        <div>
+          <section
+            :for={{topic, label, nuggets} <- @groups}
+            id={"topic-#{topic}"}
+            class="pa-topic"
+            aria-labelledby={"topic-#{topic}-title"}
           >
-            <button
-              :for={{option, index} <- Enum.with_index(n["options"])}
-              type="button"
-              data-quiz-answer={index}
-              aria-pressed="false"
-              class="learning-answer"
-            >{option}</button>
-            <button
-              type="button"
-              data-quiz-answer="unknown"
-              aria-pressed="false"
-              class="learning-answer"
-            >{gettext("I don't know")}</button>
-          </div>
-          <p
-            :if={@quiz && !n["discussion"]}
-            data-quiz-feedback
-            role="status"
-            class="mt-4 font-semibold"
-          >
-          </p>
-          <details class="mt-4" data-explanation open={!@quiz || n["discussion"]}>
-            <summary class="cursor-pointer font-semibold underline">
-              {if(n["id"] == "stop-button",
-                do: gettext("Explore the STOP question"),
-                else: gettext("Read the explanation")
-              )}
-            </summary>
-            <p :if={!n["cms"]} class="mt-3 leading-7">{n["answer"]}</p>
-            <div :if={n["cms"]} class="prose mt-3">
-              {Phoenix.HTML.raw(PauseAiCa.Mail.Render.html(n["answer"]))}
-            </div>
-            <p :if={n["cms"] && n["action"] not in [nil, ""]} class="mt-3 leading-7">{n["action"]}</p>
-            <a href={n["url"]} class="mt-3 inline-block underline" rel="noreferrer">{n["source"]}</a>
-            <span :if={n["language"] != @locale} class="ml-2 text-sm">({String.upcase(n["language"])})</span>
-          </details>
-          <.resource_bookmark title={n["title"]} toggle_id={n["id"]} current_scope={@current_scope} />
-        </article>
+            <h3 id={"topic-#{topic}-title"}>{label}</h3>
+            <article
+              :for={n <- nuggets}
+              id={"nugget-#{n["id"]}"}
+              class="learning-card"
+              data-nugget={n["id"]}
+              data-nugget-title={n["title"]}
+              data-quiz-correct={n["correct"] || 0}
+            >
+              <details data-explanation>
+                <summary>
+                  <h4>{n["title"]}</h4>
+                </summary>
+                <div class="learning-answer-copy">
+                  <p class="mb-2 text-sm text-stone-600">
+                    <span class={"learning-topic topic-#{topic}"}>{label}</span><span
+                      :if={n["id"] in ["bengio-speed", "research-acceleration"] && topic != "voices"}
+                      class="learning-topic topic-voices"
+                    >, {gettext("People and quotations")}</span>
+                  </p>
+                  <figure :if={n["image_url"] not in [nil, ""]} class="mb-4">
+                    <img src={n["image_url"]} alt={n["image_alt"]} loading="lazy" class="w-full" />
+                    <figcaption :if={n["image_credit"] not in [nil, ""]} class="mt-1 text-sm">
+                      {n["image_credit"]}
+                    </figcaption>
+                  </figure>
+                  <p :if={!n["cms"]}>{n["answer"]}</p>
+                  <div :if={n["cms"]} class="prose">
+                    {Phoenix.HTML.raw(PauseAiCa.Mail.Render.html(n["answer"]))}
+                  </div>
+                  <p :if={n["cms"] && n["action"] not in [nil, ""]} class="mt-3">{n["action"]}</p>
+                  <p
+                    :if={n["evidence"] not in [nil, "", n["source"]]}
+                    class="mt-3 text-sm text-stone-600"
+                  >
+                    {n["evidence"]}
+                  </p>
+                  <p class="mt-3">
+                    <a href={n["url"]} class="pa-link" rel="noreferrer">{n["source"]}</a>
+                    <span :if={n["language"] != @locale} class="pa-tag ml-2">{String.upcase(
+                      n["language"]
+                    )}</span>
+                  </p>
+                </div>
+              </details>
+              <.resource_bookmark
+                title={n["title"]}
+                toggle_id={n["id"]}
+                current_scope={@current_scope}
+              />
+            </article>
+          </section>
+        </div>
       </div>
       <section
         id="my-learning-list"
-        class="mt-10 rounded-2xl border border-stone-300 bg-white p-6"
+        class="pa-sheet mt-14"
         aria-labelledby="learning-list-title"
       >
         <h3 id="learning-list-title" class="font-heading text-3xl">{gettext("My learning list")}</h3>
@@ -140,7 +115,7 @@ defmodule PauseAiCaWeb.LearningJourney do
           class="mt-4 inline-block font-semibold underline"
         >{gettext("Explore the library")}</a>
       </section>
-      <section class="mt-8 rounded-2xl bg-stone-100 p-6" aria-labelledby="learning-next-title">
+      <section class="mt-14 bg-brand-wash p-6 sm:p-10" aria-labelledby="learning-next-title">
         <h3 id="learning-next-title" class="font-heading text-2xl">{gettext("Stay informed")}</h3>
         <p class="mt-3">
           {gettext(
@@ -149,7 +124,7 @@ defmodule PauseAiCaWeb.LearningJourney do
         </p>
         <a
           href={if(@locale == "fr", do: "/fr/comprendre#updates", else: "/en/learn#updates")}
-          class="mt-4 inline-block rounded-full bg-brand px-5 py-3 font-bold"
+          class="pa-btn pa-btn-orange mt-4"
         >{gettext("Subscribe")}</a>
         <div data-return-invitation class="mt-6 hidden">
           <h4 class="font-semibold">{gettext("Welcome back")}</h4>
@@ -218,5 +193,11 @@ defmodule PauseAiCaWeb.LearningJourney do
       {"treaty", gettext("Treaties and action")}
     ]
 
-  defp topic_label(topic), do: topics() |> List.keyfind(topic, 0) |> elem(1)
+  # Each question sits under its first topic; empty topics are left out.
+  defp groups(catalogue) do
+    for {topic, label} <- topics(),
+        nuggets = Enum.filter(catalogue, &(&1["topic"] == topic)),
+        nuggets != [],
+        do: {topic, label, nuggets}
+  end
 end

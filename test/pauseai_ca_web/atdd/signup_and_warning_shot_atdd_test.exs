@@ -245,7 +245,8 @@ if System.get_env("ATDD") == "true" do
         context.conn
         |> visit("/fr")
         |> click("#consent-decline")
-        |> assert_has("#account-entry", text: "Connexion", exact: true)
+        |> click("#involvement-menu > summary")
+        |> assert_has("#involvement-menu a", text: "Connexion", exact: true)
         |> capture(
           id,
           "Browse then choose compact entry",
@@ -256,7 +257,7 @@ if System.get_env("ATDD") == "true" do
 
       browser =
         browser
-        |> click("#account-entry")
+        |> click_link("#involvement-menu a", "Connexion")
         |> fill_in("Courriel", with: email)
         |> click_button("Recevoir un lien de connexion")
         |> assert_has("#account-email-pending")
@@ -281,9 +282,9 @@ if System.get_env("ATDD") == "true" do
         |> click("#flash-info button")
         |> click("#account-menu summary")
         |> click("#account-menu a[href='/users/log-out']")
-        |> assert_has("#account-entry")
         |> click("#flash-info button")
-        |> click("#account-entry")
+        |> click("#involvement-menu > summary")
+        |> click_link("#involvement-menu a", "Sign in")
         |> fill_in("Email", with: email)
         |> click_button("Email me a secure link")
         |> assert_has("#account-email-pending")
@@ -661,6 +662,7 @@ if System.get_env("ATDD") == "true" do
           "Read the home page",
           "Use campaign navigation to reach sourced information and Canadian action"
         )
+        |> click("#learn-menu > summary")
         |> click_link("Signal d'alarme")
         |> assert_has("#mainstream-safety-context")
         |> assert_has("#update-2026-09-09-wired", text: "8 septembre")
@@ -856,9 +858,9 @@ if System.get_env("ATDD") == "true" do
       on_exit(fn -> Application.put_env(:pauseai_ca, :manifund_campaign, configured) end)
       url = "https://manifund.org/projects/pauseai-canada-national-expansion--core-operations"
 
-      for {locale, cta, disclosure} <- [
-            {"en", "Donate on Manifund", "A Manifund account is required"},
-            {"fr", "Faire un don sur Manifund", "Un compte Manifund est nécessaire"}
+      for {locale, cta} <- [
+            {"en", "Donate on Manifund"},
+            {"fr", "Faire un don sur Manifund"}
           ] do
         path = if locale == "fr", do: "/fr/faire-un-don", else: "/en/donate"
 
@@ -869,17 +871,15 @@ if System.get_env("ATDD") == "true" do
           |> click("#donate-link")
           |> assert_path(path)
           |> assert_has("#manifund-donate[href='#{url}']", text: cta)
-          |> assert_has("#manifund-account-requirement", text: disclosure, exact: false)
-          |> assert_has("#manifund-proposal[href='#{url}']")
-          |> assert_has("details#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#donation-email")
           |> capture(
             id,
             "Interac details start collapsed",
             "Click the Interac summary to reveal the transfer address and recipient"
           )
-          |> click("#donate-interac > summary")
-          |> assert_has("details#donate-interac[open]")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> assert_has("#donate-interac:popover-open")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me", exact: true)
           |> assert_has("#donate-interac strong", text: "PauseAI Canada")
           |> refute_has("#pledge-form")
@@ -901,15 +901,15 @@ if System.get_env("ATDD") == "true" do
           b
           |> visit(path)
           |> assert_has("#manifund-unavailable")
-          |> assert_has("details#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#donation-email")
           |> capture(
             id,
             "Interac details start collapsed",
             "Click the Interac summary to reveal the transfer address and recipient"
           )
-          |> click("#donate-interac > summary")
-          |> assert_has("details#donate-interac[open]")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> assert_has("#donate-interac:popover-open")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me", exact: true)
           |> refute_has("#manifund-donate")
           |> capture(

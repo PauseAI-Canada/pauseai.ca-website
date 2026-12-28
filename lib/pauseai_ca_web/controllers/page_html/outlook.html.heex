@@ -1,0 +1,69 @@
+<Layouts.app
+  show_current_breadcrumb={false}
+  flash={@flash}
+  current_scope={@current_scope}
+  locale={@locale}
+  translated_path={if(@locale == "fr", do: ~p"/en/outlook-2027", else: ~p"/fr/perspectives-2027")}
+>
+  <.about_tabs current={:outlook} locale={@locale} />
+  <article id="outlook" class="pa-wrap pa-outlook">
+    <a
+      class="pa-outlook-cover"
+      href={~p"/documents/paic-outlook-2027.pdf"}
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <img src={~p"/images/documents/outlook-2027.webp"} width="560" height="724" alt="" />
+    </a>
+    <div>
+      <h1 class="font-heading">{gettext("Outlook 2027")}</h1>
+      <p class="pa-lead">
+        {gettext(
+          "If we are funded, we will run two streams of work side by side in 2027, so that one does not depend on the other."
+        )}
+      </p>
+      <dl>
+        <div>
+          <dt>{gettext("The first 12 months")}</dt>
+          <dd>
+            {gettext(
+              "Build a national movement of local and campus groups, and turn public concern into advocacy: letters to MPs, meetings with them and briefings for provincial legislatures."
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>{gettext("12 to 24 months")}</dt>
+          <dd>
+            {gettext(
+              "Work directly with government, through a full-time policy lead, on what an international pause would need."
+            )}
+          </dd>
+        </div>
+      </dl>
+      <a
+        id="outlook-pdf"
+        class="pa-btn pa-btn-orange"
+        hreflang="en"
+        type="application/pdf"
+        href={~p"/documents/paic-outlook-2027.pdf"}
+      >{gettext("Read our outlook 2027")}</a>
+      <h2 class="font-heading">{gettext("Go to a section")}</h2>
+      <ul class="pa-chapters">
+        <li :for={
+          {title, page} <- [
+            {gettext("Stream 1: the first 12 months"), 3},
+            {gettext("Stream 2: 12 to 24 months"), 15},
+            {gettext("Risks and how we would handle them"), 19},
+            {gettext("Organisation and team"), 20},
+            {gettext("Budget"), 22},
+            {gettext("Essay: civic movements"), 23}
+          ]
+        }>
+          <a href={~p"/documents/paic-outlook-2027.pdf" <> "#page=#{page}"}>
+            <span>{title}</span><span>{gettext("page %{page}", page: page)}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </article>
+</Layouts.app>

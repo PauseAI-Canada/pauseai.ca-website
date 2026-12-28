@@ -61,10 +61,12 @@ if System.get_env("ATDD") == "true" do
           |> click("#donate-link")
           |> assert_path(path)
           |> assert_has("[data-phx-main].phx-connected")
-          |> assert_has("#donate-interac:not([open]) > summary")
+          |> assert_has("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
           |> refute_has("#interac-declaration-form")
           |> capture(scenario_id, "Interac section starts collapsed", "Open the Interac summary")
-          |> click("#donate-interac > summary")
+          |> click("button[popovertarget='donate-interac']:not(.pa-dialog-close)")
+          |> refute_has("#interac-declaration-form")
+          |> click("#interac-declaration summary")
           |> assert_has("#interac-declaration-form")
           |> assert_has("#donation-email", text: "pauseaicanada@proton.me")
           |> assert_anonymous_default()
@@ -74,7 +76,7 @@ if System.get_env("ATDD") == "true" do
             "Enter private matching details and choose the acknowledgement preference"
           )
           |> fill_in(tr(locale, "Name shown on transfer"), with: "Synthetic bank sender")
-          |> assert_has("#donate-interac[open]")
+          |> assert_has("#donate-interac:popover-open")
           |> fill_in(tr(locale, "Contact email"), with: email)
           |> fill_in(tr(locale, "Amount (CAD)"), with: "25.50")
           |> select(tr(locale, "Anonymous donation"),

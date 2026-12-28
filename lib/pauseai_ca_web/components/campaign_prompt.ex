@@ -41,7 +41,7 @@ defmodule PauseAiCaWeb.CampaignPrompt do
           role="dialog"
           aria-modal="true"
           aria-labelledby="campaign-prompt-title"
-          class="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+          class="w-full max-w-lg overflow-hidden rounded bg-white shadow-2xl"
         >
           <p class="px-7 pt-6 text-sm font-semibold text-stone-700">
             {badge(@locale)}
@@ -57,7 +57,7 @@ defmodule PauseAiCaWeb.CampaignPrompt do
               <.link
                 id="campaign-prompt-accept"
                 href={@href}
-                class="rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:bg-brand-strong"
+                class="pa-btn pa-btn-orange"
               >
                 {accept(@locale)}
               </.link>

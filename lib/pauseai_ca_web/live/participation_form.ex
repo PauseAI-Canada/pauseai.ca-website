@@ -467,7 +467,7 @@ defmodule PauseAiCaWeb.ParticipationForm do
           phx-target={@myself}
           aria-pressed={to_string(@intent == "newsletter")}
           aria-label={gettext("Get updates")}
-          class="rounded-xl border border-stone-300 bg-white p-4 text-left hover:border-brand"
+          class="rounded border border-stone-300 bg-white p-4 text-left hover:border-brand"
         >
           <span class="block font-heading text-2xl font-bold">{gettext("Get updates")}</span>
           <span class="mt-1 block text-sm text-stone-600">{gettext("Canadian news and meetings")}</span>
@@ -479,14 +479,14 @@ defmodule PauseAiCaWeb.ParticipationForm do
           phx-target={@myself}
           aria-pressed={to_string(@intent != "newsletter")}
           aria-label={gettext("Take action")}
-          class="rounded-xl border border-stone-300 bg-white p-4 text-left hover:border-brand"
+          class="rounded border border-stone-300 bg-white p-4 text-left hover:border-brand"
         >
           <span class="block font-heading text-2xl font-bold">{gettext("Take action")}</span>
           <span class="mt-1 block text-sm text-stone-600">{gettext("On your own or with others")}</span>
         </button>
       </div>
       <div class="max-w-2xl">
-        <h2 class="font-heading text-3xl">
+        <.dynamic_tag tag_name={assigns[:heading_tag] || "h2"} class="font-heading text-3xl">
           {cond do
             @group_focused ->
               gettext("Volunteer with a local group")
@@ -506,7 +506,7 @@ defmodule PauseAiCaWeb.ParticipationForm do
             true ->
               gettext("Choose how to take part")
           end}
-        </h2>
+        </.dynamic_tag>
         <div
           :if={!@group_focused and @intent not in ["newsletter", "mp"]}
           id="participation-motivations"
@@ -681,7 +681,7 @@ defmodule PauseAiCaWeb.ParticipationForm do
             id="participation-submit"
             type="submit"
             phx-disable-with={gettext("Sending…")}
-            class="mt-5 rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950"
+            class="pa-btn pa-btn-orange mt-5"
           >{if @registration,
             do: gettext("Email me a secure link"),
             else:

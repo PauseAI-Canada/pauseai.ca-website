@@ -64,7 +64,8 @@ defmodule PauseAiCaWeb.IncubatorsLiveTest do
       {:ok, view, _} = live(build_conn(), path)
       assert has_element?(view, ".chapter-card:nth-child(1) h2", "Montréal")
       assert has_element?(view, ".chapter-card:nth-child(2) h2", "Toronto")
-      assert has_element?(view, ".chapter-card:nth-child(2) img[src$='/t-treaty.jpg']")
+      assert has_element?(view, ".chapter-card:nth-child(2) img[src*='/toronto-march-']")
+      refute has_element?(view, ".chapter-card:nth-child(3) img")
       assert has_element?(view, ".chapter-card:nth-child(3) h2", "Ottawa")
     end
   end

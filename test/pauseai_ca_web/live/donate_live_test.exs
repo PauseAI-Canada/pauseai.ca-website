@@ -125,7 +125,7 @@ defmodule PauseAiCaWeb.DonateLiveTest do
     assert has_element?(view, "#funding-themes > section:nth-child(4)")
     refute has_element?(view, "#funding-themes > section:nth-child(5)")
 
-    assert has_element?(view, "#donate-page figcaption", "Clara Lacasse")
+    assert has_element?(view, "#donate-page [popovertarget='photo-credits']", "Credits")
 
     assert has_element?(
              view,

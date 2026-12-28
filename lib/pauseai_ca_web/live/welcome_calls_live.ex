@@ -69,7 +69,7 @@ defmodule PauseAiCaWeb.WelcomeCallsLive do
       locale={@locale}
       translated_path={if @locale == "fr", do: ~p"/en/welcome-calls", else: ~p"/fr/appels-accueil"}
     >
-      <section id="my-welcome-calls" class="mx-auto max-w-3xl px-5 py-10 space-y-6">
+      <section id="my-welcome-calls" class="pa-wrap  py-10 space-y-6">
         <h1 class="text-3xl font-bold">{gettext("My welcome calls")}</h1>
         <p>
           {gettext(
@@ -82,7 +82,7 @@ defmodule PauseAiCaWeb.WelcomeCallsLive do
           :for={p <- @calls}
           id={"my-welcome-" <> p.id}
           data-revision={p.revision}
-          class="rounded-xl border border-base-300 p-5 space-y-3"
+          class="rounded border border-base-300 p-5 space-y-3"
         >
           <h2 class="text-2xl font-semibold">{p.session.title}</h2>
           <p>{p.group.name}</p>

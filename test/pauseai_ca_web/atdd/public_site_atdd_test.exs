@@ -33,7 +33,7 @@ if System.get_env("ATDD") == "true" do
         |> assert_has("#resource-grid .resource-card", count: 4)
         |> click("#show-path")
         |> assert_has("#resource-risk.is-recommended")
-        |> assert_has("#home-introduction h1", text: "PauseAI Canada", exact: true)
+        |> assert_has("#home-introduction h1", text: "superintelligent AI")
         |> assert_has("#questions h2", text: "Where do you stand today?", exact: true)
         |> BrowserScreenshot.capture(
           "public-site-01-home.png",

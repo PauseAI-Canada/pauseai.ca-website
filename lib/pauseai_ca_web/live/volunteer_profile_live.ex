@@ -108,21 +108,21 @@ defmodule PauseAiCaWeb.VolunteerProfileLive do
       }
     >
       <section
-        class={["mx-auto max-w-4xl space-y-5 px-5 py-12", ProfileComponents.form_styles()]}
+        class={["pa-wrap space-y-5  py-12", ProfileComponents.form_styles()]}
         id="volunteer-profile"
         lang={@locale}
       >
         <ProfileComponents.profile_navigation locale={@locale} current={:volunteer} />
-        <h1 class="text-balance font-serif text-5xl text-stone-950">
+        <h1 class="text-balance font-heading text-5xl text-stone-950">
           {gettext("Volunteer profile")}
         </h1>
         <section
           :if={@group_work.roles != [] or @group_work.tasks != []}
           id="my-group-work"
-          class="rounded-xl border border-stone-200 bg-stone-100 p-5"
+          class="rounded border border-stone-200 bg-stone-100 p-5"
           aria-labelledby="volunteer-group-work-title"
         >
-          <h2 id="volunteer-group-work-title" class="font-serif text-2xl">
+          <h2 id="volunteer-group-work-title" class="font-heading text-2xl">
             {gettext("My group work")}
           </h2>
           <h3 :if={@group_work.roles != []} class="mt-3 font-semibold">{gettext("My roles")}</h3>
@@ -152,7 +152,7 @@ defmodule PauseAiCaWeb.VolunteerProfileLive do
         <aside
           :if={!@has_location?}
           id="volunteer-location-reminder"
-          class="space-y-1 rounded-xl border border-stone-200 bg-stone-100 p-4"
+          class="space-y-1 rounded border border-stone-200 bg-stone-100 p-4"
         >
           <p>
             {gettext(

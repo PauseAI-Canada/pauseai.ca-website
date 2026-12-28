@@ -31,8 +31,8 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
           else: ~p"/fr/manifestation-montreal-2026-11-14/communique"
       }
     >
-      <article id="november-press-release" class="mx-auto max-w-4xl px-3 py-12 sm:px-5 sm:py-16">
-        <p class="text-sm font-semibold uppercase tracking-wide text-stone-600">
+      <article id="november-press-release" class="pa-wrap  py-12 sm:px-5 sm:py-16">
+        <p class="text-sm font-semibold text-stone-600">
           {gettext("Press release · November 16, 2026")}
         </p>
         <h1 class="mt-5 font-heading text-3xl leading-tight text-stone-950 [overflow-wrap:anywhere] sm:text-5xl">
@@ -73,7 +73,7 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
             )}
           </p>
         </div>
-        <blockquote class="mt-8 border-l-4 border-brand pl-5 text-lg leading-8 text-stone-800">
+        <blockquote class="mt-8 max-w-3xl font-heading text-2xl font-light leading-9">
           <p>
             {gettext(
               "“People are starting to recognize the threat. In the past few months, \"AI takeover\" and \"human extinction\" have entered the mainstream discourse, alongside calls for a global AI pause. And actionable paths to a pause are starting to take shape. AI hardware can be replaced to lock in current capabilities. There are roadmaps for collaboration even among adversarial nations. Anyone listening to this can talk to their political representative about AI risks, and get in touch with PauseAI, ControlAI, Stop the AI Race, or any number of the proliferating groups dedicated to AI safety. This crisis concerns us all, and everyone can do their part to ensure humanity remains in control of its destiny.”"
@@ -83,7 +83,7 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
             {gettext("Jeremy Eliosoff, Founder and National Leader, PauseAI Canada")}
           </footer>
         </blockquote>
-        <section class="mt-10 border-t border-stone-300 pt-7">
+        <section class="mt-10 pt-7">
           <h2 class="font-heading text-2xl">{gettext("About PauseAI Canada")}</h2>
           <p class="mt-4 leading-8 text-stone-700">
             {gettext(
@@ -94,9 +94,12 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
         <section class="mt-8">
           <h2 class="font-heading text-2xl">{gettext("Media Contact")}</h2>
           <p class="mt-4 leading-7">
-            Manolis Daris-Bécotte<br />{gettext("Volunteer, PauseAI Canada")}<br />
-            <a href="tel:+15142143250" class="underline">514 214 3250</a><br />
-            <a href="mailto:manolisdarisbecotte@pauseai.info" class="break-all underline">manolisdarisbecotte@pauseai.info</a>
+            {gettext("PauseAI Canada")}<br />
+            <a
+              id="media-contact"
+              href="mailto:media@pauseai.ca"
+              class="font-semibold text-brand-ink"
+            >media@pauseai.ca</a>
           </p>
         </section>
         <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
@@ -107,11 +110,11 @@ defmodule PauseAiCaWeb.NovemberPressReleaseLive do
                 do: ~p"/fr/nos-actions#montreal-2026-11-14",
                 else: ~p"/en/our-actions#montreal-2026-11-14"
             }
-            class="underline decoration-brand decoration-2 underline-offset-4"
+            class="pa-go"
           >{gettext("Our actions and photos")}</.link>
           <a
             href="https://drive.google.com/drive/folders/1slbLd1MK7VrmGv4iDeBUdCCuKZ4SGKW7"
-            class="underline decoration-brand decoration-2 underline-offset-4"
+            class="pa-go"
           >{gettext("Press photos · Clara Lacasse")}</a>
         </div>
       </article>

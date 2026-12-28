@@ -38,6 +38,22 @@ defmodule PauseAiCa.DonationPagesTest do
     assert Repo.aggregate(PageRevision, :count) == 1
   end
 
+  test "saving the same donation draft twice preserves the current revision", c do
+    {:ok, first} = Pages.get_or_create(c.scope)
+    assert {:ok, same} = Pages.save(c.scope, first, first.payload)
+    assert same.revision == first.revision
+    assert {:ok, [original]} = Pages.history(c.scope)
+    assert original.revision == first.revision
+    edited = put_in(first.payload, ["editions", "en", "title"], "Local groups")
+    assert {:ok, next} = Pages.save(c.scope, same, edited)
+    assert {:ok, repeated} = Pages.save(c.scope, next, edited)
+    assert repeated.revision == next.revision
+    assert {:ok, [saved, ^original]} = Pages.history(c.scope)
+    assert saved.payload == edited
+    assert {:error, :stale} = Pages.save(c.scope, first, edited)
+    assert Pages.published() == nil
+  end
+
   test "drafts, explicit publication, history and restore remain distinct attributed CMS revisions",
        c do
     assert {:ok, initial} = Pages.get_or_create(c.scope)

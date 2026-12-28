@@ -163,7 +163,7 @@ defmodule PauseAiCaWeb.AssistantSettingsLive do
               role="status"
               class={
                 if(@availability == :ready,
-                  do: "font-semibold text-green-800",
+                  do: "font-semibold text-black",
                   else: "font-semibold text-amber-900"
                 )
               }

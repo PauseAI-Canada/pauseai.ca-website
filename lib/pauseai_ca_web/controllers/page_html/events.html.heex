@@ -1,0 +1,74 @@
+<Layouts.app
+  show_current_breadcrumb={false}
+  flash={@flash}
+  current_scope={@current_scope}
+  locale={@locale}
+  translated_path={if(@locale == "fr", do: ~p"/en/events", else: ~p"/fr/evenements")}
+>
+  <article id="events">
+    <.masthead
+      title={gettext("Events")}
+      lead={
+        gettext(
+          "Come to a meetup, a talk or a march, in person or online. Newcomers are welcome."
+        )
+      }
+      photo="montreal-chorus"
+    />
+    <div class="pa-wrap pa-events">
+      <section aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title" class="font-heading">{gettext("Coming up")}</h2>
+        <iframe
+          id="events-calendar"
+          src="https://luma.com/embed/calendar/cal-tsYv79s4aTQC16Q/events?lt=light"
+          title={gettext("PauseAI Canada events calendar on Luma")}
+          loading="lazy"
+        ></iframe>
+        <a
+          id="events-luma"
+          class="pa-go mt-5"
+          href="https://luma.com/calendar/cal-tsYv79s4aTQC16Q"
+          target="_blank"
+          rel="noopener noreferrer"
+        >{gettext("Open the calendar on Luma")}<span class="sr-only">{gettext(
+          "Opens in a new tab"
+        )}</span></a>
+      </section>
+      <section aria-labelledby="near-title">
+        <h2 id="near-title" class="font-heading">{gettext("Near you")}</h2>
+        <ul class="pa-near">
+          <li>
+            <h3 class="font-heading">Montréal</h3>
+            <a
+              class="pa-go"
+              href="https://luma.com/pauseaimtl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{gettext("Montréal calendar")}<span class="sr-only">{gettext("Opens in a new tab")}</span></a>
+          </li>
+          <li>
+            <h3 class="font-heading">Toronto</h3>
+            <a
+              class="pa-go"
+              href="https://luma.com/pauseaitoronto"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{gettext("Toronto calendar")}<span class="sr-only">{gettext("Opens in a new tab")}</span></a>
+          </li>
+          <li>
+            <h3 class="font-heading">{gettext("Elsewhere in Canada")}</h3>
+            <a class="pa-go" href={if(@locale == "fr", do: ~p"/fr/groupes", else: ~p"/en/groups")}>{gettext(
+              "Find a local group"
+            )}</a>
+          </li>
+        </ul>
+      </section>
+      <p>
+        <a
+          class="pa-go"
+          href={if(@locale == "fr", do: ~p"/fr/nos-actions", else: ~p"/en/our-actions")}
+        >{gettext("See our actions and photos")}</a>
+      </p>
+    </div>
+  </article>
+</Layouts.app>

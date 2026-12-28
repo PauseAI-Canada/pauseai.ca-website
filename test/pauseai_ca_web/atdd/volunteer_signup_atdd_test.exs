@@ -328,7 +328,7 @@ if System.get_env("ATDD") == "true" do
       b =
         open_workspace(c.conn, manager, id)
         |> account_menu()
-        |> click_link("Français")
+        |> PhoenixTest.Playwright.click("#account-menu a[lang='fr']")
         |> assert_has("h1", text: "Ajouter plusieurs comptes")
 
       b =

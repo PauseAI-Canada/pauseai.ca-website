@@ -18,7 +18,12 @@ defmodule PauseAiCaWeb.InteracDonationsLiveTest do
        %{conn: conn} do
     publish()
     {:ok, view, _} = live(conn, "/en/donate")
-    assert has_element?(view, "#donate-interac:not([open]) #interac-declaration-form")
+
+    assert has_element?(
+             view,
+             "#donate-interac[popover] details:not([open]) #interac-declaration-form"
+           )
+
     assert has_element?(view, "#interac-declaration-anonymous option[selected][value=true]")
     assert has_element?(view, "#interac-declaration-name[required]")
 

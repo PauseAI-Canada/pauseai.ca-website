@@ -648,7 +648,7 @@ defmodule PauseAiCaWeb.AdminContactImportLive do
                     contact.classification
                   )}</span><span
                     :if={contact.user}
-                    class="ml-3 rounded-full bg-emerald-100 px-3 py-1 text-sm text-emerald-900"
+                    class="ml-3 rounded-full bg-orange-100 px-3 py-1 text-sm text-black"
                   >{gettext("Account matched")}</span>
                 </div><button
                   phx-click="show-activity"

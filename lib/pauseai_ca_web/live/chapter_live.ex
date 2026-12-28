@@ -195,7 +195,7 @@ defmodule PauseAiCaWeb.ChapterLive do
       </:chapter_trail>
       <section class={[
         "mx-auto space-y-5 px-4",
-        if(@live_action == :show, do: "max-w-6xl pb-8", else: "max-w-4xl py-8")
+        if(@live_action == :show, do: "!px-0", else: "max-w-4xl py-8")
       ]}>
         <%= if @live_action == :show do %>
           <div data-published-chapter>
@@ -321,6 +321,7 @@ defmodule PauseAiCaWeb.ChapterLive do
     assigns =
       assign(assigns,
         content_lang: lang,
+        photo: if(slug == "montreal", do: "montreal-square"),
         name: chapter_name(assigns.group, assigns.locale),
         sections: sections,
         welcome: if(is_nil(sections), do: ChapterMarkdown.render(source, slug))
@@ -334,26 +335,28 @@ defmodule PauseAiCaWeb.ChapterLive do
       lang={@content_lang}
       locale={@locale}
     />
-    <article :if={!@sections} class="space-y-6">
-      <div class={["grid items-start gap-6", @welcome.photo != "" && "md:grid-cols-2 md:gap-10"]}>
-        <div class="min-w-0 space-y-4">
-          <h1 class="text-4xl font-bold">{@name}</h1>
-          <p>{gettext("A local chapter of PauseAI Canada.")}</p>
+    <article :if={!@sections}>
+      <.masthead title={@name} photo={@photo} focus="50% 70%">
+        <p class="pa-lead">{gettext("A local chapter of PauseAI Canada.")}</p>
+        <:actions>
+          <.link
+            href={IncubatorsLive.directory(@locale) <> "#group-#{@group.group_id}"}
+            class="pa-btn pa-btn-ink"
+          >{gettext("Get involved")}</.link>
+          <.link :if={@group.events_url} href={@group.events_url} class="pa-btn pa-btn-line">{gettext(
+            "Events"
+          )}</.link>
+        </:actions>
+      </.masthead>
+      <div class="pa-wrap pa-band grid items-start gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div class="space-y-6 text-lg">
           <.welcome_text html={@welcome.intro} lang={@content_lang} />
-          <div class="flex flex-wrap items-center gap-4">
-            <.link
-              href={IncubatorsLive.directory(@locale) <> "#group-#{@group.group_id}"}
-              class="btn btn-primary"
-            >{gettext("Get involved")}</.link>
-            <.link :if={@group.events_url} href={@group.events_url} class="underline">{gettext(
-              "Events"
-            )}</.link>
-          </div>
+          <.welcome_text html={@welcome.body} lang={@content_lang} />
         </div>
         <figure
           :if={@welcome.photo != ""}
           lang={@content_lang}
-          class="min-w-0 [&_img]:w-full [&_img]:h-auto [&_img]:rounded-xl"
+          class="min-w-0 [&_img]:h-auto [&_img]:w-full"
         >
           {raw(@welcome.photo)}
           <figcaption :if={@welcome.caption != ""} class="mt-2 text-sm">
@@ -361,7 +364,6 @@ defmodule PauseAiCaWeb.ChapterLive do
           </figcaption>
         </figure>
       </div>
-      <.welcome_text html={@welcome.body} lang={@content_lang} />
     </article>
     """
   end

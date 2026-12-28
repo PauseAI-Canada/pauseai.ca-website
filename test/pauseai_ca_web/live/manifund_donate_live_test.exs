@@ -21,9 +21,9 @@ defmodule PauseAiCaWeb.ManifundDonateLiveTest do
 
   test "both public editions offer the configured campaign and retain Interac without pledge intake",
        %{conn: conn} do
-    for {path, action, disclosure} <- [
-          {"/en/donate", "Donate on Manifund", "A Manifund account is required"},
-          {"/fr/faire-un-don", "Faire un don sur Manifund", "Un compte Manifund est nécessaire"}
+    for {path, action} <- [
+          {"/en/donate", "Donate on Manifund"},
+          {"/fr/faire-un-don", "Faire un don sur Manifund"}
         ] do
       {:ok, view, _} = live(conn, path)
 
@@ -33,9 +33,8 @@ defmodule PauseAiCaWeb.ManifundDonateLiveTest do
                action
              )
 
-      assert has_element?(view, "#manifund-proposal[href='#{@url}']")
-      assert has_element?(view, "#manifund-account-requirement", disclosure)
-      assert has_element?(view, "#manifund-account-requirement mark.bg-yellow-200", disclosure)
+      refute has_element?(view, "#manifund-proposal")
+      refute has_element?(view, "#manifund-account-requirement")
       assert has_element?(view, "#donation-email", "pauseaicanada@proton.me")
       assert has_element?(view, "#donate-interac strong", "PauseAI Canada")
       refute has_element?(view, "#pledge-form")

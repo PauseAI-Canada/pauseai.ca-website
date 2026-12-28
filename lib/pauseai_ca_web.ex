@@ -89,6 +89,7 @@ defmodule PauseAiCaWeb do
       import PauseAiCaWeb.CoreComponents
       import PauseAiCaWeb.CampaignPrompt
       import PauseAiCaWeb.AuthLayout
+      import PauseAiCaWeb.Street
       import PauseAiCaWeb.Analytics
 
       # Common modules used in templates

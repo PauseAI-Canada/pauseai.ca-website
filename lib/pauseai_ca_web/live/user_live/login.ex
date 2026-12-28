@@ -7,7 +7,12 @@ defmodule PauseAiCaWeb.UserLive.Login do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope} locale={@locale}>
+    <Layouts.app
+      show_current_breadcrumb={false}
+      flash={@flash}
+      current_scope={@current_scope}
+      locale={@locale}
+    >
       <.panel title_en={@auth_title} title_fr={@auth_title}>
         <:subtitle>
           <%= if @current_scope do %>
@@ -25,7 +30,7 @@ defmodule PauseAiCaWeb.UserLive.Login do
             id="switch-account"
             href={@switch_account_path}
             method="delete"
-            class="mt-2 inline-block font-semibold underline decoration-brand decoration-2 underline-offset-4"
+            class="mt-2 inline-block font-semibold underline underline-offset-[.3em]"
           >{gettext("Use a different account")}</.link>
         </div>
         <.form
@@ -54,7 +59,7 @@ defmodule PauseAiCaWeb.UserLive.Login do
           <button
             type="submit"
             phx-disable-with={gettext("Sending…")}
-            class="mt-2 w-full rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold text-stone-950 transition hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            class="pa-btn pa-btn-orange mt-2 w-full"
           >
             {gettext("Email me a secure link")}
           </button>
@@ -63,7 +68,7 @@ defmodule PauseAiCaWeb.UserLive.Login do
           :if={@pending?}
           id="account-email-pending"
           role="status"
-          class="mt-5 rounded-xl bg-stone-100 p-4 text-sm"
+          class="mt-5 rounded bg-stone-100 p-4 text-sm"
         >
           {gettext(
             "Check your email for the next step. You can keep browsing while you wait, or request another link below."
@@ -92,7 +97,7 @@ defmodule PauseAiCaWeb.UserLive.Login do
           :if={!@current_scope}
           id="continue-browsing"
           href={continue_path(@context, @locale)}
-          class="mt-4 inline-block font-semibold underline decoration-brand decoration-2 underline-offset-4"
+          class="mt-4 inline-block font-semibold underline underline-offset-[.3em]"
         >
           {gettext("Continue browsing")}
         </.link>
@@ -132,7 +137,7 @@ defmodule PauseAiCaWeb.UserLive.Login do
               type="submit"
               name={@form[:remember_me].name}
               value="true"
-              class="mt-2 w-full rounded-full border-2 border-stone-300 px-6 py-3 font-heading font-bold"
+              class="pa-btn pa-btn-line mt-2 w-full"
             >{gettext("Sign in")}</button>
           </.form>
         </details>

@@ -26,7 +26,7 @@
       <button
         id="participation-confirm"
         type="submit"
-        class="rounded-full bg-brand px-6 py-3 font-heading text-lg font-bold"
+        class="pa-btn pa-btn-orange"
       >{if @action == :withdraw,
         do: gettext("Withdraw request"),
         else: gettext("Confirm and continue")}</button>
@@ -46,7 +46,7 @@
     <section
       :if={@account_offer}
       id="participation-account-offer"
-      class="mt-6 rounded-xl border border-stone-200 p-5"
+      class="mt-6 rounded border border-stone-200 p-5"
     >
       <h2 class="font-heading text-2xl">{gettext("Would you like to create an account?")}</h2>
       <p class="mt-2">
@@ -72,9 +72,7 @@
           autocomplete="tel"
           maxlength="40"
         />
-        <button type="submit" class="rounded-full bg-brand px-5 py-3 font-heading font-bold">{gettext(
-          "Create my account"
-        )}</button>
+        <button type="submit" class="pa-btn pa-btn-orange">{gettext("Create my account")}</button>
       </.form>
       <.link
         href={if(@locale == "fr", do: ~p"/fr", else: ~p"/en")}

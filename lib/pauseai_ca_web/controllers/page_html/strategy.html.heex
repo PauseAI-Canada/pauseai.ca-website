@@ -8,80 +8,70 @@
   <p :if={assigns[:editorial_preview]} role="status" class="mx-auto max-w-4xl px-5 pt-6">
     {gettext("Draft preview")}
   </p>
-  <article id="strategy" class="mx-auto max-w-4xl px-5 py-16 sm:py-24">
-    <h1 class="mt-3 font-heading text-5xl leading-tight text-stone-950 sm:text-6xl">
-      {@editorial["title"]}
-    </h1>
-    <p class="mt-6 text-xl leading-9 text-stone-700">
-      {@editorial["introduction"]}
-    </p>
-
-    <div class="mt-12 grid gap-5 sm:grid-cols-3">
-      <section class="rounded-3xl border border-stone-200 bg-white p-7">
-        <h2 class="font-heading text-2xl text-stone-950">
-          {@editorial["problem_heading"]}
-        </h2>
-        <p class="mt-3 leading-7 text-stone-600">
-          {@editorial["problem"]}
-        </p>
+  <article id="strategy">
+    <.masthead
+      title={@editorial["title"]}
+      lead={@editorial["introduction"]}
+      photo="toronto-steer"
+      focus="70% 60%"
+    />
+    <div class="pa-wrap pa-rows py-8">
+      <section>
+        <h2 class="font-heading">{@editorial["problem_heading"]}</h2>
+        <div>
+          <p>{@editorial["problem"]}</p>
+        </div>
       </section>
-      <section class="rounded-3xl border border-stone-200 bg-white p-7">
-        <h2 class="font-heading text-2xl text-stone-950">
-          {@editorial["approach_heading"]}
-        </h2>
-        <p class="mt-3 leading-7 text-stone-600">
-          {@editorial["approach"]}
-        </p>
+      <section>
+        <h2 class="font-heading">{@editorial["approach_heading"]}</h2>
+        <div>
+          <p>{@editorial["approach"]}</p>
+        </div>
       </section>
-      <section class="rounded-3xl border border-stone-200 bg-white p-7">
-        <h2 class="font-heading text-2xl text-stone-950">
-          {@editorial["measures_heading"]}
-        </h2>
-        <p class="mt-3 leading-7 text-stone-600">
-          {@editorial["measures"]}
-        </p>
+      <section>
+        <h2 class="font-heading">{@editorial["measures_heading"]}</h2>
+        <div>
+          <p>{@editorial["measures"]}</p>
+        </div>
       </section>
     </div>
 
-    <section
-      id="engagement-ladder"
-      class="mt-12 rounded-[2rem] bg-stone-900 p-8 text-white sm:p-10"
-    >
-      <h2 class="font-heading text-3xl">
-        {@editorial["ladder_heading"]}
-      </h2>
-      <p class="mt-3 text-white/70">
-        {@editorial["ladder_intro"]}
-      </p>
-      <ol class="mx-auto mt-8 flex max-w-2xl flex-col-reverse px-2 sm:px-8">
-        <li
-          :for={{step, i} <- Enum.with_index(PauseAiCa.Engagement.Ladder.steps(@locale), 1)}
-          class="border-x-[8px] border-white/30 px-5 pb-6"
-        >
-          <div class="border-t-[8px] border-white/30 pt-3">
-            <strong class="block">{i}. {step.title}</strong>
-            <span class="mt-1 block text-sm text-white/70">{step.examples}</span>
-          </div>
-        </li>
-      </ol>
-      <.link
-        id="strategy-join"
-        navigate={
-          if(@locale == "fr", do: ~p"/fr/comprendre#updates", else: ~p"/en/learn#updates")
-        }
-        class="mt-6 inline-flex rounded-full bg-brand px-5 py-3 font-semibold text-stone-950 hover:bg-brand-strong"
-      >{@editorial["join_link"]}</.link>
+    <section id="engagement-ladder" class="pa-wash pa-band">
+      <div class="pa-wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+        <div>
+          <h2 class="font-heading">{@editorial["ladder_heading"]}</h2>
+          <p class="pa-lead mt-4">{@editorial["ladder_intro"]}</p>
+          <.link
+            id="strategy-join"
+            navigate={
+              if(@locale == "fr", do: ~p"/fr/comprendre#updates", else: ~p"/en/learn#updates")
+            }
+            class="pa-btn pa-btn-ink mt-8"
+          >{@editorial["join_link"]}</.link>
+        </div>
+        <ol class="pa-stairs">
+          <li
+            :for={{step, i} <- Enum.with_index(PauseAiCa.Engagement.Ladder.steps(@locale), 1)}
+            style={"--step: #{i - 1}"}
+          >
+            <strong>{i}. {step.title}</strong>
+            <span>{step.examples}</span>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <p class="mt-10 text-sm leading-6 text-stone-500">
-      {@editorial["source_note"]}
-      <a
-        class="ml-1 font-semibold text-stone-800 underline decoration-brand underline-offset-4"
-        href="https://www.lesswrong.com/posts/aoqhszdEWqcFWbnda/existential-ai-safety-needs-an-effective-social-movement"
-        target="_blank"
-        rel="noreferrer"
-      >{@editorial["source_link"]}
-      <span class="sr-only">{@editorial["new_tab"]}</span></a>
-    </p>
+    <div class="pa-wrap py-10">
+      <p class="text-sm leading-6 text-stone-600">
+        {@editorial["source_note"]}
+        <a
+          class="ml-1 font-semibold text-stone-800 underline underline-offset-[.3em]"
+          href="https://www.lesswrong.com/posts/aoqhszdEWqcFWbnda/existential-ai-safety-needs-an-effective-social-movement"
+          target="_blank"
+          rel="noreferrer"
+        >{@editorial["source_link"]}
+        <span class="sr-only">{@editorial["new_tab"]}</span></a>
+      </p>
+    </div>
   </article>
 </Layouts.app>
